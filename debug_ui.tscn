@@ -9,83 +9,83 @@ scale = Vector2(1.5, 1.5)
 transform = Transform2D(1.5, 0, 0, 1.5, 0, 0)
 script = ExtResource("1_dbg")
 
-[node name="Panels" type="VBoxContainer" parent="."]
+[node name="Panels" type="VBoxContainer" parent="." unique_id=200693562]
 custom_minimum_size = Vector2(300, 0)
 offset_left = 12.0
 offset_top = 56.0
 mouse_filter = 2
 theme_override_constants/separation = 8
 
-[node name="QuickActions" type="FoldableContainer" parent="Panels"]
+[node name="QuickActions" type="FoldableContainer" parent="Panels" unique_id=611508422]
 visible = false
 layout_mode = 2
-mouse_filter = 0
 focus_mode = 0
 title = "Quick Actions"
 
-[node name="Margin" type="MarginContainer" parent="Panels/QuickActions"]
+[node name="Margin" type="MarginContainer" parent="Panels/QuickActions" unique_id=1767725606]
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="Actions" type="VBoxContainer" parent="Panels/QuickActions/Margin"]
+[node name="Actions" type="VBoxContainer" parent="Panels/QuickActions/Margin" unique_id=353762189]
 layout_mode = 2
 
-[node name="SpawnRow" type="HBoxContainer" parent="Panels/QuickActions/Margin/Actions"]
+[node name="SpawnRow" type="HBoxContainer" parent="Panels/QuickActions/Margin/Actions" unique_id=830873548]
 layout_mode = 2
 
-[node name="SpawnPicker" type="OptionButton" parent="Panels/QuickActions/Margin/Actions/SpawnRow"]
+[node name="SpawnPicker" type="OptionButton" parent="Panels/QuickActions/Margin/Actions/SpawnRow" unique_id=836062396]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
-focus_mode = 0
-fit_to_longest_item = false
-text_overrun_behavior = 3
 tooltip_text = "Select a spawn point in this stage"
+focus_mode = 0
+text_overrun_behavior = 3
+fit_to_longest_item = false
 
-[node name="TeleportButton" type="Button" parent="Panels/QuickActions/Margin/Actions/SpawnRow"]
+[node name="TeleportButton" type="Button" parent="Panels/QuickActions/Margin/Actions/SpawnRow" unique_id=398184457]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 text = "Go to Spawn"
 
-[node name="StageRow" type="HBoxContainer" parent="Panels/QuickActions/Margin/Actions"]
+[node name="StageRow" type="HBoxContainer" parent="Panels/QuickActions/Margin/Actions" unique_id=1794271470]
 layout_mode = 2
 
-[node name="ReloadButton" type="Button" parent="Panels/QuickActions/Margin/Actions/StageRow"]
+[node name="ReloadButton" type="Button" parent="Panels/QuickActions/Margin/Actions/StageRow" unique_id=163123404]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+tooltip_text = "Reload the current stage and respawn at its entrance"
 focus_mode = 0
 text = "Reload Stage"
-tooltip_text = "Reload the current stage and respawn at its entrance"
 
-[node name="RespawnButton" type="Button" parent="Panels/QuickActions/Margin/Actions/StageRow"]
+[node name="RespawnButton" type="Button" parent="Panels/QuickActions/Margin/Actions/StageRow" unique_id=353195401]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+tooltip_text = "Return to the stage entrance with full health"
 focus_mode = 0
 text = "Respawn"
-tooltip_text = "Return to the stage entrance with full health"
 
-[node name="MoveButton" type="Button" parent="Panels/QuickActions/Margin/Actions"]
+[node name="MoveButton" type="Button" parent="Panels/QuickActions/Margin/Actions" unique_id=903551529]
 unique_name_in_owner = true
 layout_mode = 2
+tooltip_text = "Left-click the scene to move there. Right-click the scene to cancel."
 focus_mode = 0
 toggle_mode = true
 text = "Move Player"
-tooltip_text = "Left-click the scene to move there. Right-click the scene to cancel."
 
 [node name="Panel" type="FoldableContainer" parent="Panels" unique_id=937948105]
 layout_mode = 2
-mouse_filter = 0
 focus_mode = 0
+folded = true
 title = "Movement Data  (F1 hide)"
 
 [node name="Margin" type="MarginContainer" parent="Panels/Panel" unique_id=1038630100]
 process_mode = 1
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 8
 theme_override_constants/margin_top = 8

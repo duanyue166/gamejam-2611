@@ -213,18 +213,32 @@ func _change_stage(stage_path: String, spawn_id: StringName) -> void:
 		_activity = Activity.PLAYING
 		return
 
-	var next_stage := _instantiate_stage(target_stage, spawn_id)
-	if next_stage == null:
-		_activity = Activity.PLAYING
-		return
+	var same_stage := target_stage.resource_path == _stage_scene.resource_path
+	var next_stage: StageTemplate
+	var spawn: Marker2D
+	if same_stage:
+		spawn = _stage.get_spawn_point(spawn_id)
+		if spawn == null:
+			push_error("Spawn point '%s' not found in %s" % [spawn_id, stage_path])
+			_activity = Activity.PLAYING
+			return
+	else:
+		next_stage = _instantiate_stage(target_stage, spawn_id)
+		if next_stage == null:
+			_activity = Activity.PLAYING
+			return
 
 	var tree := get_tree()
 	var was_paused := tree.paused
 	tree.paused = true
 	await _fade_out()
 
-	_unmount_stage()
-	_mount_stage(next_stage, target_stage, spawn_id, false)
+	if same_stage:
+		_arrival_spawn_id = spawn_id
+		_place_player(spawn.global_position, false)
+	else:
+		_unmount_stage()
+		_mount_stage(next_stage, target_stage, spawn_id, false)
 
 	await _fade_in()
 	tree.paused = was_paused

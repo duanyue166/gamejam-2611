@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ijs06tw0jee8" path="res://stages/stage_exit.tscn" id="4_von1o"]
 [ext_resource type="Resource" uid="uid://b6d8sfysb1npe" path="res://tests/dialogue/sample_dialogue.tres" id="5_sample_dialogue"]
 [ext_resource type="PackedScene" uid="uid://dq4xbh7yvd6xj" path="res://mechanisms/trampoline.tscn" id="6_rxcqi"]
-[ext_resource type="PackedScene" path="res://mechanisms/water.tscn" id="8_vaydr"]
+[ext_resource type="PackedScene" uid="uid://beslbkxkhyu30" path="res://mechanisms/water.tscn" id="8_vaydr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pu20y"]
 texture = ExtResource("2_io7e3")
@@ -182,14 +182,35 @@ position = Vector2(-704, 8)
 position = Vector2(-256, -48)
 dialogue = ExtResource("5_sample_dialogue")
 
+[node name="ColorRect" type="ColorRect" parent="DialogueTrigger" index="1" unique_id=823417829]
+offset_left = -56.0
+offset_top = -72.0
+offset_right = 56.0
+offset_bottom = 48.0
+color = Color(0.8902727, 1.4535487e-05, 0.599933, 0.24705882)
+
 [node name="Trampoline" parent="." index="11" unique_id=652065517 instance=ExtResource("6_rxcqi")]
+modulate = Color(0.40562177, 0.8627761, 0.66155463, 1)
 position = Vector2(1224, 175.99997)
 rotation = 0.7853982
 
+[node name="ColorRect" type="ColorRect" parent="Trampoline" index="1" unique_id=766833562]
+offset_left = -94.0
+offset_top = -12.0
+offset_right = 98.0
+offset_bottom = 12.0
+
 [node name="Trampoline2" parent="." index="12" unique_id=749064027 instance=ExtResource("6_rxcqi")]
+modulate = Color(0.40392157, 0.8627451, 0.6627451, 1)
 position = Vector2(1528, -24)
 rotation = -0.7853982
 bounce_height = 722.0
+
+[node name="ColorRect" type="ColorRect" parent="Trampoline2" index="1" unique_id=1417089525]
+offset_left = -94.0
+offset_top = -12.0
+offset_right = 98.0
+offset_bottom = 12.0
 
 [node name="Water" parent="." index="13" unique_id=1403772229 instance=ExtResource("8_vaydr")]
 position = Vector2(576, 224)
