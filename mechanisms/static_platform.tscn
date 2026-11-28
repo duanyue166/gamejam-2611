@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dac3pdy8lmfa6"]
+
+[ext_resource type="Script" uid="uid://qnvlphssqlne" path="res://mechanisms/static_platform.gd" id="2_platform"]
+
+[node name="StaticPlatform" type="StaticBody2D" unique_id=442461930]
+collision_mask = 0
+script = ExtResource("2_platform")

@@ -55,6 +55,9 @@ position = Vector2(1352, 1040)
 anchor_a = NodePath("../A")
 anchor_b = NodePath("../B")
 
+[node name="CollisionPolygon2D" parent="Platform/MovingPlatform" index="0" unique_id=1319349610]
+polygon = PackedVector2Array(-133, -16, 133, -16, 133, 16, -133, 16)
+
 [node name="A" type="Marker2D" parent="Platform" index="1" unique_id=1011703133]
 position = Vector2(1352, 1040)
 
@@ -210,3 +213,5 @@ position = Vector2(4616, 768)
 [connection signal="body_entered" from="Hazards/FallingSpikes2/Area2D" to="Hazards/FallingSpikes2/FallingSpikes2" method="fall"]
 [connection signal="body_entered" from="Hazards/FallingSpikes2/Area2D" to="Hazards/FallingSpikes2/FallingSpikes3" method="fall"]
 [connection signal="body_entered" from="Hazards/FallingSpikes2/Area2D" to="Hazards/FallingSpikes2/FallingSpikes4" method="fall"]
+
+[editable path="Platform/MovingPlatform"]

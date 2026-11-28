@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dq4xbh7yvd6xj"]
+
+[ext_resource type="Script" uid="uid://bbeahfvuep1n0" path="res://mechanisms/trampoline.gd" id="1_trampoline"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bed"]
+size = Vector2(192, 24)
+
+[node name="Trampoline" type="StaticBody2D" unique_id=752445194]
+collision_mask = 0
+script = ExtResource("1_trampoline")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1614202908]
+shape = SubResource("RectangleShape2D_bed")

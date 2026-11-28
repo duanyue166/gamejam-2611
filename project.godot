@@ -108,6 +108,7 @@ dialogue_advance={
 2d_physics/layer_4="Player"
 2d_physics/layer_5="StonePlatform"
 2d_physics/layer_6="Enemy"
+2d_physics/layer_7="Water"
 
 [physics]
 

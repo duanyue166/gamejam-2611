@@ -6,7 +6,7 @@ extends Area2D
 @onready var health: int = max_health
 
 
-func take_damage(amount: int) -> void:
+func take_damage(amount: int, _attacker: Node = null) -> void:
 	if health <= 0 or amount <= 0:
 		return
 	health = maxi(health - amount, 0)

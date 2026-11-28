@@ -1,0 +1,249 @@
+[gd_scene format=4 uid="uid://be2lsdu4jndf8"]
+
+[ext_resource type="PackedScene" uid="uid://dt0acnut7n1w" path="res://stages/StageTemplate.tscn" id="1_llpf0"]
+[ext_resource type="PackedScene" uid="uid://db3a4vfx770lv" path="res://mechanisms/packs/count_down_jump_up.tscn" id="2_m2cb6"]
+[ext_resource type="PackedScene" uid="uid://ijs06tw0jee8" path="res://stages/stage_exit.tscn" id="3_uck6v"]
+[ext_resource type="PackedScene" uid="uid://dac3pdy8lmfa6" path="res://mechanisms/static_platform.tscn" id="4_py0qi"]
+[ext_resource type="PackedScene" uid="uid://dq4xbh7yvd6xj" path="res://mechanisms/trampoline.tscn" id="5_5jaxn"]
+[ext_resource type="Texture2D" uid="uid://c5msg6wcahh2e" path="res://assets/test/flat_medal1.png" id="6_47qsu"]
+[ext_resource type="PackedScene" uid="uid://dq5ijwk342s7a" path="res://mechanisms/moving_platform.tscn" id="7_dd3da"]
+[ext_resource type="PackedScene" uid="uid://c2dl65w8bandi" path="res://interaction/pressure_plate.tscn" id="8_momfm"]
+[ext_resource type="PackedScene" uid="uid://cr65u2h42k6xx" path="res://hazards/spikes.tscn" id="9_0fndx"]
+[ext_resource type="PackedScene" uid="uid://beslbkxkhyu30" path="res://mechanisms/water.tscn" id="10_wfd86"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gosjh"]
+size = Vector2(192, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsxfr"]
+size = Vector2(180, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cdsmi"]
+size = Vector2(304, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tjh3q"]
+size = Vector2(640, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wfd86"]
+size = Vector2(384, 256)
+
+[node name="TestStageMech" unique_id=24828507 instance=ExtResource("1_llpf0")]
+
+[node name="TileMapLayer2x" parent="." index="0" unique_id=1968143537]
+tile_map_data = PackedByteArray("AAAAAAgAAAACAAAAAAAAAAkAAAACAAAAAAAAAAoAAAACAAAAAAAAAAsAAAACAAAAAAAAAAwAAAACAAAAAAAAAA0AAAACAAAAAAAAAA4AAAACAAAAAAAAAA8AAAACAAAAAAABAAgAAAACAAAAAAABAAkAAAACAAAAAAABAAoAAAACAAAAAAABAAsAAAACAAAAAAABAAwAAAACAAAAAAABAA0AAAACAAAAAAABAA4AAAACAAAAAAABAA8AAAACAAAAAAACAAgAAAACAAAAAAACAAkAAAACAAAAAAACAAoAAAACAAAAAAACAAsAAAACAAAAAAACAAwAAAACAAAAAAACAA4AAAACAAAAAAACAA8AAAACAAAAAAAGAA4AAAACAAAAAAAGAA8AAAACAAAAAAAHAA4AAAACAAAAAAAHAA8AAAACAAAAAAAIAA4AAAACAAAAAAAIAA8AAAACAAAAAAAJAA4AAAACAAAAAAAJAA8AAAACAAAAAAAKAA4AAAACAAAAAAAKAA8AAAACAAAAAAALAA4AAAACAAAAAAALAA8AAAACAAAAAAAMAA4AAAACAAAAAAAMAA8AAAACAAAAAAANAA4AAAACAAAAAAANAA8AAAACAAAAAAAOAA4AAAACAAAAAAAOAA8AAAACAAAAAAAPAA4AAAACAAAAAAAPAA8AAAACAAAAAAAQAA4AAAACAAAAAAAQAA8AAAACAAAAAAACAA0AAAAAAAAAAAAAAAYAAAACAAAAAAAAAAcAAAACAAAAAAABAAYAAAACAAAAAAABAAcAAAACAAAAAAACAAYAAAACAAAAAAACAAcAAAACAAAAAAAPAAYAAAACAAAAAAAPAAcAAAACAAAAAAAQAAYAAAACAAAAAAAQAAcAAAACAAAAAAAPAAgAAAACAAAAAAAPAAkAAAACAAAAAAAPAAoAAAACAAAAAAAPAAsAAAACAAAAAAAPAAwAAAACAAAAAAAPAA0AAAACAAAAAAAQAAgAAAACAAAAAAAQAAkAAAACAAAAAAAQAAoAAAACAAAAAAAQAAsAAAACAAAAAAAQAAwAAAACAAAAAAAQAA0AAAACAAAAAAADAA8AAAACAAAAAAADAA4AAAACAAAAAAAAABAAAAACAAAAAAAAABEAAAACAAAAAAAAABIAAAACAAAAAAAAABMAAAACAAAAAAAAABQAAAACAAAAAAAAABUAAAACAAAAAAAAABYAAAACAAAAAAAAABcAAAACAAAAAAAAABgAAAACAAAAAAABABAAAAACAAAAAAABABEAAAACAAAAAAABABIAAAACAAAAAAABABMAAAACAAAAAAABABQAAAACAAAAAAABABUAAAACAAAAAAABABYAAAACAAAAAAABABcAAAACAAAAAAABABgAAAACAAAAAAAPABAAAAACAAAAAAAPABEAAAACAAAAAAAPABIAAAACAAAAAAAPABMAAAACAAAAAAAPABQAAAACAAAAAAAPABUAAAACAAAAAAAPABYAAAACAAAAAAAPABcAAAACAAAAAAAPABgAAAACAAAAAAAQABAAAAACAAAAAAAQABEAAAACAAAAAAAQABIAAAACAAAAAAAQABMAAAACAAAAAAAQABQAAAACAAAAAAAQABUAAAACAAAAAAAQABYAAAACAAAAAAAQABcAAAACAAAAAAAQABgAAAACAAAAAAAAABkAAAACAAAAAAAAABoAAAACAAAAAAAAABsAAAACAAAAAAABABkAAAACAAAAAAABABoAAAACAAAAAAABABsAAAACAAAAAAAAABwAAAACAAAAAAAAAB0AAAACAAAAAAABABwAAAACAAAAAAABAB0AAAACAAAAAAACABwAAAACAAAAAAACAB0AAAACAAAAAAADABwAAAACAAAAAAADAB0AAAACAAAAAAAEABwAAAACAAAAAAAEAB0AAAACAAAAAAAFABwAAAACAAAAAAAFAB0AAAACAAAAAAAGABwAAAACAAAAAAAGAB0AAAACAAAAAAAHABwAAAACAAAAAAAHAB0AAAACAAAAAAAIABwAAAACAAAAAAAIAB0AAAACAAAAAAAJABwAAAACAAAAAAAJAB0AAAACAAAAAAAPABwAAAACAAAAAAAPAB0AAAACAAAAAAAQABwAAAACAAAAAAAQAB0AAAACAAAAAAAPABkAAAACAAAAAAAPABoAAAACAAAAAAAPABsAAAACAAAAAAAQABkAAAACAAAAAAAQABoAAAACAAAAAAAQABsAAAACAAAAAAAKAB4AAAACAAAAAAALAB4AAAACAAAAAAAMAB4AAAACAAAAAAANAB4AAAACAAAAAAAEAA4AAAACAAAAAAAFAA4AAAACAAAAAAAEAA8AAAACAAAAAAAFAA8AAAACAAAAAAAJAB4AAAACAAAAAAAOAB4AAAACAAAAAAAPAB4AAAACAAAAAAAAAB4AAAACAAAAAAAAAB8AAAACAAAAAAAAACAAAAACAAAAAAAAACEAAAACAAAAAAAAACIAAAACAAAAAAAAACMAAAACAAAAAAAAACQAAAACAAAAAAAAACUAAAACAAAAAAAAACYAAAACAAAAAAAAACcAAAACAAAAAAABAB4AAAACAAAAAAABAB8AAAACAAAAAAABACAAAAACAAAAAAABACEAAAACAAAAAAABACIAAAACAAAAAAABACMAAAACAAAAAAABACQAAAACAAAAAAABACUAAAACAAAAAAABACYAAAACAAAAAAABACcAAAACAAAAAAACAB4AAAACAAAAAAADAB4AAAACAAAAAAAEAB4AAAACAAAAAAAFAB4AAAACAAAAAAAGAB4AAAACAAAAAAAHAB4AAAACAAAAAAAIAB4AAAACAAAAAAAPAB8AAAACAAAAAAAPACAAAAACAAAAAAAPACEAAAACAAAAAAAPACIAAAACAAAAAAAPACMAAAACAAAAAAAPACQAAAACAAAAAAAPACUAAAACAAAAAAAPACYAAAACAAAAAAAPACcAAAACAAAAAAAQAB4AAAACAAAAAAAQAB8AAAACAAAAAAAQACAAAAACAAAAAAAQACEAAAACAAAAAAAQACIAAAACAAAAAAAQACMAAAACAAAAAAAQACQAAAACAAAAAAAQACUAAAACAAAAAAAQACYAAAACAAAAAAAQACcAAAACAAAAAAACACMAAAACAAAAAAACACQAAAACAAAAAAACACUAAAACAAAAAAACACYAAAACAAAAAAADACMAAAACAAAAAAADACQAAAACAAAAAAADACUAAAACAAAAAAADACYAAAACAAAAAAAEACMAAAACAAAAAAAEACQAAAACAAAAAAAEACUAAAACAAAAAAAEACYAAAACAAAAAAAFACMAAAACAAAAAAAFACQAAAACAAAAAAAFACUAAAACAAAAAAAFACYAAAACAAAAAAAGACMAAAACAAAAAAAGACQAAAACAAAAAAAGACUAAAACAAAAAAAGACYAAAACAAAAAAAHACUAAAACAAAAAAAHACYAAAACAAAAAAAIACUAAAACAAAAAAAIACYAAAACAAAAAAALACYAAAACAAAAAAAMACMAAAACAAAAAAAMACQAAAACAAAAAAAMACUAAAACAAAAAAAMACYAAAACAAAAAAANACMAAAACAAAAAAANACQAAAACAAAAAAANACUAAAACAAAAAAANACYAAAACAAAAAAAOACMAAAACAAAAAAAOACQAAAACAAAAAAAOACUAAAACAAAAAAAOACYAAAACAAAAAAAJACYAAAACAAAAAAAKACYAAAACAAAAAAALACIAAAACAAAAAAAMACIAAAACAAAAAAANACIAAAACAAAAAAAOACIAAAACAAAAAAALACEAAAACAAAAAAAMACEAAAACAAAAAAANACEAAAACAAAAAAAOACEAAAACAAAAAAAJACUAAAACAAAAAAAKACUAAAACAAAAAAALACUAAAACAAAAAAAAACgAAAACAAAAAAAAACkAAAACAAAAAAAAACoAAAACAAAAAAAAACsAAAACAAAAAAAAACwAAAACAAAAAAAAAC0AAAACAAAAAAAAAC4AAAACAAAAAAAAAC8AAAACAAAAAAABACgAAAACAAAAAAABACkAAAACAAAAAAABACoAAAACAAAAAAABACsAAAACAAAAAAABACwAAAACAAAAAAABAC0AAAACAAAAAAABAC4AAAACAAAAAAABAC8AAAACAAAAAAACAC4AAAACAAAAAAACAC8AAAACAAAAAAADAC4AAAACAAAAAAADAC8AAAACAAAAAAAEAC4AAAACAAAAAAAEAC8AAAACAAAAAAAFAC4AAAACAAAAAAAFAC8AAAACAAAAAAAGAC4AAAACAAAAAAAGAC8AAAACAAAAAAAHAC4AAAACAAAAAAAHAC8AAAACAAAAAAAIAC4AAAACAAAAAAAIAC8AAAACAAAAAAAJAC4AAAACAAAAAAAJAC8AAAACAAAAAAAKAC4AAAACAAAAAAAKAC8AAAACAAAAAAALAC8AAAACAAAAAAAMAC8AAAACAAAAAAANAC8AAAACAAAAAAAOAC4AAAACAAAAAAAOAC8AAAACAAAAAAAPACgAAAACAAAAAAAPACkAAAACAAAAAAAPACoAAAACAAAAAAAPACsAAAACAAAAAAAPACwAAAACAAAAAAAPAC0AAAACAAAAAAAPAC4AAAACAAAAAAAPAC8AAAACAAAAAAAQACgAAAACAAAAAAAQACkAAAACAAAAAAAQACoAAAACAAAAAAAQACsAAAACAAAAAAAQACwAAAACAAAAAAAQAC0AAAACAAAAAAAQAC4AAAACAAAAAAAQAC8AAAACAAAAAAACAC0AAAACAAAAAAADAC0AAAACAAAAAAAEAC0AAAACAAAAAAAFAC0AAAACAAAAAAAOAC0AAAACAAAAAAAAAAUAAAACAAAAAAABAAUAAAACAAAAAAACAAUAAAACAAAAAAAAAAMAAAACAAAAAAAAAAQAAAACAAAAAAABAAMAAAACAAAAAAABAAQAAAACAAAAAAACAAMAAAACAAAAAAACAAQAAAACAAAAAAADAAMAAAACAAAAAAADAAQAAAACAAAAAAAEAAMAAAACAAAAAAAEAAQAAAACAAAAAAAFAAMAAAACAAAAAAAFAAQAAAACAAAAAAAGAAMAAAACAAAAAAAGAAQAAAACAAAAAAAHAAMAAAACAAAAAAAHAAQAAAACAAAAAAAIAAMAAAACAAAAAAAIAAQAAAACAAAAAAAJAAMAAAACAAAAAAAJAAQAAAACAAAAAAAKAAMAAAACAAAAAAAKAAQAAAACAAAAAAALAAMAAAACAAAAAAALAAQAAAACAAAAAAAMAAMAAAACAAAAAAAMAAQAAAACAAAAAAANAAMAAAACAAAAAAANAAQAAAACAAAAAAAOAAMAAAACAAAAAAAOAAQAAAACAAAAAAAPAAMAAAACAAAAAAAPAAQAAAACAAAAAAAQAAMAAAACAAAAAAAQAAQAAAACAAAAAAAPAAUAAAACAAAAAAAQAAUAAAACAAAAAAA=")
+
+[node name="SpawnPoint" parent="." index="1" unique_id=1601979544]
+position = Vector2(448, 4424)
+
+[node name="TileMapLayer1x" parent="." index="3" unique_id=209265940]
+tile_map_data = PackedByteArray("AAAMAFsAAAAAAAAAAAANAFsAAAAAAAAAAAAOAFsAAAAAAAAAAAAPAFsAAAAAAAAAAAAQAFsAAAAAAAAAAAARAFsAAAAAAAAAAAASAFsAAAAAAAAAAAATAFsAAAAAAAAAAAAUAFsAAAAAAAAAAAAVAFsAAAAAAAAAAAA=")
+
+[node name="SpawnPoints" parent="." index="5"]
+position = Vector2(454, 1788)
+
+[node name="A" type="Marker2D" parent="SpawnPoints" index="0" unique_id=1569292064]
+position = Vector2(-1, -2)
+
+[node name="B" type="Marker2D" parent="SpawnPoints" index="1" unique_id=1057432878]
+position = Vector2(5, 1788)
+
+[node name="C" type="Marker2D" parent="SpawnPoints" index="2" unique_id=1211714771]
+position = Vector2(5, 2687)
+
+[node name="D" type="Marker2D" parent="SpawnPoints" index="3" unique_id=638149823]
+position = Vector2(10, 3956)
+
+[node name="StageExit2" parent="." index="6" unique_id=1659673753 instance=ExtResource("3_uck6v")]
+position = Vector2(536, 1656)
+target_stage_path = "res://tests/test_stage.tscn"
+target_spawn = &"FromAttack"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StageExit2" index="0" unique_id=835280398]
+position = Vector2(-216, 72)
+shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="A" type="Node" parent="." index="7" unique_id=1743409937]
+
+[node name="CountDownJumpUp" parent="A" index="0" unique_id=557877521 instance=ExtResource("2_m2cb6")]
+position = Vector2(816, 1280)
+
+[node name="FlatMedal1" type="Sprite2D" parent="A" index="1" unique_id=785953060]
+position = Vector2(849, 1165)
+texture = ExtResource("6_47qsu")
+
+[node name="B" type="Node" parent="." index="8" unique_id=840904426]
+
+[node name="StaticPlatform" parent="B" index="0" unique_id=442461930 instance=ExtResource("4_py0qi")]
+position = Vector2(1784, 3366)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="B/StaticPlatform" index="0" unique_id=28950656]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_gosjh")
+
+[node name="StaticPlatform2" parent="B" index="1" unique_id=1309764462 instance=ExtResource("4_py0qi")]
+position = Vector2(1131, 3098)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="B/StaticPlatform2" index="0" unique_id=767023503]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_gosjh")
+
+[node name="StaticPlatform3" parent="B" index="2" unique_id=1726438638 instance=ExtResource("4_py0qi")]
+position = Vector2(1789, 2728)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="B/StaticPlatform3" index="0" unique_id=1887797138]
+position = Vector2(0, -2)
+shape = SubResource("RectangleShape2D_gosjh")
+
+[node name="Trampoline" parent="B" index="3" unique_id=752445194 instance=ExtResource("5_5jaxn")]
+modulate = Color(0.22000003, 1, 0.64900017, 1)
+position = Vector2(1470, 3828)
+
+[node name="FlatMedal1" type="Sprite2D" parent="B" index="4" unique_id=1033994215]
+position = Vector2(1788, 2667)
+texture = ExtResource("6_47qsu")
+
+[node name="Label" type="Label" parent="B" index="5" unique_id=1494546667]
+offset_left = 1422.0
+offset_top = 3779.0
+offset_right = 1526.0
+offset_bottom = 3815.0
+theme_override_font_sizes/font_size = 26
+text = "蘑菇蹦床"
+
+[node name="C" type="Node" parent="." index="9" unique_id=2075771900]
+
+[node name="Mushroom" type="Node" parent="C" index="0" unique_id=1327353435]
+
+[node name="PressurePlate" parent="C/Mushroom" index="0" unique_id=1382340038 instance=ExtResource("8_momfm")]
+position = Vector2(738, 4441)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="C/Mushroom/PressurePlate" index="0" unique_id=1414744231]
+position = Vector2(-22, 32)
+shape = SubResource("RectangleShape2D_xsxfr")
+
+[node name="Label2" type="Label" parent="C/Mushroom/PressurePlate" index="1" unique_id=1248486795]
+offset_left = -106.0
+offset_top = -17.0
+offset_right = 71.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 28
+text = "蘑菇蹦床-踏板"
+
+[node name="A" type="Marker2D" parent="C/Mushroom" index="1" unique_id=996676718]
+position = Vector2(872, 4616)
+rotation = 1.5707964
+
+[node name="B" type="Marker2D" parent="C/Mushroom" index="2" unique_id=642972646]
+position = Vector2(1017, 4615)
+rotation = 1.5707964
+
+[node name="MovingPlatform" parent="C/Mushroom" index="3" unique_id=1237543025 node_paths=PackedStringArray("anchor_a", "anchor_b") instance=ExtResource("7_dd3da")]
+position = Vector2(872, 4616)
+rotation = 1.5707964
+anchor_a = NodePath("../A")
+anchor_b = NodePath("../B")
+move_speed = 549.0
+
+[node name="Trampoline" parent="C/Mushroom/MovingPlatform" index="0" unique_id=2145945955 instance=ExtResource("5_5jaxn")]
+position = Vector2(32, -8.000001)
+
+[node name="Label2" type="Label" parent="C/Mushroom/MovingPlatform" index="1" unique_id=1662369946]
+offset_left = -8.0
+offset_top = -31.999998
+offset_right = 104.0
+offset_bottom = 8.000002
+theme_override_font_sizes/font_size = 28
+text = "蘑菇蹦床"
+
+[node name="Bridge" type="Node" parent="C" index="1" unique_id=382372793]
+
+[node name="PressurePlate2" parent="C/Bridge" index="0" unique_id=59415461 instance=ExtResource("8_momfm")]
+position = Vector2(1328, 4808)
+
+[node name="Label2" type="Label" parent="C/Bridge/PressurePlate2" index="0" unique_id=2134410489]
+offset_left = 104.0
+offset_top = -112.0
+offset_right = 197.0
+offset_bottom = -72.0
+theme_override_font_sizes/font_size = 28
+text = "桥-踏板"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="C/Bridge/PressurePlate2" index="1" unique_id=1050980379]
+position = Vector2(176, -72)
+shape = SubResource("RectangleShape2D_xsxfr")
+
+[node name="MovingPlatform2" parent="C/Bridge" index="1" unique_id=979462813 node_paths=PackedStringArray("anchor_a", "anchor_b") instance=ExtResource("7_dd3da")]
+position = Vector2(1560, 4352)
+anchor_a = NodePath("../A")
+anchor_b = NodePath("../B")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="C/Bridge/MovingPlatform2" index="0" unique_id=1885263794]
+shape = SubResource("RectangleShape2D_cdsmi")
+
+[node name="Label" type="Label" parent="C/Bridge/MovingPlatform2/CollisionShape2D" index="0" unique_id=1749369571]
+offset_left = -24.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 24.0
+theme_override_font_sizes/font_size = 28
+text = "桥"
+
+[node name="A" type="Marker2D" parent="C/Bridge" index="2" unique_id=1167997327]
+position = Vector2(1560, 4352)
+
+[node name="B" type="Marker2D" parent="C/Bridge" index="3" unique_id=690381627]
+position = Vector2(1216, 4352)
+
+[node name="FlatMedal1" type="Sprite2D" parent="C" index="2" unique_id=282886878]
+position = Vector2(1488, 4160)
+texture = ExtResource("6_47qsu")
+
+[node name="Spikes" parent="C" index="3" unique_id=1075517213 instance=ExtResource("9_0fndx")]
+position = Vector2(1416, 4712)
+rotation = -1.5707964
+
+[node name="Spikes2" parent="C" index="4" unique_id=514874271 instance=ExtResource("9_0fndx")]
+position = Vector2(1416, 4528)
+rotation = -1.5707964
+
+[node name="Spikes3" parent="C" index="5" unique_id=1194399657 instance=ExtResource("9_0fndx")]
+position = Vector2(1416, 4624)
+rotation = -1.5707964
+
+[node name="D" type="Node" parent="." index="10" unique_id=1185421361]
+
+[node name="Water" parent="D" index="0" unique_id=758959380 instance=ExtResource("10_wfd86")]
+position = Vector2(856, 5784)
+move_speed_multiplier = 0.7
+jump_speed_multiplier = 0.7
+sink_speed = 500.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="D/Water" index="0" unique_id=745067514]
+position = Vector2(232, 8)
+shape = SubResource("RectangleShape2D_tjh3q")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="D/Water" index="1" unique_id=1980333533]
+position = Vector2(744, 104)
+shape = SubResource("RectangleShape2D_wfd86")
+
+[node name="StaticPlatform" parent="D" index="1" unique_id=557129509 instance=ExtResource("4_py0qi")]
+position = Vector2(1224, 5576)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="D/StaticPlatform" index="0" unique_id=950236696]
+polygon = PackedVector2Array(-96, -12, 96, -12, 96, 12, -96, 12)
+
+[node name="Label" type="Label" parent="D" index="2" unique_id=1884328875]
+offset_left = 864.0
+offset_top = 5512.0
+offset_right = 1032.0
+offset_bottom = 5636.0
+theme_override_font_sizes/font_size = 28
+text = "水体效果：
+减速
+跳跃高度降低"
+
+[connection signal="pressed" from="C/Mushroom/PressurePlate" to="C/Mushroom/MovingPlatform" method="move_on"]
+[connection signal="released" from="C/Mushroom/PressurePlate" to="C/Mushroom/MovingPlatform" method="move_back"]
+[connection signal="pressed" from="C/Bridge/PressurePlate2" to="C/Bridge/MovingPlatform2" method="move_on"]

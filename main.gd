@@ -2,6 +2,8 @@ extends Node
 
 enum Activity { MAIN_MENU, PLAYING, PAUSED, DEAD, CHANGING_STAGE, PLAYING_DIALOGUE }
 
+const DebugUI := preload("res://debug_ui.gd")
+
 @export var main_scene: PackedScene
 @export var initial_spawn: StringName = StageTemplate.DEFAULT_SPAWN
 
@@ -11,11 +13,16 @@ enum Activity { MAIN_MENU, PLAYING, PAUSED, DEAD, CHANGING_STAGE, PLAYING_DIALOG
 @onready var _dialogue_ui: DialogueUI = $DialogueUI
 @onready var _stage_transition: AnimationPlayer = $StageTransition/AnimationPlayer
 @onready var _menu_ui: MenuUI = $MenuUI
+@onready var _debug_ui: DebugUI = $DebugUI
 
 var _stage: StageTemplate
 var _stage_scene: PackedScene
 var _arrival_spawn_id: StringName
-var _activity := Activity.MAIN_MENU
+var _activity := Activity.MAIN_MENU:
+	set(value):
+		_activity = value
+		if is_instance_valid(_debug_ui):
+			_debug_ui.set_stage_actions(value == Activity.PLAYING, _can_restart_stage())
 
 
 func _ready() -> void:
@@ -25,6 +32,11 @@ func _ready() -> void:
 	_menu_ui.pause_toggled.connect(_toggle_pause)
 	_menu_ui.restart_requested.connect(_restart_stage)
 	_menu_ui.main_menu_requested.connect(_return_to_main_menu)
+	_debug_ui.spawn_teleport_requested.connect(_debug_teleport_to_spawn)
+	_debug_ui.position_teleport_requested.connect(_debug_teleport_to_position)
+	_debug_ui.reload_stage_requested.connect(_restart_stage)
+	_debug_ui.respawn_requested.connect(_debug_respawn)
+	_debug_ui.set_stage_actions(false, false)
 	_show_main_menu()
 
 
@@ -65,12 +77,20 @@ func _resume_game() -> void:
 	get_tree().paused = false
 
 
+func _can_restart_stage() -> bool:
+	return _stage != null and _activity in [Activity.PLAYING, Activity.PAUSED, Activity.DEAD]
+
+
+func _restart_spawn_id() -> StringName:
+	if _stage.get_spawn_point(StageTemplate.DEFAULT_SPAWN) != null:
+		return StageTemplate.DEFAULT_SPAWN
+	return _arrival_spawn_id
+
+
 func _restart_stage() -> void:
-	if _activity != Activity.PAUSED and _activity != Activity.DEAD:
+	if not _can_restart_stage():
 		return
-	var spawn_id := StageTemplate.DEFAULT_SPAWN
-	if _stage.get_spawn_point(spawn_id) == null:
-		spawn_id = _arrival_spawn_id
+	var spawn_id := _restart_spawn_id()
 	var scene := _stage_scene
 	var stage := _instantiate_stage(scene, spawn_id)
 	if stage == null:
@@ -79,6 +99,29 @@ func _restart_stage() -> void:
 	_mount_stage(stage, scene, spawn_id, true)
 	_menu_ui.hide_menu()
 	_resume_game()
+
+
+func _debug_respawn() -> void:
+	if not _can_restart_stage():
+		return
+	_place_player(_stage.get_spawn_point(_restart_spawn_id()).global_position, true)
+	_menu_ui.hide_menu()
+	_resume_game()
+
+
+func _debug_teleport_to_spawn(spawn_id: StringName) -> void:
+	if _activity != Activity.PLAYING:
+		return
+	var marker := _stage.get_spawn_point(spawn_id)
+	if marker != null:
+		_place_player(marker.global_position, false)
+
+
+func _debug_teleport_to_position(viewport_position: Vector2) -> void:
+	if _activity != Activity.PLAYING:
+		return
+	var world_position := player.get_canvas_transform().affine_inverse() * viewport_position
+	_place_player(world_position, false)
 
 
 func _return_to_main_menu() -> void:
@@ -112,6 +155,8 @@ func _on_player_died() -> void:
 
 
 func _show_death_menu() -> void:
+	if _activity != Activity.DEAD:
+		return
 	get_tree().paused = true
 	_menu_ui.show_death_menu()
 
@@ -122,7 +167,17 @@ func _mount_stage(stage: StageTemplate, scene: PackedScene, spawn_id: StringName
 	_arrival_spawn_id = spawn_id
 	_stage_container.add_child(_stage)
 	player.stage_actors = _stage.get_actor_container()
-	var spawn_position := _stage.get_spawn_point(spawn_id).global_position
+	_place_player(_stage.get_spawn_point(spawn_id).global_position, restore_health)
+	for gate in _stage.get_gates():
+		gate.stage_change_requested.connect(_on_stage_change_requested)
+	for trigger in _stage.get_dialogue_triggers():
+		trigger.dialogue_requested.connect(_on_dialogue_requested.bind(trigger))
+	_stage.on_enter(player)
+	if is_instance_valid(_debug_ui):
+		_debug_ui.set_spawn_points(StageTemplate.collect_spawn_points(_stage).keys())
+
+
+func _place_player(spawn_position: Vector2, restore_health: bool) -> void:
 	if restore_health:
 		player.respawn(spawn_position)
 	else:
@@ -130,10 +185,6 @@ func _mount_stage(stage: StageTemplate, scene: PackedScene, spawn_id: StringName
 		player.reset_for_spawn()
 	for gate in _stage.get_gates():
 		gate.suppress_arrival_overlap(player)
-		gate.stage_change_requested.connect(_on_stage_change_requested)
-	for trigger in _stage.get_dialogue_triggers():
-		trigger.dialogue_requested.connect(_on_dialogue_requested.bind(trigger))
-	_stage.on_enter(player)
 
 
 func _unmount_stage() -> void:

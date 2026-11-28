@@ -3,6 +3,7 @@ extends CharacterBody2D
 
 signal health_changed(current_health: int, maximum_health: int)
 signal died
+signal rewound(from_position: Vector2)
 
 enum AnimationState { IDLE, WALK, RUN, JUMP, FALL, FALL_LOOP, ATTACK, ATTACK_END, HURT }
 
@@ -37,6 +38,7 @@ var stage_actors: Node2D
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health: int = max_health
+@onready var _collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var _hazard_detector: Area2D = $HazardDetector
 @onready var _attack_area: EnemyAttackArea = $AttackArea
 @onready var _attack_polygon: CollisionPolygon2D = $AttackArea/CollisionPolygon2D
@@ -57,25 +59,44 @@ var _stone: PlayerStone
 var _invulnerability_left := 0.0
 var _knockback_time_left := 0.0
 var _knockback_velocity := 0.0
+var _airborne_peak := 0.0
+var _can_cut_jump := false
+var _jump_cut_speed := 0.0
+var _just_launched := false
+var _water: WaterVolume
+var _water_query := PhysicsShapeQueryParameters2D.new()
 
 func _ready() -> void:
+	_airborne_peak = global_position.dot(up_direction)
+	_water_query.collision_mask = WaterVolume.COLLISION_LAYER
+	_water_query.collide_with_bodies = false
+	_water_query.collide_with_areas = true
 	sprite.animation_finished.connect(_on_animation_finished)
 	_change_animation_state(AnimationState.IDLE, true)
 
 func _physics_process(delta: float) -> void:
 	_update_invulnerability(delta)
+	if health > 0:
+		_update_water()
+		if health == 0:
+			return
 	if health > 0 and Input.is_action_just_pressed(&"ability_2"):
 		if is_petrified():
 			_leave_stone(false)
+			_update_water()
 			return
 		_petrify()
+		_update_water()
 
 	if is_petrified():
+		if health == 0:
+			return
 		if Input.is_action_just_pressed(&"ability_1") and _has_rewind_anchor():
 			_use_rewind()
 		else:
-			_stone.move_as_stone(get_gravity() * Vector2(1.0, gravity_sign) * movement_data.gravity_scale, delta)
+			_stone.move_as_stone(delta, _water.sink_speed if _water != null else INF)
 			global_position = _stone.global_position
+			_update_water()
 		return
 
 	_check_hazards()
@@ -99,21 +120,54 @@ func _physics_process(delta: float) -> void:
 		var wall_jumped = handle_wall_jump()
 		if not wall_jumped:
 			handle_jump()
-		# planted feet while attacking on the ground: no input acceleration, friction slows to a stop
-		var move_axis := 0.0 if (is_attacking() and is_on_floor()) else input_axis
-		apply_acceleration(move_axis, delta)
-		apply_friction(move_axis, delta)
-		apply_air_resistance(move_axis, delta)
+		if not _just_launched:
+			# planted feet while attacking on the ground: no input acceleration, friction slows to a stop
+			var move_axis := 0.0 if (is_attacking() and is_on_floor()) else input_axis
+			apply_acceleration(move_axis, delta)
+			apply_friction(move_axis, delta)
+			apply_air_resistance(move_axis, delta)
 	var attack_requested := can_start_attack()
-	var was_on_floor := is_on_floor()
-	move_and_slide()
+	var was_on_floor := is_on_floor() and not _just_launched
+	_move_with_trampoline(delta)
+	if health == 0:
+		return
 	if dash_time_left > 0.0 and is_on_wall():
 		end_dash()
 	var just_left_ledge := not flipped and was_on_floor and (not is_on_floor()) and velocity.y * gravity_sign >= 0
 	# potential bug: failure on moving-up platform
-	if just_left_ledge:
+	if just_left_ledge and _water == null:
 		coyote_time_left = COYOTE_TIME
 	update_animation(input_axis, attack_requested)
+
+
+func _move_with_trampoline(delta: float) -> void:
+	_just_launched = false
+	if _water != null:
+		var move_speed := _get_move_speed()
+		velocity.x = clampf(velocity.x, -move_speed, move_speed)
+		velocity.y = minf(velocity.y, _water.sink_speed)
+	var incoming_velocity := velocity
+	move_and_slide()
+	var elevation := global_position.dot(up_direction)
+	var fall_height := _airborne_peak - elevation
+	_airborne_peak = elevation if is_on_floor() else maxf(_airborne_peak, elevation)
+	if health <= 0:
+		return
+	_update_water()
+	if health == 0:
+		return
+	var gravity: Vector2 = get_gravity() * Vector2(1.0, gravity_sign) * movement_data.gravity_scale
+	var launch_velocity := Trampoline.get_bounce_velocity(self, incoming_velocity, gravity, delta, fall_height)
+	if launch_velocity == Vector2.ZERO:
+		return
+	if dash_time_left > 0.0:
+		end_dash()
+	velocity = launch_velocity
+	_just_launched = true
+	coyote_time_left = 0.0
+	jumped_this_frame = velocity.dot(up_direction) > 0.01
+	_can_cut_jump = false
+
 
 func is_petrified() -> bool:
 	return is_instance_valid(_stone)
@@ -125,13 +179,17 @@ func _petrify() -> void:
 	stone_parent.add_child(_stone)
 	_stone.global_position = global_position
 	_stone.reset_physics_interpolation()
-	_stone.begin(up_direction, velocity, is_on_floor())
+	_stone.begin(up_direction, velocity, is_on_floor(), _airborne_peak, movement_data.gravity_scale)
+	if _just_launched:
+		_stone.launch(velocity)
 	velocity = Vector2.ZERO
+	_just_launched = false
 	dash_time_left = 0.0
 	coyote_time_left = 0.0
 	jumped_this_frame = false
+	_can_cut_jump = false
 	_knockback_time_left = 0.0
-	$CollisionShape2D.disabled = true
+	_collision_shape.disabled = true
 	$InteractionArea.set_interaction_enabled(false)
 	if is_attacking():
 		_change_animation_state(AnimationState.IDLE)
@@ -142,11 +200,13 @@ func _leave_stone(keep_platform: bool) -> void:
 	var stone := _stone
 	_stone = null
 	velocity = stone.velocity
+	_just_launched = stone.just_launched
+	_airborne_peak = stone.airborne_peak
 	if keep_platform:
 		stone.leave_as_platform()
 	else:
 		stone.fade_out()
-	$CollisionShape2D.disabled = false
+	_collision_shape.disabled = false
 	$InteractionArea.set_interaction_enabled(true)
 	_invulnerability_left = maxf(_invulnerability_left, STONE_EXIT_INVULNERABILITY_DURATION)
 	sprite.show()
@@ -160,6 +220,7 @@ func _has_rewind_anchor() -> bool:
 func _use_rewind() -> bool:
 	if _has_rewind_anchor():
 		var anchor := _rewind_shadow
+		var from_position := global_position
 		_rewind_shadow = null
 		if is_petrified():
 			_leave_stone(true)
@@ -168,7 +229,12 @@ func _use_rewind() -> bool:
 		velocity = Vector2.ZERO
 		dash_time_left = 0.0
 		coyote_time_left = 0.0
+		_airborne_peak = global_position.dot(up_direction)
+		_can_cut_jump = false
+		_just_launched = false
 		anchor.consume()
+		rewound.emit(from_position)
+		_update_water()
 		return true
 
 	if is_instance_valid(rewind_effect_layer):
@@ -185,8 +251,11 @@ func _on_rewind_shadow_expired(shadow: RewindShadow) -> void:
 		_rewind_shadow = null
 
 func set_gravity_inverted(inverted: bool) -> void:
+	_can_cut_jump = false
+	_just_launched = false
 	gravity_sign = -1.0 if inverted else 1.0
 	up_direction = Vector2.DOWN if inverted else Vector2.UP
+	_airborne_peak = global_position.dot(up_direction)
 	sprite.flip_v = inverted
 	if is_attacking():
 		_update_attack_area_direction()
@@ -220,7 +289,7 @@ func end_dash() -> void:
 func handle_dash(input_axis: float) -> void:
 	if is_on_floor():
 		could_air_dash = true
-	if not movement_data.enable_dash:
+	if not movement_data.enable_dash or _just_launched or _water != null:
 		return
 	if dash_time_left > 0.0 or dash_cooldown_left > 0.0:
 		return
@@ -238,16 +307,24 @@ func handle_dash(input_axis: float) -> void:
 	dash_cooldown_left = movement_data.dash_duration + movement_data.dash_cooldown
 
 func apply_gravity(delta: float) -> void:
-	if not is_on_floor():
-		velocity += get_gravity() * Vector2(1.0, gravity_sign) * delta * movement_data.gravity_scale
+	if _just_launched or (is_on_floor() and (_water == null or gravity_sign > 0.0)):
+		return
+	var gravity := get_gravity()
+	gravity.y = gravity.y * gravity_sign if _water == null else absf(gravity.y)
+	velocity += gravity * delta * movement_data.gravity_scale
 
 func jump_impulse(strength := 1.0) -> void:
-	velocity.y = movement_data.jump_velocity * strength * gravity_sign
+	var jump_speed: float = movement_data.jump_velocity
+	if _water != null:
+		jump_speed *= _water.jump_speed_multiplier
+	velocity.y = jump_speed * strength * gravity_sign
+	_jump_cut_speed = jump_speed * 0.5
 	coyote_time_left = 0.0
 	jumped_this_frame = true
+	_can_cut_jump = true
 
 func handle_wall_jump() -> bool:
-	if not movement_data.enable_wall_jump:
+	if not movement_data.enable_wall_jump or _just_launched or _water != null:
 		return false
 	if not is_on_wall():
 		return false
@@ -273,11 +350,11 @@ func handle_wall_jump() -> bool:
 func handle_jump():
 	if is_on_floor():
 		could_air_jump = true
-		if Input.is_action_just_pressed("jump"):
+		if not _just_launched and velocity.dot(up_direction) <= 0.0 and Input.is_action_just_pressed("jump"):
 			jump_impulse()
 			return
 	else:
-		if Input.is_action_just_pressed("jump"):
+		if _water == null and Input.is_action_just_pressed("jump"):
 			if coyote_time_left > 0.0:
 				jump_impulse()
 				print_debug('coyote jump')
@@ -287,17 +364,20 @@ func handle_jump():
 				print_debug('air jump')
 				could_air_jump = false
 				return
-		if Input.is_action_just_released("jump"):
-			if velocity.y * gravity_sign < movement_data.jump_velocity / 2:
-				velocity.y = movement_data.jump_velocity / 2 * gravity_sign
+		if _can_cut_jump and Input.is_action_just_released("jump"):
+			if velocity.y * gravity_sign < _jump_cut_speed:
+				velocity.y = _jump_cut_speed * gravity_sign
 				return
+
+func _get_move_speed() -> float:
+	return movement_data.speed if _water == null else movement_data.speed * _water.move_speed_multiplier
 
 func apply_acceleration(input_axis, delta):
 	if input_axis:
 		if is_on_floor():
-			velocity.x = move_toward(velocity.x , movement_data.speed * input_axis, movement_data.acceleration * delta)
+			velocity.x = move_toward(velocity.x , _get_move_speed() * input_axis, movement_data.acceleration * delta)
 		else:
-			velocity.x = move_toward(velocity.x , movement_data.speed * input_axis, movement_data.air_acceleration * delta)
+			velocity.x = move_toward(velocity.x , _get_move_speed() * input_axis, movement_data.air_acceleration * delta)
 		
 func apply_friction(input_axis, delta):
 	if input_axis == 0 and is_on_floor():
@@ -409,6 +489,8 @@ func take_damage(amount: int, source_position: Vector2) -> void:
 	dash_time_left = 0.0
 	coyote_time_left = 0.0
 	jumped_this_frame = false
+	_can_cut_jump = false
+	_just_launched = false
 
 	var direction := signf(global_position.x - source_position.x)
 	if direction == 0.0:
@@ -418,7 +500,10 @@ func take_damage(amount: int, source_position: Vector2) -> void:
 	_knockback_time_left = KNOCKBACK_DURATION if distance > 0.0 else 0.0
 	velocity = up_direction * HURT_BOUNCE_SPEED if distance > 0.0 else Vector2.ZERO
 	_change_animation_state(AnimationState.HURT, true)
+	_notify_health_changed()
 
+
+func _notify_health_changed() -> void:
 	var is_fatal := health == 0
 	if is_fatal:
 		$InteractionArea.set_interaction_enabled(false)
@@ -452,6 +537,7 @@ func reset_for_spawn() -> void:
 	_invulnerability_left = 0.0
 	_knockback_time_left = 0.0
 	_knockback_velocity = 0.0
+	_water = null
 	if _has_rewind_anchor():
 		_rewind_shadow.consume()
 	_rewind_shadow = null
@@ -459,6 +545,47 @@ func reset_for_spawn() -> void:
 	sprite.show()
 	_change_animation_state(AnimationState.IDLE, true)
 	$InteractionArea.set_interaction_enabled(true)
+
+
+func _update_water() -> void:
+	_water = null
+	var body_shape := _stone.collision_shape if is_petrified() else _collision_shape
+	_water_query.shape = body_shape.shape
+	_water_query.transform = body_shape.global_transform
+	var checked: Array[WaterVolume] = []
+	for hit in get_world_2d().direct_space_state.intersect_shape(_water_query):
+		var water := hit.collider as WaterVolume
+		if water == null or water.is_queued_for_deletion() or checked.has(water):
+			continue
+		if not water.has_filled_shape(hit.shape):
+			continue
+		checked.append(water)
+		if _water == null:
+			_water = water
+		if water.fully_contains(body_shape):
+			_drown()
+			return
+	if _water != null:
+		if dash_time_left > 0.0:
+			end_dash()
+		coyote_time_left = 0.0
+
+
+func _drown() -> void:
+	health = 0
+	_invulnerability_left = 0.0
+	_knockback_time_left = 0.0
+	_knockback_velocity = 0.0
+	dash_time_left = 0.0
+	coyote_time_left = 0.0
+	jumped_this_frame = false
+	_can_cut_jump = false
+	_just_launched = false
+	velocity = Vector2.ZERO
+	if not is_petrified():
+		sprite.show()
+	_change_animation_state(AnimationState.HURT, true)
+	_notify_health_changed()
 
 
 func _check_hazards() -> void:
@@ -483,6 +610,7 @@ func _move_while_hurt(delta: float) -> void:
 	var knockback_step := minf(_knockback_time_left, delta)
 	_knockback_time_left -= knockback_step
 	# Limit the last physics step to the remaining knockback distance.
-	velocity.x = _knockback_velocity * (knockback_step / delta)
+	if not _just_launched:
+		velocity.x = _knockback_velocity * (knockback_step / delta)
 	apply_gravity(delta)
-	move_and_slide()
+	_move_with_trampoline(delta)

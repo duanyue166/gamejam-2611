@@ -69,3 +69,4 @@ color = Color(0, 0, 0, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1884137915]
 libraries/ = SubResource("AnimationLibrary_7ob1a")
+speed_scale = 1.98

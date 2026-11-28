@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://yeoavjbwaut6" path="res://interaction/interact_button.tscn" id="2_c061v"]
 [ext_resource type="TileSet" uid="uid://dg2rt6g3a62v0" path="res://resources/tileset/debug_tileset_2x.tres" id="3_bcjr0"]
 [ext_resource type="PackedScene" uid="uid://dq5ijwk342s7a" path="res://mechanisms/moving_platform.tscn" id="5_bhr1q"]
-[ext_resource type="PackedScene" path="res://hazards/spikes.tscn" id="6_spikes"]
+[ext_resource type="PackedScene" uid="uid://cr65u2h42k6xx" path="res://hazards/spikes.tscn" id="6_spikes"]
 
 [node name="TestInteraction" unique_id=24828507 instance=ExtResource("1_o6he8")]
 
@@ -28,7 +28,12 @@ position = Vector2(394, -11)
 anchor_a = NodePath("../AnchorA")
 anchor_b = NodePath("../AnchorB")
 
+[node name="CollisionPolygon2D" parent="MovingPlatform" index="0" unique_id=1319349610]
+polygon = PackedVector2Array(-133, -16, 133, -16, 133, 16, -133, 16)
+
 [node name="Spikes" parent="." index="7" unique_id=1429990412 instance=ExtResource("6_spikes")]
 position = Vector2(-448, 0)
 
 [connection signal="activated" from="InteractButton" to="MovingPlatform" method="move_on"]
+
+[editable path="MovingPlatform"]

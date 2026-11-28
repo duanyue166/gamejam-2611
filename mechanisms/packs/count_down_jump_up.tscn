@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://db3a4vfx770lv"]
+
+[ext_resource type="PackedScene" uid="uid://b0y2d4otbpris" path="res://mechanisms/countdown_platform.tscn" id="1_moyod"]
+[ext_resource type="PackedScene" uid="uid://yeoavjbwaut6" path="res://interaction/interact_button.tscn" id="2_7gfn7"]
+[ext_resource type="PackedScene" uid="uid://dac3pdy8lmfa6" path="res://mechanisms/static_platform.tscn" id="3_7gfn7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
+size = Vector2(168, 20)
+
+[node name="CountDownJumpUp" type="Node2D" unique_id=557877521]
+
+[node name="CountdownPlatform" parent="." unique_id=1010250108 instance=ExtResource("1_moyod")]
+position = Vector2(618, 341)
+
+[node name="Label3" type="Label" parent="CountdownPlatform" unique_id=1768238360]
+offset_left = -71.0
+offset_top = -38.0
+offset_right = 59.0
+offset_bottom = -2.0
+theme_override_font_sizes/font_size = 26
+text = "倒计时平台"
+
+[node name="CountdownPlatform2" parent="." unique_id=288962988 instance=ExtResource("1_moyod")]
+position = Vector2(129, 216)
+
+[node name="Label3" type="Label" parent="CountdownPlatform2" unique_id=1299421035]
+offset_left = -71.0
+offset_top = -38.0
+offset_right = 59.0
+offset_bottom = -2.0
+theme_override_font_sizes/font_size = 26
+text = "倒计时平台"
+
+[node name="CountdownPlatform3" parent="." unique_id=103145194 instance=ExtResource("1_moyod")]
+position = Vector2(462, -19)
+
+[node name="Label3" type="Label" parent="CountdownPlatform3" unique_id=1298772649]
+offset_left = -71.0
+offset_top = -38.0
+offset_right = 59.0
+offset_bottom = -2.0
+theme_override_font_sizes/font_size = 26
+text = "倒计时平台"
+
+[node name="InteractButton" parent="." unique_id=1313954042 instance=ExtResource("2_7gfn7")]
+position = Vector2(135, 518)
+one_shot = false
+
+[node name="Label2" type="Label" parent="InteractButton" unique_id=1311164760]
+offset_left = -92.0
+offset_top = -99.0
+offset_right = 92.0
+offset_bottom = -63.0
+theme_override_font_sizes/font_size = 26
+text = "启动按钮（3s）"
+
+[node name="StaticPlatform" parent="." unique_id=442461930 instance=ExtResource("3_7gfn7")]
+position = Vector2(26, -61)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticPlatform" unique_id=1613475630]
+shape = SubResource("RectangleShape2D_g81ma")
+
+[connection signal="activated" from="InteractButton" to="CountdownPlatform" method="activate"]
+[connection signal="activated" from="InteractButton" to="CountdownPlatform2" method="activate"]
+[connection signal="activated" from="InteractButton" to="CountdownPlatform3" method="activate"]

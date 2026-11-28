@@ -35,7 +35,7 @@ func hit_enemy(area: Area2D) -> void:
 	if _hit_enemies.has(enemy_id):
 		return
 	_hit_enemies[enemy_id] = true
-	enemy.take_damage(damage)
+	enemy.take_damage(damage, get_parent())
 
 
 func reset_hits() -> void:

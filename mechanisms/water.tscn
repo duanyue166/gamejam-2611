@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://beslbkxkhyu30"]
+
+[ext_resource type="Script" uid="uid://fuur4e4ndtvg" path="res://mechanisms/water.gd" id="1_water"]
+
+[node name="Water" type="Area2D" unique_id=1433096805]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("1_water")

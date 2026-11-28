@@ -1,0 +1,189 @@
+[gd_scene format=3 uid="uid://cupyydhimhs7p"]
+
+[ext_resource type="Script" uid="uid://c1aytadkvodb4" path="res://enemies/altar_guardian.gd" id="1_guardian"]
+[ext_resource type="Script" uid="uid://bo04vhd4kwej5" path="res://enemies/altar_guardian_hurtbox.gd" id="2_hurtbox"]
+[ext_resource type="Shader" uid="uid://1lhnwhf1qlx0" path="res://enemies/altar_guardian_hit.gdshader" id="3_hit_shader"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
+size = Vector2(32, 128)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_psctc"]
+radius = 24.0
+height = 128.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hit"]
+resource_local_to_scene = true
+shader = ExtResource("3_hit_shader")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 0.1, 0.08, 1)
+
+[sub_resource type="Animation" id="Animation_mnsuu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Facing/Attack/CollisionPolygon2D:polygon")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [PackedVector2Array()]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Facing/Attack/CollisionPolygon2D:disabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Facing/Visuals:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Facing/Visuals:material:shader_parameter/flash_amount")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_psctc"]
+resource_name = "attack"
+length = 0.42858573344498874
+step = 0.14285715
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Facing/Attack/CollisionPolygon2D:polygon")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.42857143),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [PackedVector2Array(-16, -48, -48, -32, -80, -8, -88, 16, -88, 48, -64, 64, -16, 64, -16, 40, -16, 8, -16, -16), PackedVector2Array()]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Facing/Attack/CollisionPolygon2D:disabled")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.42857143),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_hurt"]
+resource_name = "hurt"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Facing/Visuals:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.045, 0.11, 0.18, 0.3, 0.5),
+"transitions": PackedFloat32Array(0.65, -1.7, -1.7, 0.6, 1, 1),
+"update": 0,
+"values": [Vector2(-1, 0), Vector2(-4, -1), Vector2(2, 0), Vector2(-1, 0), Vector2(0, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Facing/Visuals:material:shader_parameter/flash_amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.06, 0.16, 0.38, 0.5),
+"transitions": PackedFloat32Array(1, 0.55, 0.65, 1, 1),
+"update": 0,
+"values": [0.9, 0.76, 0.33, 0.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mnsuu"]
+_data = {
+&"RESET": SubResource("Animation_mnsuu"),
+&"attack": SubResource("Animation_psctc"),
+&"hurt": SubResource("Animation_hurt")
+}
+
+[node name="AltarGuardian" type="CharacterBody2D" unique_id=1481011300]
+process_physics_priority = 1
+collision_layer = 32
+collision_mask = 25
+platform_floor_layers = 17
+script = ExtResource("1_guardian")
+
+[node name="Shield" type="CollisionShape2D" parent="." unique_id=2000085133]
+shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="Body" type="CollisionShape2D" parent="." unique_id=1281864879]
+position = Vector2(40, 0)
+shape = SubResource("CapsuleShape2D_psctc")
+
+[node name="Facing" type="Node2D" parent="." unique_id=1431537333]
+position = Vector2(24, 0)
+
+[node name="Visuals" type="Node2D" parent="Facing" unique_id=152356119]
+material = SubResource("ShaderMaterial_hit")
+
+[node name="Polygon2D" type="Polygon2D" parent="Facing/Visuals" unique_id=77499696]
+use_parent_material = true
+position = Vector2(-24, 0)
+color = Color(0.5203233, 0.4403107, 0.34519517, 1)
+polygon = PackedVector2Array(16, -64, 16, 64, -16, 64, -16, -64)
+
+[node name="Polygon2D2" type="Polygon2D" parent="Facing/Visuals" unique_id=1075860321]
+use_parent_material = true
+position = Vector2(-24, 0)
+color = Color(0.45223022, 0.57857996, 0.6499753, 1)
+polygon = PackedVector2Array(32, -64, 48, -64, 64, -48, 64, -24, 64, -0.13876343, 64, 48, 56, 64, 24, 64, 16, 48, 16, -48)
+
+[node name="Attack" type="Area2D" parent="Facing" unique_id=1044241201]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Facing/Attack" unique_id=13429852]
+position = Vector2(-16, 0)
+disabled = true
+
+[node name="Hurtbox" type="Area2D" parent="Facing" unique_id=437373171]
+position = Vector2(16, 0)
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_hurtbox")
+max_health = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Facing/Hurtbox" unique_id=1182667894]
+shape = SubResource("CapsuleShape2D_psctc")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=201292967]
+callback_mode_process = 0
+libraries/ = SubResource("AnimationLibrary_mnsuu")
