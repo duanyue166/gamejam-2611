@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://damyagoioongv" path="res://mechanisms/breakable_plank.gd" id="1_plank"]
+
+[node name="BreakablePlank" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_plank")

@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bupfae0vtk6xo"]
+
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/minion.tres" id="speaker_1"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/demon_lord.tres" id="speaker_2"]
+
+[sub_resource type="Resource" id="DialogueLine_1"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "大人！您可算回来了！我每天都记得锁门！"
+
+[sub_resource type="Resource" id="DialogueLine_2"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "……怪不得本王敲了半天。"
+
+[sub_resource type="Resource" id="DialogueLine_3"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "那把剑，就是您找到的办法？"
+
+[sub_resource type="Resource" id="DialogueLine_4"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "嗯。上次她一剑就把本王打得站不稳。这回，本王想看看她还能不能挥出那一剑。"
+
+[sub_resource type="Resource" id="DialogueLine_5"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "那我去关城门！"
+
+[sub_resource type="Resource" id="DialogueLine_6"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "等等。把门打开。"
+
+[sub_resource type="Resource" id="DialogueLine_7"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "啊？"
+
+[sub_resource type="Resource" id="DialogueLine_8"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "她找的是本王。总不能让她把刚修好的门再劈坏了。"
+
+[resource]
+script = ExtResource("dialogue")
+id = &"p16"
+lines = Array[ExtResource("line")]([SubResource("DialogueLine_1"), SubResource("DialogueLine_2"), SubResource("DialogueLine_3"), SubResource("DialogueLine_4"), SubResource("DialogueLine_5"), SubResource("DialogueLine_6"), SubResource("DialogueLine_7"), SubResource("DialogueLine_8")])

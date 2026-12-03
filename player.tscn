@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://bc401l5yoexw8" path="res://interaction/player_interaction_area.gd" id="11_interaction"]
 [ext_resource type="Shape2D" uid="uid://dea0f3pb4jfbn" path="res://resources/collision_shapes/player_default_collision_shape.tres" id="11_ivps1"]
 [ext_resource type="Script" uid="uid://cct03a0aq3qcr" path="res://combat/enemy_attack_area.gd" id="12_attack"]
+[ext_resource type="Script" uid="uid://okd0etht3yp0" path="res://interaction/rigid_body_support.gd" id="13_rigid_body_support"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1xqrm"]
 atlas = ExtResource("1_1jxqw")
@@ -402,9 +403,9 @@ _data = {
 
 [node name="Player" type="CharacterBody2D" unique_id=1532610965 groups=["player"]]
 collision_layer = 8
-collision_mask = 49
+collision_mask = 177
 floor_constant_speed = true
-floor_snap_length = 10.0
+floor_snap_length = 14.8
 script = ExtResource("1_b26j0")
 movement_data = ExtResource("2_n7ghd")
 
@@ -421,7 +422,13 @@ frame_progress = 0.3321949
 position = Vector2(0, -48)
 shape = ExtResource("11_ivps1")
 
+[node name="RigidBodySupport" type="RayCast2D" parent="." unique_id=1507169102 node_paths=PackedStringArray("rider_shape")]
+enabled = false
+script = ExtResource("13_rigid_body_support")
+rider_shape = NodePath("../CollisionShape2D")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=75057110]
+position = Vector2(0, -318)
 process_callback = 0
 position_smoothing_enabled = true
 

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bomwx28icuiwv"]
+
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/knight.tres" id="speaker_1"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/demon_lord.tres" id="speaker_2"]
+
+[sub_resource type="Resource" id="DialogueLine_1"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "你会后悔的。"
+
+[sub_resource type="Resource" id="DialogueLine_2"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "怎、怎么可能……！"
+
+[sub_resource type="Resource" id="DialogueLine_3"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "就这点本事？"
+
+[sub_resource type="Resource" id="DialogueLine_4"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "你……你别得意！"
+
+[resource]
+script = ExtResource("dialogue")
+id = &"p03"
+lines = Array[ExtResource("line")]([SubResource("DialogueLine_1"), SubResource("DialogueLine_2"), SubResource("DialogueLine_3"), SubResource("DialogueLine_4")])

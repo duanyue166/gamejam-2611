@@ -1,0 +1,192 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://co11363gmjsfh"]
+
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/demon_lord.tres" id="speaker_1"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/knight.tres" id="speaker_2"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/minion.tres" id="speaker_11"]
+
+[sub_resource type="Resource" id="DialogueLine_1"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "哈哈哈哈！怎么样！这下知道本王的厉害了吧！"
+
+[sub_resource type="Resource" id="DialogueLine_2"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "嗯，确实没想到你还有这样的本事。"
+
+[sub_resource type="Resource" id="DialogueLine_3"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "哼！本王可是特意为你准备了诅咒。你现在连一半的实力都使不出来吧！"
+
+[sub_resource type="Resource" id="DialogueLine_4"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "原来如此，难怪今天使不上力气。"
+
+[sub_resource type="Resource" id="DialogueLine_5"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "回去告诉你们的国王，想取本王的首级，没那么容易！"
+
+[sub_resource type="Resource" id="DialogueLine_6"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "……首级？"
+
+[sub_resource type="Resource" id="DialogueLine_7"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "怎么，输了就不认账了？"
+
+[sub_resource type="Resource" id="DialogueLine_8"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "我说的是首领。国王想邀请森林的首领去王宫，商议两族往来的事情。"
+
+[sub_resource type="Resource" id="DialogueLine_9"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "……啊？"
+
+[sub_resource type="Resource" id="DialogueLine_10"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "之前应该寄过几封信，不过一直没收到回复。"
+
+[sub_resource type="Resource" id="DialogueLine_11"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_11")
+text = "大人……那些信还堆在您的书房里。"
+
+[sub_resource type="Resource" id="DialogueLine_12"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "……"
+
+[sub_resource type="Resource" id="DialogueLine_13"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "不过，你倒是和我想象中的差不多。"
+
+[sub_resource type="Resource" id="DialogueLine_14"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "什么意思？你以前认识本王？"
+
+[sub_resource type="Resource" id="DialogueLine_15"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "当然。我还是认得自己的妹妹的。"
+
+[sub_resource type="Resource" id="DialogueLine_16"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "哦……等等！"
+
+[sub_resource type="Resource" id="DialogueLine_17"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "谁是你妹妹？！"
+
+[sub_resource type="Resource" id="DialogueLine_18"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "你啊。"
+
+[sub_resource type="Resource" id="DialogueLine_19"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "胡说八道！本王怎么可能有个王国的骑士当姐姐！"
+
+[sub_resource type="Resource" id="DialogueLine_20"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "我们分开的时候，你还很小。你不知道也正常。"
+
+[sub_resource type="Resource" id="DialogueLine_21"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "所以……你早就知道本王是谁？"
+
+[sub_resource type="Resource" id="DialogueLine_22"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "不然送个口信，何必我亲自跑一趟？"
+
+[sub_resource type="Resource" id="DialogueLine_23"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "……"
+
+[sub_resource type="Resource" id="DialogueLine_24"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "没想到刚见面，就被你下了诅咒。"
+
+[sub_resource type="Resource" id="DialogueLine_25"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "那、那是因为你自己没把话说清楚！"
+
+[sub_resource type="Resource" id="DialogueLine_26"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "你倒是让我说完啊。"
+
+[sub_resource type="Resource" id="DialogueLine_27"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "……"
+
+[sub_resource type="Resource" id="DialogueLine_28"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "不过，看起来你过得还不错。"
+
+[sub_resource type="Resource" id="DialogueLine_29"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "那是当然！本王可是这片森林的魔王！"
+
+[sub_resource type="Resource" id="DialogueLine_30"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "好好好，那魔王大人你考虑一下那国王的邀请？"
+
+[sub_resource type="Resource" id="DialogueLine_31"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "……本王会考虑的。"
+
+[sub_resource type="Resource" id="DialogueLine_32"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "那我改天再来看你。"
+
+[sub_resource type="Resource" id="DialogueLine_33"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "谁允许你来了！"
+
+[sub_resource type="Resource" id="DialogueLine_34"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "放心，下次我提前写信。"
+
+[sub_resource type="Resource" id="DialogueLine_35"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_11")
+text = "大人，那以后王国寄来的信……"
+
+[sub_resource type="Resource" id="DialogueLine_36"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "拆！全部拆开！"
+
+[resource]
+script = ExtResource("dialogue")
+id = &"p18"
+lines = Array[ExtResource("line")]([SubResource("DialogueLine_1"), SubResource("DialogueLine_2"), SubResource("DialogueLine_3"), SubResource("DialogueLine_4"), SubResource("DialogueLine_5"), SubResource("DialogueLine_6"), SubResource("DialogueLine_7"), SubResource("DialogueLine_8"), SubResource("DialogueLine_9"), SubResource("DialogueLine_10"), SubResource("DialogueLine_11"), SubResource("DialogueLine_12"), SubResource("DialogueLine_13"), SubResource("DialogueLine_14"), SubResource("DialogueLine_15"), SubResource("DialogueLine_16"), SubResource("DialogueLine_17"), SubResource("DialogueLine_18"), SubResource("DialogueLine_19"), SubResource("DialogueLine_20"), SubResource("DialogueLine_21"), SubResource("DialogueLine_22"), SubResource("DialogueLine_23"), SubResource("DialogueLine_24"), SubResource("DialogueLine_25"), SubResource("DialogueLine_26"), SubResource("DialogueLine_27"), SubResource("DialogueLine_28"), SubResource("DialogueLine_29"), SubResource("DialogueLine_30"), SubResource("DialogueLine_31"), SubResource("DialogueLine_32"), SubResource("DialogueLine_33"), SubResource("DialogueLine_34"), SubResource("DialogueLine_35"), SubResource("DialogueLine_36")])

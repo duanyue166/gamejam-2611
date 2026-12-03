@@ -1,13 +1,15 @@
 extends Node
 
-enum Activity { MAIN_MENU, PLAYING, PAUSED, DEAD, CHANGING_STAGE, PLAYING_DIALOGUE }
+enum Activity { MAIN_MENU, PLAYING, PAUSED, DEAD, CHANGING_STAGE, PLAYING_DIALOGUE, RETURNING_TO_CHECKPOINT }
 
 const DebugUI := preload("res://debug_ui.gd")
+const Guide := preload("res://companions/guide.gd")
 
 @export var main_scene: PackedScene
 @export var initial_spawn: StringName = StageTemplate.DEFAULT_SPAWN
 
-@onready var player: DebugPlayer = $Player
+@onready var player: Player = $Player
+@onready var _guide: Guide = $Guide
 @onready var _stage_container: Node2D = $StageContainer
 @onready var _gameplay_ui: GameplayUI = $GameplayUI
 @onready var _dialogue_ui: DialogueUI = $DialogueUI
@@ -28,20 +30,24 @@ var _activity := Activity.MAIN_MENU:
 func _ready() -> void:
 	player.health_changed.connect(_gameplay_ui.set_health)
 	player.died.connect(_on_player_died)
+	player.checkpoint_return_requested.connect(_on_checkpoint_return_requested)
 	_menu_ui.start_requested.connect(_start_game)
 	_menu_ui.pause_toggled.connect(_toggle_pause)
 	_menu_ui.restart_requested.connect(_restart_stage)
+	_menu_ui.checkpoint_return_requested.connect(_return_to_checkpoint)
+	_menu_ui.revive_requested.connect(_return_to_checkpoint.bind(true))
 	_menu_ui.main_menu_requested.connect(_return_to_main_menu)
 	_debug_ui.spawn_teleport_requested.connect(_debug_teleport_to_spawn)
 	_debug_ui.position_teleport_requested.connect(_debug_teleport_to_position)
 	_debug_ui.reload_stage_requested.connect(_restart_stage)
-	_debug_ui.respawn_requested.connect(_debug_respawn)
+	_debug_ui.respawn_requested.connect(_return_to_checkpoint.bind(true))
 	_debug_ui.set_stage_actions(false, false)
 	_show_main_menu()
 
 
 func _show_main_menu() -> void:
 	get_tree().paused = true
+	_guide.hide()
 	_gameplay_ui.hide()
 	_menu_ui.show_main_menu()
 
@@ -52,6 +58,7 @@ func _start_game() -> void:
 	var stage := _instantiate_stage(main_scene, initial_spawn)
 	if stage == null:
 		return
+	CurseQuest.reset()
 	_activity = Activity.CHANGING_STAGE
 	await _fade_out()
 	_mount_stage(stage, main_scene, initial_spawn, true)
@@ -101,12 +108,33 @@ func _restart_stage() -> void:
 	_resume_game()
 
 
-func _debug_respawn() -> void:
+func _return_to_checkpoint(restore_health := false) -> void:
 	if not _can_restart_stage():
 		return
-	_place_player(_stage.get_spawn_point(_restart_spawn_id()).global_position, true)
+	_place_player(player.checkpoint_position, restore_health)
 	_menu_ui.hide_menu()
 	_resume_game()
+
+
+func _on_checkpoint_return_requested(damage: int) -> void:
+	if _activity != Activity.PLAYING:
+		return
+	_activity = Activity.RETURNING_TO_CHECKPOINT
+	# Teleport after the Area2D physics callback and coalesce overlapping dead zones.
+	_recover_from_dead_zone.call_deferred(damage)
+
+
+func _recover_from_dead_zone(damage: int) -> void:
+	if _activity != Activity.RETURNING_TO_CHECKPOINT:
+		return
+	_place_player(player.checkpoint_position, false)
+	player.apply_dead_zone_damage(damage)
+	if _activity != Activity.RETURNING_TO_CHECKPOINT:
+		return
+	# Restoring the player's collider after petrification can report an old overlap.
+	await get_tree().physics_frame
+	if _activity == Activity.RETURNING_TO_CHECKPOINT:
+		_activity = Activity.PLAYING
 
 
 func _debug_teleport_to_spawn(spawn_id: StringName) -> void:
@@ -167,11 +195,15 @@ func _mount_stage(stage: StageTemplate, scene: PackedScene, spawn_id: StringName
 	_arrival_spawn_id = spawn_id
 	_stage_container.add_child(_stage)
 	player.stage_actors = _stage.get_actor_container()
-	_place_player(_stage.get_spawn_point(spawn_id).global_position, restore_health)
+	var spawn_position := _stage.get_spawn_point(spawn_id).global_position
+	player.checkpoint_position = spawn_position
+	_place_player(spawn_position, restore_health)
 	for gate in _stage.get_gates():
 		gate.stage_change_requested.connect(_on_stage_change_requested)
 	for trigger in _stage.get_dialogue_triggers():
 		trigger.dialogue_requested.connect(_on_dialogue_requested.bind(trigger))
+	for trigger in _stage.get_checkpoint_triggers():
+		trigger.checkpoint_reached.connect(player.on_checkpoint_reached)
 	_stage.on_enter(player)
 	if is_instance_valid(_debug_ui):
 		_debug_ui.set_spawn_points(StageTemplate.collect_spawn_points(_stage).keys())
@@ -183,6 +215,8 @@ func _place_player(spawn_position: Vector2, restore_health: bool) -> void:
 	else:
 		player.global_position = spawn_position
 		player.reset_for_spawn()
+	_guide.reset_position()
+	_guide.show()
 	for gate in _stage.get_gates():
 		gate.suppress_arrival_overlap(player)
 
@@ -196,7 +230,7 @@ func _unmount_stage() -> void:
 	_stage_scene = null
 
 
-func _on_stage_change_requested(body: DebugPlayer, stage_path: String, spawn_id: StringName) -> void:
+func _on_stage_change_requested(body: Player, stage_path: String, spawn_id: StringName) -> void:
 	if _activity != Activity.PLAYING or body != player or player.health <= 0:
 		return
 	_activity = Activity.CHANGING_STAGE
@@ -245,7 +279,7 @@ func _change_stage(stage_path: String, spawn_id: StringName) -> void:
 	_activity = Activity.PLAYING
 
 
-func _on_dialogue_requested(body: DebugPlayer, dialogue: DialogueData, trigger: DialogueTrigger) -> void:
+func _on_dialogue_requested(body: Player, dialogue: DialogueData, trigger: DialogueTrigger) -> void:
 	if _activity != Activity.PLAYING or body != player or player.health <= 0:
 		return
 	_activity = Activity.PLAYING_DIALOGUE
@@ -266,6 +300,8 @@ func _play_dialogue(dialogue: DialogueData, trigger: DialogueTrigger) -> void:
 	var was_paused := tree.paused
 	tree.paused = true
 	await _dialogue_ui.dialogue_finished
+	if is_instance_valid(trigger):
+		trigger.mark_finished(dialogue)
 	tree.paused = was_paused
 	_activity = Activity.PLAYING
 

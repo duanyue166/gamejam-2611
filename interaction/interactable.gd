@@ -15,3 +15,7 @@ func get_interaction_text() -> String:
 
 func is_interactable() -> bool:
 	return can_interact
+
+
+func accepts_pointer_at(_world_position: Vector2) -> bool:
+	return false

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cku5lht27w1jh"]
+
+[ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" uid="uid://b05ag5gvbjlly" path="res://resources/dialogue/story/characters/witch.tres" id="speaker_1"]
+
+[sub_resource type="Resource" id="DialogueLine_1"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "没错，就是这朵。它要是冲你笑，可要当心。"
+
+[resource]
+script = ExtResource("dialogue")
+id = &"w04"
+lines = Array[ExtResource("line")]([SubResource("DialogueLine_1")])

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" path="res://resources/dialogue/generated/characters/player.tres" id="speaker_1"]
+
+[sub_resource type="Resource" id="DialogueLine_1"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "先试试「石化」。\n变回去后再继续走。"
+portrait_id = &"stone"
+
+[sub_resource type="Resource" id="DialogueLine_2"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "好，继续出发。"
+
+[resource]
+script = ExtResource("dialogue")
+id = &"test_stage_stone"
+lines = Array[ExtResource("line")]([SubResource("DialogueLine_1"), SubResource("DialogueLine_2")])

@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://caf5180kaln4f"]
 
 [ext_resource type="Texture2D" uid="uid://dxsaac05cxj5o" path="res://assets/test/player/player_stone.png" id="1_xlpnj"]
-[ext_resource type="Shape2D" uid="uid://dea0f3pb4jfbn" path="res://resources/collision_shapes/player_default_collision_shape.tres" id="2_a7ri2"]
 [ext_resource type="SpriteFrames" uid="uid://b1cy718upnycd" path="res://resources/vfx/explosions-dirt-explosion.res" id="3_q5mt5"]
 [ext_resource type="Script" uid="uid://cecbguw6nhm5w" path="res://player_stone.gd" id="4_stone"]
 [ext_resource type="Script" uid="uid://cct03a0aq3qcr" path="res://combat/enemy_attack_area.gd" id="5_attack"]
+[ext_resource type="Script" uid="uid://okd0etht3yp0" path="res://interaction/rigid_body_support.gd" id="6_rigid_body_support"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1ew6o"]
+radius = 39.0
+height = 112.0
 
 [sub_resource type="Animation" id="Animation_1ew6o"]
 length = 0.001
@@ -54,8 +58,13 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
 size = Vector2(86, 115)
 
-[node name="PlayerStone" type="CharacterBody2D" unique_id=1927736343]
+[sub_resource type="Gradient" id="Gradient_shatter"]
+offsets = PackedFloat32Array(0, 0.6, 1)
+colors = PackedColorArray(0.84, 0.82, 0.76, 1, 0.56, 0.54, 0.5, 1, 0.33, 0.31, 0.29, 0)
+
+[node name="PlayerStone" type="CharacterBody2D" unique_id=655686320]
 collision_layer = 0
+collision_mask = 129
 script = ExtResource("4_stone")
 
 [node name="PlayerStone" type="Sprite2D" parent="." unique_id=1747483239]
@@ -64,9 +73,15 @@ scale = Vector2(1.0749999, 1.0363637)
 texture = ExtResource("1_xlpnj")
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=110562148]
-position = Vector2(0, -48)
-shape = ExtResource("2_a7ri2")
+position = Vector2(0, -56)
+shape = SubResource("CapsuleShape2D_1ew6o")
 debug_color = Color(0.9728084, 0, 0.44177988, 0.41960785)
+
+[node name="RigidBodySupport" type="RayCast2D" parent="." unique_id=1340772089 node_paths=PackedStringArray("rider_shape")]
+enabled = false
+script = ExtResource("6_rigid_body_support")
+rider_shape = NodePath("../CollisionShape")
+seesaw_weight = 1.6
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=920371546]
 libraries/ = SubResource("AnimationLibrary_1ew6o")
@@ -107,6 +122,28 @@ position = Vector2(0, 1)
 shape = SubResource("RectangleShape2D_g81ma")
 debug_color = Color(0.70181316, 0.49149835, 0.0051931157, 0.41960785)
 
+[node name="ShatterFragments" type="CPUParticles2D" parent="."]
+position = Vector2(0, -56)
+emitting = false
+amount = 18
+lifetime = 0.45
+one_shot = true
+explosiveness = 1.0
+emission_shape = 1
+emission_sphere_radius = 28.0
+spread = 180.0
+gravity = Vector2(0, 640)
+initial_velocity_min = 110.0
+initial_velocity_max = 255.0
+angular_velocity_min = -280.0
+angular_velocity_max = 280.0
+angle_min = -180.0
+angle_max = 180.0
+scale_amount_min = 4.0
+scale_amount_max = 12.0
+color_ramp = SubResource("Gradient_shatter")
+
 [connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]
 [connection signal="animation_finished" from="VFX" to="VFX" method="hide"]
 [connection signal="timeout" from="PlatformTimer" to="." method="fade_out"]
+[connection signal="finished" from="ShatterFragments" to="." method="queue_free"]

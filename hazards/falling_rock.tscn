@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://hazards/falling_rock.gd" id="1_fall"]
+[ext_resource type="PackedScene" path="res://hazards/rock_visual.tscn" id="2_visual"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rock"]
+radius = 48.0
+
+[node name="FallingRock" type="CharacterBody2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_fall")
+
+[node name="RockVisual" parent="." instance=ExtResource("2_visual")]
+scale = Vector2(0.75, 0.75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_rock")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 260
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
+disabled = true
+shape = SubResource("CircleShape2D_rock")

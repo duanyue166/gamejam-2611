@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://mechanisms/seesaw.gd" id="1_seesaw"]
+
+[node name="Seesaw" type="Node2D"]
+process_physics_priority = 10
+script = ExtResource("1_seesaw")
+
+[node name="Support" type="Polygon2D" parent="."]
+color = Color(0.26, 0.21, 0.17, 1)
+polygon = PackedVector2Array(-13, 0, 13, 0, 52, 104, 63, 104, 63, 118, -63, 118, -63, 104, -52, 104)
+
+[node name="Brace" type="Polygon2D" parent="Support"]
+color = Color(0.38, 0.28, 0.2, 1)
+polygon = PackedVector2Array(-9, 16, 9, 16, 34, 103, -34, 103)
+
+[node name="Beam" type="AnimatableBody2D" parent="."]
+collision_mask = 0
+
+[node name="Surface" type="CollisionPolygon2D" parent="Beam"]
+polygon = PackedVector2Array(-240, -12, 240, -12, 240, 12, -240, 12)
+
+[node name="Axle" type="Polygon2D" parent="."]
+color = Color(0.74, 0.65, 0.51, 1)
+polygon = PackedVector2Array(-7, -13, 7, -13, 13, -7, 13, 7, 7, 13, -7, 13, -13, 7, -13, -7)

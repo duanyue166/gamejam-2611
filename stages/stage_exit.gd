@@ -2,7 +2,7 @@
 class_name StageExit
 extends Area2D
 
-signal stage_change_requested(player: DebugPlayer, stage_path: String, spawn_id: StringName)
+signal stage_change_requested(player: Player, stage_path: String, spawn_id: StringName)
 signal target_stage_changed
 
 ## Destination scene inheriting StageTemplate, loaded on entry to allow return exits.
@@ -15,14 +15,14 @@ signal target_stage_changed
 
 @export var target_spawn: StringName = &"default"
 
-var _arrival_player: DebugPlayer
+var _arrival_player: Player
 
 
 func _ready() -> void:
 	set_physics_process(false)
 
 
-func suppress_arrival_overlap(player: DebugPlayer) -> void:
+func suppress_arrival_overlap(player: Player) -> void:
 	if monitoring and not target_stage_path.is_empty() and _intersects_player(player):
 		_arrival_player = player
 		set_physics_process(true)
@@ -37,12 +37,12 @@ func _physics_process(_delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if Engine.is_editor_hint():
 		return
-	var player := body as DebugPlayer
+	var player := body as Player
 	if player != null and player != _arrival_player and not target_stage_path.is_empty():
 		stage_change_requested.emit(player, target_stage_path, target_spawn)
 
 
-func _intersects_player(player: DebugPlayer) -> bool:
+func _intersects_player(player: Player) -> bool:
 	# Area2D's overlap list is still stale when Main places the player.
 	for gate_owner in get_shape_owners():
 		if is_shape_owner_disabled(gate_owner):

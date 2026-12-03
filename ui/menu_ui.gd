@@ -4,6 +4,8 @@ extends CanvasLayer
 signal start_requested
 signal pause_toggled
 signal restart_requested
+signal checkpoint_return_requested
+signal revive_requested
 signal main_menu_requested
 
 const SETTINGS_PATH := "user://settings.cfg"
@@ -35,9 +37,10 @@ func _ready() -> void:
 	_settings_button.pressed.connect(_show_settings)
 	%Quit.pressed.connect(get_tree().quit)
 	_continue.pressed.connect(pause_toggled.emit)
+	%ReturnToCheckpoint.pressed.connect(checkpoint_return_requested.emit)
 	%Restart.pressed.connect(restart_requested.emit)
 	%MainMenuButton.pressed.connect(main_menu_requested.emit)
-	_revive.pressed.connect(restart_requested.emit)
+	_revive.pressed.connect(revive_requested.emit)
 	%SettingsBack.pressed.connect(_close_settings)
 
 	_settings.load(SETTINGS_PATH)

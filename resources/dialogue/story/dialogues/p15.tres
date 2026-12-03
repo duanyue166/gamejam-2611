@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cxlhf6ykd1hjp"]
+
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/demon_lord.tres" id="speaker_1"]
+
+[sub_resource type="Resource" id="DialogueLine_1"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "哼，这把剑倒是挺趁手的。"
+
+[resource]
+script = ExtResource("dialogue")
+id = &"p15"
+lines = Array[ExtResource("line")]([SubResource("DialogueLine_1")])

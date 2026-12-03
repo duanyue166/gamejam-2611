@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bp7ccgj5sky32"]
+
+[ext_resource type="Script" uid="uid://rllaaewhh7qm" path="res://hazards/rolling_rock.gd" id="1_roll"]
+[ext_resource type="PackedScene" path="res://hazards/rock_visual.tscn" id="2_visual"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rock"]
+friction = 0.85
+bounce = 0.04
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rock"]
+radius = 144.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mrwjy"]
+radius = 152.0
+
+[node name="RollingRock" type="RigidBody2D" unique_id=2008181301]
+physics_material_override = SubResource("PhysicsMaterial_rock")
+freeze = true
+continuous_cd = 2
+script = ExtResource("1_roll")
+
+[node name="RockVisual" parent="." unique_id=769204571 instance=ExtResource("2_visual")]
+scale = Vector2(2.25, 2.25)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1745504540]
+shape = SubResource("CircleShape2D_rock")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=1250194211]
+collision_layer = 260
+collision_mask = 0
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=40573358]
+shape = SubResource("CircleShape2D_mrwjy")
+disabled = true

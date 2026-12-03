@@ -29,7 +29,7 @@ const HURT := &"hurt"
 
 var _state := State.READY
 var _facing := -1.0
-var _target: DebugPlayer
+var _target: Player
 var _attack_windup_elapsed := 0.0
 var _attack_cooldown_left := 0.0
 var _rewind_opening_left := 0.0
@@ -124,14 +124,14 @@ func _find_visible_target() -> bool:
 	if is_instance_valid(_target) and _can_see(_target):
 		return true
 	for member in get_tree().get_nodes_in_group(&"player"):
-		var player := member as DebugPlayer
+		var player := member as Player
 		if _can_see(player):
 			_set_target(player)
 			return true
 	return false
 
 
-func _can_see(player: DebugPlayer) -> bool:
+func _can_see(player: Player) -> bool:
 	if player == null or not player.is_inside_tree() or player.health <= 0 or player.is_petrified():
 		return false
 	var origin := to_global(_pivot)
@@ -142,7 +142,7 @@ func _can_see(player: DebugPlayer) -> bool:
 	return get_world_2d().direct_space_state.intersect_ray(sight_ray).is_empty()
 
 
-func _set_target(player: DebugPlayer) -> void:
+func _set_target(player: Player) -> void:
 	if is_instance_valid(_target):
 		_target.rewound.disconnect(_on_player_rewound)
 	_target = player

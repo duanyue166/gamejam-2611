@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ck12oxjygim6r"]
 
 [ext_resource type="Script" uid="uid://d2efwvn5xp32y" path="res://main.gd" id="1_lquwl"]
-[ext_resource type="PackedScene" uid="uid://co02mghagykob" path="res://tests/test_stage.tscn" id="2_272bh"]
+[ext_resource type="PackedScene" uid="uid://dlkueokghsagy" path="res://stages/stage_witch_house_01.tscn" id="2_4c57u"]
 [ext_resource type="PackedScene" uid="uid://b0hrb8xrj1w4d" path="res://player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bjxhtf4rawcxo" path="res://debug_ui.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://ksu861xvggho" path="res://tests/test_bg.tscn" id="4_1bvp3"]
@@ -12,7 +12,7 @@
 
 [node name="Main" type="Node" unique_id=1521315473]
 script = ExtResource("1_lquwl")
-main_scene = ExtResource("2_272bh")
+main_scene = ExtResource("2_4c57u")
 
 [node name="EffectLayer" type="Node2D" parent="." unique_id=1832524616]
 

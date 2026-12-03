@@ -1,3 +1,9 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Office lock files
+~$*.xlsx
+
+# Temporary scene files
+*.tscn*.[tT][mM][pP]

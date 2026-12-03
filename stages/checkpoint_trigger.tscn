@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bwmcma5buo5y0" path="res://stages/checkpoint_trigger.gd" id="1_checkpoint_trigger"]
+
+[node name="CheckpointTrigger" type="Area2D"]
+collision_layer = 0
+collision_mask = 520
+monitorable = false
+script = ExtResource("1_checkpoint_trigger")
+
+[node name="CheckPoint" type="Marker2D" parent="."]

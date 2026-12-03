@@ -3,11 +3,12 @@
 [ext_resource type="PackedScene" uid="uid://dt0acnut7n1w" path="res://stages/StageTemplate.tscn" id="1_dywvm"]
 [ext_resource type="TileSet" uid="uid://dg2rt6g3a62v0" path="res://resources/tileset/debug_tileset_2x.tres" id="2_hh1an"]
 [ext_resource type="Texture2D" uid="uid://de0jbk4sjhruw" path="res://assets/test/Tiles.png" id="2_io7e3"]
-[ext_resource type="PackedScene" path="res://stages/dialogue_trigger.tscn" id="4_dialogue_trigger"]
+[ext_resource type="PackedScene" path="res://interaction/dialogue_trigger.tscn" id="4_dialogue_trigger"]
 [ext_resource type="PackedScene" uid="uid://ijs06tw0jee8" path="res://stages/stage_exit.tscn" id="4_von1o"]
 [ext_resource type="Resource" uid="uid://b6d8sfysb1npe" path="res://tests/dialogue/sample_dialogue.tres" id="5_sample_dialogue"]
 [ext_resource type="PackedScene" uid="uid://dq4xbh7yvd6xj" path="res://mechanisms/trampoline.tscn" id="6_rxcqi"]
 [ext_resource type="PackedScene" uid="uid://beslbkxkhyu30" path="res://mechanisms/water.tscn" id="8_vaydr"]
+[ext_resource type="PackedScene" path="res://mechanisms/breakable_plank.tscn" id="9_8tttl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pu20y"]
 texture = ExtResource("2_io7e3")
@@ -68,6 +69,9 @@ size = Vector2(384, 48)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cdsmi"]
 size = Vector2(320, 304)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tjh3q"]
+size = Vector2(256, 32)
 
 [node name="TestStage" unique_id=24828507 instance=ExtResource("1_dywvm")]
 
@@ -225,3 +229,11 @@ shape = SubResource("RectangleShape2D_xsxfr")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Water" index="1" unique_id=1311420170]
 position = Vector2(288, 136)
 shape = SubResource("RectangleShape2D_cdsmi")
+
+[node name="BreakablePlank" parent="." index="14" unique_id=2134822322 instance=ExtResource("9_8tttl")]
+position = Vector2(-81, 6)
+stone_speed_retention = 0.15
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BreakablePlank" index="0" unique_id=1881063239]
+position = Vector2(81, 10)
+shape = SubResource("RectangleShape2D_tjh3q")

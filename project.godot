@@ -11,10 +11,15 @@ config_version=5
 [application]
 
 config/name="SevenDays"
-config/version="0.0.3"
+config/version="0.1.0"
 run/main_scene="uid://ck12oxjygim6r"
 config/features=PackedStringArray("4.7", "GL Compatibility")
+run/max_fps=60
 config/icon="res://icon.svg"
+
+[autoload]
+
+CurseQuest="*res://quests/curse_quest.gd"
 
 [display]
 
@@ -24,6 +29,7 @@ window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+window/vsync/vsync_mode=0
 
 [editor_plugins]
 
@@ -106,9 +112,12 @@ dialogue_advance={
 2d_physics/layer_2="Interactable"
 2d_physics/layer_3="Hazard"
 2d_physics/layer_4="Player"
-2d_physics/layer_5="StonePlatform"
+2d_physics/layer_5="Platform"
 2d_physics/layer_6="Enemy"
 2d_physics/layer_7="Water"
+2d_physics/layer_8="PlayerPushable"
+2d_physics/layer_9="StoneBreaker"
+2d_physics/layer_10="PetrifiedPlayer"
 
 [physics]
 

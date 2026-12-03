@@ -1,0 +1,134 @@
+[gd_scene format=4 uid="uid://d3espeyxrhxih"]
+
+[ext_resource type="PackedScene" uid="uid://dt0acnut7n1w" path="res://stages/StageTemplate.tscn" id="1_4l13d"]
+[ext_resource type="PackedScene" path="res://interaction/dialogue_trigger.tscn" id="2_hhtyt"]
+[ext_resource type="Resource" uid="uid://dujnv7gaym3va" path="res://resources/dialogue/story/dialogues/e01.tres" id="3_gfkod"]
+[ext_resource type="PackedScene" uid="uid://yeoavjbwaut6" path="res://interaction/interact_button.tscn" id="4_emxys"]
+[ext_resource type="PackedScene" uid="uid://cr65u2h42k6xx" path="res://hazards/spikes.tscn" id="5_ll6ki"]
+[ext_resource type="PackedScene" path="res://mechanisms/breakable_plank.tscn" id="6_f0ic3"]
+[ext_resource type="Script" uid="uid://d1qnsjip2jiwr" path="res://stages/stage_forest_01/elevator.gd" id="7_0fimb"]
+[ext_resource type="PackedScene" uid="uid://dq5ijwk342s7a" path="res://mechanisms/moving_platform.tscn" id="7_52so8"]
+[ext_resource type="PackedScene" uid="uid://ijs06tw0jee8" path="res://stages/stage_exit.tscn" id="9_jc0v7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jc0v7"]
+resource_local_to_scene = true
+size = Vector2(112, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
+size = Vector2(256, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsxfr"]
+size = Vector2(224, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cdsmi"]
+size = Vector2(120, 512)
+
+[node name="Stage_Forest_01" unique_id=24828507 instance=ExtResource("1_4l13d")]
+
+[node name="TileMapLayer2x" parent="." index="0" unique_id=1968143537]
+tile_map_data = PackedByteArray("AAAAAPr/AAABAAAAAAAAAPv/AAABAAAAAAAAAPz/AAABAAAAAAAAAP3/AAABAAAAAAAAAP7/AAABAAAAAAAAAP//AAABAAAAAAAAAAAAAAABAAAAAAAAAAEAAAABAAAAAAAAAAIAAAABAAAAAAAAAAMAAAABAAAAAAAAAAQAAAABAAAAAAABAPr/AAABAAAAAAABAPv/AAABAAAAAAABAPz/AAABAAAAAAABAP3/AAABAAAAAAABAP7/AAABAAAAAAABAP//AAABAAAAAAABAAAAAAABAAAAAAABAAEAAAABAAAAAAABAAIAAAABAAAAAAABAAMAAAABAAAAAAABAAQAAAABAAAAAAACAPr/AAABAAAAAAACAPv/AAABAAAAAAACAAMAAAABAAAAAAACAAQAAAABAAAAAAADAPr/AAABAAAAAAADAPv/AAABAAAAAAADAAMAAAABAAAAAAADAAQAAAABAAAAAAAEAPr/AAABAAAAAAAEAPv/AAABAAAAAAAEAAMAAAABAAAAAAAEAAQAAAABAAAAAAAFAPr/AAABAAAAAAAFAPv/AAABAAAAAAAFAAMAAAABAAAAAAAFAAQAAAABAAAAAAAGAPr/AAABAAAAAAAGAPv/AAABAAAAAAAHAPr/AAABAAAAAAAHAPv/AAABAAAAAAAIAPr/AAABAAAAAAAIAPv/AAABAAAAAAAIAAMAAAABAAAAAAAIAAQAAAABAAAAAAAJAPr/AAABAAAAAAAJAPv/AAABAAAAAAAKAPr/AAABAAAAAAAKAPv/AAABAAAAAAALAPr/AAABAAAAAAALAPv/AAABAAAAAAAMAPr/AAABAAAAAAAMAPv/AAABAAAAAAANAPr/AAABAAAAAAANAPv/AAABAAAAAAAOAPr/AAABAAAAAAAOAPv/AAABAAAAAAAPAPr/AAABAAAAAAAPAPv/AAABAAAAAAAQAPr/AAABAAAAAAAQAPv/AAABAAAAAAARAPr/AAABAAAAAAARAPv/AAABAAAAAAASAPr/AAABAAAAAAASAPv/AAABAAAAAAATAPr/AAABAAAAAAATAPv/AAABAAAAAAAUAPr/AAABAAAAAAAUAPv/AAABAAAAAAAVAPr/AAABAAAAAAAVAPv/AAABAAAAAAAWAPr/AAABAAAAAAAWAPv/AAABAAAAAAAXAPr/AAABAAAAAAAXAPv/AAABAAAAAAAYAPr/AAABAAAAAAAYAPv/AAABAAAAAAAZAPr/AAABAAAAAAAZAPv/AAABAAAAAAAaAPr/AAABAAAAAAAaAPv/AAABAAAAAAAaAAMAAAABAAAAAAAaAAQAAAABAAAAAAAbAPr/AAABAAAAAAAbAPv/AAABAAAAAAAbAAMAAAABAAAAAAAbAAQAAAABAAAAAAAcAPr/AAABAAAAAAAcAPv/AAABAAAAAAAdAPr/AAABAAAAAAAdAPv/AAABAAAAAAAeAPr/AAABAAAAAAAeAPv/AAABAAAAAAAfAPr/AAABAAAAAAAfAPv/AAABAAAAAAAgAPr/AAABAAAAAAAgAPv/AAABAAAAAAAgAAMAAAABAAAAAAAgAAQAAAABAAAAAAAhAPr/AAABAAAAAAAhAPv/AAABAAAAAAAhAAMAAAABAAAAAAAhAAQAAAABAAAAAAAiAPr/AAABAAAAAAAiAPv/AAABAAAAAAAiAPz/AAABAAAAAAAiAP3/AAABAAAAAAAiAP7/AAABAAAAAAAiAAMAAAABAAAAAAAiAAQAAAABAAAAAAAjAPr/AAABAAAAAAAjAPv/AAABAAAAAAAjAPz/AAABAAAAAAAjAP3/AAABAAAAAAAjAP7/AAABAAAAAAAjAAMAAAABAAAAAAAjAAQAAAABAAAAAAAJAAMAAAABAAAAAAAKAAMAAAABAAAAAAALAAMAAAABAAAAAAAXAAMAAAABAAAAAAAYAAMAAAABAAAAAAAZAAMAAAABAAAAAAAEAAUAAAABAAAAAAAEAAYAAAABAAAAAAAEAAcAAAABAAAAAAAEAAgAAAABAAAAAAAEAAkAAAABAAAAAAAEAAoAAAABAAAAAAAEAAsAAAABAAAAAAAFAAUAAAABAAAAAAAFAAYAAAABAAAAAAAFAAcAAAABAAAAAAAFAAgAAAABAAAAAAAFAAkAAAABAAAAAAAFAAoAAAABAAAAAAAFAAsAAAABAAAAAAAIAAUAAAABAAAAAAAIAAYAAAABAAAAAAAIAAcAAAABAAAAAAAIAAgAAAABAAAAAAAGAAsAAAABAAAAAAAGAAwAAAABAAAAAAAGAA0AAAABAAAAAAAGAA4AAAABAAAAAAAGAA8AAAABAAAAAAAHAAsAAAABAAAAAAAHAAwAAAABAAAAAAAHAA0AAAABAAAAAAAHAA4AAAABAAAAAAAHAA8AAAABAAAAAAAIAAsAAAABAAAAAAAIAAwAAAABAAAAAAAIAA0AAAABAAAAAAAIAA4AAAABAAAAAAAIAA8AAAABAAAAAAAJAAsAAAABAAAAAAAJAAwAAAABAAAAAAAJAA0AAAABAAAAAAAJAA4AAAABAAAAAAAJAA8AAAABAAAAAAAKAAsAAAABAAAAAAAKAAwAAAABAAAAAAAKAA0AAAABAAAAAAAKAA4AAAABAAAAAAAKAA8AAAABAAAAAAALAAsAAAABAAAAAAALAAwAAAABAAAAAAALAA0AAAABAAAAAAALAA4AAAABAAAAAAALAA8AAAABAAAAAAAMAAwAAAABAAAAAAAMAA0AAAABAAAAAAAMAA4AAAABAAAAAAAMAA8AAAABAAAAAAANAAwAAAABAAAAAAANAA0AAAABAAAAAAANAA4AAAABAAAAAAANAA8AAAABAAAAAAAOAAwAAAABAAAAAAAOAA0AAAABAAAAAAAOAA4AAAABAAAAAAAOAA8AAAABAAAAAAAPAAwAAAABAAAAAAAPAA0AAAABAAAAAAAPAA4AAAABAAAAAAAPAA8AAAABAAAAAAAQAAwAAAABAAAAAAAQAA0AAAABAAAAAAAQAA4AAAABAAAAAAAQAA8AAAABAAAAAAARAAwAAAABAAAAAAARAA0AAAABAAAAAAARAA4AAAABAAAAAAARAA8AAAABAAAAAAASAAwAAAABAAAAAAASAA0AAAABAAAAAAASAA4AAAABAAAAAAASAA8AAAABAAAAAAATAA0AAAABAAAAAAATAA4AAAABAAAAAAAUAA0AAAABAAAAAAAUAA4AAAABAAAAAAAVAA0AAAABAAAAAAAVAA4AAAABAAAAAAAWAA0AAAABAAAAAAAWAA4AAAABAAAAAAAXAA0AAAABAAAAAAAXAA4AAAABAAAAAAAWAAsAAAABAAAAAAAWAAwAAAABAAAAAAAXAAsAAAABAAAAAAAXAAwAAAABAAAAAAAYAAsAAAABAAAAAAAYAAwAAAABAAAAAAAZAAsAAAABAAAAAAAZAAwAAAABAAAAAAAaAAsAAAABAAAAAAAaAAwAAAABAAAAAAAbAAsAAAABAAAAAAAbAAwAAAABAAAAAAAgAAcAAAABAAAAAAAgAAgAAAABAAAAAAAgAAkAAAABAAAAAAAgAAoAAAABAAAAAAAgAAsAAAABAAAAAAAgAAwAAAABAAAAAAAgAA0AAAABAAAAAAAhAAcAAAABAAAAAAAhAAgAAAABAAAAAAAhAAkAAAABAAAAAAAhAAoAAAABAAAAAAAhAAsAAAABAAAAAAAhAAwAAAABAAAAAAAhAA0AAAABAAAAAAAiAAcAAAABAAAAAAAiAAgAAAABAAAAAAAiAAkAAAABAAAAAAAiAAoAAAABAAAAAAAiAAsAAAABAAAAAAAiAAwAAAABAAAAAAAiAA0AAAABAAAAAAAjAAcAAAABAAAAAAAjAAgAAAABAAAAAAAjAAkAAAABAAAAAAAjAAoAAAABAAAAAAAjAAsAAAABAAAAAAAjAAwAAAABAAAAAAAjAA0AAAABAAAAAAAcAAsAAAABAAAAAAAcAAwAAAABAAAAAAAdAAsAAAABAAAAAAAdAAwAAAABAAAAAAAeAAsAAAABAAAAAAAeAAwAAAABAAAAAAAfAAsAAAABAAAAAAAfAAwAAAABAAAAAAAgAAUAAAABAAAAAAAgAAYAAAABAAAAAAAhAAUAAAABAAAAAAAhAAYAAAABAAAAAAAiAAUAAAABAAAAAAAiAAYAAAABAAAAAAAjAAUAAAABAAAAAAAjAAYAAAABAAAAAAAcAAMAAAABAAAAAAAcAAQAAAABAAAAAAAdAAMAAAABAAAAAAAdAAQAAAABAAAAAAALAAAAAAACAAAAAAALAAEAAAACAAAAAAALAAIAAAACAAAAAAAXAAAAAAACAAAAAAAXAAEAAAACAAAAAAAXAAIAAAACAAAAAAALAP7/AAACAAAAAAALAP//AAACAAAAAAAXAP7/AAACAAAAAAAXAP//AAACAAAAAAA=")
+
+[node name="SpawnPoint" parent="." index="1" unique_id=1601979544]
+position = Vector2(320, 384)
+
+[node name="TileMapLayer1x" parent="." index="3" unique_id=209265940]
+tile_map_data = PackedByteArray("AAAnABIAAAAAAAAAAAAoABIAAAAAAAAAAAApABIAAAAAAAAAAAAqABIAAAAAAAAAAAArABIAAAAAAAAAAAAcABIAAAAAAAAAAAAdABIAAAAAAAAAAAAeABIAAAAAAAAAAAAfABIAAAAAAAAAAAAgABIAAAAAAAAAAAA=")
+
+[node name="SpawnPoints" parent="." index="5"]
+position = Vector2(16, 24)
+
+[node name="Left" type="Marker2D" parent="SpawnPoints" index="0" unique_id=1387963053]
+position = Vector2(304, 360)
+
+[node name="DialogueTrigger" parent="." index="6" unique_id=1893683342 instance=ExtResource("2_hhtyt")]
+position = Vector2(544, 312)
+dialogue = ExtResource("3_gfkod")
+
+[node name="CollisionShape2D" parent="DialogueTrigger" index="0"]
+shape = SubResource("RectangleShape2D_jc0v7")
+
+[node name="ElevatorButton" parent="." index="7" unique_id=1313954042 instance=ExtResource("4_emxys")]
+position = Vector2(3456, 1408)
+one_shot = false
+interaction_text = "交互"
+
+[node name="Spikes" parent="." index="8" unique_id=1075517213 instance=ExtResource("5_ll6ki")]
+position = Vector2(1584, 1536)
+
+[node name="Spikes2" parent="." index="9" unique_id=595925243 instance=ExtResource("5_ll6ki")]
+position = Vector2(1680, 1536)
+
+[node name="Spikes3" parent="." index="10" unique_id=267688503 instance=ExtResource("5_ll6ki")]
+position = Vector2(1776, 1536)
+
+[node name="Spikes4" parent="." index="11" unique_id=1929305667 instance=ExtResource("5_ll6ki")]
+position = Vector2(1872, 1536)
+
+[node name="Spikes10" parent="." index="12" unique_id=1082102326 instance=ExtResource("5_ll6ki")]
+position = Vector2(2288, 1536)
+
+[node name="Spikes11" parent="." index="13" unique_id=1717053721 instance=ExtResource("5_ll6ki")]
+position = Vector2(2384, 1536)
+
+[node name="Spikes5" parent="." index="14" unique_id=1529105110 instance=ExtResource("5_ll6ki")]
+position = Vector2(2480, 1664)
+
+[node name="Spikes6" parent="." index="15" unique_id=307289626 instance=ExtResource("5_ll6ki")]
+position = Vector2(2576, 1664)
+
+[node name="Spikes7" parent="." index="16" unique_id=561088739 instance=ExtResource("5_ll6ki")]
+position = Vector2(2672, 1664)
+
+[node name="Spikes8" parent="." index="17" unique_id=1074819725 instance=ExtResource("5_ll6ki")]
+position = Vector2(2768, 1664)
+
+[node name="BreakablePlank" parent="." index="18" unique_id=1194975150 instance=ExtResource("6_f0ic3")]
+position = Vector2(768, 392)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BreakablePlank" index="0" unique_id=1857335926]
+position = Vector2(128, 12)
+shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="BreakablePlank2" parent="." index="19" unique_id=1915400706 instance=ExtResource("6_f0ic3")]
+position = Vector2(768, 720)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BreakablePlank2" index="0" unique_id=786059062]
+position = Vector2(128, 12)
+shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="BreakablePlank3" parent="." index="20" unique_id=1405900731 instance=ExtResource("6_f0ic3")]
+position = Vector2(768, 1016)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BreakablePlank3" index="0" unique_id=1958034749]
+position = Vector2(128, 12)
+shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="Elevator" type="Node" parent="." index="21" unique_id=345488240]
+script = ExtResource("7_0fimb")
+
+[node name="MovingPlatform" parent="Elevator" index="0" unique_id=1237543025 node_paths=PackedStringArray("anchor_a", "anchor_b") instance=ExtResource("7_52so8")]
+position = Vector2(3984, 1400)
+anchor_a = NodePath("../A")
+anchor_b = NodePath("../B")
+move_speed = 508.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Elevator/MovingPlatform" index="0" unique_id=1719885103]
+shape = SubResource("RectangleShape2D_xsxfr")
+
+[node name="A" type="Marker2D" parent="Elevator" index="1" unique_id=1686042780]
+position = Vector2(3984, 1400)
+
+[node name="B" type="Marker2D" parent="Elevator" index="2" unique_id=1721953565]
+position = Vector2(3968, 392)
+
+[node name="StageExit2" parent="." index="22" unique_id=1659673753 instance=ExtResource("9_jc0v7")]
+position = Vector2(4496, 112)
+target_stage_path = "res://stages/stage_witch_house_01.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StageExit2" index="0" unique_id=1774075668]
+position = Vector2(48, 16)
+shape = SubResource("RectangleShape2D_cdsmi")
+
+[connection signal="activated" from="ElevatorButton" to="Elevator" method="_on_elevator_button_activated"]
+
+[editable path="DialogueTrigger"]

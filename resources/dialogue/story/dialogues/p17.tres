@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cdc7gt10m311p"]
+
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/knight.tres" id="speaker_1"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/demon_lord.tres" id="speaker_2"]
+
+[sub_resource type="Resource" id="DialogueLine_1"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "奉国王之命，我此次前来，是为了森林的首——"
+
+[sub_resource type="Resource" id="DialogueLine_2"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "够了！本王已经等你很久了！"
+
+[sub_resource type="Resource" id="DialogueLine_3"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "哦？"
+
+[sub_resource type="Resource" id="DialogueLine_4"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "拔剑吧！这次本王绝不会输！"
+
+[sub_resource type="Resource" id="DialogueLine_5"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "……这次？"
+
+[resource]
+script = ExtResource("dialogue")
+id = &"p17"
+lines = Array[ExtResource("line")]([SubResource("DialogueLine_1"), SubResource("DialogueLine_2"), SubResource("DialogueLine_3"), SubResource("DialogueLine_4"), SubResource("DialogueLine_5")])

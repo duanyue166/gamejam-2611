@@ -2,6 +2,7 @@ class_name PlayerStone
 extends CharacterBody2D
 
 const DIRT_ATTACK_SCENE: PackedScene = preload("res://combat/dirt_attack_area.tscn")
+const CONTROLLED_COLLISION_LAYER := 10
 
 @onready var _platform: AnimatableBody2D = $Platform
 @onready var _platform_shape: CollisionShape2D = $Platform/PlatformShape
@@ -9,12 +10,18 @@ const DIRT_ATTACK_SCENE: PackedScene = preload("res://combat/dirt_attack_area.ts
 @onready var _animation_player: AnimationPlayer = $AnimationPlayer
 @onready var _impact: AnimatedSprite2D = $VFX
 @onready var _falling_attack: EnemyAttackArea = $FallingAttackArea
+@onready var _fragments: CPUParticles2D = $ShatterFragments
 @onready var collision_shape: CollisionShape2D = $CollisionShape
+@onready var _rigid_body_support: RigidBodySupport = $RigidBodySupport
 
 var _was_on_floor := false
 var _gravity_scale := 1.0
 var airborne_peak := 0.0
 var just_launched := false
+var controlling_player: Player:
+	set(value):
+		controlling_player = value
+		set_collision_layer_value(CONTROLLED_COLLISION_LAYER, value != null)
 
 
 func _ready() -> void:
@@ -50,10 +57,12 @@ func move_as_stone(delta: float, sink_speed := INF) -> void:
 	velocity.y = minf(velocity.y, sink_speed)
 	just_launched = false
 	var incoming_velocity := velocity
+	var fall_speed := 0.0 if _was_on_floor else -incoming_velocity.dot(up_direction)
 	var previous_position := global_position
 	move_and_slide()
+	_rigid_body_support.apply_load(gravity, fall_speed)
 	var motion := global_position - previous_position
-	var on_floor := is_on_floor()
+	var on_floor := is_on_floor() and not _break_through_planks(fall_speed)
 	var elevation := global_position.dot(up_direction)
 	var fall_height := airborne_peak - elevation
 	airborne_peak = elevation if on_floor else maxf(airborne_peak, elevation)
@@ -72,6 +81,31 @@ func move_as_stone(delta: float, sink_speed := INF) -> void:
 		launch_velocity = Trampoline.get_side_bounce_velocity(self, incoming_velocity, gravity, delta)
 	if launch_velocity != Vector2.ZERO:
 		launch(launch_velocity)
+
+
+func _break_through_planks(fall_speed: float) -> bool:
+	if fall_speed <= 0.0:
+		return false
+	var broke_plank := false
+	var has_solid_floor := false
+	var speed_retention := 1.0
+	var floor_normal_min := cos(floor_max_angle)
+	for index in get_slide_collision_count():
+		var collision := get_slide_collision(index)
+		if collision.get_normal().dot(up_direction) < floor_normal_min:
+			continue
+		var plank := collision.get_collider() as BreakablePlank
+		if plank == null:
+			has_solid_floor = true
+		elif not plank.is_queued_for_deletion():
+			speed_retention *= plank.stone_speed_retention
+			broke_plank = true
+			plank.shatter()
+	if not broke_plank or has_solid_floor:
+		return false
+	# move_and_slide stops the fall at contact. Carry the remaining speed through the broken floor.
+	velocity = velocity.slide(up_direction) - up_direction * fall_speed * speed_retention
+	return true
 
 
 func launch(launch_velocity: Vector2) -> void:
@@ -94,11 +128,22 @@ func leave_as_platform() -> void:
 
 
 func fade_out() -> void:
+	_disable_collisions()
+	_animation_player.play(&"fade_out")
+
+
+func shatter() -> void:
+	_disable_collisions()
+	$PlayerStone.hide()
+	_impact.hide()
+	_fragments.restart()
+
+
+func _disable_collisions() -> void:
 	set_physics_process(false)
 	_platform.collision_layer = 0
 	_platform_shape.set_deferred(&"disabled", true)
 	collision_mask = 0
-	_animation_player.play(&"fade_out")
 
 
 func _on_animation_finished(animation: StringName) -> void:

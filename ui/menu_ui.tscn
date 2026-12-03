@@ -205,6 +205,13 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"PrimaryButton"
 text = "继续游戏"
 
+[node name="ReturnToCheckpoint" type="Button" parent="Overlay/Modal/Panel/PauseMenu"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 66)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "返回重生点"
+
 [node name="Restart" type="Button" parent="Overlay/Modal/Panel/PauseMenu" unique_id=1804168435]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 66)
@@ -236,7 +243,7 @@ horizontal_alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(0.76, 0.72, 0.85, 1)
 theme_override_font_sizes/font_size = 25
-text = "从本关起点复活"
+text = "从重生点复活"
 horizontal_alignment = 1
 
 [node name="Revive" type="Button" parent="Overlay/Modal/Panel/DeathMenu" unique_id=994311365]

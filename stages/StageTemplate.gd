@@ -40,13 +40,22 @@ func get_dialogue_triggers() -> Array[DialogueTrigger]:
 	return triggers
 
 
+func get_checkpoint_triggers() -> Array[CheckpointTrigger]:
+	var triggers: Array[CheckpointTrigger] = []
+	for area in find_children("*", "Area2D", true, false):
+		if area is CheckpointTrigger:
+			triggers.append(area)
+	return triggers
+
+
+
 func get_actor_container() -> Node2D:
 	return $Actors
 
 
-func on_enter(_player: DebugPlayer) -> void:
+func on_enter(_player: Player) -> void:
 	pass
 
 
-func on_exit(_player: DebugPlayer) -> void:
+func on_exit(_player: Player) -> void:
 	pass

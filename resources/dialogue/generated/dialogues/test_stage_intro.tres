@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" path="res://resources/dialogue/generated/characters/player.tres" id="speaker_1"]
+[ext_resource type="Resource" path="res://resources/dialogue/generated/characters/guide.tres" id="speaker_3"]
+
+[sub_resource type="Resource" id="DialogueLine_1"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "这里还有一条路。我先过去看看。"
+
+[sub_resource type="Resource" id="DialogueLine_2"]
+script = ExtResource("line")
+text = "长按空格可以跳得更高。"
+
+[sub_resource type="Resource" id="DialogueLine_3"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_3")
+text = "桥那边还有一段路。"
+
+[resource]
+script = ExtResource("dialogue")
+id = &"test_stage_intro"
+lines = Array[ExtResource("line")]([SubResource("DialogueLine_1"), SubResource("DialogueLine_2"), SubResource("DialogueLine_3")])

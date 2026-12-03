@@ -40,22 +40,30 @@ func _physics_process(_delta: float) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed(INTERACT_ACTION) or not is_instance_valid(_target):
+	var target := _target
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		var world_position: Vector2 = get_canvas_transform().affine_inverse() * event.position
+		target = _find_nearest_interactable(world_position)
+	elif not event.is_action_pressed(INTERACT_ACTION):
 		return
 
-	if _target.is_queued_for_deletion() or not _target.is_interactable() or not overlaps_area(_target):
+	if not is_instance_valid(target) or target.is_queued_for_deletion():
+		return
+	if not target.is_interactable() or not overlaps_area(target):
 		return
 
 	get_viewport().set_input_as_handled()
-	_target.interact(_player)
+	target.interact(_player)
 
 
-func _find_nearest_interactable() -> Interactable:
+func _find_nearest_interactable(pointer_position := Vector2.INF) -> Interactable:
 	var nearest: Interactable
 	var nearest_distance := INF
 	for area in get_overlapping_areas():
 		var candidate := area as Interactable
 		if candidate == null or candidate.is_queued_for_deletion() or not candidate.is_interactable():
+			continue
+		if pointer_position.is_finite() and not candidate.accepts_pointer_at(pointer_position):
 			continue
 		var distance := global_position.distance_squared_to(candidate.global_position)
 		if distance < nearest_distance:

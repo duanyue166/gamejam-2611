@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://c13aj5mn67mqc"]
+
+[ext_resource type="Script" uid="uid://70jonx6jiop4" path="res://characters/witch.gd" id="1_witch"]
+[ext_resource type="Texture2D" uid="uid://dpti7ohndsl8t" path="res://assets/characters/witch_idle.png" id="2_idle"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_1"]
+atlas = ExtResource("2_idle")
+region = Rect2(0, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_2"]
+atlas = ExtResource("2_idle")
+region = Rect2(48, 0, 48, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_idle_3"]
+atlas = ExtResource("2_idle")
+region = Rect2(96, 0, 48, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_witch"]
+animations = [{
+"frames": [{
+"duration": 10.0,
+"texture": SubResource("AtlasTexture_idle_1")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_idle_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_idle_3")
+}, {
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_idle_2")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_witch"]
+size = Vector2(104, 136)
+
+[node name="Witch" type="Area2D" unique_id=1008812104]
+collision_layer = 2
+collision_mask = 8
+script = ExtResource("1_witch")
+interaction_text = "与女巫交谈"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1891454592]
+texture_filter = 1
+position = Vector2(0, -64)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_witch")
+animation = &"idle"
+autoplay = "idle"
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1358415636]
+position = Vector2(0, -68)
+shape = SubResource("RectangleShape2D_witch")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

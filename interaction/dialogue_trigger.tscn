@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://stages/dialogue_trigger.gd" id="1_trigger"]
+[ext_resource type="Script" uid="uid://cq7xq0pasjpy5" path="res://interaction/dialogue_trigger.gd" id="1_trigger"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_trigger"]
 resource_local_to_scene = true

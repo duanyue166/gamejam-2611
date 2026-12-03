@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cijpqx4u58uk1"]
+
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+
+[sub_resource type="Resource" id="DialogueLine_1"]
+script = ExtResource("line")
+text = "就这样，魔王大人成功击败了骑士，阻止了一场原本就不存在的讨伐。"
+
+[sub_resource type="Resource" id="DialogueLine_2"]
+script = ExtResource("line")
+text = "至于两族之间的往来，魔王大人表示，她还需要慎重考虑。"
+
+[sub_resource type="Resource" id="DialogueLine_3"]
+script = ExtResource("line")
+text = "不过从那以后，魔王城多了一位常客。"
+
+[sub_resource type="Resource" id="DialogueLine_4"]
+script = ExtResource("line")
+text = "那些堆积如山的信件，也终于有人拆了。"
+
+[resource]
+script = ExtResource("dialogue")
+id = &"p19"
+lines = Array[ExtResource("line")]([SubResource("DialogueLine_1"), SubResource("DialogueLine_2"), SubResource("DialogueLine_3"), SubResource("DialogueLine_4")])

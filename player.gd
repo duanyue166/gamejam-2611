@@ -1,11 +1,13 @@
-class_name DebugPlayer
+class_name Player
 extends CharacterBody2D
 
 signal health_changed(current_health: int, maximum_health: int)
 signal died
 signal rewound(from_position: Vector2)
+signal checkpoint_return_requested(damage: int)
 
 enum AnimationState { IDLE, WALK, RUN, JUMP, FALL, FALL_LOOP, ATTACK, ATTACK_END, HURT }
+enum StoneExit { FADE, PLATFORM, SHATTER }
 
 const ANIMATIONS: Dictionary[AnimationState, StringName] = {
 	AnimationState.IDLE: &"idle",
@@ -27,6 +29,7 @@ const STONE_EXIT_INVULNERABILITY_DURATION := 1.0
 const BLINK_INTERVAL := 0.1
 const KNOCKBACK_DURATION := 0.2
 const HURT_BOUNCE_SPEED := 320.0
+const STONE_BREAKER_MASK := 1 << 8
 const REWIND_SHADOW_SCENE: PackedScene = preload("res://rewind_shadow.tscn")
 const PLAYER_STONE_SCENE: PackedScene = preload("res://player_stone.tscn")
 
@@ -35,10 +38,12 @@ const PLAYER_STONE_SCENE: PackedScene = preload("res://player_stone.tscn")
 @export_range(1, 99, 1, "or_greater") var max_health: int = 5
 
 var stage_actors: Node2D
+var checkpoint_position: Vector2
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health: int = max_health
 @onready var _collision_shape: CollisionShape2D = $CollisionShape2D
+@onready var _rigid_body_support: RigidBodySupport = $RigidBodySupport
 @onready var _hazard_detector: Area2D = $HazardDetector
 @onready var _attack_area: EnemyAttackArea = $AttackArea
 @onready var _attack_polygon: CollisionPolygon2D = $AttackArea/CollisionPolygon2D
@@ -65,12 +70,17 @@ var _jump_cut_speed := 0.0
 var _just_launched := false
 var _water: WaterVolume
 var _water_query := PhysicsShapeQueryParameters2D.new()
+var _stone_breaker_query := PhysicsShapeQueryParameters2D.new()
+var _stone_shape_offset: Transform2D
+var _shatter_sources: Array[int] = []
 
 func _ready() -> void:
 	_airborne_peak = global_position.dot(up_direction)
 	_water_query.collision_mask = WaterVolume.COLLISION_LAYER
 	_water_query.collide_with_bodies = false
 	_water_query.collide_with_areas = true
+	_stone_breaker_query.collision_mask = STONE_BREAKER_MASK
+	_stone_breaker_query.collide_with_areas = true
 	sprite.animation_finished.connect(_on_animation_finished)
 	_change_animation_state(AnimationState.IDLE, true)
 
@@ -82,7 +92,7 @@ func _physics_process(delta: float) -> void:
 			return
 	if health > 0 and Input.is_action_just_pressed(&"ability_2"):
 		if is_petrified():
-			_leave_stone(false)
+			_leave_stone(StoneExit.FADE)
 			_update_water()
 			return
 		_petrify()
@@ -96,6 +106,10 @@ func _physics_process(delta: float) -> void:
 		else:
 			_stone.move_as_stone(delta, _water.sink_speed if _water != null else INF)
 			global_position = _stone.global_position
+			var contacts := _get_stone_breakers()
+			if not contacts.is_empty():
+				_shatter_sources = contacts
+				_leave_stone(StoneExit.SHATTER)
 			_update_water()
 		return
 
@@ -147,6 +161,7 @@ func _move_with_trampoline(delta: float) -> void:
 		velocity.x = clampf(velocity.x, -move_speed, move_speed)
 		velocity.y = minf(velocity.y, _water.sink_speed)
 	var incoming_velocity := velocity
+	var fall_speed := 0.0 if is_on_floor() else -incoming_velocity.dot(up_direction)
 	move_and_slide()
 	var elevation := global_position.dot(up_direction)
 	var fall_height := _airborne_peak - elevation
@@ -157,6 +172,7 @@ func _move_with_trampoline(delta: float) -> void:
 	if health == 0:
 		return
 	var gravity: Vector2 = get_gravity() * Vector2(1.0, gravity_sign) * movement_data.gravity_scale
+	_rigid_body_support.apply_load(gravity, fall_speed)
 	var launch_velocity := Trampoline.get_bounce_velocity(self, incoming_velocity, gravity, delta, fall_height)
 	if launch_velocity == Vector2.ZERO:
 		return
@@ -173,13 +189,24 @@ func is_petrified() -> bool:
 	return is_instance_valid(_stone)
 
 
+static func from_body(body: Node2D) -> Player:
+	if body is PlayerStone:
+		return body.controlling_player
+	return body as Player
+
+
+
 func _petrify() -> void:
 	_stone = PLAYER_STONE_SCENE.instantiate() as PlayerStone
+	_stone.controlling_player = self
 	var stone_parent: Node = stage_actors if is_instance_valid(stage_actors) else get_parent()
 	stone_parent.add_child(_stone)
 	_stone.global_position = global_position
 	_stone.reset_physics_interpolation()
 	_stone.begin(up_direction, velocity, is_on_floor(), _airborne_peak, movement_data.gravity_scale)
+	_stone_breaker_query.shape = _stone.collision_shape.shape
+	_stone_breaker_query.margin = _stone.safe_margin + 0.1
+	_stone_shape_offset = global_transform.affine_inverse() * _stone.collision_shape.global_transform
 	if _just_launched:
 		_stone.launch(velocity)
 	velocity = Vector2.ZERO
@@ -196,21 +223,33 @@ func _petrify() -> void:
 	sprite.hide()
 
 
-func _leave_stone(keep_platform: bool) -> void:
+func _leave_stone(exit: StoneExit) -> void:
 	var stone := _stone
 	_stone = null
+	stone.controlling_player = null
 	velocity = stone.velocity
 	_just_launched = stone.just_launched
 	_airborne_peak = stone.airborne_peak
-	if keep_platform:
-		stone.leave_as_platform()
-	else:
-		stone.fade_out()
+	match exit:
+		StoneExit.FADE:
+			stone.fade_out()
+		StoneExit.PLATFORM:
+			stone.leave_as_platform()
+		StoneExit.SHATTER:
+			stone.shatter()
 	_collision_shape.disabled = false
 	$InteractionArea.set_interaction_enabled(true)
 	_invulnerability_left = maxf(_invulnerability_left, STONE_EXIT_INVULNERABILITY_DURATION)
 	sprite.show()
 	_change_animation_state(AnimationState.IDLE, true)
+
+
+func _get_stone_breakers() -> Array[int]:
+	_stone_breaker_query.transform = global_transform * _stone_shape_offset
+	var contacts: Array[int] = []
+	for hit in get_world_2d().direct_space_state.intersect_shape(_stone_breaker_query):
+		contacts.append(hit.collider_id)
+	return contacts
 
 
 func _has_rewind_anchor() -> bool:
@@ -223,7 +262,7 @@ func _use_rewind() -> bool:
 		var from_position := global_position
 		_rewind_shadow = null
 		if is_petrified():
-			_leave_stone(true)
+			_leave_stone(StoneExit.PLATFORM)
 		global_position = anchor.global_position
 		reset_physics_interpolation()
 		velocity = Vector2.ZERO
@@ -512,6 +551,22 @@ func _notify_health_changed() -> void:
 		died.emit()
 
 
+func on_checkpoint_reached(body: Player, world_position: Vector2) -> void:
+	if body == self and health > 0:
+		checkpoint_position = world_position
+
+
+func request_checkpoint_return(damage: int) -> void:
+	if health > 0:
+		checkpoint_return_requested.emit(damage)
+
+
+func apply_dead_zone_damage(amount: int) -> void:
+	health = maxi(health - amount, 0)
+	_invulnerability_left = INVULNERABILITY_DURATION
+	_notify_health_changed()
+
+
 func respawn(spawn_position: Vector2) -> void:
 	global_position = spawn_position
 	reset_for_spawn()
@@ -521,7 +576,7 @@ func respawn(spawn_position: Vector2) -> void:
 
 func reset_for_spawn() -> void:
 	if is_petrified():
-		_leave_stone(false)
+		_leave_stone(StoneExit.FADE)
 	reset_physics_interpolation()
 	$Camera2D.reset_smoothing()
 	$Camera2D.force_update_scroll()
@@ -538,6 +593,7 @@ func reset_for_spawn() -> void:
 	_knockback_time_left = 0.0
 	_knockback_velocity = 0.0
 	_water = null
+	_shatter_sources.clear()
 	if _has_rewind_anchor():
 		_rewind_shadow.consume()
 	_rewind_shadow = null
@@ -589,10 +645,16 @@ func _drown() -> void:
 
 
 func _check_hazards() -> void:
+	# The same hit stays harmless until it clears the former shell.
+	if not _shatter_sources.is_empty():
+		var contacts := _get_stone_breakers()
+		for index in range(_shatter_sources.size() - 1, -1, -1):
+			if not contacts.has(_shatter_sources[index]):
+				_shatter_sources.remove_at(index)
 	if health <= 0 or _invulnerability_left > 0.0:
 		return
 	for hazard in _hazard_detector.get_overlapping_areas():
-		if not hazard.is_queued_for_deletion():
+		if not hazard.is_queued_for_deletion() and not _shatter_sources.has(hazard.get_instance_id()):
 			take_damage(1, hazard.global_position)
 			return
 
