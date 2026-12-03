@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ck12oxjygim6r"]
 
 [ext_resource type="Script" uid="uid://d2efwvn5xp32y" path="res://main.gd" id="1_lquwl"]
-[ext_resource type="PackedScene" uid="uid://dlkueokghsagy" path="res://stages/stage_witch_house_01.tscn" id="2_4c57u"]
+[ext_resource type="PackedScene" uid="uid://85v4ojiuq2ed" path="res://stages/stage_castle_01.tscn" id="2_4c57u"]
 [ext_resource type="PackedScene" uid="uid://b0hrb8xrj1w4d" path="res://player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bjxhtf4rawcxo" path="res://debug_ui.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://ksu861xvggho" path="res://tests/test_bg.tscn" id="4_1bvp3"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://c5w4xdectf017" path="res://ui/stage_transition.tscn" id="6_stage_transition"]
 [ext_resource type="PackedScene" uid="uid://b1dl4g11scpn3" path="res://ui/dialogue_ui.tscn" id="7_dialogue_ui"]
 [ext_resource type="PackedScene" uid="uid://bexusjv8wbvt5" path="res://ui/menu_ui.tscn" id="8_menu_ui"]
+[ext_resource type="PackedScene" path="res://companions/guide.tscn" id="10_4c57u"]
 
 [node name="Main" type="Node" unique_id=1521315473]
 script = ExtResource("1_lquwl")
@@ -34,3 +35,7 @@ enabled = true
 [node name="StageTransition" parent="." unique_id=1043857719 instance=ExtResource("6_stage_transition")]
 
 [node name="MenuUI" parent="." unique_id=386296029 instance=ExtResource("8_menu_ui")]
+
+[node name="Guide" parent="." unique_id=590844781 node_paths=PackedStringArray("target") instance=ExtResource("10_4c57u")]
+enabled = false
+target = NodePath("../Player")

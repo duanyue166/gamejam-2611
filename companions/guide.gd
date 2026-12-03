@@ -9,6 +9,7 @@ const SPAWN_CLEARANCE := 24.0
 const CATCH_UP_DISTANCE := 340.0
 const CATCH_UP_DELAY := 1.2
 
+@export var enabled := true
 @export var target: Player
 @export_range(32.0, 256.0, 1.0) var follow_distance := 112.0
 @export_range(1.0, 1500.0, 1.0) var move_speed := 580.0
@@ -22,6 +23,10 @@ var _retry_spawn := false
 
 
 func _ready() -> void:
+	if not enabled:
+		hide()
+		process_mode = Node.PROCESS_MODE_DISABLED
+		return
 	if is_instance_valid(target):
 		target.rewound.connect(_on_target_rewound)
 

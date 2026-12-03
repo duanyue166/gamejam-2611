@@ -215,8 +215,9 @@ func _place_player(spawn_position: Vector2, restore_health: bool) -> void:
 	else:
 		player.global_position = spawn_position
 		player.reset_for_spawn()
-	_guide.reset_position()
-	_guide.show()
+	if _guide.enabled:
+		_guide.reset_position()
+		_guide.show()
 	for gate in _stage.get_gates():
 		gate.suppress_arrival_overlap(player)
 
