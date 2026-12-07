@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
 [ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="line"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/demon_lord.tres" id="speaker_1"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_1"]
 
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……本王记得这里应该有座桥的。"
+portrait_side = 0
 
 [resource]
 script = ExtResource("dialogue")

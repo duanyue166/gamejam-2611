@@ -2,28 +2,34 @@
 
 [ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
 [ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/knight.tres" id="speaker_1"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/demon_lord.tres" id="speaker_2"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/骑士.tres" id="speaker_1"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_2"]
 
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "你会后悔的。"
+portrait_id = &"拔剑1"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "怎、怎么可能……！"
+portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_3"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "就这点本事？"
+portrait_id = &"持剑1"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_4"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "你……你别得意！"
+portrait_side = 0
 
 [resource]
 script = ExtResource("dialogue")

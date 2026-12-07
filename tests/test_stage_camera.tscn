@@ -1,0 +1,242 @@
+[gd_scene format=3 uid="uid://c3qomea8evq3x"]
+
+[ext_resource type="PackedScene" uid="uid://dt0acnut7n1w" path="res://stages/StageTemplate.tscn" id="1_template"]
+[ext_resource type="Script" uid="uid://dth7vumobri1s" path="res://tests/test_stage_camera.gd" id="2_stage"]
+[ext_resource type="Script" uid="uid://cnp4jodc5w37y" path="res://camera/camera_profile.gd" id="3_profile"]
+[ext_resource type="Script" uid="uid://b7gsrxsqp22vc" path="res://camera/camera_boundary.gd" id="4_boundary"]
+[ext_resource type="Script" uid="uid://b0461t6ocvh5u" path="res://camera/camera_event_trigger.gd" id="5_trigger"]
+
+[sub_resource type="Resource" id="Explore"]
+script = ExtResource("3_profile")
+target_offset = Vector2(0, -310)
+margin_left = 0.26
+margin_right = 0.26
+margin_top = 0.32
+margin_bottom = 0.32
+
+[sub_resource type="Resource" id="Framing"]
+script = ExtResource("3_profile")
+anchor = Vector2(0.28, 0.6)
+target_offset = Vector2(0, -290)
+margin_left = 0.38
+margin_right = 0.38
+margin_top = 0.35
+margin_bottom = 0.35
+position_duration = 0.75
+
+[sub_resource type="Resource" id="CloseUp"]
+script = ExtResource("3_profile")
+zoom = Vector2(1.3, 1.15)
+position_duration = 0.75
+zoom_duration = 0.8
+
+[sub_resource type="Resource" id="Fixed"]
+script = ExtResource("3_profile")
+follow_mode = 0
+zoom = Vector2(1.1, 1.1)
+position_duration = 0.85
+
+[sub_resource type="Resource" id="Direct"]
+script = ExtResource("3_profile")
+follow_mode = 2
+anchor = Vector2(0.55, 0.68)
+position_duration = 0.9
+
+[sub_resource type="RectangleShape2D" id="Floor"]
+size = Vector2(6700, 100)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(60, 1280)
+
+[sub_resource type="RectangleShape2D" id="Platform"]
+size = Vector2(280, 32)
+
+[sub_resource type="StyleBoxFlat" id="LegendPanel"]
+content_margin_left = 16.0
+content_margin_top = 10.0
+content_margin_right = 16.0
+content_margin_bottom = 10.0
+bg_color = Color(0.045, 0.065, 0.10, 0.92)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[node name="TestStageCamera" unique_id=698063025 node_paths=PackedStringArray("camera_boundary") instance=ExtResource("1_template")]
+script = ExtResource("2_stage")
+camera_profile = SubResource("Explore")
+camera_boundary = NodePath("StageBoundary")
+camera_debug_overlay = true
+
+[node name="SpawnPoint" parent="." index="1" unique_id=1601979544]
+position = Vector2(-210, -20)
+
+[node name="Framing" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="0" unique_id=1458195274]
+position = Vector2(1050, -20)
+
+[node name="CloseUp" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="1" unique_id=1520141736]
+position = Vector2(1780, -20)
+
+[node name="Fixed" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="2" unique_id=569030471]
+position = Vector2(3070, -20)
+
+[node name="Boundary" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="3" unique_id=1979790334]
+position = Vector2(5100, -20)
+
+[node name="StageBoundary" type="Node2D" parent="." index="7" unique_id=716878591]
+script = ExtResource("4_boundary")
+bounds = Rect2(-1200, -1080, 6700, 1380)
+
+[node name="RightBoundary" type="Node2D" parent="." index="8" unique_id=1056984119]
+script = ExtResource("4_boundary")
+bounds = Rect2(3200, -900, 2300, 1060)
+
+[node name="FixedPoint" type="Marker2D" parent="." index="9" unique_id=766360869]
+position = Vector2(2960, -320)
+
+[node name="CameraEvents" type="Node2D" parent="." index="10" unique_id=1944152295]
+
+[node name="Framing" type="Node2D" parent="CameraEvents" index="0" unique_id=1037104576]
+script = ExtResource("5_trigger")
+region = Rect2(700, -1080, 1630, 1370)
+overrides = 18
+profile = SubResource("Framing")
+
+[node name="CloseUp" type="Node2D" parent="CameraEvents" index="1" unique_id=828253690]
+script = ExtResource("5_trigger")
+region = Rect2(1490, -1080, 550, 1370)
+priority = 10
+overrides = 20
+profile = SubResource("CloseUp")
+
+[node name="Fixed" type="Node2D" parent="CameraEvents" index="2" unique_id=1229004336 node_paths=PackedStringArray("fixed_point")]
+script = ExtResource("5_trigger")
+region = Rect2(2330, -1080, 1230, 1370)
+profile = SubResource("Fixed")
+fixed_point = NodePath("../../FixedPoint")
+
+[node name="Direct" type="Node2D" parent="CameraEvents" index="3" unique_id=7046111 node_paths=PackedStringArray("boundary")]
+script = ExtResource("5_trigger")
+region = Rect2(3560, -1080, 1940, 1370)
+overrides = 31
+profile = SubResource("Direct")
+boundary = NodePath("../../RightBoundary")
+
+[node name="Backdrop" type="Polygon2D" parent="." index="11" unique_id=1334929376]
+z_index = -2
+color = Color(0.075, 0.1, 0.16, 1)
+polygon = PackedVector2Array(-1200, -1080, 5500, -1080, 5500, 300, -1200, 300)
+
+[node name="FramingBand" type="Polygon2D" parent="Backdrop" index="0" unique_id=324372766]
+color = Color(0.1, 0.19, 0.26, 1)
+polygon = PackedVector2Array(700, -1080, 2330, -1080, 2330, 0, 700, 0)
+
+[node name="CloseUpBand" type="Polygon2D" parent="Backdrop" index="1" unique_id=1852344056]
+color = Color(0.15, 0.24, 0.35, 1)
+polygon = PackedVector2Array(1490, -1080, 2040, -1080, 2040, 0, 1490, 0)
+
+[node name="FixedBand" type="Polygon2D" parent="Backdrop" index="2" unique_id=251276871]
+color = Color(0.27, 0.15, 0.22, 1)
+polygon = PackedVector2Array(2330, -1080, 3560, -1080, 3560, 0, 2330, 0)
+
+[node name="DirectBand" type="Polygon2D" parent="Backdrop" index="3" unique_id=464087964]
+color = Color(0.11, 0.23, 0.2, 1)
+polygon = PackedVector2Array(3560, -1080, 5500, -1080, 5500, 0, 3560, 0)
+
+[node name="Floor" type="StaticBody2D" parent="." index="12" unique_id=1285656989]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Floor" index="0" unique_id=1841612286]
+position = Vector2(2150, 50)
+shape = SubResource("Floor")
+
+[node name="LeftWall" type="CollisionShape2D" parent="Floor" index="1" unique_id=1954488395]
+position = Vector2(-1130, -640)
+shape = SubResource("Wall")
+
+[node name="RightWall" type="CollisionShape2D" parent="Floor" index="2" unique_id=937207541]
+position = Vector2(5430, -640)
+shape = SubResource("Wall")
+
+[node name="Surface" type="Polygon2D" parent="Floor" index="3" unique_id=2139724131]
+color = Color(0.24, 0.29, 0.36, 1)
+polygon = PackedVector2Array(-1200, 0, 5500, 0, 5500, 25, -1200, 25)
+
+[node name="Platforms" type="StaticBody2D" parent="." index="13" unique_id=1049012318]
+collision_mask = 0
+
+[node name="StartPlatform" type="CollisionShape2D" parent="Platforms" index="0" unique_id=1888323548]
+position = Vector2(210, -165)
+shape = SubResource("Platform")
+one_way_collision = true
+
+[node name="StartPlatformSurface" type="Polygon2D" parent="Platforms" index="1" unique_id=883171523]
+color = Color(0.38, 0.55, 0.68, 1)
+polygon = PackedVector2Array(70, -181, 350, -181, 350, -149, 70, -149)
+
+[node name="RightPlatform" type="CollisionShape2D" parent="Platforms" index="2" unique_id=2128733458]
+position = Vector2(4590, -210)
+shape = SubResource("Platform")
+one_way_collision = true
+
+[node name="RightPlatformSurface" type="Polygon2D" parent="Platforms" index="3" unique_id=1337421906]
+color = Color(0.35, 0.58, 0.48, 1)
+polygon = PackedVector2Array(4450, -226, 4730, -226, 4730, -194, 4450, -194)
+
+[node name="ExploreLabel" type="Label" parent="." index="14" unique_id=27576144]
+offset_left = -760.0
+offset_top = -660.0
+theme_override_font_sizes/font_size = 40
+text = "相机测试关卡"
+
+[node name="Instructions" type="Label" parent="." index="15" unique_id=1133332507]
+offset_left = -760.0
+offset_top = -595.0
+theme_override_font_sizes/font_size = 28
+text = "A / D 移动，空格跳跃。黄框内自由活动，越过边缘推动镜头。
+向右穿过不同色块，再折返观察镜头恢复。"
+
+[node name="FramingLabel" type="Label" parent="." index="16" unique_id=1541193581]
+offset_left = 760.0
+offset_top = -630.0
+theme_override_font_sizes/font_size = 32
+text = "偏左构图"
+
+[node name="CloseUpLabel" type="Label" parent="." index="17" unique_id=389254950]
+offset_left = 1515.0
+offset_top = -630.0
+theme_override_font_sizes/font_size = 32
+text = "叠加缩放"
+
+[node name="FixedLabel" type="Label" parent="." index="18" unique_id=1751930016]
+offset_left = 2510.0
+offset_top = -630.0
+theme_override_font_sizes/font_size = 32
+text = "固定机位"
+
+[node name="DirectLabel" type="Label" parent="." index="19" unique_id=1279720234]
+offset_left = 3660.0
+offset_top = -630.0
+theme_override_font_sizes/font_size = 32
+text = "紧跟随与边界"
+
+[node name="CameraLegend" type="CanvasLayer" parent="." index="20"]
+layer = 9
+
+[node name="Panel" type="PanelContainer" parent="CameraLegend"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -138.0
+offset_right = 478.0
+offset_bottom = -24.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("LegendPanel")
+
+[node name="Legend" type="RichTextLabel" parent="CameraLegend/Panel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 22
+bbcode_enabled = true
+text = "[color=#ff6347]○[/color] 跟随点（默认在玩家脚下）\n[color=#ffff00]□[/color] 自由活动区   [color=#00ffff]+[/color] 目标镜头中心\n[color=#59ff8c]□[/color] 当前画面     [color=#40a6ff]□[/color] 相机边界"
+scroll_active = false

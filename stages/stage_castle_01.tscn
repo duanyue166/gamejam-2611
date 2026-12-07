@@ -37,6 +37,9 @@ position = Vector2(600, 512)
 [node name="TileMapLayer1x" parent="." index="3" unique_id=209265940]
 tile_map_data = PackedByteArray("AABcABMAAAAAAAAAAABdABMAAAAAAAAAAABbABMAAAAAAAAAAABWABEAAAAAAAAAAABXABEAAAAAAAAAAABYABEAAAAAAAAAAABbAA4AAAAAAAAAAABcAA4AAAAAAAAAAABdAA4AAAAAAAAAAAA=")
 
+[node name="Right" type="Marker2D" parent="SpawnPoints" index="0" unique_id=995614491]
+position = Vector2(8680, 768)
+
 [node name="BreakablePlank" parent="." index="6" unique_id=697154010 instance=ExtResource("2_oqwxw")]
 position = Vector2(4360, 776)
 

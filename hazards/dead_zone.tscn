@@ -1,8 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b32gpp6uwxsk2"]
 
 [ext_resource type="Script" uid="uid://m4qgsoyiv3hn" path="res://hazards/dead_zone.gd" id="1_dead_zone"]
 
-[node name="DeadZone" type="Area2D"]
+[node name="DeadZone" type="Area2D" unique_id=1437681783]
+modulate = Color(1, 0, 0, 1)
 collision_layer = 0
 collision_mask = 520
 monitorable = false

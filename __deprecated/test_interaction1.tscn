@@ -29,4 +29,4 @@ position = Vector2(394, -11)
 anchor_a = NodePath("../AnchorA")
 anchor_b = NodePath("../AnchorB")
 
-[connection signal="activated" from="InteractButton" to="MovingPlatform" method="move_on"]
+[connection signal="finished" from="InteractButton" to="MovingPlatform" method="move_on"]

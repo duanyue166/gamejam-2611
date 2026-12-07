@@ -1,0 +1,1310 @@
+[gd_scene format=4 uid="uid://dtic3epn20263"]
+
+[ext_resource type="PackedScene" uid="uid://ijs06tw0jee8" path="res://stages/stage_exit.tscn" id="4_im8v8"]
+[ext_resource type="PackedScene" path="res://mechanisms/wooden_raft.tscn" id="17_x2fkr"]
+[ext_resource type="PackedScene" uid="uid://cci5apfn6cvss" path="res://stages/stage_cave_02/falling_spikes_cluster.tscn" id="19_4xt2x"]
+[ext_resource type="Script" uid="uid://b7gsrxsqp22vc" path="res://camera/camera_boundary.gd" id="bounds"]
+[ext_resource type="Script" uid="uid://cs7lqgk26mff" path="res://stages/stage_cave_02/cave.gd" id="cave"]
+[ext_resource type="PackedScene" uid="uid://bg2gfcoa4p1up" path="res://stages/checkpoint_trigger.tscn" id="checkpoint"]
+[ext_resource type="PackedScene" path="res://mechanisms/crumble_platform.tscn" id="crumble"]
+[ext_resource type="PackedScene" uid="uid://b32gpp6uwxsk2" path="res://hazards/dead_zone.tscn" id="dead"]
+[ext_resource type="PackedScene" path="res://quests/curse_ingredient_pickup.tscn" id="fang"]
+[ext_resource type="PackedScene" path="res://stages/stage_cave_02/stone_gate.tscn" id="gate"]
+[ext_resource type="PackedScene" uid="uid://yeoavjbwaut6" path="res://interaction/interact_button.tscn" id="lever"]
+[ext_resource type="PackedScene" uid="uid://dq5ijwk342s7a" path="res://mechanisms/moving_platform.tscn" id="lift"]
+[ext_resource type="PackedScene" path="res://mechanisms/breakable_plank.tscn" id="plank"]
+[ext_resource type="PackedScene" uid="uid://c2dl65w8bandi" path="res://interaction/pressure_plate.tscn" id="plate"]
+[ext_resource type="PackedScene" path="res://stages/stage_cave_02/rockfall.tscn" id="rockfall"]
+[ext_resource type="PackedScene" uid="uid://bp7ccgj5sky32" path="res://hazards/rolling_rock.tscn" id="rolling"]
+[ext_resource type="PackedScene" uid="uid://dt0acnut7n1w" path="res://stages/StageTemplate.tscn" id="template"]
+[ext_resource type="PackedScene" uid="uid://b23rdwq7pu53p" path="res://stages/stage_cave_02/terrain.tscn" id="terrain"]
+[ext_resource type="PackedScene" uid="uid://b0y2d4otbpris" path="res://mechanisms/countdown_platform.tscn" id="timed"]
+[ext_resource type="PackedScene" uid="uid://beslbkxkhyu30" path="res://mechanisms/water.tscn" id="water"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gosjh"]
+size = Vector2(128, 384)
+
+[sub_resource type="RectangleShape2D" id="Box_95x150"]
+size = Vector2(95, 150)
+
+[sub_resource type="RectangleShape2D" id="Box_172x150"]
+size = Vector2(172, 150)
+
+[sub_resource type="RectangleShape2D" id="Box_115x150"]
+size = Vector2(115, 150)
+
+[sub_resource type="RectangleShape2D" id="Box_220x150"]
+size = Vector2(220, 150)
+
+[sub_resource type="RectangleShape2D" id="Box_140x150"]
+size = Vector2(140, 150)
+
+[sub_resource type="RectangleShape2D" id="Box_199x18"]
+size = Vector2(199, 18)
+
+[sub_resource type="RectangleShape2D" id="Box_191x18"]
+size = Vector2(191, 18)
+
+[sub_resource type="RectangleShape2D" id="Box_171x18"]
+size = Vector2(171, 18)
+
+[sub_resource type="RectangleShape2D" id="Box_190x18"]
+size = Vector2(190, 18)
+
+[sub_resource type="RectangleShape2D" id="Box_121x18"]
+size = Vector2(121, 18)
+
+[sub_resource type="RectangleShape2D" id="Box_240x24"]
+size = Vector2(240, 24)
+
+[sub_resource type="RectangleShape2D" id="ReservoirWaterShape"]
+size = Vector2(5754, 1240)
+
+[sub_resource type="RectangleShape2D" id="Box_242x20"]
+size = Vector2(242, 20)
+
+[sub_resource type="RectangleShape2D" id="EastDockStepShape"]
+size = Vector2(80, 20)
+
+[sub_resource type="RectangleShape2D" id="Box_80x218"]
+size = Vector2(80, 218)
+
+[sub_resource type="RectangleShape2D" id="Box_188x56"]
+size = Vector2(332, 77.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
+size = Vector2(384, 112.000015)
+
+[sub_resource type="RectangleShape2D" id="Box_238x20"]
+size = Vector2(238, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsxfr"]
+size = Vector2(112, 20)
+
+[sub_resource type="RectangleShape2D" id="Box_207x18"]
+size = Vector2(207, 18)
+
+[sub_resource type="RectangleShape2D" id="Box_185x18"]
+size = Vector2(185, 18)
+
+[sub_resource type="RectangleShape2D" id="Box_2440x45"]
+size = Vector2(2440, 45)
+
+[sub_resource type="RectangleShape2D" id="Box_154x18"]
+size = Vector2(154, 18)
+
+[sub_resource type="RectangleShape2D" id="Box_1400x42"]
+size = Vector2(1400, 42)
+
+[sub_resource type="RectangleShape2D" id="Box_6490x128"]
+size = Vector2(6490, 128)
+
+[sub_resource type="SegmentShape2D" id="SegmentShape2D_xsxfr"]
+a = Vector2(-104, -72)
+b = Vector2(152, -8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cdsmi"]
+size = Vector2(112, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tjh3q"]
+size = Vector2(128, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a81tj"]
+size = Vector2(101.28345, 352.27576)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x2fkr"]
+size = Vector2(538.6417, 128.55151)
+
+[node name="Stage_Cave_02" unique_id=24828507 instance=ExtResource("template")]
+script = ExtResource("cave")
+
+[node name="TileMapLayer2x" parent="." index="0" unique_id=1968143537]
+tile_map_data = PackedByteArray("AAAhAAUAAAACAAAAAAAiAAUAAAACAAAAAAAjAAUAAAACAAAAAAAkAAUAAAACAAAAAAAlAAUAAAACAAAAAAAmAAUAAAACAAAAAAAnAAUAAAACAAAAAAAoAAUAAAACAAAAAAApAAUAAAACAAAAAAAqAAUAAAACAAAAAAAhAAkAAAACAAAAAAAiAAkAAAACAAAAAAAjAAkAAAACAAAAAAAkAAkAAAACAAAAAAAlAAkAAAACAAAAAAAmAAkAAAACAAAAAAAnAAkAAAACAAAAAAAoAAkAAAACAAAAAAApAAkAAAACAAAAAAAqAAkAAAACAAAAAAAuAAkAAAACAAAAAAAvAAkAAAACAAAAAAAwAAkAAAACAAAAAAAgAAMAAAACAAAAAAAgAAQAAAACAAAAAAAgAAUAAAACAAAAAAAfAAMAAAACAAAAAAAeAAMAAAACAAAAAAAdAAMAAAACAAAAAAAcAAMAAAACAAAAAAAbAAMAAAACAAAAAAAkAAQAAAACAAAAAAAlAAQAAAACAAAAAAAmAAQAAAACAAAAAAAnAAQAAAACAAAAAAAoAAQAAAACAAAAAAApAAQAAAACAAAAAAAqAAQAAAACAAAAAAAhAAQAAAAAAAAAAAAiAAQAAAAAAAAAAAAjAAQAAAAAAAAAAAAaAAQAAAACAAAAAAAaAAUAAAACAAAAAAAZAAUAAAACAAAAAAAZAAYAAAACAAAAAAAYAAYAAAACAAAAAAAXAAYAAAACAAAAAAAWAAYAAAACAAAAAAAVAAYAAAACAAAAAAAVAAUAAAACAAAAAAAUAAUAAAACAAAAAAAUAAQAAAACAAAAAAATAAMAAAACAAAAAAASAAMAAAACAAAAAAARAAMAAAACAAAAAAAQAAMAAAACAAAAAAAPAAMAAAACAAAAAAAOAAMAAAACAAAAAAANAAMAAAACAAAAAAAMAAMAAAACAAAAAAALAAMAAAACAAAAAAAKAAMAAAACAAAAAAAJAAMAAAACAAAAAAAIAAMAAAACAAAAAAAHAAMAAAACAAAAAAAGAAMAAAACAAAAAAAFAAMAAAACAAAAAAAEAAMAAAACAAAAAAADAAMAAAACAAAAAAAGAP7/AAACAAAAAAAHAP7/AAACAAAAAAAIAP7/AAACAAAAAAAJAP7/AAACAAAAAAACAP3/AAACAAAAAAACAP7/AAACAAAAAAACAP//AAACAAAAAAACAAAAAAACAAAAAAACAAEAAAACAAAAAAACAAIAAAACAAAAAAACAAMAAAACAAAAAAABAP3/AAACAAAAAAABAP7/AAACAAAAAAABAP//AAACAAAAAAABAAAAAAACAAAAAAABAAEAAAACAAAAAAABAAIAAAACAAAAAAAAAAMAAAACAAAAAAABAAMAAAACAAAAAAD///v/AAACAAAAAAD///z/AAACAAAAAAD///3/AAACAAAAAAD///7/AAACAAAAAAD/////AAACAAAAAAD//wAAAAACAAAAAAD//wEAAAACAAAAAAD//wIAAAACAAAAAAAAAPv/AAACAAAAAAAAAPz/AAACAAAAAAAAAP3/AAACAAAAAAAAAP7/AAACAAAAAAAAAP//AAACAAAAAAAAAAAAAAACAAAAAAAAAAEAAAACAAAAAAAAAAIAAAACAAAAAAABAPv/AAACAAAAAAABAPz/AAACAAAAAAD//wMAAAACAAAAAAD///b/AAACAAAAAAD///f/AAACAAAAAAD///j/AAACAAAAAAD///n/AAACAAAAAAD///r/AAACAAAAAAAdAO//AAACAAAAAAAdAPD/AAACAAAAAAAeAO//AAACAAAAAAAeAPD/AAACAAAAAAAfAO//AAACAAAAAAAfAPD/AAACAAAAAAD7//b/AAACAAAAAAD7//f/AAACAAAAAAD8//b/AAACAAAAAAD8//f/AAACAAAAAAD9//b/AAACAAAAAAD9//f/AAACAAAAAAD+//b/AAACAAAAAAD+//f/AAACAAAAAAD7//j/AAACAAAAAAD7//n/AAACAAAAAAD7//r/AAACAAAAAAD7//v/AAACAAAAAAD7//z/AAACAAAAAAD7//3/AAACAAAAAAD7//7/AAACAAAAAAD7////AAACAAAAAAD7/wAAAAACAAAAAAD7/wEAAAACAAAAAAD7/wIAAAACAAAAAAD7/wMAAAACAAAAAAD7/wQAAAACAAAAAAD8//j/AAACAAAAAAD8//n/AAACAAAAAAD8//r/AAACAAAAAAD8//v/AAACAAAAAAD8//z/AAACAAAAAAD8//3/AAACAAAAAAD8//7/AAACAAAAAAD8////AAACAAAAAAD8/wAAAAACAAAAAAD8/wEAAAACAAAAAAD8/wIAAAACAAAAAAD8/wMAAAACAAAAAAD8/wQAAAACAAAAAAD9//j/AAACAAAAAAD9//n/AAACAAAAAAD9//r/AAACAAAAAAD9//v/AAACAAAAAAD9//z/AAACAAAAAAD9//3/AAACAAAAAAD9//7/AAACAAAAAAD9////AAACAAAAAAD9/wAAAAACAAAAAAD9/wEAAAACAAAAAAD9/wIAAAACAAAAAAD9/wMAAAACAAAAAAD9/wQAAAACAAAAAAD+//j/AAACAAAAAAD+//n/AAACAAAAAAD+//r/AAACAAAAAAD+//v/AAACAAAAAAD+//z/AAACAAAAAAD+//3/AAACAAAAAAD+//7/AAACAAAAAAD+////AAACAAAAAAD+/wAAAAACAAAAAAD+/wEAAAACAAAAAAD+/wIAAAACAAAAAAD+/wMAAAACAAAAAAD+/wQAAAACAAAAAAD+/wUAAAACAAAAAAD//wQAAAACAAAAAAD//wUAAAACAAAAAAAAAAQAAAACAAAAAAAAAAUAAAACAAAAAAABAAQAAAACAAAAAAABAAUAAAACAAAAAAACAAQAAAACAAAAAAACAAUAAAACAAAAAAADAAQAAAACAAAAAAADAAUAAAACAAAAAAAEAAQAAAACAAAAAAAEAAUAAAACAAAAAAAFAAQAAAACAAAAAAAFAAUAAAACAAAAAAAGAAQAAAACAAAAAAAGAAUAAAACAAAAAAAHAAQAAAACAAAAAAAHAAUAAAACAAAAAAAIAAQAAAACAAAAAAAIAAUAAAACAAAAAAAJAAQAAAACAAAAAAAJAAUAAAACAAAAAAAKAAQAAAACAAAAAAAKAAUAAAACAAAAAAALAAQAAAACAAAAAAALAAUAAAACAAAAAAAMAAQAAAACAAAAAAAMAAUAAAACAAAAAAANAAQAAAACAAAAAAANAAUAAAACAAAAAAAOAAQAAAACAAAAAAAOAAUAAAACAAAAAAAPAAQAAAACAAAAAAAPAAUAAAACAAAAAAAQAAQAAAACAAAAAAAQAAUAAAACAAAAAAARAAQAAAACAAAAAAARAAUAAAACAAAAAAASAAQAAAACAAAAAAASAAUAAAACAAAAAAATAAQAAAACAAAAAAATAAUAAAACAAAAAAAAAPb/AAACAAAAAAAAAPf/AAACAAAAAAAAAPj/AAACAAAAAAAAAPn/AAACAAAAAAABAPb/AAACAAAAAAABAPf/AAACAAAAAAABAPj/AAACAAAAAAABAPn/AAACAAAAAAACAPb/AAACAAAAAAACAPf/AAACAAAAAAACAPj/AAACAAAAAAACAPn/AAACAAAAAAADAPb/AAACAAAAAAADAPf/AAACAAAAAAADAPj/AAACAAAAAAADAPn/AAACAAAAAAAEAPb/AAACAAAAAAAEAPf/AAACAAAAAAAEAPj/AAACAAAAAAAEAPn/AAACAAAAAAAFAPb/AAACAAAAAAAFAPf/AAACAAAAAAAFAPj/AAACAAAAAAAFAPn/AAACAAAAAAAGAPb/AAACAAAAAAAGAPf/AAACAAAAAAAGAPj/AAACAAAAAAAGAPn/AAACAAAAAAAHAPb/AAACAAAAAAAHAPf/AAACAAAAAAAHAPj/AAACAAAAAAAHAPn/AAACAAAAAAAIAPb/AAACAAAAAAAIAPf/AAACAAAAAAAIAPj/AAACAAAAAAAIAPn/AAACAAAAAAAJAPb/AAACAAAAAAAJAPf/AAACAAAAAAAJAPj/AAACAAAAAAAJAPn/AAACAAAAAAAKAPb/AAACAAAAAAAKAPf/AAACAAAAAAAKAPj/AAACAAAAAAAKAPn/AAACAAAAAAALAPb/AAACAAAAAAALAPf/AAACAAAAAAALAPj/AAACAAAAAAALAPn/AAACAAAAAAAMAPb/AAACAAAAAAAMAPf/AAACAAAAAAAMAPj/AAACAAAAAAAMAPn/AAACAAAAAAANAPb/AAACAAAAAAANAPf/AAACAAAAAAANAPj/AAACAAAAAAANAPn/AAACAAAAAAAOAPb/AAACAAAAAAAOAPf/AAACAAAAAAAOAPj/AAACAAAAAAAOAPn/AAACAAAAAAAPAPb/AAACAAAAAAAPAPf/AAACAAAAAAAPAPj/AAACAAAAAAAPAPn/AAACAAAAAAAOAPX/AAACAAAAAAAPAPX/AAACAAAAAAAQAPX/AAACAAAAAAAQAPb/AAACAAAAAAAQAPf/AAACAAAAAAAQAPj/AAACAAAAAAARAPX/AAACAAAAAAARAPb/AAACAAAAAAARAPf/AAACAAAAAAARAPj/AAACAAAAAAASAPX/AAACAAAAAAASAPb/AAACAAAAAAASAPf/AAACAAAAAAASAPj/AAACAAAAAAATAPX/AAACAAAAAAATAPb/AAACAAAAAAATAPf/AAACAAAAAAATAPj/AAACAAAAAAAUAPX/AAACAAAAAAAUAPb/AAACAAAAAAAUAPf/AAACAAAAAAAUAPj/AAACAAAAAAAVAPX/AAACAAAAAAAVAPb/AAACAAAAAAAVAPf/AAACAAAAAAAVAPj/AAACAAAAAAAWAPX/AAACAAAAAAAWAPb/AAACAAAAAAAWAPf/AAACAAAAAAAWAPj/AAACAAAAAAAXAPX/AAACAAAAAAAXAPb/AAACAAAAAAAXAPf/AAACAAAAAAAXAPj/AAACAAAAAAAYAPT/AAACAAAAAAAYAPX/AAACAAAAAAAYAPb/AAACAAAAAAAYAPf/AAACAAAAAAAZAPT/AAACAAAAAAAZAPX/AAACAAAAAAAZAPb/AAACAAAAAAAZAPf/AAACAAAAAAAaAPT/AAACAAAAAAAaAPX/AAACAAAAAAAaAPb/AAACAAAAAAAaAPf/AAACAAAAAAAbAPT/AAACAAAAAAAbAPX/AAACAAAAAAAbAPb/AAACAAAAAAAbAPf/AAACAAAAAAAcAPT/AAACAAAAAAAcAPX/AAACAAAAAAAcAPb/AAACAAAAAAAcAPf/AAACAAAAAAAdAPT/AAACAAAAAAAdAPX/AAACAAAAAAAdAPb/AAACAAAAAAAdAPf/AAACAAAAAAAcAPH/AAACAAAAAAAcAPL/AAACAAAAAAAcAPP/AAACAAAAAAAdAPH/AAACAAAAAAAdAPL/AAACAAAAAAAdAPP/AAACAAAAAAAbAPD/AAACAAAAAAAbAPH/AAACAAAAAAAbAPL/AAACAAAAAAAcAPD/AAACAAAAAAAYAO//AAACAAAAAAAYAPD/AAACAAAAAAAYAPH/AAACAAAAAAAYAPL/AAACAAAAAAAYAPP/AAACAAAAAAAZAO//AAACAAAAAAAZAPD/AAACAAAAAAAZAPH/AAACAAAAAAAZAPL/AAACAAAAAAAZAPP/AAACAAAAAAAaAO//AAACAAAAAAAaAPD/AAACAAAAAAAaAPH/AAACAAAAAAAaAPL/AAACAAAAAAAaAPP/AAACAAAAAAAbAO//AAACAAAAAAAbAPP/AAACAAAAAAAcAO//AAACAAAAAAAeAPH/AAACAAAAAAAeAPL/AAACAAAAAAAeAPP/AAACAAAAAAAeAPT/AAACAAAAAAAeAPX/AAACAAAAAAAeAPb/AAACAAAAAAAeAPf/AAACAAAAAAAfAPH/AAACAAAAAAAfAPL/AAACAAAAAAAfAPP/AAACAAAAAAAfAPT/AAACAAAAAAAfAPX/AAACAAAAAAAfAPb/AAACAAAAAAAfAPf/AAACAAAAAAAgAO//AAACAAAAAAAgAPD/AAACAAAAAAAhAO//AAACAAAAAAAhAPD/AAACAAAAAAAiAO//AAACAAAAAAAiAPD/AAACAAAAAAAjAO//AAACAAAAAAAjAPD/AAACAAAAAAAkAO//AAACAAAAAAAlAO//AAACAAAAAAAmAO//AAACAAAAAAAnAO//AAACAAAAAAAoAO//AAACAAAAAAApAO//AAACAAAAAAAqAO//AAACAAAAAAAGAAYAAAACAAAAAAAGAAcAAAACAAAAAAAGAAgAAAACAAAAAAAGAAkAAAACAAAAAAAGAAoAAAACAAAAAAAGAAsAAAACAAAAAAAGAAwAAAACAAAAAAAGAA0AAAACAAAAAAAGAA4AAAACAAAAAAAGAA8AAAACAAAAAAAGABAAAAACAAAAAAAHAAYAAAACAAAAAAAHAAcAAAACAAAAAAAHAAgAAAACAAAAAAAHAAkAAAACAAAAAAAHAAoAAAACAAAAAAAHAAsAAAACAAAAAAAHAAwAAAACAAAAAAAHAA0AAAACAAAAAAAHAA4AAAACAAAAAAAHAA8AAAACAAAAAAAHABAAAAACAAAAAAAIAAYAAAACAAAAAAAIAAcAAAACAAAAAAAIAAgAAAACAAAAAAAIAAkAAAACAAAAAAAIAAoAAAACAAAAAAAIAAsAAAACAAAAAAAIAAwAAAACAAAAAAAIAA0AAAACAAAAAAAIAA4AAAACAAAAAAAIAA8AAAACAAAAAAAIABAAAAACAAAAAAAJAAYAAAACAAAAAAAJAAcAAAACAAAAAAAJAAgAAAACAAAAAAAJAAkAAAACAAAAAAAJAAoAAAACAAAAAAAJAAsAAAACAAAAAAAJAAwAAAACAAAAAAAJAA0AAAACAAAAAAAJAA4AAAACAAAAAAAJAA8AAAACAAAAAAAJABAAAAACAAAAAAAOABMAAAACAAAAAAANABMAAAACAAAAAAAuAAoAAAACAAAAAAAuAAsAAAACAAAAAAAuAAwAAAACAAAAAAAuAA0AAAACAAAAAAAuABAAAAACAAAAAAAuABEAAAACAAAAAAAuABIAAAACAAAAAAAuABMAAAACAAAAAAAvAAoAAAACAAAAAAAvAAsAAAACAAAAAAAvAAwAAAACAAAAAAAvAA0AAAACAAAAAAAvABAAAAACAAAAAAAvABEAAAACAAAAAAAvABIAAAACAAAAAAAvABMAAAACAAAAAAAwAAoAAAACAAAAAAAwAAsAAAACAAAAAAAwAAwAAAACAAAAAAAwAA0AAAACAAAAAAAwABAAAAACAAAAAAAwABEAAAACAAAAAAAwABIAAAACAAAAAAAwABMAAAACAAAAAAAmABMAAAACAAAAAAAKAA0AAAACAAAAAAALAA0AAAACAAAAAAAMAA0AAAACAAAAAAANAA0AAAACAAAAAAAOAA0AAAACAAAAAAAOAA4AAAACAAAAAAAKAA4AAAACAAAAAAALAA4AAAACAAAAAAAMAA4AAAACAAAAAAANAA4AAAACAAAAAAANABQAAAACAAAAAAAOABQAAAACAAAAAAAPABMAAAACAAAAAAAPABQAAAACAAAAAAAQABMAAAACAAAAAAAQABQAAAACAAAAAAARABMAAAACAAAAAAARABQAAAACAAAAAAASABMAAAACAAAAAAASABQAAAACAAAAAAATABMAAAACAAAAAAATABQAAAACAAAAAAAUABMAAAACAAAAAAAUABQAAAACAAAAAAAVABMAAAACAAAAAAAVABQAAAACAAAAAAAWABMAAAACAAAAAAAWABQAAAACAAAAAAAXABMAAAACAAAAAAAXABQAAAACAAAAAAAYABMAAAACAAAAAAAYABQAAAACAAAAAAAZABMAAAACAAAAAAAZABQAAAACAAAAAAAaABMAAAACAAAAAAAaABQAAAACAAAAAAAbABMAAAACAAAAAAAbABQAAAACAAAAAAAcABMAAAACAAAAAAAcABQAAAACAAAAAAAdABMAAAACAAAAAAAdABQAAAACAAAAAAAeABMAAAACAAAAAAAeABQAAAACAAAAAAAfABMAAAACAAAAAAAfABQAAAACAAAAAAAgABMAAAACAAAAAAAgABQAAAACAAAAAAAhABMAAAACAAAAAAAhABQAAAACAAAAAAAiABMAAAACAAAAAAAiABQAAAACAAAAAAAjABMAAAACAAAAAAAjABQAAAACAAAAAAAkABMAAAACAAAAAAAkABQAAAACAAAAAAAlABMAAAACAAAAAAAlABQAAAACAAAAAAAmABQAAAACAAAAAAAnABMAAAACAAAAAAAnABQAAAACAAAAAAAoABMAAAACAAAAAAAoABQAAAACAAAAAAApABMAAAACAAAAAAApABQAAAACAAAAAAAqABMAAAACAAAAAAAqABQAAAACAAAAAAArABMAAAACAAAAAAArABQAAAACAAAAAAAsABMAAAACAAAAAAAsABQAAAACAAAAAAAtABMAAAACAAAAAAAtABQAAAACAAAAAAAuABQAAAACAAAAAAAvABQAAAACAAAAAAAwABQAAAACAAAAAAALABAAAAACAAAAAAALABEAAAACAAAAAAAMABAAAAACAAAAAAAMABEAAAACAAAAAAANABAAAAACAAAAAAANABEAAAACAAAAAAAOABAAAAACAAAAAAAOABEAAAACAAAAAAALABIAAAACAAAAAAALABMAAAACAAAAAAALABQAAAACAAAAAAALABUAAAACAAAAAAAJABEAAAACAAAAAAAGABEAAAACAAAAAAAGABIAAAACAAAAAAAHABEAAAACAAAAAAAHABIAAAACAAAAAAAIABEAAAACAAAAAAAIABIAAAACAAAAAAAJABIAAAACAAAAAAAGABMAAAACAAAAAAAGABQAAAACAAAAAAAGABUAAAACAAAAAAAGABYAAAACAAAAAAAHABMAAAACAAAAAAAHABQAAAACAAAAAAAHABUAAAACAAAAAAAHABYAAAACAAAAAAAIABMAAAACAAAAAAAIABQAAAACAAAAAAAIABUAAAACAAAAAAAIABYAAAACAAAAAAAJABMAAAACAAAAAAAJABQAAAACAAAAAAAJABUAAAACAAAAAAAJABYAAAACAAAAAAAKAA8AAAACAAAAAAALAA8AAAACAAAAAAAMAA8AAAACAAAAAAANAA8AAAACAAAAAAAOAA8AAAACAAAAAAAKABAAAAACAAAAAAAKABEAAAACAAAAAAAKABIAAAACAAAAAAAKABMAAAACAAAAAAAKABQAAAACAAAAAAAKABUAAAACAAAAAAAKABYAAAACAAAAAAAxAAkAAAACAAAAAAAxAAoAAAACAAAAAAAxAAsAAAACAAAAAAAxAAwAAAACAAAAAAAxAA0AAAACAAAAAAAxABAAAAACAAAAAAAxABEAAAACAAAAAAAxABIAAAACAAAAAAAxABMAAAACAAAAAAAxABQAAAACAAAAAAAyAAkAAAACAAAAAAAyAAoAAAACAAAAAAAyAAsAAAACAAAAAAAyAAwAAAACAAAAAAAyAA0AAAACAAAAAAAyABAAAAACAAAAAAAyABEAAAACAAAAAAAyABIAAAACAAAAAAAyABMAAAACAAAAAAAyABQAAAACAAAAAAAzAAkAAAACAAAAAAAzAAoAAAACAAAAAAAzAAsAAAACAAAAAAAzAAwAAAACAAAAAAAzAA0AAAACAAAAAAA0AAkAAAACAAAAAAA0AAoAAAACAAAAAAA0AAsAAAACAAAAAAA0AAwAAAACAAAAAAA0AA0AAAACAAAAAAA0AA4AAAACAAAAAAA0AA8AAAACAAAAAAA0ABAAAAACAAAAAAA0ABEAAAACAAAAAAA0ABIAAAACAAAAAAA0ABMAAAACAAAAAAA0ABQAAAACAAAAAAA1AAkAAAACAAAAAAA1AAoAAAACAAAAAAA1AAsAAAACAAAAAAA1AAwAAAACAAAAAAA1AA0AAAACAAAAAAA1AA4AAAACAAAAAAA1AA8AAAACAAAAAAA1ABAAAAACAAAAAAA1ABEAAAACAAAAAAA1ABIAAAACAAAAAAA1ABMAAAACAAAAAAA1ABQAAAACAAAAAAA2AAkAAAACAAAAAAA2AAoAAAACAAAAAAA2AAsAAAACAAAAAAA2AAwAAAACAAAAAAA2AA0AAAACAAAAAAA2AA4AAAACAAAAAAA2AA8AAAACAAAAAAA2ABAAAAACAAAAAAA2ABEAAAACAAAAAAA2ABIAAAACAAAAAAA2ABMAAAACAAAAAAA2ABQAAAACAAAAAAAPABAAAAACAAAAAAAQABAAAAACAAAAAAAuAA4AAAACAAAAAAAvAA4AAAACAAAAAAAwAA4AAAACAAAAAAAxAA4AAAACAAAAAAAyAA4AAAACAAAAAAAzAA4AAAACAAAAAAAsAA0AAAACAAAAAAAtAA0AAAACAAAAAAANABUAAAACAAAAAAANABYAAAACAAAAAAAOABUAAAACAAAAAAAOABYAAAACAAAAAAAPABUAAAACAAAAAAAPABYAAAACAAAAAAAQABUAAAACAAAAAAAQABYAAAACAAAAAAARABUAAAACAAAAAAARABYAAAACAAAAAAASABUAAAACAAAAAAASABYAAAACAAAAAAATABUAAAACAAAAAAATABYAAAACAAAAAAAUABUAAAACAAAAAAAUABYAAAACAAAAAAAVABUAAAACAAAAAAAVABYAAAACAAAAAAAWABUAAAACAAAAAAAWABYAAAACAAAAAAAXABUAAAACAAAAAAAXABYAAAACAAAAAAAYABUAAAACAAAAAAAYABYAAAACAAAAAAAZABUAAAACAAAAAAAZABYAAAACAAAAAAAaABUAAAACAAAAAAAaABYAAAACAAAAAAAbABUAAAACAAAAAAAbABYAAAACAAAAAAAcABUAAAACAAAAAAAcABYAAAACAAAAAAAdABUAAAACAAAAAAAdABYAAAACAAAAAAAeABUAAAACAAAAAAAeABYAAAACAAAAAAAfABUAAAACAAAAAAAfABYAAAACAAAAAAAgABUAAAACAAAAAAAgABYAAAACAAAAAAAhABUAAAACAAAAAAAhABYAAAACAAAAAAAiABUAAAACAAAAAAAiABYAAAACAAAAAAAjABUAAAACAAAAAAAjABYAAAACAAAAAAAkABUAAAACAAAAAAAkABYAAAACAAAAAAAlABUAAAACAAAAAAAlABYAAAACAAAAAAAmABUAAAACAAAAAAAmABYAAAACAAAAAAAnABUAAAACAAAAAAAnABYAAAACAAAAAAAoABUAAAACAAAAAAAoABYAAAACAAAAAAApABUAAAACAAAAAAApABYAAAACAAAAAAAqABUAAAACAAAAAAAqABYAAAACAAAAAAArABUAAAACAAAAAAArABYAAAACAAAAAAAsABUAAAACAAAAAAAsABYAAAACAAAAAAAtABUAAAACAAAAAAAtABYAAAACAAAAAAAuABUAAAACAAAAAAAuABYAAAACAAAAAAAvABUAAAACAAAAAAAvABYAAAACAAAAAAAwABUAAAACAAAAAAAwABYAAAACAAAAAAAxABUAAAACAAAAAAAxABYAAAACAAAAAAAyABUAAAACAAAAAAAyABYAAAACAAAAAAA0ABUAAAACAAAAAAA0ABYAAAACAAAAAAA1ABUAAAACAAAAAAA1ABYAAAACAAAAAAA2ABUAAAACAAAAAAA2ABYAAAACAAAAAAAtAAUAAAACAAAAAAAuAAUAAAACAAAAAAAvAAUAAAACAAAAAAAwAAUAAAACAAAAAAAxAAUAAAACAAAAAAAyAAUAAAACAAAAAAAzAAUAAAACAAAAAAA0AAUAAAACAAAAAAA1AAUAAAACAAAAAAA2AAUAAAACAAAAAAAtAAQAAAACAAAAAAAuAAQAAAACAAAAAAAvAAQAAAACAAAAAAAwAAQAAAACAAAAAAAxAAQAAAACAAAAAAAyAAQAAAACAAAAAAAzAAQAAAACAAAAAAA0AAQAAAACAAAAAAA1AAQAAAACAAAAAAA2AAQAAAACAAAAAAA1AAAAAAACAAAAAAA1AAEAAAACAAAAAAA1AAIAAAACAAAAAAA1AAMAAAACAAAAAAA2AAAAAAACAAAAAAA2AAEAAAACAAAAAAA2AAIAAAACAAAAAAA2AAMAAAACAAAAAAA=")
+
+[node name="SpawnPoint" parent="." index="1" unique_id=1601979544]
+position = Vector2(1576.21, 1569.4812)
+
+[node name="TileMapLayer1x" parent="." index="3" unique_id=209265940]
+tile_map_data = PackedByteArray("AAAjABQAAAAAAAAAAAAkABQAAAAAAAAAAAAlABQAAAAAAAAAAAAmABQAAAAAAAAAAAAyABIAAAAAAAAAAAAzABIAAAAAAAAAAAA0ABIAAAAAAAAAAAA1ABIAAAAAAAAAAABCABEAAAAAAAAAAABDABEAAAAAAAAAAABEABEAAAAAAAAAAABFABEAAAAAAAAAAABGABEAAAAAAAAAAABHABEAAAAAAAAAAABIABEAAAAAAAAAAABJABEAAAAAAAAAAABKABEAAAAAAAAAAABLABEAAAAAAAAAAABMABEAAAAAAAAAAABNABEAAAAAAAAAAABOABEAAAAAAAAAAABPABEAAAAAAAAAAABQABEAAAAAAAAAAABRABEAAAAAAAAAAABSABEAAAAAAAAAAABTABEAAAAAAAAAAABUABEAAAAAAAAAAABVABEAAAAAAAAAAAAeABQAAAAAAAAAAAAdABQAAAAAAAAAAAAcABQAAAAAAAAAAAAbABQAAAAAAAAAAAAaABQAAAAAAAAAAAAZABQAAAAAAAAAAAAYABQAAAAAAAAAAABaAAcAAAAAAAAAAABbAAcAAAAAAAAAAABcAAcAAAAAAAAAAABdAAcAAAAAAAAAAABeAAcAAAAAAAAAAABfAAcAAAAAAAAAAABgAAcAAAAAAAAAAABhAAcAAAAAAAAAAABiAAcAAAAAAAAAAABjAAcAAAAAAAAAAABkAAcAAAAAAAAAAABlAAcAAAAAAAAAAABmAAcAAAAAAAAAAABnAAcAAAAAAAAAAABoAAcAAAAAAAAAAABpAAcAAAAAAAAAAABqAAcAAAAAAAAAAABqAAQAAAAAAAAAAABqAAUAAAAAAAAAAABqAAYAAAAAAAAAAABqAAMAAAAAAAAAAABCAAYAAAAAAAAAAABDAAYAAAAAAAAAAAAzAAkAAAAAAAAAAAAqAAkAAAAAAAAAAAAsAAsAAAAAAAAAAAAxAAsAAAAAAAAAAAAoAAYAAAAAAAAAAAAoAAcAAAAAAAAAAAApAAcAAAAAAAAAAAApAAgAAAAAAAAAAAA1AAYAAAAAAAAAAAA1AAcAAAAAAAAAAAA0AAcAAAAAAAAAAAA0AAgAAAAAAAAAAAAMAPv/AAAAAAAAAAANAPv/AAAAAAAAAAAOAPv/AAAAAAAAAAAPAPv/AAAAAAAAAAAQAPv/AAAAAAAAAAARAPv/AAAAAAAAAAASAPv/AAAAAAAAAAATAPv/AAAAAAAAAAAmAPr/AAAAAAAAAAAnAPr/AAAAAAAAAAAoAPr/AAAAAAAAAAApAPr/AAAAAAAAAAAqAPr/AAAAAAAAAAAzAPr/AAAAAAAAAAAyAPr/AAAAAAAAAABaABIAAAAAAAAAAABbABIAAAAAAAAAAABOAOr/AAAAAAAAAABOAOv/AAAAAAAAAABPAOr/AAAAAAAAAABPAOv/AAAAAAAAAABQAOr/AAAAAAAAAABQAOv/AAAAAAAAAABRAOr/AAAAAAAAAABRAOv/AAAAAAAAAABSAOr/AAAAAAAAAABSAOv/AAAAAAAAAABTAOr/AAAAAAAAAABTAOv/AAAAAAAAAAA7APj/AAAAAAAAAAA8APj/AAAAAAAAAAA9APj/AAAAAAAAAABAAO3/AAAAAAAAAABAAO7/AAAAAAAAAABBAO3/AAAAAAAAAABBAO7/AAAAAAAAAABCAO7/AAAAAAAAAABCAPb/AAAAAAAAAABDAO7/AAAAAAAAAABDAPb/AAAAAAAAAABGAO//AAAAAAAAAABHAO//AAAAAAAAAABHAPT/AAAAAAAAAABIAO//AAAAAAAAAABIAPT/AAAAAAAAAABJAPT/AAAAAAAAAABKAOr/AAAAAAAAAABKAOv/AAAAAAAAAABKAPT/AAAAAAAAAABLAOr/AAAAAAAAAABLAOv/AAAAAAAAAABMAOr/AAAAAAAAAABMAOv/AAAAAAAAAABNAOr/AAAAAAAAAABNAOv/AAAAAAAAAABNAPL/AAAAAAAAAABOAPL/AAAAAAAAAABPAPL/AAAAAAAAAABQAPL/AAAAAAAAAABRAOz/AAAAAAAAAABRAO3/AAAAAAAAAABRAO7/AAAAAAAAAABRAO//AAAAAAAAAABRAPD/AAAAAAAAAABRAPH/AAAAAAAAAABRAPL/AAAAAAAAAABJAOr/AAAAAAAAAABJAOv/AAAAAAAAAABIAOr/AAAAAAAAAABUAOr/AAAAAAAAAABUAOv/AAAAAAAAAABVAOv/AAAAAAAAAABVAOr/AAAAAAAAAABWAOr/AAAAAAAAAABWAOv/AAAAAAAAAAAUABoAAAAAAAAAAAAVABoAAAAAAAAAAAAWABoAAAAAAAAAAAAXABoAAAAAAAAAAAAYABoAAAAAAAAAAAAZABoAAAAAAAAAAAAaABoAAAAAAAAAAAAbABoAAAAAAAAAAAAcABoAAAAAAAAAAAAdABoAAAAAAAAAAAAdABsAAAAAAAAAAAAdABwAAAAAAAAAAAAdAB0AAAAAAAAAAAAdAB4AAAAAAAAAAAAdAB8AAAAAAAAAAAAdACAAAAAAAAAAAAAdACEAAAAAAAAAAAAdACIAAAAAAAAAAAAdACMAAAAAAAAAAAAdACQAAAAAAAAAAAAdACUAAAAAAAAAAAAdACYAAAAAAAAAAABcAB4AAAAAAAAAAABcAB8AAAAAAAAAAABcACAAAAAAAAAAAABcACEAAAAAAAAAAAAoABUAAAAAAAAAAAAxABUAAAAAAAAAAABAABUAAAAAAAAAAABCAO3/AAAAAAAAAAA=")
+
+[node name="StageExit" parent="StageExits" parent_id_path=PackedInt32Array(1391806696) index="0" unique_id=1659673753 instance=ExtResource("4_im8v8")]
+position = Vector2(6912, 1152)
+target_stage_path = "res://stages/stage_cave_01.tscn"
+target_spawn = &"Left"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StageExits/StageExit" index="0" unique_id=1792868977]
+position = Vector2(64, -192)
+shape = SubResource("RectangleShape2D_gosjh")
+
+[node name="Right" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="0" unique_id=327627347]
+position = Vector2(6800, 1152)
+
+[node name="Scree" parent="Checkpoints" parent_id_path=PackedInt32Array(129708677) index="0" unique_id=981161364 instance=ExtResource("checkpoint")]
+position = Vector2(4296, 1088)
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoints/Scree" index="1" unique_id=933632332]
+position = Vector2(0, -72)
+shape = SubResource("Box_95x150")
+
+[node name="Crystal" type="Polygon2D" parent="Checkpoints/Scree" index="2" unique_id=2050930440]
+visible = false
+position = Vector2(0, -4)
+color = Color(0.47, 0.64, 0.66, 1)
+polygon = PackedVector2Array(-17, 0, -23, -22, -16, -39, -5, -24, 1, -55, 14, -62, 24, -43, 18, -17, 28, -32, 35, -22, 25, 0)
+
+[node name="WestSump" parent="Checkpoints" parent_id_path=PackedInt32Array(129708677) index="1" unique_id=1706524682 instance=ExtResource("checkpoint")]
+visible = false
+position = Vector2(1460, 1900)
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoints/WestSump" index="1" unique_id=2097410604]
+visible = false
+position = Vector2(0, -72)
+shape = SubResource("Box_172x150")
+
+[node name="Crystal" type="Polygon2D" parent="Checkpoints/WestSump" index="2" unique_id=2096279095]
+visible = false
+position = Vector2(0, -4)
+color = Color(0.47, 0.64, 0.66, 1)
+polygon = PackedVector2Array(-17, 0, -23, -22, -16, -39, -5, -24, 1, -55, 14, -62, 24, -43, 18, -17, 28, -32, 35, -22, 25, 0)
+
+[node name="EastSump" parent="Checkpoints" parent_id_path=PackedInt32Array(129708677) index="2" unique_id=1976881013 instance=ExtResource("checkpoint")]
+position = Vector2(1824, 1664)
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoints/EastSump" index="1" unique_id=1393694658]
+position = Vector2(0, -72)
+shape = SubResource("Box_172x150")
+
+[node name="Crystal" type="Polygon2D" parent="Checkpoints/EastSump" index="2" unique_id=1607502300]
+visible = false
+position = Vector2(0, -4)
+color = Color(0.47, 0.64, 0.66, 1)
+polygon = PackedVector2Array(-17, 0, -23, -22, -16, -39, -5, -24, 1, -55, 14, -62, 24, -43, 18, -17, 28, -32, 35, -22, 25, 0)
+
+[node name="RollingLanding" parent="Checkpoints" parent_id_path=PackedInt32Array(129708677) index="3" unique_id=27555785 instance=ExtResource("checkpoint")]
+position = Vector2(5848, 392)
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoints/RollingLanding" index="1" unique_id=912716387]
+position = Vector2(0, -72)
+shape = SubResource("Box_172x150")
+
+[node name="Crystal" type="Polygon2D" parent="Checkpoints/RollingLanding" index="2" unique_id=1632454564]
+visible = false
+position = Vector2(0, -4)
+color = Color(0.47, 0.64, 0.66, 1)
+polygon = PackedVector2Array(-17, 0, -23, -22, -16, -39, -5, -24, 1, -55, 14, -62, 24, -43, 18, -17, 28, -32, 35, -22, 25, 0)
+
+[node name="EchoLedge" parent="Checkpoints" parent_id_path=PackedInt32Array(129708677) index="4" unique_id=1741522164 instance=ExtResource("checkpoint")]
+position = Vector2(2208, 384)
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoints/EchoLedge" index="1" unique_id=2057243648]
+position = Vector2(0, -72)
+shape = SubResource("Box_115x150")
+
+[node name="Crystal" type="Polygon2D" parent="Checkpoints/EchoLedge" index="2" unique_id=1598740753]
+visible = false
+position = Vector2(0, -4)
+color = Color(0.47, 0.64, 0.66, 1)
+polygon = PackedVector2Array(-17, 0, -23, -22, -16, -39, -5, -24, 1, -55, 14, -62, 24, -43, 18, -17, 28, -32, 35, -22, 25, 0)
+
+[node name="CounterweightTop" parent="Checkpoints" parent_id_path=PackedInt32Array(129708677) index="5" unique_id=395995722 instance=ExtResource("checkpoint")]
+position = Vector2(946, -330)
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoints/CounterweightTop" index="1" unique_id=400625593]
+position = Vector2(0, -72)
+shape = SubResource("Box_220x150")
+
+[node name="Crystal" type="Polygon2D" parent="Checkpoints/CounterweightTop" index="2" unique_id=256489864]
+visible = false
+position = Vector2(0, -4)
+color = Color(0.47, 0.64, 0.66, 1)
+polygon = PackedVector2Array(-17, 0, -23, -22, -16, -39, -5, -24, 1, -55, 14, -62, 24, -43, 18, -17, 28, -32, 35, -22, 25, 0)
+
+[node name="ChimneyFoot" parent="Checkpoints" parent_id_path=PackedInt32Array(129708677) index="6" unique_id=120326421 instance=ExtResource("checkpoint")]
+position = Vector2(3864, -512)
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoints/ChimneyFoot" index="1" unique_id=2143046712]
+position = Vector2(0, -72)
+shape = SubResource("Box_172x150")
+
+[node name="Crystal" type="Polygon2D" parent="Checkpoints/ChimneyFoot" index="2" unique_id=1382189538]
+visible = false
+position = Vector2(0, -4)
+color = Color(0.47, 0.64, 0.66, 1)
+polygon = PackedVector2Array(-17, 0, -23, -22, -16, -39, -5, -24, 1, -55, 14, -62, 24, -43, 18, -17, 28, -32, 35, -22, 25, 0)
+
+[node name="RidgeCrown" parent="Checkpoints" parent_id_path=PackedInt32Array(129708677) index="7" unique_id=522486057 instance=ExtResource("checkpoint")]
+position = Vector2(4200, -1208)
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoints/RidgeCrown" index="1" unique_id=518931531]
+position = Vector2(0, -72)
+shape = SubResource("Box_140x150")
+
+[node name="Crystal" type="Polygon2D" parent="Checkpoints/RidgeCrown" index="2" unique_id=2025678087]
+visible = false
+position = Vector2(0, -4)
+color = Color(0.47, 0.64, 0.66, 1)
+polygon = PackedVector2Array(-17, 0, -23, -22, -16, -39, -5, -24, 1, -55, 14, -62, 24, -43, 18, -17, 28, -32, 35, -22, 25, 0)
+
+[node name="RibBank" parent="Checkpoints" parent_id_path=PackedInt32Array(129708677) index="8" unique_id=1246825014 instance=ExtResource("checkpoint")]
+visible = false
+position = Vector2(2210, -1270)
+
+[node name="Shape" type="CollisionShape2D" parent="Checkpoints/RibBank" index="1" unique_id=1273878492]
+position = Vector2(0, -72)
+shape = SubResource("Box_140x150")
+
+[node name="Crystal" type="Polygon2D" parent="Checkpoints/RibBank" index="2" unique_id=1448817465]
+position = Vector2(0, -4)
+color = Color(0.47, 0.64, 0.66, 1)
+polygon = PackedVector2Array(-17, 0, -23, -22, -16, -39, -5, -24, 1, -55, 14, -62, 24, -43, 18, -17, 28, -32, 35, -22, 25, 0)
+
+[node name="Terrain" parent="." index="7" unique_id=1172407124 instance=ExtResource("terrain")]
+modulate = Color(1, 1, 1, 0.49411765)
+
+[node name="Dark" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="0" unique_id=1662782815]
+visible = false
+
+[node name="UpperViolet" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="1" unique_id=2075700188]
+visible = false
+
+[node name="Stratum" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="2" unique_id=623381844]
+visible = false
+
+[node name="WetStratum" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="3" unique_id=463878314]
+visible = false
+
+[node name="Crystal1" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="4" unique_id=920616317]
+visible = false
+
+[node name="Crystal2" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="5" unique_id=574568334]
+visible = false
+
+[node name="Crystal3" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="6" unique_id=1977664391]
+visible = false
+
+[node name="Crystal4" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="7" unique_id=2121273585]
+visible = false
+
+[node name="Crystal5" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="8" unique_id=1925964374]
+visible = false
+
+[node name="Crystal6" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="9" unique_id=1873902215]
+visible = false
+
+[node name="Crystal7" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="10" unique_id=1779299876]
+visible = false
+
+[node name="Crystal8" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="11" unique_id=48095707]
+visible = false
+
+[node name="Crystal9" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="12" unique_id=1024694039]
+visible = false
+
+[node name="Crystal10" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="13" unique_id=940372761]
+visible = false
+
+[node name="Crystal11" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="14" unique_id=99768692]
+visible = false
+
+[node name="Crystal12" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="15" unique_id=893633584]
+visible = false
+
+[node name="Crystal13" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="16" unique_id=2056066003]
+visible = false
+
+[node name="Crystal14" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="17" unique_id=384417239]
+visible = false
+
+[node name="Crystal15" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="18" unique_id=1895020232]
+visible = false
+
+[node name="Crystal16" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="19" unique_id=1766556835]
+visible = false
+
+[node name="Crystal17" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="20" unique_id=446115446]
+visible = false
+
+[node name="Crystal18" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="21" unique_id=770747759]
+visible = false
+
+[node name="Crystal19" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="22" unique_id=311890457]
+visible = false
+
+[node name="Crystal20" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="23" unique_id=469391970]
+visible = false
+
+[node name="Crystal21" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="24" unique_id=2013232958]
+visible = false
+
+[node name="Crystal22" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="25" unique_id=685780403]
+visible = false
+
+[node name="Crystal23" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="26" unique_id=1865641269]
+visible = false
+
+[node name="Crystal24" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="27" unique_id=1872093745]
+visible = false
+
+[node name="Crystal25" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="28" unique_id=1362997379]
+visible = false
+
+[node name="Crystal26" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="29" unique_id=1794361454]
+visible = false
+
+[node name="Crystal27" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="30" unique_id=1338385604]
+visible = false
+
+[node name="Crystal28" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="31" unique_id=450882402]
+visible = false
+
+[node name="Crystal29" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="32" unique_id=411507394]
+visible = false
+
+[node name="Crystal30" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="33" unique_id=675896424]
+visible = false
+
+[node name="Crystal31" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="34" unique_id=1569933936]
+visible = false
+
+[node name="Crystal32" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="35" unique_id=1890966070]
+visible = false
+
+[node name="Crystal33" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="36" unique_id=123262490]
+visible = false
+
+[node name="Crystal34" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="37" unique_id=995337071]
+visible = false
+
+[node name="Crystal35" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="38" unique_id=1574544885]
+visible = false
+
+[node name="Crystal36" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="39" unique_id=1329052188]
+visible = false
+
+[node name="Crystal37" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="40" unique_id=1787931296]
+visible = false
+
+[node name="Crystal38" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="41" unique_id=1465885299]
+visible = false
+
+[node name="Crystal39" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="42" unique_id=1448596574]
+visible = false
+
+[node name="Crystal40" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="43" unique_id=1909400311]
+visible = false
+
+[node name="Crystal41" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="44" unique_id=1178879418]
+visible = false
+
+[node name="Crystal42" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="45" unique_id=55251869]
+visible = false
+
+[node name="Crystal43" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="46" unique_id=1746275413]
+visible = false
+
+[node name="Crystal44" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="47" unique_id=1618133552]
+visible = false
+
+[node name="Crystal45" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="48" unique_id=1852838688]
+visible = false
+
+[node name="Ribs" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="49" unique_id=323076817]
+visible = false
+
+[node name="Rib6" parent="Terrain/Backdrop/Ribs" index="6" unique_id=73710184]
+visible = false
+
+[node name="EntryShelf" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="0" unique_id=410130317]
+visible = false
+
+[node name="EntranceCap" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="1" unique_id=750840285]
+visible = false
+
+[node name="EastDivider" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="2" unique_id=58964600]
+visible = false
+
+[node name="WestShaftWall" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="3" unique_id=457466619]
+visible = false
+
+[node name="DeepBasin" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="4" unique_id=1336284841]
+visible = false
+
+[node name="LowerRoof" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="5" unique_id=344331150]
+visible = false
+
+[node name="DropPit" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="6" unique_id=668938168]
+visible = false
+
+[node name="ResonanceShaftFloor" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="7" unique_id=437088967]
+visible = false
+
+[node name="ResonanceSideWest" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="8" unique_id=1956144914]
+visible = false
+
+[node name="ResonanceSideEast" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="9" unique_id=1583700156]
+visible = false
+
+[node name="GateCrown" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="10" unique_id=473441117]
+visible = false
+position = Vector2(936, 0)
+
+[node name="CounterweightWestWall" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="11" unique_id=1206797157]
+visible = false
+
+[node name="CounterweightOverhang" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="12" unique_id=1462032790]
+visible = false
+
+[node name="DragonBridgePit" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="13" unique_id=106855571]
+visible = false
+
+[node name="LeftBoundary" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="14" unique_id=1336649190]
+visible = false
+
+[node name="ScreeRest" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="15" unique_id=1582448133]
+visible = false
+
+[node name="WesternLedge" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="16" unique_id=212198050]
+visible = false
+
+[node name="ShaftLip" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="17" unique_id=67392009]
+visible = false
+
+[node name="SumpWest" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="18" unique_id=1496011088]
+visible = false
+
+[node name="SumpPillarA" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="19" unique_id=1775497547]
+visible = false
+
+[node name="SumpPillarB" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="20" unique_id=115130452]
+visible = false
+
+[node name="SumpPillarC" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="21" unique_id=309327771]
+visible = false
+
+[node name="SumpPillarD" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="22" unique_id=917582271]
+visible = false
+
+[node name="SumpPillarE" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="23" unique_id=846255924]
+visible = false
+
+[node name="SumpEast" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="24" unique_id=1520405278]
+visible = false
+
+[node name="SpillwayStepA" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="25" unique_id=34178988]
+visible = false
+
+[node name="SpillwayStepB" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="26" unique_id=1397960513]
+visible = false
+
+[node name="LiftFoot" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="27" unique_id=618159835]
+visible = false
+
+[node name="RefugeA" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="30" unique_id=1274953167]
+visible = false
+
+[node name="RefugeB" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="31" unique_id=172179322]
+visible = false
+
+[node name="RefugeC" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="32" unique_id=1286826501]
+visible = false
+
+[node name="RefugeD" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="33" unique_id=139591571]
+visible = false
+
+[node name="RefugeE" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="34" unique_id=218664532]
+visible = false
+
+[node name="ResonanceEast" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="35" unique_id=617260831]
+visible = false
+
+[node name="ResonanceWest" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="36" unique_id=1514418130]
+visible = false
+
+[node name="CounterweightFloor" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="37" unique_id=992364901]
+visible = false
+
+[node name="LiftLatchShelf" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="38" unique_id=1817346834]
+visible = false
+
+[node name="RibRest" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="39" unique_id=1654906187]
+visible = false
+
+[node name="FracturedRest" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="40" unique_id=777360347]
+visible = false
+
+[node name="AscentBase" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="41" unique_id=494510169]
+visible = false
+
+[node name="AscentA" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="42" unique_id=592551958]
+visible = false
+
+[node name="AscentB" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="43" unique_id=1521501022]
+visible = false
+position = Vector2(-256, 0)
+
+[node name="AscentC" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="44" unique_id=665423914]
+visible = false
+position = Vector2(-256, 0)
+
+[node name="AscentD" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="45" unique_id=1359678578]
+visible = false
+position = Vector2(-256, 0)
+
+[node name="AscentE" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="46" unique_id=1755618334]
+visible = false
+position = Vector2(-256, 0)
+
+[node name="AscentF" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="47" unique_id=1750651532]
+visible = false
+
+[node name="BoneCrown" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="48" unique_id=2069052268]
+visible = false
+
+[node name="CrownGateWall" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="49" unique_id=652623537]
+visible = false
+
+[node name="OreShelfA" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="50" unique_id=2048991666]
+visible = false
+
+[node name="OreShelfB" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="51" unique_id=83242820]
+visible = false
+
+[node name="OreRailLanding" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="52" unique_id=250692711]
+visible = false
+
+[node name="OreWinchLanding" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="53" unique_id=797704858]
+visible = false
+
+[node name="OreReturnEast" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="54" unique_id=644542713]
+visible = false
+
+[node name="OreReturnC" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="55" unique_id=1774502818]
+visible = false
+
+[node name="OreReturnB" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="56" unique_id=253169004]
+visible = false
+
+[node name="OreReturnA" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="57" unique_id=2058578046]
+visible = false
+
+[node name="RidgeRest" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="58" unique_id=2122110248]
+visible = false
+
+[node name="RidgeWest" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="59" unique_id=384109046]
+visible = false
+
+[node name="BridgeControlBank" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="60" unique_id=362854958]
+visible = false
+
+[node name="BridgeReturnStep" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="61" unique_id=1870201828]
+visible = false
+
+[node name="DragonSanctum" parent="Terrain/Rock" parent_id_path=PackedInt32Array(1172407124, 1783747208) index="62" unique_id=1588287622]
+visible = false
+
+[node name="Layer1" parent="Terrain" index="2" unique_id=23283909]
+visible = false
+
+[node name="Layer4" parent="Terrain" index="4" unique_id=979294291]
+visible = false
+
+[node name="Layer5" parent="Terrain" index="5" unique_id=2018066736]
+visible = false
+
+[node name="CaveBounds" type="Node2D" parent="." index="8" unique_id=214899019]
+visible = false
+script = ExtResource("bounds")
+bounds = Rect2(-150, -2365.61, 7200, 4893.61)
+
+[node name="Approach" type="Node2D" parent="." index="9" unique_id=1412086336]
+
+[node name="FallA" parent="Approach" index="0" unique_id=2086808873 instance=ExtResource("rockfall")]
+position = Vector2(5040, 1120)
+warning_time = 0.46
+
+[node name="FallB" parent="Approach" index="1" unique_id=191774979 instance=ExtResource("rockfall")]
+position = Vector2(4870, 1120)
+warning_time = 0.67
+
+[node name="FallC" parent="Approach" index="2" unique_id=1387671253 instance=ExtResource("rockfall")]
+position = Vector2(4620, 1120)
+warning_time = 0.43
+
+[node name="FallD" parent="Approach" index="3" unique_id=1977605274 instance=ExtResource("rockfall")]
+position = Vector2(4405, 1120)
+warning_time = 0.62
+
+[node name="ScreeA" parent="Approach" index="4" unique_id=1662475363 instance=ExtResource("crumble")]
+position = Vector2(4035, 1140)
+collapse_delay = 0.49
+restore_delay = 2.4
+
+[node name="RockFace" type="CollisionPolygon2D" parent="Approach/ScreeA" index="1" unique_id=1239838329]
+polygon = PackedVector2Array(-102, 0, 102, 0, 91, 21, 56, 29, -45, 22, -93, 38)
+
+[node name="Crack" type="Line2D" parent="Approach/ScreeA" index="2" unique_id=1757194858]
+points = PackedVector2Array(-17, 0, -7, 9, -14, 16, 7, 21)
+width = 3.0
+default_color = Color(0.21, 0.13, 0.19, 1)
+
+[node name="Step" type="Area2D" parent="Approach/ScreeA" index="3" unique_id=1216736280]
+position = Vector2(0, -3)
+collision_layer = 0
+collision_mask = 520
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Approach/ScreeA/Step" index="0" unique_id=1899794701]
+shape = SubResource("Box_199x18")
+
+[node name="ScreeB" parent="Approach" index="5" unique_id=198381181 instance=ExtResource("crumble")]
+position = Vector2(3680, 1080)
+collapse_delay = 0.44
+restore_delay = 2.4
+
+[node name="RockFace" type="CollisionPolygon2D" parent="Approach/ScreeB" index="1" unique_id=499219569]
+polygon = PackedVector2Array(-98, 0, 98, 0, 87, 21, 52, 29, -41, 22, -89, 38)
+
+[node name="Crack" type="Line2D" parent="Approach/ScreeB" index="2" unique_id=1394433005]
+points = PackedVector2Array(-17, 0, -7, 9, -14, 16, 7, 21)
+width = 3.0
+default_color = Color(0.21, 0.13, 0.19, 1)
+
+[node name="Step" type="Area2D" parent="Approach/ScreeB" index="3" unique_id=1032736037]
+position = Vector2(0, -3)
+collision_layer = 0
+collision_mask = 520
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Approach/ScreeB/Step" index="0" unique_id=619007566]
+shape = SubResource("Box_191x18")
+
+[node name="ScreeC" parent="Approach" index="6" unique_id=617696804 instance=ExtResource("crumble")]
+position = Vector2(3020, 1075)
+collapse_delay = 0.45
+restore_delay = 2.4
+
+[node name="RockFace" type="CollisionPolygon2D" parent="Approach/ScreeC" index="1" unique_id=263561685]
+polygon = PackedVector2Array(-88, 0, 88, 0, 77, 21, 42, 29, -31, 22, -79, 38)
+
+[node name="Crack" type="Line2D" parent="Approach/ScreeC" index="2" unique_id=340439089]
+points = PackedVector2Array(-17, 0, -7, 9, -14, 16, 7, 21)
+width = 3.0
+default_color = Color(0.21, 0.13, 0.19, 1)
+
+[node name="Step" type="Area2D" parent="Approach/ScreeC" index="3" unique_id=966554858]
+position = Vector2(0, -3)
+collision_layer = 0
+collision_mask = 520
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Approach/ScreeC/Step" index="0" unique_id=557524986]
+shape = SubResource("Box_171x18")
+
+[node name="ScreeD" parent="Approach" index="7" unique_id=1643605428 instance=ExtResource("crumble")]
+position = Vector2(2700, 1150)
+collapse_delay = 0.4
+restore_delay = 2.4
+
+[node name="RockFace" type="CollisionPolygon2D" parent="Approach/ScreeD" index="1" unique_id=492515107]
+polygon = PackedVector2Array(-98, 0, 98, 0, 87, 21, 52, 29, -41, 22, -89, 38)
+
+[node name="Crack" type="Line2D" parent="Approach/ScreeD" index="2" unique_id=1281440244]
+points = PackedVector2Array(-17, 0, -7, 9, -14, 16, 7, 21)
+width = 3.0
+default_color = Color(0.21, 0.13, 0.19, 1)
+
+[node name="Step" type="Area2D" parent="Approach/ScreeD" index="3" unique_id=1974792449]
+position = Vector2(0, -3)
+collision_layer = 0
+collision_mask = 520
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Approach/ScreeD/Step" index="0" unique_id=602316348]
+shape = SubResource("Box_190x18")
+
+[node name="ScreeE" parent="Approach" index="8" unique_id=1702660166 instance=ExtResource("crumble")]
+position = Vector2(2130, 1270)
+collapse_delay = 0.43
+restore_delay = 2.4
+
+[node name="RockFace" type="CollisionPolygon2D" parent="Approach/ScreeE" index="1" unique_id=1284598824]
+polygon = PackedVector2Array(-63, 0, 63, 0, 52, 21, 17, 29, -6, 22, -54, 38)
+
+[node name="Crack" type="Line2D" parent="Approach/ScreeE" index="2" unique_id=934591444]
+points = PackedVector2Array(-17, 0, -7, 9, -14, 16, 7, 21)
+width = 3.0
+default_color = Color(0.21, 0.13, 0.19, 1)
+
+[node name="Step" type="Area2D" parent="Approach/ScreeE" index="3" unique_id=1995172034]
+position = Vector2(0, -3)
+collision_layer = 0
+collision_mask = 520
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Approach/ScreeE/Step" index="0" unique_id=1499468022]
+shape = SubResource("Box_121x18")
+
+[node name="ShaftHatch" parent="Approach" index="9" unique_id=914422093 instance=ExtResource("plank")]
+position = Vector2(1420, 1310)
+
+[node name="Shape" type="CollisionShape2D" parent="Approach/ShaftHatch" index="0" unique_id=312613946]
+position = Vector2(0, 12)
+shape = SubResource("Box_240x24")
+
+[node name="PipeRoute" type="Label" parent="Approach" index="10" unique_id=470694307]
+offset_left = 1326.0
+offset_top = 1127.0
+offset_right = 1586.0
+offset_bottom = 1169.0
+theme_override_colors/font_color = Color(0.81, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 24
+text = "旧泄水井"
+
+[node name="Reservoir" type="Node2D" parent="." index="10" unique_id=1924704268]
+
+[node name="WaterHigh" type="Marker2D" parent="Reservoir" index="0" unique_id=1985456125]
+position = Vector2(1928, 1672)
+
+[node name="WaterMid" type="Marker2D" parent="Reservoir" index="1" unique_id=471056632]
+position = Vector2(1928, 2064)
+
+[node name="WaterLow" type="Marker2D" parent="Reservoir" index="2" unique_id=495629838]
+position = Vector2(1928, 2464)
+
+[node name="Pool" parent="Reservoir" index="3" unique_id=1119214443 instance=ExtResource("water")]
+z_index = -5
+position = Vector2(2830, 1672)
+move_speed_multiplier = 0.8
+jump_speed_multiplier = 0.8
+sink_speed = 305.0
+
+[node name="Shape" type="CollisionShape2D" parent="Reservoir/Pool" index="0" unique_id=650526177]
+position = Vector2(1079, 620)
+shape = SubResource("ReservoirWaterShape")
+
+[node name="LiftLower" type="Marker2D" parent="Reservoir" index="4" unique_id=1150080042]
+position = Vector2(5660, 2410)
+
+[node name="LiftUpper" type="Marker2D" parent="Reservoir" index="5" unique_id=1853856601]
+position = Vector2(5632, 424)
+
+[node name="Lift" parent="Reservoir" index="6" unique_id=671031183 node_paths=PackedStringArray("anchor_a", "anchor_b") instance=ExtResource("lift")]
+position = Vector2(5632, 2410)
+anchor_a = NodePath("../LiftLower")
+anchor_b = NodePath("../LiftUpper")
+move_speed = 425.0
+
+[node name="Shape" type="CollisionShape2D" parent="Reservoir/Lift" index="0" unique_id=1934936441]
+position = Vector2(0, 10)
+shape = SubResource("Box_242x20")
+
+[node name="Deck" type="Polygon2D" parent="Reservoir/Lift" index="1" unique_id=985572161]
+color = Color(0.39, 0.52, 0.55, 1)
+polygon = PackedVector2Array(-121, 0, 121, 0, 121, 12, 106, 20, -105, 20, -121, 12)
+
+[node name="Trim" type="Line2D" parent="Reservoir/Lift" index="2" unique_id=528891341]
+points = PackedVector2Array(-121, 1, 121, 1)
+width = 3.0
+default_color = Color(0.65, 0.75, 0.76, 1)
+
+[node name="LiftBottom" parent="Reservoir" index="7" unique_id=924621605 instance=ExtResource("lever")]
+position = Vector2(5660, 2410)
+one_shot = false
+interaction_text = "启动矿井升降台"
+
+[node name="Ship" type="Node2D" parent="Reservoir" index="8" unique_id=1209187887]
+
+[node name="MovingPlatform" parent="Reservoir/Ship" index="0" unique_id=1237543025 node_paths=PackedStringArray("anchor_a", "anchor_b") instance=ExtResource("lift")]
+position = Vector2(2048, 1696)
+collision_layer = 0
+collision_mask = 0
+anchor_a = NodePath("../A")
+anchor_b = NodePath("../B")
+move_speed = 380.0
+
+[node name="WoodenRaft" parent="Reservoir/Ship/MovingPlatform" index="0" unique_id=319414962 instance=ExtResource("17_x2fkr")]
+
+[node name="InteractButton" parent="Reservoir/Ship/MovingPlatform/WoodenRaft" index="1" unique_id=1313954042 instance=ExtResource("lever")]
+position = Vector2(-24, -16)
+one_shot = false
+interaction_text = "开船去东岸"
+
+[node name="A" type="Marker2D" parent="Reservoir/Ship" index="1" unique_id=1251280537]
+position = Vector2(2048, 1696)
+
+[node name="B" type="Marker2D" parent="Reservoir/Ship" index="2" unique_id=1736758718]
+position = Vector2(5440, 1696)
+
+[node name="C" type="Marker2D" parent="Reservoir/Ship" index="3" unique_id=1451701240]
+position = Vector2(5440, 2074)
+
+[node name="D" type="Marker2D" parent="Reservoir/Ship" index="4" unique_id=1614391555]
+position = Vector2(2304, 2074)
+
+[node name="PoolDown1" parent="Reservoir" index="9" unique_id=154531915 instance=ExtResource("lever")]
+position = Vector2(5768, 1664)
+interaction_text = "把水位降至中位"
+can_interact = false
+
+[node name="PoolDown2" parent="Reservoir" index="10" unique_id=89222054 instance=ExtResource("lever")]
+position = Vector2(1976, 2048)
+interaction_text = "把水位降至低位"
+can_interact = false
+
+[node name="EastDockStep" type="StaticBody2D" parent="Reservoir" index="11" unique_id=1967182736]
+visible = false
+position = Vector2(5596, 1856)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Reservoir/EastDockStep" index="0" unique_id=510235063]
+position = Vector2(0, 10)
+shape = SubResource("EastDockStepShape")
+disabled = true
+one_way_collision = true
+
+[node name="Deck" type="Polygon2D" parent="Reservoir/EastDockStep" index="1" unique_id=54646851]
+color = Color(0.39, 0.52, 0.55, 1)
+polygon = PackedVector2Array(-40, 0, 40, 0, 40, 12, 30, 20, -30, 20, -40, 12)
+
+[node name="RollingGallery" type="Node2D" parent="." index="11" unique_id=2101072703]
+position = Vector2(1368, -144)
+
+[node name="Boulder" parent="RollingGallery" index="0" unique_id=2106357240 instance=ExtResource("rolling")]
+position = Vector2(5320, 360)
+size_scale = 0.55
+initial_speed = -810.0
+
+[node name="Release" parent="RollingGallery" index="1" unique_id=2025424829 instance=ExtResource("lever")]
+position = Vector2(5104, 464)
+one_shot = false
+interaction_text = "落下滚石，撞开西闸"
+
+[node name="ReleaseTimer" type="Timer" parent="RollingGallery" index="2" unique_id=1415484521]
+process_callback = 0
+wait_time = 0.9
+one_shot = true
+
+[node name="RefugeTakeoff" type="Line2D" parent="RollingGallery" index="3" unique_id=1772759949]
+position = Vector2(48, 8)
+points = PackedVector2Array(5012, 455, 5088, 455)
+width = 5.0
+default_color = Color(0.47, 0.84, 0.79, 1)
+
+[node name="Brake" type="Area2D" parent="RollingGallery" index="4" unique_id=1318605721]
+position = Vector2(3240, 544)
+collision_layer = 0
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="RollingGallery/Brake" index="0" unique_id=1491371071]
+position = Vector2(-40, 0)
+shape = SubResource("Box_80x218")
+
+[node name="Crystal" type="Polygon2D" parent="RollingGallery/Brake" index="1" unique_id=364683991]
+visible = false
+position = Vector2(-55, -172)
+color = Color(0.64, 0.46, 0.48, 1)
+polygon = PackedVector2Array(-17, 0, -23, -22, -16, -39, -5, -24, 1, -55, 14, -62, 24, -43, 18, -17, 28, -32, 35, -22, 25, 0)
+
+[node name="Gate" parent="RollingGallery" index="5" unique_id=833938245 instance=ExtResource("gate")]
+position = Vector2(2690, 528)
+
+[node name="BoulderChute" parent="RollingGallery" index="6" unique_id=1147452336 instance=ExtResource("dead")]
+modulate = Color(11.4090805, 0, 18.892157, 1)
+position = Vector2(2976, 712)
+
+[node name="Shape" type="CollisionShape2D" parent="RollingGallery/BoulderChute" index="0" unique_id=1827836603]
+position = Vector2(62, 32.25)
+shape = SubResource("Box_188x56")
+
+[node name="Label" type="Label" parent="RollingGallery/BoulderChute" index="1" unique_id=2016844919]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+offset_left = 40.0
+offset_top = 32.0
+offset_right = 96.0
+offset_bottom = 71.0
+theme_override_colors/font_color = Color(0.4228609, 0.78835094, 0.5140801, 1)
+theme_override_font_sizes/font_size = 28
+text = "踏板"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="RollingGallery" index="7" unique_id=631518558]
+position = Vector2(5228.142, 501.1961)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RollingGallery/StaticBody2D" index="0" unique_id=271076917]
+polygon = PackedVector2Array(-1924.1421, 154.8039, -1116.1421, 74.803894, -1116.1421, 146.8039)
+
+[node name="CollisionPolygon2D3" type="CollisionPolygon2D" parent="RollingGallery/StaticBody2D" index="1" unique_id=250592216]
+polygon = PackedVector2Array(-836.1421, 42.803894, 187.85791, -69.196106, 187.85791, 154.8039, -836.1421, 154.8039)
+
+[node name="Water" parent="RollingGallery" index="8" unique_id=1433096805 instance=ExtResource("water")]
+position = Vector2(2919.5283, 684.4825)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RollingGallery/Water" index="0" unique_id=24992103]
+position = Vector2(128.47168, 43.517517)
+shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="Resonance" type="Node2D" parent="." index="12" unique_id=1839831096]
+position = Vector2(944, -40)
+
+[node name="Low" type="Node2D" parent="Resonance" index="0" unique_id=2004548765]
+position = Vector2(2064, 904)
+
+[node name="Crystal" type="Polygon2D" parent="Resonance/Low" index="0" unique_id=1391726845]
+visible = false
+position = Vector2(0, -3)
+color = Color(0.5, 0.73, 0.75, 1)
+polygon = PackedVector2Array(-17, 0, -23, -22, -16, -39, -5, -24, 1, -55, 14, -62, 24, -43, 18, -17, 28, -32, 35, -22, 25, 0)
+
+[node name="Lever" parent="Resonance/Low" index="1" unique_id=1197943714 instance=ExtResource("lever")]
+position = Vector2(-6, -97)
+one_shot = false
+interaction_text = "敲响下层晶簇"
+
+[node name="High" type="Node2D" parent="Resonance" index="1" unique_id=1877269785]
+position = Vector2(1655, 420)
+
+[node name="Crystal" type="Polygon2D" parent="Resonance/High" index="0" unique_id=1401562238]
+position = Vector2(0, -3)
+color = Color(0.42, 0.51, 0.6, 1)
+polygon = PackedVector2Array(-17, 0, -23, -22, -16, -39, -5, -24, 1, -55, 14, -62, 24, -43, 18, -17, 28, -32, 35, -22, 25, 0)
+
+[node name="Lever" parent="Resonance/High" index="1" unique_id=1711724856 instance=ExtResource("lever")]
+one_shot = false
+interaction_text = "上方晶脉没有余响"
+
+[node name="RewindMark" type="Line2D" parent="Resonance" index="2" unique_id=1733008038]
+position = Vector2(-64, 8)
+points = PackedVector2Array(1664.5, 415, 1769.5, 415)
+width = 5.0
+default_color = Color(0.47, 0.84, 0.79, 1)
+
+[node name="EchoNotes" type="Label" parent="Resonance" index="3" unique_id=819518191]
+offset_left = 1537.0
+offset_top = 206.0
+offset_right = 1987.0
+offset_bottom = 248.0
+theme_override_colors/font_color = Color(0.81, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 24
+text = "上下两处晶簇要同时响。"
+
+[node name="Gate" parent="Resonance" index="4" unique_id=1921669041 instance=ExtResource("gate")]
+position = Vector2(1472, 420)
+
+[node name="Echo" type="Timer" parent="Resonance" index="5" unique_id=225078622]
+process_callback = 0
+one_shot = true
+
+[node name="EscapeLiftLower" type="Marker2D" parent="Resonance" index="6" unique_id=1255210361]
+position = Vector2(2132, 897)
+
+[node name="EscapeLiftUpper" type="Marker2D" parent="Resonance" index="7" unique_id=1904290189]
+position = Vector2(2132, 413)
+
+[node name="EscapeReturn" type="Timer" parent="Resonance" index="8" unique_id=933977448]
+process_callback = 0
+wait_time = 9.3
+one_shot = true
+
+[node name="Counterweight" type="Node2D" parent="." index="13" unique_id=1286778518]
+
+[node name="LiftLower" type="Marker2D" parent="Counterweight" index="0" unique_id=1499557710]
+position = Vector2(600, 384)
+
+[node name="LiftUpper" type="Marker2D" parent="Counterweight" index="1" unique_id=1003285954]
+position = Vector2(602, -340)
+
+[node name="Lift" parent="Counterweight" index="2" unique_id=250988236 node_paths=PackedStringArray("anchor_a", "anchor_b") instance=ExtResource("lift")]
+position = Vector2(600, 368)
+anchor_a = NodePath("../LiftLower")
+anchor_b = NodePath("../LiftUpper")
+move_speed = 275.0
+
+[node name="Shape" type="CollisionShape2D" parent="Counterweight/Lift" index="0" unique_id=1043274321]
+position = Vector2(0, 10)
+shape = SubResource("Box_238x20")
+
+[node name="Deck" type="Polygon2D" parent="Counterweight/Lift" index="1" unique_id=519561488]
+color = Color(0.39, 0.52, 0.55, 1)
+polygon = PackedVector2Array(-119, 0, 119, 0, 119, 12, 104, 20, -103, 20, -119, 12)
+
+[node name="Trim" type="Line2D" parent="Counterweight/Lift" index="2" unique_id=1380573703]
+points = PackedVector2Array(-119, 1, 119, 1)
+width = 3.0
+default_color = Color(0.65, 0.75, 0.76, 1)
+
+[node name="CounterweightSign" type="Label" parent="Counterweight" index="3" unique_id=162094794]
+offset_left = 956.0
+offset_top = 233.0
+offset_right = 1419.0
+offset_bottom = 275.0
+theme_override_colors/font_color = Color(0.81, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 25
+text = "石像压住配重盘时，升降台会上升。"
+
+[node name="Board" type="Line2D" parent="Counterweight" index="4" unique_id=935169364]
+points = PackedVector2Array(545.5, 405, 660.5, 405)
+width = 5.0
+default_color = Color(0.47, 0.84, 0.79, 1)
+
+[node name="PressurePlate" parent="Counterweight" index="5" unique_id=1382340038 instance=ExtResource("plate")]
+position = Vector2(1000, 384)
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Counterweight/PressurePlate" index="0" unique_id=906442235]
+shape = SubResource("RectangleShape2D_xsxfr")
+
+[node name="UpperTraverse" type="Node2D" parent="." index="14" unique_id=20901039]
+
+[node name="ShoringWinch" parent="UpperTraverse" index="0" unique_id=1221283583 instance=ExtResource("lever")]
+position = Vector2(1213, -330)
+one_shot = false
+interaction_text = "撑开前方三座限时岩台"
+
+[node name="ShoringA" parent="UpperTraverse" index="1" unique_id=530265770 instance=ExtResource("timed")]
+position = Vector2(1500, -324)
+active_duration = 6.6
+
+[node name="ShoringB" parent="UpperTraverse" index="2" unique_id=561292742 instance=ExtResource("timed")]
+position = Vector2(1850, -362)
+active_duration = 6.6
+
+[node name="ShoringC" parent="UpperTraverse" index="3" unique_id=1067691364 instance=ExtResource("timed")]
+position = Vector2(2200, -405)
+active_duration = 6.6
+
+[node name="TraverseA" parent="UpperTraverse" index="4" unique_id=290157366 instance=ExtResource("crumble")]
+position = Vector2(2950, -380)
+collapse_delay = 0.48
+restore_delay = 2.4
+
+[node name="RockFace" type="CollisionPolygon2D" parent="UpperTraverse/TraverseA" index="1" unique_id=1828916132]
+polygon = PackedVector2Array(-106, 0, 106, 0, 95, 21, 60, 29, -49, 22, -97, 38)
+
+[node name="Crack" type="Line2D" parent="UpperTraverse/TraverseA" index="2" unique_id=1045368276]
+points = PackedVector2Array(-17, 0, -7, 9, -14, 16, 7, 21)
+width = 3.0
+default_color = Color(0.21, 0.13, 0.19, 1)
+
+[node name="Step" type="Area2D" parent="UpperTraverse/TraverseA" index="3" unique_id=1909172670]
+position = Vector2(0, -3)
+collision_layer = 0
+collision_mask = 520
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="UpperTraverse/TraverseA/Step" index="0" unique_id=99066896]
+shape = SubResource("Box_207x18")
+
+[node name="TraverseB" parent="UpperTraverse" index="5" unique_id=265514084 instance=ExtResource("crumble")]
+position = Vector2(3624, -416)
+collapse_delay = 0.46
+restore_delay = 2.4
+
+[node name="RockFace" type="CollisionPolygon2D" parent="UpperTraverse/TraverseB" index="1" unique_id=1474907204]
+polygon = PackedVector2Array(-95, 0, 95, 0, 84, 21, 49, 29, -38, 22, -86, 38)
+
+[node name="Crack" type="Line2D" parent="UpperTraverse/TraverseB" index="2" unique_id=1270079603]
+points = PackedVector2Array(-17, 0, -7, 9, -14, 16, 7, 21)
+width = 3.0
+default_color = Color(0.21, 0.13, 0.19, 1)
+
+[node name="Step" type="Area2D" parent="UpperTraverse/TraverseB" index="3" unique_id=1794772074]
+position = Vector2(0, -3)
+collision_layer = 0
+collision_mask = 520
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="UpperTraverse/TraverseB/Step" index="0" unique_id=1542425945]
+shape = SubResource("Box_185x18")
+
+[node name="UpperTraverseDrop" parent="UpperTraverse" index="6" unique_id=1462868592 instance=ExtResource("dead")]
+position = Vector2(2505, -272)
+
+[node name="Shape" type="CollisionShape2D" parent="UpperTraverse/UpperTraverseDrop" index="0" unique_id=118103541]
+shape = SubResource("Box_2440x45")
+
+[node name="ShoringSign" type="Label" parent="UpperTraverse" index="7" unique_id=870729747]
+offset_left = 998.0
+offset_top = -525.0
+offset_right = 1338.0
+offset_bottom = -483.0
+theme_override_colors/font_color = Color(0.81, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 25
+text = "北面岩脊"
+
+[node name="Chimney" type="Node2D" parent="." index="15" unique_id=2141841216]
+
+[node name="ChimneyFallA" parent="Chimney" index="0" unique_id=69215331 instance=ExtResource("rockfall")]
+position = Vector2(4279, -645)
+warning_time = 0.47
+
+[node name="ChimneyFallB" parent="Chimney" index="1" unique_id=929302536 instance=ExtResource("rockfall")]
+position = Vector2(4992, -904)
+warning_time = 0.58
+
+[node name="RidgeA" parent="Chimney" index="2" unique_id=1352473928 instance=ExtResource("crumble")]
+visible = false
+position = Vector2(3630, -1268)
+collapse_delay = 0.47
+restore_delay = 2.4
+
+[node name="RockFace" type="CollisionPolygon2D" parent="Chimney/RidgeA" index="1" unique_id=1042597667]
+polygon = PackedVector2Array(-95, 0, 95, 0, 84, 21, 49, 29, -38, 22, -86, 38)
+
+[node name="Crack" type="Line2D" parent="Chimney/RidgeA" index="2" unique_id=126087794]
+points = PackedVector2Array(-17, 0, -7, 9, -14, 16, 7, 21)
+width = 3.0
+default_color = Color(0.21, 0.13, 0.19, 1)
+
+[node name="Step" type="Area2D" parent="Chimney/RidgeA" index="3" unique_id=280907514]
+position = Vector2(0, -3)
+collision_layer = 0
+collision_mask = 520
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Chimney/RidgeA/Step" index="0" unique_id=1213381760]
+shape = SubResource("Box_185x18")
+
+[node name="RidgeB" parent="Chimney" index="3" unique_id=61947120 instance=ExtResource("crumble")]
+visible = false
+position = Vector2(2975, -1300)
+collapse_delay = 0.44
+restore_delay = 2.4
+
+[node name="RockFace" type="CollisionPolygon2D" parent="Chimney/RidgeB" index="1" unique_id=482843819]
+polygon = PackedVector2Array(-80, 0, 80, 0, 69, 21, 34, 29, -23, 22, -71, 38)
+
+[node name="Crack" type="Line2D" parent="Chimney/RidgeB" index="2" unique_id=1596953941]
+points = PackedVector2Array(-17, 0, -7, 9, -14, 16, 7, 21)
+width = 3.0
+default_color = Color(0.21, 0.13, 0.19, 1)
+
+[node name="Step" type="Area2D" parent="Chimney/RidgeB" index="3" unique_id=423827939]
+position = Vector2(0, -3)
+collision_layer = 0
+collision_mask = 520
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Chimney/RidgeB/Step" index="0" unique_id=1720975025]
+shape = SubResource("Box_154x18")
+
+[node name="RidgeDrop" parent="Chimney" index="4" unique_id=863258393 instance=ExtResource("dead")]
+visible = false
+position = Vector2(3210, -896)
+
+[node name="Shape" type="CollisionShape2D" parent="Chimney/RidgeDrop" index="0" unique_id=1836732363]
+shape = SubResource("Box_1400x42")
+
+[node name="CrownSign" type="Label" parent="Chimney" index="5" unique_id=738227237]
+visible = false
+offset_left = 3920.0
+offset_top = -1368.0
+offset_right = 4260.0
+offset_bottom = -1326.0
+theme_override_colors/font_color = Color(0.81, 0.78, 0.86, 1)
+theme_override_font_sizes/font_size = 25
+text = "龙骨上层"
+
+[node name="Bounds" type="Node2D" parent="." index="16" unique_id=867038007]
+
+[node name="Bottom" parent="Bounds" index="0" unique_id=912858094 instance=ExtResource("dead")]
+visible = false
+position = Vector2(3020, 2528)
+
+[node name="Shape" type="CollisionShape2D" parent="Bounds/Bottom" index="0" unique_id=1424026269]
+shape = SubResource("Box_6490x128")
+
+[node name="Node2D" type="Node2D" parent="." index="17" unique_id=626079659]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Node2D" index="0" unique_id=138677674]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/StaticBody2D" index="0" unique_id=737251852]
+position = Vector2(5608, 1160)
+shape = SubResource("SegmentShape2D_xsxfr")
+one_way_collision = true
+
+[node name="DragonFang" parent="." index="18" unique_id=618628798 instance=ExtResource("fang")]
+position = Vector2(5680, -2000)
+ingredient = 2
+
+[node name="CrumblePlatform" parent="." index="19" unique_id=1604590694 instance=ExtResource("crumble")]
+position = Vector2(4480, -1360)
+restore_delay = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrumblePlatform" index="1" unique_id=2078552926]
+shape = SubResource("RectangleShape2D_cdsmi")
+
+[node name="CrumblePlatform3" parent="." index="20" unique_id=465547584 instance=ExtResource("crumble")]
+position = Vector2(4784, -1496)
+restore_delay = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrumblePlatform3" index="1" unique_id=1964629382]
+position = Vector2(-16, 0)
+shape = SubResource("RectangleShape2D_cdsmi")
+
+[node name="CrumblePlatform4" parent="." index="21" unique_id=701421850 instance=ExtResource("crumble")]
+position = Vector2(5104, -1560)
+restore_delay = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrumblePlatform4" index="1" unique_id=555533373]
+position = Vector2(-16, 0)
+shape = SubResource("RectangleShape2D_cdsmi")
+
+[node name="CrumblePlatform5" parent="." index="22" unique_id=1439984633 instance=ExtResource("crumble")]
+position = Vector2(5424, -1656)
+restore_delay = 3.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrumblePlatform5" index="1" unique_id=1601080276]
+position = Vector2(-16, 0)
+shape = SubResource("RectangleShape2D_cdsmi")
+
+[node name="FallingSpikesCluster" parent="." index="23" unique_id=724167138 instance=ExtResource("19_4xt2x")]
+position = Vector2(4768, -2048)
+
+[node name="SwingPlatform" parent="." index="24" unique_id=289447298 instance=ExtResource("lift")]
+position = Vector2(4768, -1792)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SwingPlatform" index="0" unique_id=1791582306]
+shape = SubResource("RectangleShape2D_tjh3q")
+
+[node name="ReservoirHazards" type="Area2D" parent="." index="26" unique_id=1460729624]
+position = Vector2(3896, 1472)
+collision_layer = 4
+collision_mask = 520
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ReservoirHazards" index="0" unique_id=1008435517]
+position = Vector2(-720, 496)
+shape = SubResource("RectangleShape2D_a81tj")
+debug_color = Color(0.5350869, 0, 0.1666274, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="ReservoirHazards" index="1" unique_id=1404434603]
+position = Vector2(511.9624, 519.86206)
+shape = SubResource("RectangleShape2D_x2fkr")
+debug_color = Color(0.5350869, 0, 0.1666274, 0.41960785)
+
+[connection signal="body_entered" from="Approach/ScreeA/Step" to="Approach/ScreeA" method="start_collapse" unbinds=1]
+[connection signal="body_entered" from="Approach/ScreeB/Step" to="Approach/ScreeB" method="start_collapse" unbinds=1]
+[connection signal="body_entered" from="Approach/ScreeC/Step" to="Approach/ScreeC" method="start_collapse" unbinds=1]
+[connection signal="body_entered" from="Approach/ScreeD/Step" to="Approach/ScreeD" method="start_collapse" unbinds=1]
+[connection signal="body_entered" from="Approach/ScreeE/Step" to="Approach/ScreeE" method="start_collapse" unbinds=1]
+[connection signal="finished" from="Reservoir/LiftBottom" to="." method="_toggle_east_lift"]
+[connection signal="arrived" from="Reservoir/Ship/MovingPlatform" to="." method="_on_ship_arrived"]
+[connection signal="finished" from="Reservoir/Ship/MovingPlatform/WoodenRaft/InteractButton" to="." method="_on_ship_button_finished"]
+[connection signal="finished" from="Reservoir/PoolDown1" to="." method="_on_pool_down_1_finished"]
+[connection signal="finished" from="Reservoir/PoolDown2" to="." method="_on_pool_down_2_finished"]
+[connection signal="finished" from="RollingGallery/Release" to="." method="_on_boulder_release_activated"]
+[connection signal="timeout" from="RollingGallery/ReleaseTimer" to="RollingGallery/Boulder" method="roll"]
+[connection signal="body_entered" from="RollingGallery/Brake" to="." method="_on_brake_entered"]
+[connection signal="finished" from="Resonance/Low/Lever" to="." method="_on_low_crystal_activated"]
+[connection signal="finished" from="Resonance/High/Lever" to="." method="_on_high_crystal_activated"]
+[connection signal="timeout" from="Resonance/Echo" to="." method="_on_echo_expired"]
+[connection signal="pressed" from="Counterweight/PressurePlate" to="Counterweight/Lift" method="move_on"]
+[connection signal="released" from="Counterweight/PressurePlate" to="Counterweight/Lift" method="move_back"]
+[connection signal="finished" from="UpperTraverse/ShoringWinch" to="UpperTraverse/ShoringA" method="activate"]
+[connection signal="finished" from="UpperTraverse/ShoringWinch" to="UpperTraverse/ShoringB" method="activate"]
+[connection signal="finished" from="UpperTraverse/ShoringWinch" to="UpperTraverse/ShoringC" method="activate"]
+[connection signal="body_entered" from="UpperTraverse/TraverseA/Step" to="UpperTraverse/TraverseA" method="start_collapse" unbinds=1]
+[connection signal="body_entered" from="UpperTraverse/TraverseB/Step" to="UpperTraverse/TraverseB" method="start_collapse" unbinds=1]
+[connection signal="body_entered" from="Chimney/RidgeA/Step" to="Chimney/RidgeA" method="start_collapse" unbinds=1]
+[connection signal="body_entered" from="Chimney/RidgeB/Step" to="Chimney/RidgeB" method="start_collapse" unbinds=1]
+
+[editable path="Terrain"]
+[editable path="FallingSpikesCluster"]

@@ -6,7 +6,7 @@ const PlatformSurface := preload("res://mechanisms/platform_surface.gd")
 const WOOD_COLOR := Color(0.52, 0.32, 0.17)
 const EDGE_COLOR := Color(0.77, 0.54, 0.30)
 
-## Fraction of the stone's fall speed retained after breaking this plank.
+## Fraction of the stone's vertical speed retained after breaking this plank.
 @export_range(0.0, 1.0, 0.01) var stone_speed_retention := 0.55
 
 

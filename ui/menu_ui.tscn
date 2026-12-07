@@ -5,6 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://sdojdb5jhksl" path="res://assets/test/bg/1.png" id="3_sky"]
 [ext_resource type="Texture2D" uid="uid://b44vo3yb37bu3" path="res://assets/test/bg/2.png" id="4_clouds"]
 [ext_resource type="Texture2D" uid="uid://dx7yswei61khx" path="res://assets/test/bg/4.png" id="5_horizon"]
+[ext_resource type="Texture2D" uid="uid://77vmkam1hn3f" path="res://assets/UI相关/暂停界面.png" id="6_vq5kd"]
+[ext_resource type="Texture2D" uid="uid://253o5j4a8cbi" path="res://assets/UI相关/暂停界面-继续游戏.png" id="7_ceemc"]
+[ext_resource type="Texture2D" uid="uid://mckexqg37a0s" path="res://assets/UI相关/暂停界面布局参考.PNG" id="7_ck7k3"]
+[ext_resource type="Texture2D" uid="uid://44dm6shh3v84" path="res://assets/UI相关/暂停界面-重新开始.png" id="8_ceemc"]
+[ext_resource type="Texture2D" uid="uid://c18yocfvctc6v" path="res://assets/UI相关/暂停界面-返回主菜单.png" id="9_jlhdk"]
 
 [sub_resource type="Gradient" id="Gradient_shade"]
 offsets = PackedFloat32Array(0, 0.45, 1)
@@ -15,10 +20,38 @@ gradient = SubResource("Gradient_shade")
 width = 512
 height = 1
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xsxfr"]
+texture = ExtResource("6_vq5kd")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vq5kd"]
+texture = ExtResource("7_ceemc")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d13ii"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ck7k3"]
+texture = ExtResource("8_ceemc")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_r8sdg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jlhdk"]
+texture = ExtResource("9_jlhdk")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8oofd"]
+
 [node name="MenuUI" type="CanvasLayer" unique_id=1514970471]
 process_mode = 3
 layer = 100
 script = ExtResource("1_ui")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=496765230]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_ck7k3")
+expand_mode = 1
 
 [node name="Overlay" type="Control" parent="." unique_id=789979752]
 layout_mode = 3
@@ -149,6 +182,13 @@ layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "开始游戏"
 
+[node name="LoadScene" type="Button" parent="Overlay/MainMenu/Content/Actions" unique_id=1008216801]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "加载场景"
+
 [node name="Settings" type="Button" parent="Overlay/MainMenu/Content/Actions" unique_id=484415074]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 68)
@@ -174,79 +214,86 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Panel" type="PanelContainer" parent="Overlay/Modal" unique_id=1344972401]
-custom_minimum_size = Vector2(584, 0)
-layout_mode = 2
-
-[node name="PauseMenu" type="VBoxContainer" parent="Overlay/Modal/Panel" unique_id=573118286]
+[node name="PauseMenu" type="PanelContainer" parent="Overlay/Modal" unique_id=1770854162]
 unique_name_in_owner = true
-visible = false
+custom_minimum_size = Vector2(1300, 900)
 layout_mode = 2
-theme_override_constants/separation = 16
+size_flags_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_xsxfr")
 
-[node name="Title" type="Label" parent="Overlay/Modal/Panel/PauseMenu" unique_id=1839276173]
+[node name="MarginContainer" type="MarginContainer" parent="Overlay/Modal/PauseMenu" unique_id=12777773]
 layout_mode = 2
-theme_override_font_sizes/font_size = 56
-text = "游戏暂停"
-horizontal_alignment = 1
+theme_override_constants/margin_left = 199
+theme_override_constants/margin_top = 258
+theme_override_constants/margin_right = 700
+theme_override_constants/margin_bottom = 221
 
-[node name="Hint" type="Label" parent="Overlay/Modal/Panel/PauseMenu" unique_id=753194293]
+[node name="VBoxContainer" type="VBoxContainer" parent="Overlay/Modal/PauseMenu/MarginContainer" unique_id=1883658021]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.76, 0.72, 0.85, 1)
-theme_override_font_sizes/font_size = 23
-text = "按 Esc 继续游戏"
-horizontal_alignment = 1
+theme_override_constants/separation = 57
 
-[node name="Continue" type="Button" parent="Overlay/Modal/Panel/PauseMenu" unique_id=2032534324]
+[node name="Continue" type="Button" parent="Overlay/Modal/PauseMenu/MarginContainer/VBoxContainer" unique_id=2032534324]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
+size_flags_vertical = 3
 mouse_default_cursor_shape = 2
-theme_type_variation = &"PrimaryButton"
-text = "继续游戏"
+theme_override_styles/normal = SubResource("StyleBoxTexture_vq5kd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_vq5kd")
+theme_override_styles/hover = SubResource("StyleBoxTexture_vq5kd")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_d13ii")
 
-[node name="ReturnToCheckpoint" type="Button" parent="Overlay/Modal/Panel/PauseMenu"]
+[node name="ReturnToCheckpoint" type="Button" parent="Overlay/Modal/PauseMenu/MarginContainer/VBoxContainer" unique_id=195360247]
 unique_name_in_owner = true
+visible = false
 custom_minimum_size = Vector2(0, 66)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "返回重生点"
 
-[node name="Restart" type="Button" parent="Overlay/Modal/Panel/PauseMenu" unique_id=1804168435]
+[node name="Restart" type="Button" parent="Overlay/Modal/PauseMenu/MarginContainer/VBoxContainer" unique_id=1804168435]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 66)
 layout_mode = 2
+size_flags_vertical = 3
 mouse_default_cursor_shape = 2
-text = "重新开始本关"
+theme_override_styles/normal = SubResource("StyleBoxTexture_ck7k3")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ck7k3")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ck7k3")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_r8sdg")
 
-[node name="MainMenuButton" type="Button" parent="Overlay/Modal/Panel/PauseMenu" unique_id=1296299091]
+[node name="MainMenuButton" type="Button" parent="Overlay/Modal/PauseMenu/MarginContainer/VBoxContainer" unique_id=1296299091]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 66)
 layout_mode = 2
+size_flags_vertical = 3
 mouse_default_cursor_shape = 2
-text = "返回主菜单"
+theme_override_styles/normal = SubResource("StyleBoxTexture_jlhdk")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jlhdk")
+theme_override_styles/hover = SubResource("StyleBoxTexture_jlhdk")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_8oofd")
 
-[node name="DeathMenu" type="VBoxContainer" parent="Overlay/Modal/Panel" unique_id=2109729910]
+[node name="DeathMenu" type="VBoxContainer" parent="Overlay/Modal" unique_id=2109729910]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 22
 
-[node name="Title" type="Label" parent="Overlay/Modal/Panel/DeathMenu" unique_id=2109882583]
+[node name="Title" type="Label" parent="Overlay/Modal/DeathMenu" unique_id=2109882583]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.69, 0.76, 1)
 theme_override_font_sizes/font_size = 56
 text = "你已死亡"
 horizontal_alignment = 1
 
-[node name="Hint" type="Label" parent="Overlay/Modal/Panel/DeathMenu" unique_id=1976489745]
+[node name="Hint" type="Label" parent="Overlay/Modal/DeathMenu" unique_id=1976489745]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.76, 0.72, 0.85, 1)
 theme_override_font_sizes/font_size = 25
 text = "从重生点复活"
 horizontal_alignment = 1
 
-[node name="Revive" type="Button" parent="Overlay/Modal/Panel/DeathMenu" unique_id=994311365]
+[node name="Revive" type="Button" parent="Overlay/Modal/DeathMenu" unique_id=994311365]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2
@@ -254,43 +301,43 @@ mouse_default_cursor_shape = 2
 theme_type_variation = &"PrimaryButton"
 text = "复活"
 
-[node name="SettingsMenu" type="VBoxContainer" parent="Overlay/Modal/Panel" unique_id=1186286479]
+[node name="SettingsMenu" type="VBoxContainer" parent="Overlay/Modal" unique_id=1186286479]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="Title" type="Label" parent="Overlay/Modal/Panel/SettingsMenu" unique_id=1753712230]
+[node name="Title" type="Label" parent="Overlay/Modal/SettingsMenu" unique_id=1753712230]
 layout_mode = 2
 theme_override_font_sizes/font_size = 56
 text = "设置"
 horizontal_alignment = 1
 
-[node name="Audio" type="VBoxContainer" parent="Overlay/Modal/Panel/SettingsMenu" unique_id=121222206]
+[node name="Audio" type="VBoxContainer" parent="Overlay/Modal/SettingsMenu" unique_id=121222206]
 layout_mode = 2
 
-[node name="Header" type="HBoxContainer" parent="Overlay/Modal/Panel/SettingsMenu/Audio" unique_id=665033896]
+[node name="Header" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/Audio" unique_id=665033896]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Overlay/Modal/Panel/SettingsMenu/Audio/Header" unique_id=2139613869]
+[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/Audio/Header" unique_id=2139613869]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "总音量"
 
-[node name="VolumeValue" type="Label" parent="Overlay/Modal/Panel/SettingsMenu/Audio/Header" unique_id=2132541194]
+[node name="VolumeValue" type="Label" parent="Overlay/Modal/SettingsMenu/Audio/Header" unique_id=2132541194]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.86, 0.82, 1)
 text = "100%"
 
-[node name="Volume" type="HSlider" parent="Overlay/Modal/Panel/SettingsMenu/Audio" unique_id=954966010]
+[node name="Volume" type="HSlider" parent="Overlay/Modal/SettingsMenu/Audio" unique_id=954966010]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 value = 100.0
 
-[node name="Fullscreen" type="CheckButton" parent="Overlay/Modal/Panel/SettingsMenu" unique_id=1571162087]
+[node name="Fullscreen" type="CheckButton" parent="Overlay/Modal/SettingsMenu" unique_id=1571162087]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
@@ -298,7 +345,7 @@ tooltip_text = "可在独立游戏窗口中切换全屏"
 mouse_default_cursor_shape = 2
 text = "全屏"
 
-[node name="SettingsBack" type="Button" parent="Overlay/Modal/Panel/SettingsMenu" unique_id=699417276]
+[node name="SettingsBack" type="Button" parent="Overlay/Modal/SettingsMenu" unique_id=699417276]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 68)
 layout_mode = 2

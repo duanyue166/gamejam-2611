@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://b05ag5gvbjlly"]
+
+[ext_resource type="Script" uid="uid://30mvd14cpa03" path="res://resources/dialogue/dialogue_character.gd" id="character"]
+[ext_resource type="Texture2D" uid="uid://bgpmih88qjxlq" path="res://assets/角色立绘/女巫/普通1.png" id="texture_1"]
+[ext_resource type="Texture2D" uid="uid://d2g22lf4q4hdw" path="res://assets/角色立绘/女巫/普通2.png" id="texture_2"]
+[ext_resource type="Texture2D" uid="uid://dl8a1yc50rxca" path="res://assets/角色立绘/女巫/普通3.png" id="texture_3"]
+[ext_resource type="Texture2D" uid="uid://dgp5j4sk6hvx7" path="res://assets/角色立绘/女巫/普通4.png" id="texture_4"]
+[ext_resource type="Texture2D" uid="uid://cdkp8yibrc7mm" path="res://assets/角色立绘/女巫/抱着书意味深长1.png" id="texture_5"]
+[ext_resource type="Texture2D" uid="uid://syytn8gygau8" path="res://assets/角色立绘/女巫/抱着书意味深长2.png" id="texture_6"]
+[ext_resource type="Texture2D" uid="uid://cq31w5dab7u7v" path="res://assets/角色立绘/女巫/抱着书意味深长3.png" id="texture_7"]
+[ext_resource type="Texture2D" uid="uid://t3dun00cnlwa" path="res://assets/角色立绘/女巫/抱着书意味深长4.png" id="texture_8"]
+[ext_resource type="Texture2D" uid="uid://copr1ns0mjbj0" path="res://assets/角色立绘/女巫/翻书1.png" id="texture_9"]
+[ext_resource type="Texture2D" uid="uid://c4vcxsjqpdlib" path="res://assets/角色立绘/女巫/翻书2.png" id="texture_10"]
+[ext_resource type="Texture2D" uid="uid://c2ekq87bkkxwq" path="res://assets/角色立绘/女巫/翻书3.png" id="texture_11"]
+[ext_resource type="Texture2D" uid="uid://cdu01bxyk2us2" path="res://assets/角色立绘/女巫/翻书4.png" id="texture_12"]
+[ext_resource type="Texture2D" uid="uid://ddtrh7antrhvl" path="res://assets/角色立绘/女巫/翻开书意味深长1.png" id="texture_13"]
+[ext_resource type="Texture2D" uid="uid://o6axde0vhgtk" path="res://assets/角色立绘/女巫/翻开书意味深长2.png" id="texture_14"]
+[ext_resource type="Texture2D" uid="uid://bij4bf3sd64br" path="res://assets/角色立绘/女巫/翻开书意味深长3.png" id="texture_15"]
+[ext_resource type="Texture2D" uid="uid://dkellv35hyy8b" path="res://assets/角色立绘/女巫/翻开书意味深长4.png" id="texture_16"]
+
+[resource]
+script = ExtResource("character")
+id = &"女巫"
+display_name = "女巫"
+default_portrait_id = &"普通1"
+portraits = Dictionary[StringName, Texture2D]({
+&"抱着书意味深长1": ExtResource("texture_5"),
+&"抱着书意味深长2": ExtResource("texture_6"),
+&"抱着书意味深长3": ExtResource("texture_7"),
+&"抱着书意味深长4": ExtResource("texture_8"),
+&"普通1": ExtResource("texture_1"),
+&"普通2": ExtResource("texture_2"),
+&"普通3": ExtResource("texture_3"),
+&"普通4": ExtResource("texture_4"),
+&"翻书1": ExtResource("texture_9"),
+&"翻书2": ExtResource("texture_10"),
+&"翻书3": ExtResource("texture_11"),
+&"翻书4": ExtResource("texture_12"),
+&"翻开书意味深长1": ExtResource("texture_13"),
+&"翻开书意味深长2": ExtResource("texture_14"),
+&"翻开书意味深长3": ExtResource("texture_15"),
+&"翻开书意味深长4": ExtResource("texture_16")
+})

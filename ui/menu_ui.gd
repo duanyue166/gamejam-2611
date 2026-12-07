@@ -2,6 +2,7 @@ class_name MenuUI
 extends CanvasLayer
 
 signal start_requested
+signal debug_load_requested
 signal pause_toggled
 signal restart_requested
 signal checkpoint_return_requested
@@ -16,10 +17,11 @@ const MASTER_BUS := 0
 @onready var _dimmer: ColorRect = %Dimmer
 @onready var _main_menu: MarginContainer = %MainMenu
 @onready var _modal: CenterContainer = %Modal
-@onready var _pause_menu: VBoxContainer = %PauseMenu
+@onready var _pause_menu: PanelContainer = %PauseMenu
 @onready var _death_menu: VBoxContainer = %DeathMenu
 @onready var _settings_menu: VBoxContainer = %SettingsMenu
 @onready var _start: Button = %Start
+@onready var _load_scene: Button = %LoadScene
 @onready var _settings_button: Button = %Settings
 @onready var _continue: Button = %Continue
 @onready var _revive: Button = %Revive
@@ -34,6 +36,8 @@ var _focus_target: Control
 
 func _ready() -> void:
 	_start.pressed.connect(start_requested.emit)
+	_load_scene.visible = OS.is_debug_build()
+	_load_scene.pressed.connect(_request_debug_load)
 	_settings_button.pressed.connect(_show_settings)
 	%Quit.pressed.connect(get_tree().quit)
 	_continue.pressed.connect(pause_toggled.emit)
@@ -88,6 +92,11 @@ func set_input_enabled(enabled: bool) -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS if enabled else Node.PROCESS_MODE_DISABLED
 	if enabled and _focus_target != null:
 		_focus_target.grab_focus()
+
+
+func _request_debug_load() -> void:
+	_focus_target = _load_scene
+	debug_load_requested.emit()
 
 
 func _show_settings() -> void:

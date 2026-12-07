@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
 [ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="line"]
-[ext_resource type="Resource" uid="uid://dmt6px70a2ehg" path="res://resources/dialogue/story/characters/minion.tres" id="speaker_1"]
-[ext_resource type="Resource" uid="uid://quusx6mnumrp" path="res://resources/dialogue/story/characters/demon_lord.tres" id="speaker_2"]
+[ext_resource type="Resource" uid="uid://dmt6px70a2ehg" path="res://resources/dialogue/story/characters/手下.tres" id="speaker_1"]
+[ext_resource type="Resource" uid="uid://quusx6mnumrp" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_2"]
 
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "大人？您刚刚怎么了？"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
@@ -19,6 +20,7 @@ text = "……本王把时间倒回了七天。"
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "七天？为什么？！"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_4"]
 script = ExtResource("line")
@@ -29,6 +31,8 @@ text = "七天后，王国的骑士会来取本王的首级。"
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "什、什么？！那我们怎么办？"
+portrait_id = &"扯领子1"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_6"]
 script = ExtResource("line")
@@ -39,6 +43,8 @@ text = "……看来，刚才消耗的魔力比想象中多。"
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "连大人都没办法的话……"
+portrait_id = &"扯领子1"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_8"]
 script = ExtResource("line")

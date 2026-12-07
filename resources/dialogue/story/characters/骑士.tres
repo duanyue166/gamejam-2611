@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://bgtq5tnn4v3su"]
+
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_character.gd" id="character"]
+[ext_resource type="Texture2D" path="res://assets/角色立绘/骑士/收剑1.png" id="texture_1"]
+[ext_resource type="Texture2D" path="res://assets/角色立绘/骑士/收剑2.png" id="texture_2"]
+[ext_resource type="Texture2D" path="res://assets/角色立绘/骑士/收剑3.png" id="texture_3"]
+[ext_resource type="Texture2D" path="res://assets/角色立绘/骑士/拔剑1.png" id="texture_4"]
+[ext_resource type="Texture2D" path="res://assets/角色立绘/骑士/拔剑2.png" id="texture_5"]
+[ext_resource type="Texture2D" path="res://assets/角色立绘/骑士/拔剑3.png" id="texture_6"]
+[ext_resource type="Texture2D" path="res://assets/角色立绘/骑士/持剑1.png" id="texture_7"]
+[ext_resource type="Texture2D" path="res://assets/角色立绘/骑士/持剑2.png" id="texture_8"]
+[ext_resource type="Texture2D" path="res://assets/角色立绘/骑士/持剑3.png" id="texture_9"]
+
+[resource]
+script = ExtResource("character")
+id = &"骑士"
+display_name = "骑士"
+default_portrait_id = &"收剑1"
+portraits = Dictionary[StringName, Texture2D]({
+&"收剑1": ExtResource("texture_1"),
+&"收剑2": ExtResource("texture_2"),
+&"收剑3": ExtResource("texture_3"),
+&"拔剑1": ExtResource("texture_4"),
+&"拔剑2": ExtResource("texture_5"),
+&"拔剑3": ExtResource("texture_6"),
+&"持剑1": ExtResource("texture_7"),
+&"持剑2": ExtResource("texture_8"),
+&"持剑3": ExtResource("texture_9")
+})

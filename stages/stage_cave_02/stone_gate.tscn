@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://stages/stage_cave_02/stone_gate.gd" id="logic"]
+
+[sub_resource type="RectangleShape2D" id="GateShape"]
+size = Vector2(70, 330)
+
+[node name="StoneGate" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("logic")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+position = Vector2(0, -165)
+shape = SubResource("GateShape")
+
+[node name="Slab" type="Polygon2D" parent="."]
+color = Color(0.35, 0.27, 0.41, 1)
+polygon = PackedVector2Array(-35, -330, 35, -330, 35, -8, 15, 0, -22, 0, -35, -14)
+
+[node name="Inlay" type="Line2D" parent="Slab"]
+points = PackedVector2Array(0, -289, 18, -267, 0, -246, -18, -267, 0, -289)
+width = 5.0
+default_color = Color(0.65, 0.55, 0.76, 1)

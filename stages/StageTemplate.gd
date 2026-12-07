@@ -1,8 +1,27 @@
 class_name StageTemplate
 extends Node2D
 
+signal checkpoint_returned
 
 const DEFAULT_SPAWN := &"default"
+
+@export_group("Camera")
+@export var camera_profile: CameraProfile
+@export var camera_boundary: CameraBoundary
+@export var camera_fixed_point: Node2D
+@export var camera_debug_overlay := false
+
+
+func _ready() -> void:
+	for node in find_children("*", "Node", true, false):
+		if node is AutoResetSupport:
+			node.connect_checkpoint_return(checkpoint_returned)
+
+
+func notify_checkpoint_returned(checkpoint: CheckpointTrigger) -> void:
+	if is_instance_valid(checkpoint) and is_ancestor_of(checkpoint):
+		checkpoint.checkpoint_returned.emit()
+	checkpoint_returned.emit()
 
 
 # Also used by the Inspector on off-tree stages with non-tool scripts.
@@ -47,6 +66,13 @@ func get_checkpoint_triggers() -> Array[CheckpointTrigger]:
 			triggers.append(area)
 	return triggers
 
+
+func get_camera_event_triggers() -> Array[CameraEventTrigger]:
+	var triggers: Array[CameraEventTrigger] = []
+	for node in find_children("*", "Node2D", true, false):
+		if node is CameraEventTrigger:
+			triggers.append(node)
+	return triggers
 
 
 func get_actor_container() -> Node2D:

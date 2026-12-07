@@ -2,6 +2,7 @@ class_name CheckpointTrigger
 extends Area2D
 
 signal checkpoint_reached(player: Player, checkpoint_position: Vector2)
+signal checkpoint_returned
 
 @onready var _checkpoint: Marker2D = $CheckPoint
 

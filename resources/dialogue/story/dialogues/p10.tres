@@ -2,13 +2,15 @@
 
 [ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
 [ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="line"]
-[ext_resource type="Resource" uid="uid://b05ag5gvbjlly" path="res://resources/dialogue/story/characters/witch.tres" id="speaker_1"]
-[ext_resource type="Resource" uid="uid://quusx6mnumrp" path="res://resources/dialogue/story/characters/demon_lord.tres" id="speaker_2"]
+[ext_resource type="Resource" uid="uid://b05ag5gvbjlly" path="res://resources/dialogue/story/characters/女巫.tres" id="speaker_1"]
+[ext_resource type="Resource" uid="uid://quusx6mnumrp" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_2"]
 
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "哟，稀客啊。你居然舍得离开城堡了？"
+portrait_id = &"抱着书意味深长1"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
@@ -19,6 +21,7 @@ text = "少废话，本王有事找你。有没有办法让我在七天内恢复
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "七天？你这魔力都快耗尽了，不可能的。"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_4"]
 script = ExtResource("line")
@@ -29,16 +32,19 @@ text = "竟然连你也没办法……"
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "你都多少年没认真练习过了？"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_6"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "本王以前可用不着练习！"
+portrait_id = &"抱胸1"
 
 [sub_resource type="Resource" id="DialogueLine_7"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "恢复魔力是不可能了。不过，借助某些魔法器物，倒是能暂时弥补一点。"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_8"]
 script = ExtResource("line")
@@ -49,6 +55,8 @@ text = "只有一点？那不如直接让对方变弱！"
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……嗯？倒是个思路。我记得有一种古老的诅咒，既能削弱对方，又能将夺来的力量化为己用。"
+portrait_id = &"翻书1"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_10"]
 script = ExtResource("line")
@@ -59,6 +67,8 @@ text = "还有这种好事？本王就知道你有办法！"
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "别高兴得太早，我也只在书上见过。先说说，你惹上谁了？"
+portrait_id = &"翻开书意味深长1"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_12"]
 script = ExtResource("line")
@@ -69,6 +79,7 @@ text = "一个王国的骑士。七天后要来取本王的首级。"
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "王国的骑士？奇怪……王国已经很久没找过我们的麻烦了。"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_14"]
 script = ExtResource("line")
@@ -79,6 +90,7 @@ text = "人类的心思谁知道！本王可是亲耳听见的！"
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……行吧。附近有座古老的诅咒祭坛，不过已经废弃了。"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_16"]
 script = ExtResource("line")
@@ -89,6 +101,7 @@ text = "那还等什么！"
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "慢着，得先找齐三件材料：亡灵石、鬼面花和龙牙。"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_18"]
 script = ExtResource("line")
@@ -99,6 +112,7 @@ text = "这要上哪儿找才行？"
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "亡灵石嘛，去以前打仗的地方碰碰运气。那边有座断桥。"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_20"]
 script = ExtResource("line")
@@ -109,6 +123,7 @@ text = "那座桥还没修好？"
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……你到底多久没出过门了？至于鬼面花，森林里就有。龙牙可能得去后面的洞穴找找。"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_22"]
 script = ExtResource("line")
@@ -119,6 +134,7 @@ text = "哼，区区三件东西。"
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "找齐了再回来吧。祭坛入口现在还进不去呢。"
+portrait_side = 1
 
 [resource]
 script = ExtResource("dialogue")

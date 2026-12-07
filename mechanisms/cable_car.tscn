@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b3hs8pu8jii6h"]
+
+[ext_resource type="Script" uid="uid://baexr3re5x641" path="res://mechanisms/cable_car.gd" id="1_cable_car"]
+
+[node name="CableCar" type="Node2D" unique_id=2125298956]
+script = ExtResource("1_cable_car")

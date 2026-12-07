@@ -2,11 +2,27 @@
 
 [ext_resource type="Script" uid="uid://crr5mdi3i5q10" path="res://ui/dialogue_ui.gd" id="1_ui"]
 [ext_resource type="Theme" uid="uid://dpkanx7fjjvt6" path="res://ui/dialogue_theme.tres" id="2_theme"]
+[ext_resource type="Texture2D" uid="uid://bl2xki2em7uit" path="res://assets/UI相关/布局参考.jpg" id="3_u2tjw"]
+[ext_resource type="Texture2D" uid="uid://xsj0rym7immj" path="res://assets/角色立绘/魔王/抱胸1.png" id="4_ypk35"]
+[ext_resource type="Texture2D" uid="uid://cdkp8yibrc7mm" path="res://assets/角色立绘/女巫/抱着书意味深长1.png" id="5_avx40"]
+[ext_resource type="Texture2D" uid="uid://4c2qqtjoln4l" path="res://assets/UI相关/对话框.png" id="6_lk7ga"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_avx40"]
+texture = ExtResource("6_lk7ga")
 
 [node name="DialogueUI" type="CanvasLayer" unique_id=60733078]
 process_mode = 2
 layer = 90
 script = ExtResource("1_ui")
+
+[node name="布局参考" type="TextureRect" parent="." unique_id=1526944009]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_u2tjw")
 
 [node name="Overlay" type="Control" parent="." unique_id=973570080]
 layout_mode = 3
@@ -25,23 +41,42 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.035, 0.05, 0.08, 0.5)
+color = Color(0.0352, 0.05013334, 0.08, 0.32941177)
 
-[node name="Portrait" type="TextureRect" parent="Overlay" unique_id=660612380]
+[node name="PortraitLeft" type="TextureRect" parent="Overlay" unique_id=2132320218]
 unique_name_in_owner = true
+visible = false
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.15
-anchor_top = 1.0
-anchor_right = 0.15
-anchor_bottom = 1.0
-offset_top = -792.0
-offset_right = 430.0
-offset_bottom = -300.0
+anchor_left = -0.175
+anchor_top = -0.05185185
+anchor_right = 0.49166667
+anchor_bottom = 1.6654571
+grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("4_ypk35")
 expand_mode = 1
 stretch_mode = 5
+flip_h = true
+metadata/_edit_use_anchors_ = true
+
+[node name="PortraitRight" type="TextureRect" parent="Overlay" unique_id=660612380]
+unique_name_in_owner = true
+visible = false
+texture_filter = 1
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5083333
+anchor_top = 0.051851854
+anchor_right = 1.175
+anchor_bottom = 1.7691609
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_avx40")
+expand_mode = 1
+stretch_mode = 5
+metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="PanelContainer" parent="Overlay" unique_id=1087212150]
 layout_mode = 1
@@ -50,25 +85,43 @@ anchor_left = 0.12
 anchor_top = 1.0
 anchor_right = 0.88
 anchor_bottom = 1.0
-offset_top = -304.0
-offset_bottom = -52.0
+offset_left = 57.600006
+offset_top = -384.0
+offset_right = 14.400024
+offset_bottom = -16.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_avx40")
 
-[node name="Content" type="VBoxContainer" parent="Overlay/Panel" unique_id=290878657]
+[node name="MarginContainer" type="MarginContainer" parent="Overlay/Panel" unique_id=1008852825]
 layout_mode = 2
+theme_override_constants/margin_left = 53
+theme_override_constants/margin_top = 39
+theme_override_constants/margin_right = 123
+theme_override_constants/margin_bottom = 42
 
-[node name="Speaker" type="Label" parent="Overlay/Panel/Content" unique_id=509237464]
+[node name="Content" type="VBoxContainer" parent="Overlay/Panel/MarginContainer" unique_id=290878657]
+layout_mode = 2
+theme_override_constants/separation = 17
+
+[node name="Speaker" type="Label" parent="Overlay/Panel/MarginContainer/Content" unique_id=509237464]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"DialogueSpeaker"
+theme_override_colors/font_color = Color(0.65, 0.3055, 0.3055, 1)
+theme_override_font_sizes/font_size = 39
+text = "魔王"
 
-[node name="Body" type="RichTextLabel" parent="Overlay/Panel/Content" unique_id=1176674670]
+[node name="Body" type="RichTextLabel" parent="Overlay/Panel/MarginContainer/Content" unique_id=1176674670]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"DialogueText"
+theme_override_colors/default_color = Color(0.25, 0.223875, 0.16749999, 1)
+text = "测试文本测试文本测试文本测试文本，测试文本测试文本测试文本；测试文本测试文本测试文本测试文本
+测试文本测试文本测试文本测试文本测试文本"
 
-[node name="Hint" type="Label" parent="Overlay/Panel/Content" unique_id=2056272180]
+[node name="Hint" type="Label" parent="Overlay/Panel/MarginContainer/Content" unique_id=2056272180]
 layout_mode = 2
 theme_type_variation = &"DialogueHint"
+theme_override_colors/font_color = Color(0.42, 0.2898, 0.29196995, 1)
 text = "E 继续"
 horizontal_alignment = 2

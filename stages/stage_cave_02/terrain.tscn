@@ -1,0 +1,525 @@
+[gd_scene format=3 uid="uid://b23rdwq7pu53p"]
+
+[ext_resource type="PackedScene" uid="uid://dac3pdy8lmfa6" path="res://mechanisms/static_platform.tscn" id="ground"]
+
+[node name="Terrain" type="Node2D" unique_id=1056067348]
+
+[node name="Backdrop" type="Node2D" parent="." unique_id=1458069703]
+z_index = -8
+
+[node name="Dark" type="Polygon2D" parent="Backdrop" unique_id=1662782815]
+color = Color(0.085, 0.067, 0.12, 1)
+polygon = PackedVector2Array(-220, -2520, 6270, -2520, 6270, 2460, -220, 2460)
+
+[node name="UpperViolet" type="Polygon2D" parent="Backdrop" unique_id=2075700188]
+color = Color(0.13, 0.095, 0.175, 1)
+polygon = PackedVector2Array(-220, -2230, 6270, -2230, 6270, -1420, 5790, -1490, 5510, -1250, 5050, -1330, 4500, -1590, 4200, -1420, 3760, -1470, 3500, -1290, 3020, -1480, 2720, -1610, 2290, -1410, 2060, -1700, 1480, -1510, 1120, -1690, 900, -1540, 450, -1680, -220, -1370)
+
+[node name="Stratum" type="Polygon2D" parent="Backdrop" unique_id=623381844]
+color = Color(0.115, 0.094, 0.154, 1)
+polygon = PackedVector2Array(-220, -830, 250, -907, 660, -748, 960, -830, 1430, -460, 1900, -710, 2420, -620, 2960, -980, 3390, -650, 3790, -890, 4370, -590, 4790, -790, 5360, -575, 5790, -750, 6270, -520, 6270, 160, 5680, 75, 5200, 236, 4750, 103, 4390, 267, 3900, 185, 3440, 405, 2820, 280, 2400, 390, 1820, 85, 1480, 295, 900, 231, 490, 440, -220, 325)
+
+[node name="WetStratum" type="Polygon2D" parent="Backdrop" unique_id=463878314]
+color = Color(0.085, 0.116, 0.168, 1)
+polygon = PackedVector2Array(-220, 1440, 640, 1280, 1060, 1710, 1420, 1530, 1880, 1700, 2170, 1600, 2440, 1680, 2870, 1600, 3380, 1800, 3700, 1560, 4000, 1690, 4370, 1510, 4810, 1540, 5280, 1340, 5710, 1440, 6270, 1270, 6270, 2460, -220, 2460)
+
+[node name="Crystal1" type="Polygon2D" parent="Backdrop" unique_id=920616317]
+position = Vector2(5410, 1045)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal2" type="Polygon2D" parent="Backdrop" unique_id=574568334]
+position = Vector2(5010, 1115)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal3" type="Polygon2D" parent="Backdrop" unique_id=1977664391]
+position = Vector2(4750, 1118)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal4" type="Polygon2D" parent="Backdrop" unique_id=2121273585]
+position = Vector2(4345, 1119)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal5" type="Polygon2D" parent="Backdrop" unique_id=1925964374]
+position = Vector2(3320, 1130)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal6" type="Polygon2D" parent="Backdrop" unique_id=1873902215]
+position = Vector2(2290, 1249)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal7" type="Polygon2D" parent="Backdrop" unique_id=1779299876]
+position = Vector2(1640, 1310)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal8" type="Polygon2D" parent="Backdrop" unique_id=48095707]
+position = Vector2(1325, 1897)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal9" type="Polygon2D" parent="Backdrop" unique_id=1024694039]
+position = Vector2(1890, 1898)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal10" type="Polygon2D" parent="Backdrop" unique_id=940372761]
+position = Vector2(2560, 1795)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal11" type="Polygon2D" parent="Backdrop" unique_id=99768692]
+position = Vector2(3190, 1770)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal12" type="Polygon2D" parent="Backdrop" unique_id=893633584]
+position = Vector2(3900, 1728)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal13" type="Polygon2D" parent="Backdrop" unique_id=2056066003]
+position = Vector2(4290, 1690)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal14" type="Polygon2D" parent="Backdrop" unique_id=384417239]
+position = Vector2(5790, 1578)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal15" type="Polygon2D" parent="Backdrop" unique_id=1895020232]
+position = Vector2(5800, 459)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal16" type="Polygon2D" parent="Backdrop" unique_id=1766556835]
+position = Vector2(5180, 457)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal17" type="Polygon2D" parent="Backdrop" unique_id=446115446]
+position = Vector2(4870, 283)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal18" type="Polygon2D" parent="Backdrop" unique_id=770747759]
+position = Vector2(4540, 306)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal19" type="Polygon2D" parent="Backdrop" unique_id=311890457]
+position = Vector2(4170, 303)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal20" type="Polygon2D" parent="Backdrop" unique_id=469391970]
+position = Vector2(3790, 335)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal21" type="Polygon2D" parent="Backdrop" unique_id=2013232958]
+position = Vector2(3390, 365)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal22" type="Polygon2D" parent="Backdrop" unique_id=685780403]
+position = Vector2(2720, 423)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal23" type="Polygon2D" parent="Backdrop" unique_id=1865641269]
+position = Vector2(2240, 421)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal24" type="Polygon2D" parent="Backdrop" unique_id=1872093745]
+position = Vector2(1925, 895)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal25" type="Polygon2D" parent="Backdrop" unique_id=1362997379]
+position = Vector2(1460, 419)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal26" type="Polygon2D" parent="Backdrop" unique_id=1794361454]
+position = Vector2(1140, 422)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal27" type="Polygon2D" parent="Backdrop" unique_id=1338385604]
+position = Vector2(449, 418)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal28" type="Polygon2D" parent="Backdrop" unique_id=450882402]
+position = Vector2(920, -330)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal29" type="Polygon2D" parent="Backdrop" unique_id=411507394]
+position = Vector2(1240, -330)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal30" type="Polygon2D" parent="Backdrop" unique_id=675896424]
+position = Vector2(2580, -370)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal31" type="Polygon2D" parent="Backdrop" unique_id=1569933936]
+position = Vector2(3300, -410)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal32" type="Polygon2D" parent="Backdrop" unique_id=1890966070]
+position = Vector2(3860, -365)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal33" type="Polygon2D" parent="Backdrop" unique_id=123262490]
+position = Vector2(4130, -514)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal34" type="Polygon2D" parent="Backdrop" unique_id=995337071]
+position = Vector2(5190, -913)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal35" type="Polygon2D" parent="Backdrop" unique_id=1574544885]
+position = Vector2(4840, -1051)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal36" type="Polygon2D" parent="Backdrop" unique_id=1329052188]
+position = Vector2(4475, -1189)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal37" type="Polygon2D" parent="Backdrop" unique_id=1787931296]
+position = Vector2(4190, -1189)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal38" type="Polygon2D" parent="Backdrop" unique_id=1465885299]
+position = Vector2(3240, -1225)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal39" type="Polygon2D" parent="Backdrop" unique_id=1448596574]
+position = Vector2(2620, -1265)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal40" type="Polygon2D" parent="Backdrop" unique_id=1909400311]
+position = Vector2(2210, -1270)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal41" type="Polygon2D" parent="Backdrop" unique_id=1178879418]
+position = Vector2(2180, -1005)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal42" type="Polygon2D" parent="Backdrop" unique_id=55251869]
+position = Vector2(1115, -1328)
+color = Color(0.34, 0.55, 0.69, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal43" type="Polygon2D" parent="Backdrop" unique_id=1746275413]
+position = Vector2(695, -1328)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal44" type="Polygon2D" parent="Backdrop" unique_id=1618133552]
+position = Vector2(425, -1328)
+color = Color(0.44, 0.68, 0.69, 0.9)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Crystal45" type="Polygon2D" parent="Backdrop" unique_id=1852838688]
+position = Vector2(188, -1328)
+color = Color(0.5, 0.4, 0.66, 0.85)
+polygon = PackedVector2Array(-31, 0, -36, -25, -29, -34, -16, -25, -7, -8, -6, -53, 4, -65, 14, -53, 12, -17, 25, -36, 33, -34, 31, -16, 21, 0)
+
+[node name="Ribs" type="Node2D" parent="Backdrop" unique_id=323076817]
+position = Vector2(615, -1335)
+
+[node name="Spine" type="Line2D" parent="Backdrop/Ribs" unique_id=702537380]
+points = PackedVector2Array(-280, -60, -205, -151, -116, -207, -31, -233, 61, -196, 144, -212, 203, -161, 276, -153, 337, -102)
+width = 12.0
+default_color = Color(0.46, 0.39, 0.43, 0.8)
+joint_mode = 2
+antialiased = true
+
+[node name="Rib1" type="Line2D" parent="Backdrop/Ribs" unique_id=1114400495]
+points = PackedVector2Array(-202, -151, -251, -125, -277, -75, -273, -18)
+width = 8.0
+default_color = Color(0.43, 0.37, 0.43, 0.8)
+joint_mode = 2
+antialiased = true
+
+[node name="Rib2" type="Line2D" parent="Backdrop/Ribs" unique_id=1947767855]
+points = PackedVector2Array(-115, -207, -164, -177, -183, -124, -173, -61)
+width = 8.0
+default_color = Color(0.43, 0.37, 0.43, 0.8)
+joint_mode = 2
+antialiased = true
+
+[node name="Rib3" type="Line2D" parent="Backdrop/Ribs" unique_id=70011263]
+points = PackedVector2Array(-31, -233, -79, -187, -103, -137, -83, -59)
+width = 8.0
+default_color = Color(0.43, 0.37, 0.43, 0.8)
+joint_mode = 2
+antialiased = true
+
+[node name="Rib4" type="Line2D" parent="Backdrop/Ribs" unique_id=71124736]
+points = PackedVector2Array(61, -196, 17, -163, -5, -112, 16, -51)
+width = 8.0
+default_color = Color(0.43, 0.37, 0.43, 0.8)
+joint_mode = 2
+antialiased = true
+
+[node name="Rib5" type="Line2D" parent="Backdrop/Ribs" unique_id=348861682]
+points = PackedVector2Array(144, -212, 103, -170, 91, -120, 114, -48)
+width = 8.0
+default_color = Color(0.43, 0.37, 0.43, 0.8)
+joint_mode = 2
+antialiased = true
+
+[node name="Rib6" type="Line2D" parent="Backdrop/Ribs" unique_id=73710184]
+points = PackedVector2Array(203, -161, 171, -135, 160, -86, 183, -37)
+width = 8.0
+default_color = Color(0.43, 0.37, 0.43, 0.8)
+joint_mode = 2
+antialiased = true
+
+[node name="Rib7" type="Line2D" parent="Backdrop/Ribs" unique_id=197054013]
+points = PackedVector2Array(276, -153, 248, -117, 243, -85, 259, -54)
+width = 8.0
+default_color = Color(0.43, 0.37, 0.43, 0.8)
+joint_mode = 2
+antialiased = true
+
+[node name="Rock" parent="." unique_id=1783747208 instance=ExtResource("ground")]
+modulate = Color(0.9, 0.76, 0.94, 1)
+collision_layer = 0
+
+[node name="EntryShelf" type="CollisionPolygon2D" parent="Rock" unique_id=410130317]
+polygon = PackedVector2Array(4300, 1120, 5504, 1120, 5504, 1300, 5320, 1330, 5080, 1310, 4790, 1390, 4560, 1300, 4300, 1325)
+
+[node name="EntranceCap" type="CollisionPolygon2D" parent="Rock" unique_id=750840285]
+polygon = PackedVector2Array(4280, 555, 5450, 588, 5520, 630, 5520, 785, 5340, 790, 5240, 732, 5100, 748, 4990, 715, 4860, 758, 4750, 689, 4560, 718, 4400, 658, 4280, 694)
+
+[node name="EastDivider" type="CollisionPolygon2D" parent="Rock" unique_id=58964600]
+polygon = PackedVector2Array(5450, 620, 5530, 620, 5560, 1010, 5535, 1342, 5480, 1370, 5450, 1250)
+
+[node name="WestShaftWall" type="CollisionPolygon2D" parent="Rock" unique_id=457466619]
+polygon = PackedVector2Array(1120, 755, 1270, 715, 1300, 980, 1300, 1900, 1230, 2040, 1130, 1990)
+
+[node name="DeepBasin" type="CollisionPolygon2D" parent="Rock" unique_id=1336284841]
+polygon = PackedVector2Array(1160, 2080, 2240, 2080, 2580, 2110, 3030, 2075, 3540, 2085, 4130, 2020, 5120, 1970, 5990, 1930, 5990, 2280, 1160, 2280)
+
+[node name="LowerRoof" type="CollisionPolygon2D" parent="Rock" unique_id=344331150]
+polygon = PackedVector2Array(1780, 1535, 2110, 1510, 2360, 1540, 2850, 1515, 3220, 1550, 3650, 1495, 4000, 1510, 4340, 1450, 4480, 1470, 4360, 1520, 4190, 1562, 3530, 1580, 3180, 1585, 2890, 1600, 2250, 1592, 1810, 1595)
+
+[node name="DropPit" type="CollisionPolygon2D" parent="Rock" unique_id=668938168]
+polygon = PackedVector2Array(2815, 735, 3110, 735, 3190, 754, 3110, 772, 2825, 766)
+
+[node name="ResonanceShaftFloor" type="CollisionPolygon2D" parent="Rock" unique_id=437088967]
+polygon = PackedVector2Array(1905, 897, 2195, 897, 2195, 984, 2060, 1030, 1905, 987)
+
+[node name="ResonanceSideWest" type="CollisionPolygon2D" parent="Rock" unique_id=1956144914]
+polygon = PackedVector2Array(1840, 444, 1905, 441, 1905, 931, 1840, 914)
+
+[node name="ResonanceSideEast" type="CollisionPolygon2D" parent="Rock" unique_id=1583700156]
+polygon = PackedVector2Array(2195, 437, 2270, 448, 2255, 913, 2195, 938)
+
+[node name="GateCrown" type="CollisionPolygon2D" parent="Rock" unique_id=473441117]
+polygon = PackedVector2Array(1390, -56, 1570, -75, 1560, 104, 1510, 130, 1454, 122, 1390, 145)
+
+[node name="CounterweightWestWall" type="CollisionPolygon2D" parent="Rock" unique_id=1206797157]
+polygon = PackedVector2Array(245, -333, 365, -316, 381, -185, 351, 68, 374, 231, 354, 431, 228, 488, 226, -255)
+
+[node name="CounterweightOverhang" type="CollisionPolygon2D" parent="Rock" unique_id=1462032790]
+polygon = PackedVector2Array(800, -306, 1240, -300, 1200, -190, 1010, -217, 935, -182, 840, -202)
+
+[node name="DragonBridgePit" type="CollisionPolygon2D" parent="Rock" unique_id=106855571]
+polygon = PackedVector2Array(1790, -1005, 2120, -1005, 2230, -990, 2525, -1000, 2510, -911, 2340, -902, 2140, -941, 2025, -909, 1820, -919)
+
+[node name="LeftBoundary" type="CollisionPolygon2D" parent="Rock" unique_id=1336649190]
+polygon = PackedVector2Array(0, -1950, 75, -1910, 65, -1620, 5, -1540, 5, -1328, 53, -1245, 92, -1060, 45, -710, 10, -550, 0, 2280, -174, 2340, -210, -1950)
+
+[node name="ScreeRest" type="CollisionPolygon2D" parent="Rock" unique_id=1582448133]
+polygon = PackedVector2Array(3240, 1130, 3455, 1130, 3455, 1167, 3436, 1179, 3360, 1188, 3312, 1203, 3258, 1180, 3240, 1159)
+
+[node name="WesternLedge" type="CollisionPolygon2D" parent="Rock" unique_id=212198050]
+polygon = PackedVector2Array(2245, 1250, 2475, 1250, 2475, 1287, 2456, 1299, 2372, 1308, 2324, 1323, 2263, 1300, 2245, 1279)
+
+[node name="ShaftLip" type="CollisionPolygon2D" parent="Rock" unique_id=67392009]
+polygon = PackedVector2Array(1540, 1310, 2060, 1310, 2060, 1347, 2041, 1359, 1812, 1368, 1764, 1383, 1558, 1360, 1540, 1339)
+
+[node name="SumpWest" type="CollisionPolygon2D" parent="Rock" unique_id=1496011088]
+polygon = PackedVector2Array(1180, 1900, 1935, 1900, 1935, 1937, 1916, 1949, 1570, 1958, 1522, 1973, 1198, 1950, 1180, 1929)
+
+[node name="SumpPillarA" type="CollisionPolygon2D" parent="Rock" unique_id=1775497547]
+polygon = PackedVector2Array(2095, 1850, 2300, 1850, 2300, 1887, 2281, 1899, 2210, 1908, 2162, 1923, 2113, 1900, 2095, 1879)
+
+[node name="SumpPillarB" type="CollisionPolygon2D" parent="Rock" unique_id=115130452]
+polygon = PackedVector2Array(2435, 1795, 2650, 1795, 2650, 1832, 2631, 1844, 2555, 1853, 2507, 1868, 2453, 1845, 2435, 1824)
+
+[node name="SumpPillarC" type="CollisionPolygon2D" parent="Rock" unique_id=309327771]
+polygon = PackedVector2Array(2770, 1825, 2985, 1825, 2985, 1862, 2966, 1874, 2890, 1883, 2842, 1898, 2788, 1875, 2770, 1854)
+
+[node name="SumpPillarD" type="CollisionPolygon2D" parent="Rock" unique_id=917582271]
+polygon = PackedVector2Array(3085, 1770, 3320, 1770, 3320, 1807, 3301, 1819, 3215, 1828, 3167, 1843, 3103, 1820, 3085, 1799)
+
+[node name="SumpPillarE" type="CollisionPolygon2D" parent="Rock" unique_id=846255924]
+polygon = PackedVector2Array(3440, 1805, 3655, 1805, 3655, 1842, 3636, 1854, 3560, 1863, 3512, 1878, 3458, 1855, 3440, 1834)
+
+[node name="SumpEast" type="CollisionPolygon2D" parent="Rock" unique_id=1520405278]
+polygon = PackedVector2Array(3760, 1730, 4140, 1730, 4140, 1767, 4121, 1779, 3962, 1788, 3914, 1803, 3778, 1780, 3760, 1759)
+
+[node name="SpillwayStepA" type="CollisionPolygon2D" parent="Rock" unique_id=34178988]
+polygon = PackedVector2Array(4215, 1690, 4490, 1690, 4490, 1727, 4471, 1739, 4365, 1748, 4317, 1763, 4233, 1740, 4215, 1719)
+
+[node name="SpillwayStepB" type="CollisionPolygon2D" parent="Rock" unique_id=1397960513]
+polygon = PackedVector2Array(4560, 1640, 4835, 1640, 4835, 1677, 4816, 1689, 4710, 1698, 4662, 1713, 4578, 1690, 4560, 1669)
+
+[node name="LiftFoot" type="CollisionPolygon2D" parent="Rock" unique_id=618159835]
+polygon = PackedVector2Array(4920, 1580, 5980, 1580, 5980, 1617, 5961, 1629, 5462, 1638, 5414, 1653, 4938, 1630, 4920, 1609)
+
+[node name="LiftHead" type="CollisionPolygon2D" parent="Rock" unique_id=504372880]
+polygon = PackedVector2Array(5280, 460, 5520, 460, 5520, 497, 5501, 509, 5412, 518, 5364, 533, 5298, 510, 5280, 489)
+
+[node name="LiftLanding" type="CollisionPolygon2D" parent="Rock" unique_id=1347591646]
+polygon = PackedVector2Array(5800, 460, 5980, 460, 5980, 497, 5961, 509, 5902, 518, 5854, 533, 5818, 510, 5800, 489)
+
+[node name="RefugeA" type="CollisionPolygon2D" parent="Rock" unique_id=1274953167]
+polygon = PackedVector2Array(4785, 282, 4980, 282, 4972, 296, 4928, 301, 4878, 296, 4798, 301)
+
+[node name="RefugeB" type="CollisionPolygon2D" parent="Rock" unique_id=172179322]
+polygon = PackedVector2Array(4430, 305, 4610, 305, 4597, 325, 4535, 320, 4475, 328, 4439, 319)
+
+[node name="RefugeC" type="CollisionPolygon2D" parent="Rock" unique_id=1286826501]
+polygon = PackedVector2Array(4050, 302, 4245, 302, 4230, 323, 4174, 319, 4121, 326, 4061, 319)
+
+[node name="RefugeD" type="CollisionPolygon2D" parent="Rock" unique_id=139591571]
+polygon = PackedVector2Array(3650, 337, 3890, 337, 3878, 357, 3813, 360, 3755, 351, 3660, 358)
+
+[node name="RefugeE" type="CollisionPolygon2D" parent="Rock" unique_id=218664532]
+polygon = PackedVector2Array(3315, 368, 3520, 368, 3508, 393, 3438, 390, 3393, 397, 3327, 385)
+
+[node name="ResonanceEast" type="CollisionPolygon2D" parent="Rock" unique_id=617260831]
+polygon = PackedVector2Array(2195, 420, 2905, 420, 2905, 457, 2886, 469, 2562, 478, 2514, 493, 2213, 470, 2195, 449)
+
+[node name="ResonanceWest" type="CollisionPolygon2D" parent="Rock" unique_id=1514418130]
+polygon = PackedVector2Array(1220, 420, 1905, 420, 1905, 457, 1886, 469, 1575, 478, 1527, 493, 1238, 470, 1220, 449)
+
+[node name="CounterweightFloor" type="CollisionPolygon2D" parent="Rock" unique_id=992364901]
+polygon = PackedVector2Array(340, 420, 1220, 420, 1220, 457, 1201, 469, 792, 478, 744, 493, 358, 470, 340, 449)
+
+[node name="LiftLatchShelf" type="CollisionPolygon2D" parent="Rock" unique_id=1817346834]
+polygon = PackedVector2Array(768, -330, 1290, -330, 1290, -293, 1271, -281, 1041, -272, 993, -257, 786, -280, 768, -301)
+
+[node name="RibRest" type="CollisionPolygon2D" parent="Rock" unique_id=1654906187]
+polygon = PackedVector2Array(2450, -370, 2715, -370, 2715, -333, 2696, -321, 2595, -312, 2547, -297, 2468, -320, 2450, -341)
+
+[node name="FracturedRest" type="CollisionPolygon2D" parent="Rock" unique_id=777360347]
+polygon = PackedVector2Array(3250, -410, 3405, -410, 3405, -373, 3386, -361, 3340, -352, 3292, -337, 3268, -360, 3250, -381)
+
+[node name="AscentBase" type="CollisionPolygon2D" parent="Rock" unique_id=494510169]
+polygon = PackedVector2Array(3690, -365, 3975, -365, 3975, -328, 3956, -316, 3845, -307, 3797, -292, 3708, -315, 3690, -336)
+
+[node name="AscentA" type="CollisionPolygon2D" parent="Rock" unique_id=592551958]
+polygon = PackedVector2Array(4055, -514, 4235, -514, 4235, -477, 4216, -465, 4157, -456, 4109, -441, 4073, -464, 4055, -485)
+
+[node name="AscentB" type="CollisionPolygon2D" parent="Rock" unique_id=1521501022]
+polygon = PackedVector2Array(4430, -644, 4610, -644, 4610, -607, 4591, -595, 4532, -586, 4484, -571, 4448, -594, 4430, -615)
+
+[node name="AscentC" type="CollisionPolygon2D" parent="Rock" unique_id=665423914]
+polygon = PackedVector2Array(4780, -770, 5010, -770, 5010, -733, 4991, -721, 4907, -712, 4859, -697, 4798, -720, 4780, -741)
+
+[node name="AscentD" type="CollisionPolygon2D" parent="Rock" unique_id=1359678578]
+polygon = PackedVector2Array(5100, -914, 5305, -914, 5305, -877, 5286, -865, 5215, -856, 5167, -841, 5118, -864, 5100, -885)
+
+[node name="AscentE" type="CollisionPolygon2D" parent="Rock" unique_id=1755618334]
+polygon = PackedVector2Array(4740, -1052, 4905, -1052, 4905, -1015, 4886, -1003, 4835, -994, 4787, -979, 4758, -1002, 4740, -1023)
+
+[node name="AscentF" type="CollisionPolygon2D" parent="Rock" unique_id=1750651532]
+polygon = PackedVector2Array(4360, -1190, 4570, -1190, 4570, -1153, 4551, -1141, 4477, -1132, 4429, -1117, 4378, -1140, 4360, -1161)
+
+[node name="BoneCrown" type="CollisionPolygon2D" parent="Rock" unique_id=2069052268]
+polygon = PackedVector2Array(3870, -1190, 4360, -1190, 4360, -1153, 4341, -1141, 4127, -1132, 4079, -1117, 3888, -1140, 3870, -1161)
+
+[node name="CrownGateWall" type="CollisionPolygon2D" parent="Rock" unique_id=652623537]
+polygon = PackedVector2Array(4008, -2330, 4110, -2330, 4102, -1992, 4094, -1810, 4080, -1510, 4018, -1510, 4000, -1770)
+
+[node name="OreShelfA" type="CollisionPolygon2D" parent="Rock" unique_id=2048991666]
+polygon = PackedVector2Array(4480, -1730, 4695, -1730, 4681, -1706, 4612, -1695, 4532, -1708, 4496, -1700)
+
+[node name="OreShelfB" type="CollisionPolygon2D" parent="Rock" unique_id=83242820]
+polygon = PackedVector2Array(4820, -1810, 5015, -1810, 5000, -1784, 4935, -1778, 4890, -1792, 4833, -1787)
+
+[node name="OreRailLanding" type="CollisionPolygon2D" parent="Rock" unique_id=250692711]
+polygon = PackedVector2Array(5150, -1760, 5440, -1760, 5437, -1734, 5356, -1719, 5270, -1734, 5171, -1728)
+
+[node name="OreWinchLanding" type="CollisionPolygon2D" parent="Rock" unique_id=797704858]
+polygon = PackedVector2Array(5880, -1960, 6020, -1960, 6010, -1820, 5938, -1838, 5889, -1891)
+
+[node name="OreReturnEast" type="CollisionPolygon2D" parent="Rock" unique_id=644542713]
+polygon = PackedVector2Array(5480, -1480, 5980, -1480, 5970, -1438, 5840, -1449, 5708, -1429, 5500, -1452)
+
+[node name="OreReturnC" type="CollisionPolygon2D" parent="Rock" unique_id=1774502818]
+polygon = PackedVector2Array(5110, -1505, 5335, -1505, 5320, -1472, 5230, -1465, 5126, -1489)
+
+[node name="OreReturnB" type="CollisionPolygon2D" parent="Rock" unique_id=253169004]
+polygon = PackedVector2Array(4750, -1465, 4970, -1465, 4958, -1439, 4870, -1427, 4759, -1443)
+
+[node name="OreReturnA" type="CollisionPolygon2D" parent="Rock" unique_id=2058578046]
+polygon = PackedVector2Array(4420, -1500, 4660, -1500, 4653, -1472, 4525, -1464, 4426, -1487)
+
+[node name="RidgeRest" type="CollisionPolygon2D" parent="Rock" unique_id=2122110248]
+polygon = PackedVector2Array(3165, -1225, 3390, -1225, 3390, -1188, 3371, -1176, 3290, -1167, 3242, -1152, 3183, -1175, 3165, -1196)
+
+[node name="RidgeWest" type="CollisionPolygon2D" parent="Rock" unique_id=384109046]
+polygon = PackedVector2Array(2585, -1265, 2825, -1265, 2825, -1228, 2806, -1216, 2717, -1207, 2669, -1192, 2603, -1215, 2585, -1236)
+
+[node name="BridgeControlBank" type="CollisionPolygon2D" parent="Rock" unique_id=362854958]
+polygon = PackedVector2Array(2010, -1270, 2340, -1270, 2340, -1233, 2321, -1221, 2187, -1212, 2139, -1197, 2028, -1220, 2010, -1241)
+
+[node name="BridgeReturnStep" type="CollisionPolygon2D" parent="Rock" unique_id=1870201828]
+polygon = PackedVector2Array(2420, -1148, 2550, -1148, 2550, -1111, 2531, -1099, 2497, -1090, 2449, -1075, 2438, -1098, 2420, -1119)
+
+[node name="DragonSanctum" type="CollisionPolygon2D" parent="Rock" unique_id=1588287622]
+polygon = PackedVector2Array(5, -1328, 1190, -1328, 1190, -1291, 1171, -1279, 610, -1270, 562, -1255, 23, -1278, 5, -1299)
+
+[node name="Layer1" type="Line2D" parent="." unique_id=23283909]
+points = PackedVector2Array(1330, 1960, 1590, 1945, 1700, 1982, 1900, 1959)
+width = 3.0
+default_color = Color(0.58, 0.47, 0.65, 0.66)
+antialiased = true
+
+[node name="Layer2" type="Line2D" parent="." unique_id=1930233193]
+points = PackedVector2Array(4330, 1155, 4625, 1172, 4800, 1150, 5180, 1200, 5280, 1167)
+width = 3.0
+default_color = Color(0.58, 0.47, 0.65, 0.66)
+antialiased = true
+
+[node name="Layer4" type="Line2D" parent="." unique_id=979294291]
+points = PackedVector2Array(0, -1284, 240, -1299, 380, -1271, 680, -1298, 1050, -1286, 1190, -1315)
+width = 3.0
+default_color = Color(0.58, 0.47, 0.65, 0.66)
+antialiased = true
+
+[node name="Layer5" type="Line2D" parent="." unique_id=2018066736]
+points = PackedVector2Array(3910, -1152, 4020, -1166, 4270, -1150, 4420, -1174)
+width = 3.0
+default_color = Color(0.58, 0.47, 0.65, 0.66)
+antialiased = true

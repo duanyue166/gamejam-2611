@@ -62,7 +62,11 @@ func move_as_stone(delta: float, sink_speed := INF) -> void:
 	move_and_slide()
 	_rigid_body_support.apply_load(gravity, fall_speed)
 	var motion := global_position - previous_position
-	var on_floor := is_on_floor() and not _break_through_planks(fall_speed)
+	var on_floor := is_on_floor()
+	if on_floor and fall_speed > 0.0:
+		on_floor = not _break_through_planks(up_direction, fall_speed)
+	if is_on_ceiling():
+		_break_through_planks(-up_direction, incoming_velocity.dot(up_direction))
 	var elevation := global_position.dot(up_direction)
 	var fall_height := airborne_peak - elevation
 	airborne_peak = elevation if on_floor else maxf(airborne_peak, elevation)
@@ -83,34 +87,42 @@ func move_as_stone(delta: float, sink_speed := INF) -> void:
 		launch(launch_velocity)
 
 
-func _break_through_planks(fall_speed: float) -> bool:
-	if fall_speed <= 0.0:
-		return false
+func _break_through_planks(surface_normal: Vector2, impact_speed: float) -> bool:
 	var broke_plank := false
-	var has_solid_floor := false
+	var has_solid_surface := false
 	var speed_retention := 1.0
-	var floor_normal_min := cos(floor_max_angle)
+	var normal_min := cos(floor_max_angle)
 	for index in get_slide_collision_count():
 		var collision := get_slide_collision(index)
-		if collision.get_normal().dot(up_direction) < floor_normal_min:
+		if collision.get_normal().dot(surface_normal) < normal_min:
+			continue
+		# A rising platform can carry the stone into a ceiling even when its own velocity is downward.
+		var attempted_motion := collision.get_travel() + collision.get_remainder()
+		if impact_speed <= 0.0 and attempted_motion.dot(surface_normal) >= 0.0:
 			continue
 		var plank := collision.get_collider() as BreakablePlank
 		if plank == null:
-			has_solid_floor = true
+			has_solid_surface = true
 		elif not plank.is_queued_for_deletion():
 			speed_retention *= plank.stone_speed_retention
 			broke_plank = true
 			plank.shatter()
-	if not broke_plank or has_solid_floor:
+	if not broke_plank or has_solid_surface:
 		return false
-	# move_and_slide stops the fall at contact. Carry the remaining speed through the broken floor.
-	velocity = velocity.slide(up_direction) - up_direction * fall_speed * speed_retention
+	if impact_speed > 0.0:
+		# move_and_slide stops the impact at contact. Carry the remaining speed through the broken plank.
+		velocity = velocity.slide(surface_normal) - surface_normal * impact_speed * speed_retention
 	return true
 
 
 func launch(launch_velocity: Vector2) -> void:
 	velocity = launch_velocity
 	just_launched = true
+
+
+func is_sinking_on_raft() -> bool:
+	var raft := _rigid_body_support.supporting_raft
+	return is_instance_valid(raft) and raft.is_sinking()
 
 
 func _spawn_dirt_attack() -> void:

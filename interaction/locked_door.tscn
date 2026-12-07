@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://interaction/locked_door.gd" id="1_door"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_interaction"]
+size = Vector2(64, 144)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_door"]
+size = Vector2(28, 132)
+
+[node name="LockedDoor" type="Area2D"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_door")
+interaction_text = "开门"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -72)
+shape = SubResource("RectangleShape2D_interaction")
+
+[node name="Frame" type="Polygon2D" parent="."]
+color = Color(0.29, 0.33, 0.39, 1)
+polygon = PackedVector2Array(-24, 0, -24, -144, 24, -144, 24, 0, 14, 0, 14, -132, -14, -132, -14, 0)
+
+[node name="DoorBody" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoorBody"]
+position = Vector2(0, -66)
+shape = SubResource("RectangleShape2D_door")
+
+[node name="Door" type="Polygon2D" parent="DoorBody"]
+color = Color(0.39, 0.27, 0.2, 1)
+polygon = PackedVector2Array(-14, 0, -14, -132, 14, -132, 14, 0)
+
+[node name="Lock" type="Polygon2D" parent="DoorBody"]
+color = Color(0.85, 0.67, 0.37, 1)
+polygon = PackedVector2Array(-7, -60, -7, -74, 7, -74, 7, -60)

@@ -2,11 +2,12 @@ class_name Player
 extends CharacterBody2D
 
 signal health_changed(current_health: int, maximum_health: int)
+signal inventory_changed
 signal died
 signal rewound(from_position: Vector2)
 signal checkpoint_return_requested(damage: int)
 
-enum AnimationState { IDLE, WALK, RUN, JUMP, FALL, FALL_LOOP, ATTACK, ATTACK_END, HURT }
+enum AnimationState { IDLE, WALK, RUN, JUMP, FALL, FALL_LOOP, ATTACK, ATTACK_END, HURT, LANDING_BUFFER }
 enum StoneExit { FADE, PLATFORM, SHATTER }
 
 const ANIMATIONS: Dictionary[AnimationState, StringName] = {
@@ -19,8 +20,9 @@ const ANIMATIONS: Dictionary[AnimationState, StringName] = {
 	AnimationState.ATTACK: &"attack",
 	AnimationState.ATTACK_END: &"attack_end",
 	AnimationState.HURT: &"hurt",
+	AnimationState.LANDING_BUFFER: &"landing_buffer",
 }
-const WALK_MIN_SPEED := 5.0
+const MOVE_MIN_SPEED := 5.0
 const RUN_SPEED_RATIO := 0.7
 const RUN_EXIT_RATIO := 0.75
 const COYOTE_TIME := 0.1
@@ -34,11 +36,13 @@ const REWIND_SHADOW_SCENE: PackedScene = preload("res://rewind_shadow.tscn")
 const PLAYER_STONE_SCENE: PackedScene = preload("res://player_stone.tscn")
 
 @export var movement_data : PlayerMovementData
+@export var enable_walk := false
 @export var rewind_effect_layer: Node2D
 @export_range(1, 99, 1, "or_greater") var max_health: int = 5
 
 var stage_actors: Node2D
 var checkpoint_position: Vector2
+var checkpoint_trigger: CheckpointTrigger
 
 @onready var sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var health: int = max_health
@@ -47,7 +51,9 @@ var checkpoint_position: Vector2
 @onready var _hazard_detector: Area2D = $HazardDetector
 @onready var _attack_area: EnemyAttackArea = $AttackArea
 @onready var _attack_polygon: CollisionPolygon2D = $AttackArea/CollisionPolygon2D
+@onready var _sword_slash: Polygon2D = $AttackArea/SwordSlash
 @onready var _attack_animation_player: AnimationPlayer = $AnimationPlayer
+@onready var _default_floor_snap_length := floor_snap_length
 
 var could_air_jump := false
 var could_air_dash := true
@@ -59,6 +65,7 @@ var gravity_sign := 1.0
 var gravity_flip_cooldown_left := 0.0
 var jumped_this_frame := false
 var _animation_state := AnimationState.IDLE
+var _landing_next_state := AnimationState.IDLE
 var _rewind_shadow: RewindShadow
 var _stone: PlayerStone
 var _invulnerability_left := 0.0
@@ -68,11 +75,13 @@ var _airborne_peak := 0.0
 var _can_cut_jump := false
 var _jump_cut_speed := 0.0
 var _just_launched := false
+var _ascending_from_trampoline := false
 var _water: WaterVolume
 var _water_query := PhysicsShapeQueryParameters2D.new()
 var _stone_breaker_query := PhysicsShapeQueryParameters2D.new()
 var _stone_shape_offset: Transform2D
 var _shatter_sources: Array[int] = []
+var _inventory: Dictionary[StringName, InventoryItem] = {}
 
 func _ready() -> void:
 	_airborne_peak = global_position.dot(up_direction)
@@ -82,9 +91,12 @@ func _ready() -> void:
 	_stone_breaker_query.collision_mask = STONE_BREAKER_MASK
 	_stone_breaker_query.collide_with_areas = true
 	sprite.animation_finished.connect(_on_animation_finished)
+	sprite.frame_changed.connect(_on_sprite_frame_changed)
 	_change_animation_state(AnimationState.IDLE, true)
 
 func _physics_process(delta: float) -> void:
+	if _collision_shape.disabled and not is_petrified():
+		_collision_shape.disabled = false
 	_update_invulnerability(delta)
 	if health > 0:
 		_update_water()
@@ -151,7 +163,8 @@ func _physics_process(delta: float) -> void:
 	# potential bug: failure on moving-up platform
 	if just_left_ledge and _water == null:
 		coyote_time_left = COYOTE_TIME
-	update_animation(input_axis, attack_requested)
+	var just_landed := not was_on_floor and is_on_floor() and not _just_launched
+	update_animation(input_axis, attack_requested, just_landed)
 
 
 func _move_with_trampoline(delta: float) -> void:
@@ -163,6 +176,7 @@ func _move_with_trampoline(delta: float) -> void:
 	var incoming_velocity := velocity
 	var fall_speed := 0.0 if is_on_floor() else -incoming_velocity.dot(up_direction)
 	move_and_slide()
+	floor_snap_length = 5.0 if _is_on_no_snap_platform() else _default_floor_snap_length
 	var elevation := global_position.dot(up_direction)
 	var fall_height := _airborne_peak - elevation
 	_airborne_peak = elevation if is_on_floor() else maxf(_airborne_peak, elevation)
@@ -175,6 +189,9 @@ func _move_with_trampoline(delta: float) -> void:
 	_rigid_body_support.apply_load(gravity, fall_speed)
 	var launch_velocity := Trampoline.get_bounce_velocity(self, incoming_velocity, gravity, delta, fall_height)
 	if launch_velocity == Vector2.ZERO:
+		_ascending_from_trampoline = (
+			_ascending_from_trampoline and not is_on_ceiling() and velocity.dot(up_direction) > 0.0
+		)
 		return
 	if dash_time_left > 0.0:
 		end_dash()
@@ -182,11 +199,29 @@ func _move_with_trampoline(delta: float) -> void:
 	_just_launched = true
 	coyote_time_left = 0.0
 	jumped_this_frame = velocity.dot(up_direction) > 0.01
+	_ascending_from_trampoline = jumped_this_frame
 	_can_cut_jump = false
+
+
+func _is_on_no_snap_platform() -> bool:
+	if not is_on_floor():
+		return false
+	# Floor snap can find support without adding a slide collision.
+	var probe_distance := maxf(_default_floor_snap_length, safe_margin)
+	var contact := move_and_collide(-up_direction * probe_distance, true, safe_margin, true)
+	if contact == null or contact.get_angle(up_direction) > floor_max_angle:
+		return false
+	var platform := contact.get_collider() as Node
+	return platform != null and platform.is_in_group(&"no_snap")
 
 
 func is_petrified() -> bool:
 	return is_instance_valid(_stone)
+
+
+func get_projectile_target_position() -> Vector2:
+	var body_shape := _stone.collision_shape if is_petrified() else _collision_shape
+	return body_shape.global_position
 
 
 static func from_body(body: Node2D) -> Player:
@@ -209,8 +244,11 @@ func _petrify() -> void:
 	_stone_shape_offset = global_transform.affine_inverse() * _stone.collision_shape.global_transform
 	if _just_launched:
 		_stone.launch(velocity)
+	elif _ascending_from_trampoline:
+		_stone.velocity = up_direction * maxf(velocity.dot(up_direction), 0.0)
 	velocity = Vector2.ZERO
 	_just_launched = false
+	_ascending_from_trampoline = false
 	dash_time_left = 0.0
 	coyote_time_left = 0.0
 	jumped_this_frame = false
@@ -237,7 +275,8 @@ func _leave_stone(exit: StoneExit) -> void:
 			stone.leave_as_platform()
 		StoneExit.SHATTER:
 			stone.shatter()
-	_collision_shape.disabled = false
+	# After a rewind, keep the collider off until physics has moved it to the anchor.
+	_collision_shape.disabled = exit == StoneExit.PLATFORM
 	$InteractionArea.set_interaction_enabled(true)
 	_invulnerability_left = maxf(_invulnerability_left, STONE_EXIT_INVULNERABILITY_DURATION)
 	sprite.show()
@@ -261,16 +300,17 @@ func _use_rewind() -> bool:
 		var anchor := _rewind_shadow
 		var from_position := global_position
 		_rewind_shadow = null
-		if is_petrified():
-			_leave_stone(StoneExit.PLATFORM)
 		global_position = anchor.global_position
 		reset_physics_interpolation()
+		if is_petrified():
+			_leave_stone(StoneExit.PLATFORM)
 		velocity = Vector2.ZERO
 		dash_time_left = 0.0
 		coyote_time_left = 0.0
 		_airborne_peak = global_position.dot(up_direction)
 		_can_cut_jump = false
 		_just_launched = false
+		_ascending_from_trampoline = false
 		anchor.consume()
 		rewound.emit(from_position)
 		_update_water()
@@ -292,6 +332,7 @@ func _on_rewind_shadow_expired(shadow: RewindShadow) -> void:
 func set_gravity_inverted(inverted: bool) -> void:
 	_can_cut_jump = false
 	_just_launched = false
+	_ascending_from_trampoline = false
 	gravity_sign = -1.0 if inverted else 1.0
 	up_direction = Vector2.DOWN if inverted else Vector2.UP
 	_airborne_peak = global_position.dot(up_direction)
@@ -360,6 +401,7 @@ func jump_impulse(strength := 1.0) -> void:
 	_jump_cut_speed = jump_speed * 0.5
 	coyote_time_left = 0.0
 	jumped_this_frame = true
+	_ascending_from_trampoline = false
 	_can_cut_jump = true
 
 func handle_wall_jump() -> bool:
@@ -370,7 +412,7 @@ func handle_wall_jump() -> bool:
 	could_air_jump = true
 	if is_on_floor():
 		return false
-	if not Input.is_action_just_pressed("jump"):
+	if not _jump_just_pressed():
 		return false
 	var wall_normal = get_wall_normal()
 	if wall_normal == Vector2.LEFT:
@@ -389,11 +431,11 @@ func handle_wall_jump() -> bool:
 func handle_jump():
 	if is_on_floor():
 		could_air_jump = true
-		if not _just_launched and velocity.dot(up_direction) <= 0.0 and Input.is_action_just_pressed("jump"):
+		if not _just_launched and velocity.dot(up_direction) <= 0.0 and _jump_just_pressed():
 			jump_impulse()
 			return
 	else:
-		if _water == null and Input.is_action_just_pressed("jump"):
+		if _water == null and _jump_just_pressed():
 			if coyote_time_left > 0.0:
 				jump_impulse()
 				print_debug('coyote jump')
@@ -403,10 +445,16 @@ func handle_jump():
 				print_debug('air jump')
 				could_air_jump = false
 				return
-		if _can_cut_jump and Input.is_action_just_released("jump"):
+		if _can_cut_jump and _jump_just_released():
 			if velocity.y * gravity_sign < _jump_cut_speed:
 				velocity.y = _jump_cut_speed * gravity_sign
 				return
+
+func _jump_just_pressed() -> bool:
+	return Input.is_action_just_pressed(&"jump") or Input.is_action_just_pressed(&"jump_space")
+
+func _jump_just_released() -> bool:
+	return Input.is_action_just_released(&"jump") or Input.is_action_just_released(&"jump_space")
 
 func _get_move_speed() -> float:
 	return movement_data.speed if _water == null else movement_data.speed * _water.move_speed_multiplier
@@ -426,7 +474,7 @@ func apply_air_resistance(input_axis, delta):
 	if input_axis == 0 and not is_on_floor():
 		velocity.x = move_toward(velocity.x, 0, movement_data.air_resistance * delta)
 
-func update_animation(input_axis: float, attack_requested: bool) -> void:
+func update_animation(input_axis: float, attack_requested: bool, just_landed := false) -> void:
 	var restart_jump := jumped_this_frame
 	jumped_this_frame = false
 	var on_floor := is_on_floor()
@@ -445,13 +493,24 @@ func update_animation(input_axis: float, attack_requested: bool) -> void:
 
 	if attack_requested:
 		_change_animation_state(AnimationState.ATTACK)
-	elif on_floor and not restart_jump:
-		_change_animation_state(pick_ground_anim_state())
+		return
+	if just_landed and not restart_jump:
+		_landing_next_state = AnimationState.IDLE
+		_change_animation_state(AnimationState.LANDING_BUFFER, true)
+
+	var in_landing_buffer := _animation_state == AnimationState.LANDING_BUFFER
+	var next_state := _animation_state
+	if on_floor and not restart_jump:
+		next_state = pick_ground_anim_state()
 	elif restart_jump:
-		_change_animation_state(AnimationState.JUMP, true)
-	elif not dashing or attacking or recovering:
-		# An air dash keeps its current pose unless it has to leave Attack.
-		_change_animation_state(pick_air_anim_state())
+		next_state = AnimationState.JUMP
+	elif not dashing or attacking or recovering or in_landing_buffer:
+		# An air dash keeps its current pose unless it has to leave an attack or landing.
+		next_state = pick_air_anim_state()
+	if in_landing_buffer:
+		_landing_next_state = next_state
+	else:
+		_change_animation_state(next_state, restart_jump)
 
 func _change_animation_state(next_state: AnimationState, restart := false) -> void:
 	if _animation_state == next_state and not restart:
@@ -460,6 +519,7 @@ func _change_animation_state(next_state: AnimationState, restart := false) -> vo
 		_attack_animation_player.stop()
 		_attack_polygon.disabled = true
 		_attack_polygon.hide()
+		_sword_slash.hide()
 	_animation_state = next_state
 	sprite.play(ANIMATIONS[next_state])
 	if restart:
@@ -475,10 +535,17 @@ func _update_attack_area_direction() -> void:
 	var offset := sprite.position * (Vector2.ONE - direction)
 	_attack_area.transform = Transform2D(0.0, direction, 0.0, offset)
 
+func _on_sprite_frame_changed() -> void:
+	# With no movement to resume, play both landing frames before returning to idle.
+	if _animation_state == AnimationState.LANDING_BUFFER and _landing_next_state != AnimationState.IDLE:
+		_change_animation_state(_landing_next_state)
+
 func _on_animation_finished() -> void:
 	match _animation_state:
 		AnimationState.FALL:
 			_change_animation_state(AnimationState.FALL_LOOP)
+		AnimationState.LANDING_BUFFER:
+			_change_animation_state(_landing_next_state)
 		AnimationState.ATTACK:
 			if is_on_floor():
 				_change_animation_state(AnimationState.ATTACK_END)
@@ -502,8 +569,10 @@ func can_start_attack() -> bool:
 
 func pick_ground_anim_state() -> AnimationState:
 	var speed_x := absf(velocity.x)
-	if speed_x < WALK_MIN_SPEED:
+	if speed_x < MOVE_MIN_SPEED:
 		return AnimationState.IDLE
+	if not enable_walk:
+		return AnimationState.RUN
 	var run_speed: float = movement_data.speed * RUN_SPEED_RATIO
 	if _animation_state == AnimationState.RUN:
 		run_speed *= RUN_EXIT_RATIO
@@ -530,6 +599,7 @@ func take_damage(amount: int, source_position: Vector2) -> void:
 	jumped_this_frame = false
 	_can_cut_jump = false
 	_just_launched = false
+	_ascending_from_trampoline = false
 
 	var direction := signf(global_position.x - source_position.x)
 	if direction == 0.0:
@@ -551,9 +621,38 @@ func _notify_health_changed() -> void:
 		died.emit()
 
 
-func on_checkpoint_reached(body: Player, world_position: Vector2) -> void:
+func add_item(item: InventoryItem) -> bool:
+	if item == null or item.id.is_empty() or has_item(item.id):
+		return false
+	_inventory[item.id] = item
+	inventory_changed.emit()
+	return true
+
+
+func has_item(item_id: StringName) -> bool:
+	return _inventory.has(item_id)
+
+
+func get_inventory_items() -> Array[InventoryItem]:
+	var items: Array[InventoryItem] = []
+	items.assign(_inventory.values())
+	return items
+
+
+func clear_inventory() -> void:
+	if not _inventory.is_empty():
+		_inventory.clear()
+		inventory_changed.emit()
+
+
+func on_checkpoint_reached(body: Player, world_position: Vector2, trigger: CheckpointTrigger) -> void:
 	if body == self and health > 0:
-		checkpoint_position = world_position
+		set_checkpoint(world_position, trigger)
+
+
+func set_checkpoint(world_position: Vector2, trigger: CheckpointTrigger = null) -> void:
+	checkpoint_position = world_position
+	checkpoint_trigger = trigger
 
 
 func request_checkpoint_return(damage: int) -> void:
@@ -577,9 +676,8 @@ func respawn(spawn_position: Vector2) -> void:
 func reset_for_spawn() -> void:
 	if is_petrified():
 		_leave_stone(StoneExit.FADE)
+	_collision_shape.disabled = false
 	reset_physics_interpolation()
-	$Camera2D.reset_smoothing()
-	$Camera2D.force_update_scroll()
 	velocity = Vector2.ZERO
 	set_gravity_inverted(false)
 	could_air_jump = false
@@ -619,6 +717,9 @@ func _update_water() -> void:
 		if _water == null:
 			_water = water
 		if water.fully_contains(body_shape):
+			# Let the loaded raft carry the stone to the bottom before triggering death.
+			if is_petrified() and _stone.is_sinking_on_raft():
+				break
 			_drown()
 			return
 	if _water != null:
@@ -637,6 +738,7 @@ func _drown() -> void:
 	jumped_this_frame = false
 	_can_cut_jump = false
 	_just_launched = false
+	_ascending_from_trampoline = false
 	velocity = Vector2.ZERO
 	if not is_petrified():
 		sprite.show()

@@ -2,13 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
 [ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="line"]
-[ext_resource type="Resource" uid="uid://dmt6px70a2ehg" path="res://resources/dialogue/story/characters/minion.tres" id="speaker_1"]
-[ext_resource type="Resource" uid="uid://quusx6mnumrp" path="res://resources/dialogue/story/characters/demon_lord.tres" id="speaker_2"]
+[ext_resource type="Resource" uid="uid://dmt6px70a2ehg" path="res://resources/dialogue/story/characters/手下.tres" id="speaker_1"]
+[ext_resource type="Resource" uid="uid://quusx6mnumrp" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_2"]
 
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "大人，前面的路坏了。"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
@@ -19,6 +20,7 @@ text = "连这里都没修？算了，石化应该还用得出来。"
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "太好了！您还有魔法！"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_4"]
 script = ExtResource("line")

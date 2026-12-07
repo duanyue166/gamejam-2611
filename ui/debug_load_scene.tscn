@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://igaaofdnbu4x"]
+
+[ext_resource type="Script" uid="uid://5my8hcu25a1k" path="res://ui/debug_load_scene.gd" id="1_script"]
+[ext_resource type="Theme" uid="uid://bs53cdrntin3p" path="res://ui/menu_theme.tres" id="2_theme"]
+
+[node name="DebugLoadScene" type="CanvasLayer" unique_id=1765892199]
+process_mode = 3
+layer = 103
+visible = false
+script = ExtResource("1_script")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=172025638]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+color = Color(0.035, 0.022, 0.07, 0.69)
+
+[node name="Center" type="CenterContainer" parent="Overlay" unique_id=2045516895]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Overlay/Center" unique_id=716149306]
+custom_minimum_size = Vector2(720, 0)
+layout_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Overlay/Center/Panel" unique_id=267440497]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Overlay/Center/Panel/Content" unique_id=2050800535]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Debug加载场景"
+horizontal_alignment = 1
+
+[node name="SceneList" type="ItemList" parent="Overlay/Center/Panel/Content" unique_id=818951594]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+theme_override_constants/v_separation = 10
+
+[node name="Status" type="Label" parent="Overlay/Center/Panel/Content" unique_id=2105994999]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="Actions" type="HBoxContainer" parent="Overlay/Center/Panel/Content" unique_id=1972227611]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Back" type="Button" parent="Overlay/Center/Panel/Content/Actions" unique_id=2077646580]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+text = "返回"
+
+[node name="Enter" type="Button" parent="Overlay/Center/Panel/Content/Actions" unique_id=906537815]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme_type_variation = &"PrimaryButton"
+text = "进入关卡"

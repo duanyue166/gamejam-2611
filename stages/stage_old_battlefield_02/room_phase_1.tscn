@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://cetpfn0fnpev5"]
+
+[ext_resource type="Script" uid="uid://bhhqp1u2mkr40" path="res://stages/room_phase.gd" id="1_05n8n"]
+[ext_resource type="PackedScene" uid="uid://dac3pdy8lmfa6" path="res://mechanisms/static_platform.tscn" id="2_onb6i"]
+[ext_resource type="PackedScene" uid="uid://c2dl65w8bandi" path="res://interaction/pressure_plate.tscn" id="3_v1kvg"]
+[ext_resource type="PackedScene" path="res://hazards/arrow_trap.tscn" id="4_an054"]
+[ext_resource type="PackedScene" uid="uid://cr65u2h42k6xx" path="res://hazards/spikes.tscn" id="5_mxy4d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
+size = Vector2(272, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mxy4d"]
+size = Vector2(336, 32)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsxfr"]
+size = Vector2(94.18262, 23.103516)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cdsmi"]
+size = Vector2(20, 48)
+
+[node name="RoomPhase1" type="Node2D" unique_id=2141457506]
+script = ExtResource("1_05n8n")
+metadata/_custom_type_script = "uid://bhhqp1u2mkr40"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1844841588]
+visible = false
+offset_top = -1152.0
+offset_right = 1536.0
+color = Color(1, 1, 1, 0.19215687)
+metadata/_edit_lock_ = true
+
+[node name="StaticPlatform" parent="." unique_id=442461930 instance=ExtResource("2_onb6i")]
+position = Vector2(496, -136)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticPlatform" unique_id=1404802145]
+shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticPlatform" unique_id=1208632585]
+polygon = PackedVector2Array(-136, 16, -368, 136, -136, 136)
+
+[node name="StaticPlatform5" parent="." unique_id=1174531064 instance=ExtResource("2_onb6i")]
+position = Vector2(928, -248)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticPlatform5" unique_id=1251744684]
+shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticPlatform5" unique_id=1399790189]
+position = Vector2(215.99997, -96.00001)
+scale = Vector2(0.5603449, 0.6041667)
+polygon = PackedVector2Array(-136, 16, -368, 136, -136, 136)
+
+[node name="StaticPlatform2" parent="." unique_id=937504441 instance=ExtResource("2_onb6i")]
+position = Vector2(1280, -400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticPlatform2" unique_id=119981519]
+shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="StaticPlatform3" parent="." unique_id=2084686693 instance=ExtResource("2_onb6i")]
+position = Vector2(824, -512)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticPlatform3" unique_id=415482962]
+shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="StaticPlatform6" parent="." unique_id=2106974238 instance=ExtResource("2_onb6i")]
+position = Vector2(432, -640)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticPlatform6" unique_id=1969361506]
+shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="StaticPlatform7" parent="." unique_id=10298421 instance=ExtResource("2_onb6i")]
+position = Vector2(856, -776)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticPlatform7" unique_id=954270126]
+shape = SubResource("RectangleShape2D_mxy4d")
+
+[node name="StaticPlatform4" parent="." unique_id=1427760617 instance=ExtResource("2_onb6i")]
+position = Vector2(1280, -888)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticPlatform4" unique_id=1734914783]
+shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="PressurePlate" parent="." unique_id=1382340038 instance=ExtResource("3_v1kvg")]
+position = Vector2(1328, -912)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PressurePlate" unique_id=280900512]
+shape = SubResource("RectangleShape2D_xsxfr")
+
+[node name="ArrowTrap" type="Node2D" parent="." unique_id=998165701]
+
+[node name="PressurePlate2" parent="ArrowTrap" unique_id=1691666480 instance=ExtResource("3_v1kvg")]
+position = Vector2(1200, -424)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArrowTrap/PressurePlate2" unique_id=1860968306]
+shape = SubResource("RectangleShape2D_xsxfr")
+
+[node name="ArrowTrap" parent="ArrowTrap" unique_id=1627885223 node_paths=PackedStringArray("source_area", "target_area") instance=ExtResource("4_an054")]
+position = Vector2(1504, -472)
+source_area = NodePath("S")
+target_area = NodePath("T")
+one_shot = true
+arrow_speed = 900.0
+
+[node name="S" type="Area2D" parent="ArrowTrap/ArrowTrap" unique_id=209989576]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArrowTrap/ArrowTrap/S" unique_id=1826820471]
+shape = SubResource("RectangleShape2D_cdsmi")
+
+[node name="T" type="Area2D" parent="ArrowTrap/ArrowTrap" unique_id=675516831]
+position = Vector2(-408, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArrowTrap/ArrowTrap/T" unique_id=1645138791]
+shape = SubResource("RectangleShape2D_cdsmi")
+
+[node name="ArrowTrap2" type="Node2D" parent="." unique_id=308652522]
+position = Vector2(-1088, -224)
+
+[node name="PressurePlate2" parent="ArrowTrap2" unique_id=1568957548 instance=ExtResource("3_v1kvg")]
+position = Vector2(1600, -440)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArrowTrap2/PressurePlate2" unique_id=1757966649]
+shape = SubResource("RectangleShape2D_xsxfr")
+
+[node name="ArrowTrap" parent="ArrowTrap2" unique_id=2031692812 node_paths=PackedStringArray("source_area", "target_area") instance=ExtResource("4_an054")]
+position = Vector2(1504, -472)
+source_area = NodePath("S")
+target_area = NodePath("T")
+one_shot = true
+arrow_speed = 900.0
+
+[node name="S" type="Area2D" parent="ArrowTrap2/ArrowTrap" unique_id=534987696]
+position = Vector2(144, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArrowTrap2/ArrowTrap/S" unique_id=840350100]
+position = Vector2(-424, 0)
+shape = SubResource("RectangleShape2D_cdsmi")
+
+[node name="T" type="Area2D" parent="ArrowTrap2/ArrowTrap" unique_id=1102990233]
+position = Vector2(-264, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ArrowTrap2/ArrowTrap/T" unique_id=1612731935]
+position = Vector2(440, 0)
+shape = SubResource("RectangleShape2D_cdsmi")
+
+[node name="Spikes" parent="." unique_id=1075517213 instance=ExtResource("5_mxy4d")]
+position = Vector2(856, -792)
+
+[connection signal="pressed" from="PressurePlate" to="." method="finished"]
+[connection signal="pressed" from="ArrowTrap/PressurePlate2" to="ArrowTrap/ArrowTrap" method="blast"]
+[connection signal="pressed" from="ArrowTrap2/PressurePlate2" to="ArrowTrap2/ArrowTrap" method="blast"]

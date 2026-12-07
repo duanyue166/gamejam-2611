@@ -5,20 +5,36 @@
 [ext_resource type="PackedScene" uid="uid://85v4ojiuq2ed" path="res://stages/stage_castle_01.tscn" id="3_e75hf"]
 [ext_resource type="PackedScene" uid="uid://dlkueokghsagy" path="res://stages/stage_witch_house_01.tscn" id="4_4uew3"]
 [ext_resource type="PackedScene" uid="uid://brhrkv0too46m" path="res://stages/stage_cave_01.tscn" id="5_4vhgm"]
+[ext_resource type="PackedScene" uid="uid://dtic3epn20263" path="res://stages/stage_cave_02.tscn" id="6_75h1g"]
+[ext_resource type="PackedScene" uid="uid://bya8g6vuea0k" path="res://stages/stage_old_battlefield_01.tscn" id="7_yxnv5"]
+[ext_resource type="PackedScene" uid="uid://cevyo4wxiqenr" path="res://stages/stage_old_battlefield_02.tscn" id="8_05pjp"]
+[ext_resource type="PackedScene" uid="uid://bns0daycp1s5p" path="res://stages/stage_altar.tscn" id="9_1co0r"]
 
 [node name="_StageOverview" type="Node2D" unique_id=515306262]
 
 [node name="Stage_Forest_01" parent="." unique_id=24828507 instance=ExtResource("1_1ukmr")]
-position = Vector2(-8336, -1384)
-
-[node name="Stage_Forest_02" parent="." unique_id=1754130963 instance=ExtResource("2_e75hf")]
-position = Vector2(-3728, -232)
+position = Vector2(-8384, -1408)
 
 [node name="Stage_Castle_01" parent="." unique_id=1349904287 instance=ExtResource("3_e75hf")]
-position = Vector2(-17552, -1768)
+position = Vector2(-17600, -1792)
 
 [node name="Stage_WitchHouse_01" parent="." unique_id=908072772 instance=ExtResource("4_4uew3")]
-position = Vector2(-3728, -1000)
+position = Vector2(-3776, -1088)
 
 [node name="Stage_Cave_01" parent="." unique_id=1718818703 instance=ExtResource("5_4vhgm")]
-position = Vector2(112, 6424)
+position = Vector2(64, 6400)
+
+[node name="Stage_Forest_02" parent="." unique_id=1576347032 instance=ExtResource("2_e75hf")]
+position = Vector2(-3776, -256)
+
+[node name="Stage_Cave_02" parent="." unique_id=1680320301 instance=ExtResource("6_75h1g")]
+position = Vector2(-6720, 7296)
+
+[node name="Stage_OldBattlefield_01" parent="." unique_id=1973820512 instance=ExtResource("7_yxnv5")]
+position = Vector2(3904, -1664)
+
+[node name="Stage_OldBattlefield_02" parent="." unique_id=2114039758 instance=ExtResource("8_05pjp")]
+position = Vector2(6976, 6016)
+
+[node name="Stage_Altar" parent="." unique_id=1582351306 instance=ExtResource("9_1co0r")]
+position = Vector2(-8000, 1152)

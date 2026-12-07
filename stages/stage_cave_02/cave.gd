@@ -1,0 +1,191 @@
+extends StageTemplate
+
+enum ReservoirStep { AT_A, TO_B, AT_B, DRAINING_TO_MID, AT_C, TO_D, AT_D, DRAINING_TO_LOW, COMPLETE }
+
+const DRAIN_DURATION := 3.2
+
+@onready var _pool: WaterVolume = $Reservoir/Pool
+@onready var _ship_route: MovingPlatform = $Reservoir/Ship/MovingPlatform
+@onready var _raft: WoodenRaft = $Reservoir/Ship/MovingPlatform/WoodenRaft
+@onready var _ship_button: InteractButton = $Reservoir/Ship/MovingPlatform/WoodenRaft/InteractButton
+@onready var _pool_down_1: InteractButton = $Reservoir/PoolDown1
+@onready var _pool_down_2: InteractButton = $Reservoir/PoolDown2
+@onready var _stone: RollingRock = $RollingGallery/Boulder
+@onready var _east_lift: MovingPlatform = $Reservoir/Lift
+@onready var _echo: Timer = $Resonance/Echo
+
+var _player: Player
+var _player_support: RigidBodySupport
+var _reservoir_step: ReservoirStep = ReservoirStep.AT_A
+var _brake_struck := false
+var _resonance_open := false
+var _east_lift_raised := false
+var _visited_checkpoints: Dictionary[CheckpointTrigger, bool] = {}
+
+
+func _ready() -> void:
+	super()
+	_pool.position.y = $Reservoir/WaterHigh.position.y
+	_reset_ship_to_departure(ReservoirStep.AT_A)
+	checkpoint_returned.connect(_reset_transient_mechanisms)
+	for post in get_checkpoint_triggers():
+		post.checkpoint_reached.connect(_light_checkpoint.bind(post))
+	_open_direct_preview.call_deferred()
+
+
+func on_enter(player: Player) -> void:
+	_player = player
+	_player_support = player.get_node(^"RigidBodySupport")
+
+
+func _open_direct_preview() -> void:
+	if get_tree().current_scene == self:
+		var main := (load("res://main.tscn") as PackedScene).instantiate()
+		main.set(&"main_scene", load(scene_file_path))
+		get_tree().change_scene_to_node(main)
+
+
+func _light_checkpoint(player: Player, _position: Vector2, post: CheckpointTrigger) -> void:
+	if _visited_checkpoints.has(post):
+		return
+	_visited_checkpoints[post] = true
+	post.get_node(^"Crystal").modulate = Color("#b1f6d6")
+	if player.health < player.max_health:
+		player.health += 1
+		player.health_changed.emit(player.health, player.max_health)
+
+
+func _reset_transient_mechanisms() -> void:
+	for rockfall in get_tree().get_nodes_in_group(&"cave_02_rockfalls"):
+		if is_ancestor_of(rockfall):
+			rockfall.reset()
+	if not _brake_struck:
+		$RollingGallery/ReleaseTimer.stop()
+		_stone.reset()
+		$RollingGallery/Release.can_interact = true
+	_echo.stop()
+	_on_echo_expired()
+	match _reservoir_step:
+		ReservoirStep.TO_B, ReservoirStep.AT_B:
+			_reset_ship_to_departure(ReservoirStep.AT_A)
+		ReservoirStep.TO_D, ReservoirStep.AT_D:
+			_reset_ship_to_departure(ReservoirStep.AT_C)
+
+
+func _reset_ship_to_departure(step: ReservoirStep) -> void:
+	_ship_route.reset_to_start()
+	_raft.reset_to(Vector2(_ship_route.anchor_a.global_position.x, _pool.global_position.y))
+	_set_reservoir_step(step)
+
+
+func _set_reservoir_step(step: ReservoirStep) -> void:
+	_reservoir_step = step
+	_ship_button.can_interact = step == ReservoirStep.AT_A or step == ReservoirStep.AT_C
+	_ship_button.interaction_text = "开船去西岸" if step == ReservoirStep.AT_C else "开船去东岸"
+	_pool_down_1.can_interact = step == ReservoirStep.AT_B
+	_pool_down_2.can_interact = step == ReservoirStep.AT_D
+
+
+func _on_ship_button_finished() -> void:
+	if not is_instance_valid(_player_support) or _player_support.supporting_raft != _raft:
+		return
+	match _reservoir_step:
+		ReservoirStep.AT_A:
+			_set_reservoir_step(ReservoirStep.TO_B)
+		ReservoirStep.AT_C:
+			_set_reservoir_step(ReservoirStep.TO_D)
+		_:
+			return
+	_ship_route.move_on()
+
+
+func _on_ship_arrived() -> void:
+	match _reservoir_step:
+		ReservoirStep.TO_B:
+			_set_reservoir_step(ReservoirStep.AT_B)
+		ReservoirStep.TO_D:
+			_set_reservoir_step(ReservoirStep.AT_D)
+
+
+func _on_pool_down_1_finished() -> void:
+	_set_reservoir_step(ReservoirStep.DRAINING_TO_MID)
+	_save_reservoir_checkpoint(_pool_down_1)
+	$ReservoirHazards.collision_layer = 0
+	$Reservoir/EastDockStep.show()
+	$Reservoir/EastDockStep/CollisionShape2D.disabled = false
+	await _lower_water($Reservoir/WaterMid.position.y)
+	_ship_route.anchor_a = $Reservoir/Ship/C
+	_ship_route.anchor_b = $Reservoir/Ship/D
+	_ship_route.reset_to_start()
+	_set_reservoir_step(ReservoirStep.AT_C)
+
+
+func _on_pool_down_2_finished() -> void:
+	_set_reservoir_step(ReservoirStep.DRAINING_TO_LOW)
+	_save_reservoir_checkpoint(_pool_down_2)
+	await _lower_water($Reservoir/WaterLow.position.y)
+	_set_reservoir_step(ReservoirStep.COMPLETE)
+
+
+func _save_reservoir_checkpoint(lever: InteractButton) -> void:
+	if is_instance_valid(_player):
+		_player.set_checkpoint(lever.global_position)
+
+
+func _lower_water(level: float) -> void:
+	var drain := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	drain.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	drain.tween_method(_set_water_height, _pool.position.y, level, DRAIN_DURATION)
+	await drain.finished
+	_pool.surface_velocity_y = 0.0
+
+
+func _set_water_height(level: float) -> void:
+	var previous_height := _pool.global_position.y
+	_pool.position.y = level
+	_pool.surface_velocity_y = (_pool.global_position.y - previous_height) / get_physics_process_delta_time()
+
+
+func _toggle_east_lift() -> void:
+	_east_lift_raised = not _east_lift_raised
+	if _east_lift_raised:
+		_east_lift.move_on()
+	else:
+		_east_lift.move_back()
+
+
+func _on_boulder_release_activated() -> void:
+	$RollingGallery/Release.can_interact = false
+	$RollingGallery/ReleaseTimer.start()
+
+
+func _on_brake_entered(body: Node2D) -> void:
+	if body != _stone or _brake_struck:
+		return
+	_brake_struck = true
+	$RollingGallery/Brake/Crystal.modulate = Color("#b1f6d6")
+	$RollingGallery/Gate.open()
+
+
+func _on_low_crystal_activated() -> void:
+	if _resonance_open:
+		return
+	_echo.start()
+	$Resonance/High/Crystal.modulate = Color("#b1f6d6")
+	$Resonance/High/Lever.interaction_text = "接上晶脉的余响"
+
+
+func _on_high_crystal_activated() -> void:
+	if _echo.is_stopped() or _resonance_open:
+		return
+	_resonance_open = true
+	_echo.stop()
+	$Resonance/Gate.open()
+	$Resonance/High/Lever.can_interact = false
+	$Resonance/Low/Lever.can_interact = false
+
+
+func _on_echo_expired() -> void:
+	if not _resonance_open:
+		$Resonance/High/Crystal.modulate = Color.WHITE
+		$Resonance/High/Lever.interaction_text = "上方晶脉没有余响"

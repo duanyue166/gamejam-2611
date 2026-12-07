@@ -34,7 +34,7 @@ position = Vector2(320, 384)
 [node name="TileMapLayer1x" parent="." index="3" unique_id=209265940]
 tile_map_data = PackedByteArray("AAAnABIAAAAAAAAAAAAoABIAAAAAAAAAAAApABIAAAAAAAAAAAAqABIAAAAAAAAAAAArABIAAAAAAAAAAAAcABIAAAAAAAAAAAAdABIAAAAAAAAAAAAeABIAAAAAAAAAAAAfABIAAAAAAAAAAAAgABIAAAAAAAAAAAA=")
 
-[node name="SpawnPoints" parent="." index="5"]
+[node name="SpawnPoints" parent="." index="5" unique_id=947899771]
 position = Vector2(16, 24)
 
 [node name="Left" type="Marker2D" parent="SpawnPoints" index="0" unique_id=1387963053]
@@ -103,7 +103,7 @@ position = Vector2(768, 1016)
 position = Vector2(128, 12)
 shape = SubResource("RectangleShape2D_g81ma")
 
-[node name="Elevator" type="Node" parent="." index="21" unique_id=345488240]
+[node name="Elevator" type="Node2D" parent="." index="21" unique_id=251723968]
 script = ExtResource("7_0fimb")
 
 [node name="MovingPlatform" parent="Elevator" index="0" unique_id=1237543025 node_paths=PackedStringArray("anchor_a", "anchor_b") instance=ExtResource("7_52so8")]
@@ -129,6 +129,6 @@ target_stage_path = "res://stages/stage_witch_house_01.tscn"
 position = Vector2(48, 16)
 shape = SubResource("RectangleShape2D_cdsmi")
 
-[connection signal="activated" from="ElevatorButton" to="Elevator" method="_on_elevator_button_activated"]
+[connection signal="finished" from="ElevatorButton" to="Elevator" method="_on_elevator_button_activated"]
 
 [editable path="DialogueTrigger"]

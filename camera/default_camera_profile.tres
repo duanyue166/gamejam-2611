@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CameraProfile" format=3 uid="uid://cdd27wf4t2465"]
+
+[ext_resource type="Script" uid="uid://cnp4jodc5w37y" path="res://camera/camera_profile.gd" id="1_profile"]
+
+[resource]
+script = ExtResource("1_profile")
+follow_mode = 2
+target_offset = Vector2(0, -318)

@@ -1,195 +1,87 @@
 [gd_scene format=3 uid="uid://b0hrb8xrj1w4d"]
 
-[ext_resource type="Texture2D" uid="uid://cb37if7amirgx" path="res://assets/test/player/male_hero_template-combo_1.png" id="1_1jxqw"]
-[ext_resource type="Texture2D" uid="uid://dvna0n2433re4" path="res://assets/test/player/male_hero_template-idle.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://ngyshsce2hlu" path="res://player.gd" id="1_b26j0"]
-[ext_resource type="Texture2D" uid="uid://6mfmnooorsec" path="res://assets/test/player/male_hero_template-fall.png" id="1_sweqy"]
-[ext_resource type="Texture2D" uid="uid://c8kx40gohgpn7" path="res://assets/test/player/male_hero_template-fall_loop.png" id="2_2hs0m"]
-[ext_resource type="Texture2D" uid="uid://d13s1ht8hgr38" path="res://assets/test/player/male_hero_template-combo_1_end.png" id="2_dw050"]
-[ext_resource type="Texture2D" uid="uid://dlsaxavbl2p14" path="res://assets/test/player/male_hero_template-jump.png" id="2_i3pqv"]
-[ext_resource type="Resource" uid="uid://byvk1gk4dwux1" path="res://resources/default_movement_data.tres" id="2_n7ghd"]
-[ext_resource type="Texture2D" uid="uid://bikh13j4d0te8" path="res://assets/test/player/male_hero_template-walk.png" id="2_onrkg"]
-[ext_resource type="Texture2D" uid="uid://d1brrt35ydusr" path="res://assets/test/player/male_hero_template-run.png" id="3_hqtel"]
+[ext_resource type="Resource" uid="uid://1kds5lshpwby" path="res://resources/default_movement_data.tres" id="2_n7ghd"]
+[ext_resource type="Texture2D" uid="uid://cyd8olscdneir" path="res://assets/角色局内/魔王/攻击/1.png" id="3_pylmc"]
+[ext_resource type="Texture2D" uid="uid://rail08x46dkj" path="res://assets/角色局内/魔王/攻击/2.png" id="4_pbfsw"]
+[ext_resource type="Texture2D" uid="uid://cl5gw5yuyjvpp" path="res://assets/角色局内/魔王/攻击/3.png" id="5_5tmop"]
+[ext_resource type="Texture2D" uid="uid://xywk2nws2tfl" path="res://assets/角色局内/魔王/攻击/4.png" id="6_7ahtn"]
+[ext_resource type="Texture2D" uid="uid://dp5hk2xogl4m0" path="res://assets/角色局内/魔王/攻击/5.png" id="7_7lmhl"]
+[ext_resource type="Texture2D" uid="uid://co4130n86l2l6" path="res://assets/角色局内/魔王/攻击/6.png" id="8_dx0e4"]
+[ext_resource type="Texture2D" uid="uid://ckmd6yg2pihe8" path="res://assets/角色局内/魔王/掉落/1.png" id="9_pbfsw"]
+[ext_resource type="Texture2D" uid="uid://c30qj62as6p5s" path="res://assets/角色局内/魔王/掉落/2.png" id="10_5tmop"]
+[ext_resource type="Texture2D" uid="uid://dv3e5slcgkhs5" path="res://assets/角色局内/魔王/掉落/3.png" id="11_7ahtn"]
 [ext_resource type="Script" uid="uid://bc401l5yoexw8" path="res://interaction/player_interaction_area.gd" id="11_interaction"]
 [ext_resource type="Shape2D" uid="uid://dea0f3pb4jfbn" path="res://resources/collision_shapes/player_default_collision_shape.tres" id="11_ivps1"]
 [ext_resource type="Script" uid="uid://cct03a0aq3qcr" path="res://combat/enemy_attack_area.gd" id="12_attack"]
+[ext_resource type="Texture2D" uid="uid://8dm5i7vu3x28" path="res://assets/角色局内/魔王/待机/1.png" id="13_2wuci"]
 [ext_resource type="Script" uid="uid://okd0etht3yp0" path="res://interaction/rigid_body_support.gd" id="13_rigid_body_support"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_1xqrm"]
-atlas = ExtResource("1_1jxqw")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bfour"]
-atlas = ExtResource("1_1jxqw")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_8gr2b"]
-atlas = ExtResource("1_1jxqw")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_vl8ci"]
-atlas = ExtResource("2_dw050")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fddr8"]
-atlas = ExtResource("2_dw050")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_b88wv"]
-atlas = ExtResource("1_sweqy")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_331ug"]
-atlas = ExtResource("1_sweqy")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ibah8"]
-atlas = ExtResource("2_2hs0m")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3iwfv"]
-atlas = ExtResource("2_2hs0m")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_qwsg1"]
-atlas = ExtResource("2_2hs0m")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_onrkg"]
-atlas = ExtResource("1_4flbx")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2hs0m"]
-atlas = ExtResource("1_4flbx")
-region = Rect2(512, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_n7ghd"]
-atlas = ExtResource("1_4flbx")
-region = Rect2(1024, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7ahtn"]
-atlas = ExtResource("2_i3pqv")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7lmhl"]
-atlas = ExtResource("2_i3pqv")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_dx0e4"]
-atlas = ExtResource("2_i3pqv")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jm5j8"]
-atlas = ExtResource("2_i3pqv")
-region = Rect2(384, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_2wuci"]
-atlas = ExtResource("3_hqtel")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_j5n4i"]
-atlas = ExtResource("3_hqtel")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_efrwb"]
-atlas = ExtResource("3_hqtel")
-region = Rect2(512, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tkwlq"]
-atlas = ExtResource("3_hqtel")
-region = Rect2(768, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ek41f"]
-atlas = ExtResource("3_hqtel")
-region = Rect2(1024, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ivps1"]
-atlas = ExtResource("2_onrkg")
-region = Rect2(0, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_urp6f"]
-atlas = ExtResource("2_onrkg")
-region = Rect2(128, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bwjto"]
-atlas = ExtResource("2_onrkg")
-region = Rect2(256, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_606se"]
-atlas = ExtResource("2_onrkg")
-region = Rect2(384, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u1c27"]
-atlas = ExtResource("2_onrkg")
-region = Rect2(512, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_op7ga"]
-atlas = ExtResource("2_onrkg")
-region = Rect2(640, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_q13i1"]
-atlas = ExtResource("2_onrkg")
-region = Rect2(768, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pylmc"]
-atlas = ExtResource("2_onrkg")
-region = Rect2(896, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_pbfsw"]
-atlas = ExtResource("2_onrkg")
-region = Rect2(1024, 0, 128, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5tmop"]
-atlas = ExtResource("2_onrkg")
-region = Rect2(1152, 0, 128, 128)
+[ext_resource type="Texture2D" uid="uid://dwmgm363diqic" path="res://assets/角色局内/魔王/待机/2.png" id="14_iruf7"]
+[ext_resource type="Texture2D" uid="uid://clhlfxit3jb2j" path="res://assets/角色局内/魔王/待机/3.png" id="15_j5n4i"]
+[ext_resource type="Texture2D" uid="uid://yk3gtp8r8wtf" path="res://assets/角色局内/魔王/待机/4.png" id="16_634y6"]
+[ext_resource type="Texture2D" uid="uid://cfaclp4uas0nn" path="res://assets/角色局内/魔王/待机/5.png" id="17_efrwb"]
+[ext_resource type="Texture2D" uid="uid://cylodur3onjh2" path="res://assets/角色局内/魔王/待机/6.png" id="18_hiqhm"]
+[ext_resource type="Texture2D" uid="uid://bxnm2q7oamhby" path="res://assets/角色局内/魔王/待机/7.png" id="19_tkwlq"]
+[ext_resource type="Texture2D" uid="uid://2r48kvveagd7" path="res://assets/角色局内/魔王/待机/8.png" id="20_hl5qd"]
+[ext_resource type="Texture2D" uid="uid://1rnbbysde4tq" path="res://assets/角色局内/魔王/待机/9.png" id="21_ek41f"]
+[ext_resource type="Texture2D" uid="uid://ct3mr50x370my" path="res://assets/角色局内/魔王/跳跃/1.png" id="22_tkwlq"]
+[ext_resource type="Texture2D" uid="uid://7rp0oxxbdlbg" path="res://assets/角色局内/魔王/跳跃/2.png" id="23_hl5qd"]
+[ext_resource type="Texture2D" uid="uid://ccdm4wvcnks1t" path="res://assets/角色局内/魔王/跳跃/3.png" id="24_ek41f"]
+[ext_resource type="Texture2D" uid="uid://bkxy7tnyc4c0" path="res://assets/角色局内/魔王/跳跃/4.png" id="25_khis8"]
+[ext_resource type="Texture2D" uid="uid://bdltfemvb5o3e" path="res://assets/角色局内/魔王/跳跃/5.png" id="26_b88wv"]
+[ext_resource type="Texture2D" uid="uid://pgrf0el4eqnu" path="res://assets/角色局内/魔王/跳跃/6.png" id="27_pgbbb"]
+[ext_resource type="Texture2D" uid="uid://bf8tpmin4od22" path="res://assets/角色局内/魔王/跑步/1.png" id="29_pgbbb"]
+[ext_resource type="Texture2D" uid="uid://c6cudpixv5ko1" path="res://assets/角色局内/魔王/跑步/2.png" id="30_331ug"]
+[ext_resource type="Texture2D" uid="uid://iqyt1v8ivoat" path="res://assets/角色局内/魔王/跑步/3.png" id="31_ny14h"]
+[ext_resource type="Texture2D" uid="uid://b5urymut0eo5h" path="res://assets/角色局内/魔王/跑步/4.png" id="32_ibah8"]
+[ext_resource type="Texture2D" uid="uid://cbe1034qbks02" path="res://assets/角色局内/魔王/跑步/5.png" id="33_3iwfv"]
+[ext_resource type="Texture2D" uid="uid://bbpdiuib5x6xs" path="res://assets/角色局内/魔王/跑步/6.png" id="34_qwsg1"]
+[ext_resource type="Shader" uid="uid://bflkgw8cfcqvf" path="res://combat/sword_slash.gdshader" id="35_sword_slash"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g81ma"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_1xqrm")
+"texture": ExtResource("3_pylmc")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bfour")
+"texture": ExtResource("4_pbfsw")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_8gr2b")
+"texture": ExtResource("5_5tmop")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7ahtn")
 }],
 "loop": 0,
 "name": &"attack",
-"speed": 7.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_vl8ci")
+"texture": ExtResource("7_7lmhl")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fddr8")
+"texture": ExtResource("8_dx0e4")
 }],
 "loop": 0,
 "name": &"attack_end",
-"speed": 7.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_b88wv")
+"texture": ExtResource("9_pbfsw")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_331ug")
+"texture": ExtResource("10_5tmop")
 }],
 "loop": 0,
 "name": &"fall",
-"speed": 7.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ibah8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3iwfv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qwsg1")
+"texture": ExtResource("11_7ahtn")
 }],
 "loop": 1,
 "name": &"fall_loop",
@@ -197,99 +89,113 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ibah8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_3iwfv")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qwsg1")
+"texture": ExtResource("11_7ahtn")
 }],
 "loop": 0,
 "name": &"hurt",
-"speed": 7.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_onrkg")
+"texture": ExtResource("13_2wuci")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2hs0m")
+"texture": ExtResource("14_iruf7")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_n7ghd")
+"texture": ExtResource("15_j5n4i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_634y6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_efrwb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_hiqhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_tkwlq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_hl5qd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("21_ek41f")
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 7.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7ahtn")
+"texture": ExtResource("22_tkwlq")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_7lmhl")
+"texture": ExtResource("23_hl5qd")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_dx0e4")
+"texture": ExtResource("24_ek41f")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jm5j8")
+"texture": ExtResource("25_khis8")
 }],
 "loop": 0,
 "name": &"jump",
-"speed": 7.0
+"speed": 10.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_2wuci")
+"texture": ExtResource("26_b88wv")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_j5n4i")
+"texture": ExtResource("27_pgbbb")
+}],
+"loop": 0,
+"name": &"landing_buffer",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_pgbbb")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_efrwb")
+"texture": ExtResource("30_331ug")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_tkwlq")
+"texture": ExtResource("31_ny14h")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ek41f")
+"texture": ExtResource("32_ibah8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("33_3iwfv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("34_qwsg1")
 }],
 "loop": 1,
 "name": &"run",
-"speed": 7.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ivps1")
+"texture": ExtResource("29_pgbbb")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_urp6f")
+"texture": ExtResource("30_331ug")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bwjto")
+"texture": ExtResource("31_ny14h")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_606se")
+"texture": ExtResource("32_ibah8")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_u1c27")
+"texture": ExtResource("33_3iwfv")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_op7ga")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_q13i1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pylmc")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_pbfsw")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_5tmop")
+"texture": ExtResource("34_qwsg1")
 }],
 "loop": 1,
 "name": &"walk",
@@ -297,7 +203,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_interaction"]
-radius = 60.074955
+radius = 96.0833
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_interaction_prompt"]
 content_margin_left = 12.0
@@ -314,6 +220,37 @@ corner_radius_top_left = 7
 corner_radius_top_right = 7
 corner_radius_bottom_right = 7
 corner_radius_bottom_left = 7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sword_slash"]
+shader = ExtResource("35_sword_slash")
+shader_parameter/ink_color = Color(0.639, 0.7782, 0.9, 1)
+shader_parameter/shadow_color = Color(0.6392157, 0.7764706, 0.9019608, 1)
+shader_parameter/blade_color = Color(0.6392157, 0.7764706, 0.9019608, 1)
+shader_parameter/highlight_color = Color(0.53, 0.77283335, 1, 1)
+shader_parameter/opacity = 0.6350000301625
+shader_parameter/radius_x = 109.0
+shader_parameter/radius_y = 74.0
+shader_parameter/upper_arc_lean = 31.0
+shader_parameter/start_angle = -61.0
+shader_parameter/sweep_angle = 174.0
+shader_parameter/thickness = 37.0
+shader_parameter/taper = 0.75
+shader_parameter/line_width = 1.25
+shader_parameter/highlight_width = 4.0
+shader_parameter/brush_variation = 2.0
+shader_parameter/follow_through = 13.0
+shader_parameter/expansion = 8.0
+shader_parameter/stroke_fade_start = 0.3
+shader_parameter/stroke_fade_end = 0.79
+shader_parameter/trail_opacity = 0.64
+shader_parameter/trail_spacing = 9.0
+shader_parameter/trail_width = 3.5
+shader_parameter/particle_count = 20
+shader_parameter/particle_color = Color(0.48, 0.84, 1, 1)
+shader_parameter/particle_size = 2.1
+shader_parameter/particle_drift = 27.0
+shader_parameter/particle_spread = 0.86
+shader_parameter/particle_opacity = 0.9
 
 [sub_resource type="Animation" id="Animation_urp6f"]
 length = 0.001
@@ -352,6 +289,30 @@ tracks/2/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AttackArea/SwordSlash:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AttackArea/SwordSlash:instance_shader_parameters/progress")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_ivps1"]
@@ -394,6 +355,30 @@ tracks/2/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("AttackArea/SwordSlash:visible")
+tracks/3/interp = 0
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.195, 0.395),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [false, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("AttackArea/SwordSlash:instance_shader_parameters/progress")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.195, 0.395),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_urp6f"]
 _data = {
@@ -404,42 +389,40 @@ _data = {
 [node name="Player" type="CharacterBody2D" unique_id=1532610965 groups=["player"]]
 collision_layer = 8
 collision_mask = 177
+floor_stop_on_slope = false
 floor_constant_speed = true
-floor_snap_length = 14.8
+floor_snap_length = 16.9
 script = ExtResource("1_b26j0")
 movement_data = ExtResource("2_n7ghd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1252094324]
 texture_filter = 1
-position = Vector2(0, -48.000004)
-scale = Vector2(3, 3)
+position = Vector2(0, -84)
+scale = Vector2(-0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_g81ma")
-animation = &"attack"
-frame = 2
-frame_progress = 0.3321949
+animation = &"jump"
+frame = 3
+frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1699179257]
-position = Vector2(0, -48)
+position = Vector2(0, -80)
 shape = ExtResource("11_ivps1")
 
 [node name="RigidBodySupport" type="RayCast2D" parent="." unique_id=1507169102 node_paths=PackedStringArray("rider_shape")]
+position = Vector2(0, -49)
 enabled = false
 script = ExtResource("13_rigid_body_support")
 rider_shape = NodePath("../CollisionShape2D")
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=75057110]
-position = Vector2(0, -318)
-process_callback = 0
-position_smoothing_enabled = true
-
 [node name="InteractionArea" type="Area2D" parent="." unique_id=1443650639]
-position = Vector2(0, -48)
+position = Vector2(0, -97)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("11_interaction")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=851854886]
+position = Vector2(0, 1)
 shape = SubResource("CircleShape2D_interaction")
 debug_color = Color(0.6745098, 0.30588236, 1, 0.41960785)
 
@@ -452,15 +435,17 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_interaction_prompt")
 horizontal_alignment = 1
 
 [node name="HazardDetector" type="Area2D" parent="." unique_id=230855606]
+position = Vector2(0, -49)
 collision_layer = 0
 collision_mask = 4
 monitorable = false
 
 [node name="HazardBox" type="CollisionShape2D" parent="HazardDetector" unique_id=19186809]
-position = Vector2(0, -48)
+position = Vector2(0, -31)
 shape = ExtResource("11_ivps1")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=584020482]
+position = Vector2(-8, -8)
 collision_layer = 0
 collision_mask = 32
 monitorable = false
@@ -468,8 +453,17 @@ script = ExtResource("12_attack")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AttackArea" unique_id=1138492286]
 visible = false
+position = Vector2(8, 0)
+scale = Vector2(0.8188775, 1)
 polygon = PackedVector2Array(52, -114, 74, -114, 105, -106, 135, -80, 143, -69, 143, -43, 130, -19, 104, -5, 77, -5, 45, -11, 51, -23, 62, -23, 86, -40, 92, -59, 89, -80, 81, -93, 67, -104, 45, -113)
 disabled = true
+
+[node name="SwordSlash" type="Polygon2D" parent="AttackArea" unique_id=163889041]
+visible = false
+material = SubResource("ShaderMaterial_sword_slash")
+instance_shader_parameters/progress = 0.0
+position = Vector2(14, -79)
+polygon = PackedVector2Array(-260, -260, 260, -260, 260, 260, -260, 260)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1720414703]
 libraries/ = SubResource("AnimationLibrary_urp6f")

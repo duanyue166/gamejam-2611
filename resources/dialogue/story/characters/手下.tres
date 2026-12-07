@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://dmt6px70a2ehg"]
+
+[ext_resource type="Script" uid="uid://30mvd14cpa03" path="res://resources/dialogue/dialogue_character.gd" id="character"]
+[ext_resource type="Texture2D" uid="uid://dlbwmqhbsbeon" path="res://assets/角色立绘/手下/敬礼1.png" id="texture_1"]
+[ext_resource type="Texture2D" uid="uid://u1qm4gwcanda" path="res://assets/角色立绘/手下/敬礼2.png" id="texture_2"]
+[ext_resource type="Texture2D" uid="uid://cwi8wmj6i374y" path="res://assets/角色立绘/手下/敬礼3.png" id="texture_3"]
+[ext_resource type="Texture2D" uid="uid://barrw46s0jgq5" path="res://assets/角色立绘/手下/敬礼4.png" id="texture_4"]
+[ext_resource type="Texture2D" uid="uid://dnphbt1d1jfv7" path="res://assets/角色立绘/手下/敬礼5.png" id="texture_5"]
+[ext_resource type="Texture2D" uid="uid://b2mprtr6qnpa7" path="res://assets/角色立绘/手下/扯领子1.png" id="texture_6"]
+[ext_resource type="Texture2D" uid="uid://u8fi5ww0u2vq" path="res://assets/角色立绘/手下/扯领子2.png" id="texture_7"]
+[ext_resource type="Texture2D" uid="uid://gbtrqmmp5avx" path="res://assets/角色立绘/手下/扯领子3.png" id="texture_8"]
+[ext_resource type="Texture2D" uid="uid://bq2h8b525or1t" path="res://assets/角色立绘/手下/扯领子4.png" id="texture_9"]
+[ext_resource type="Texture2D" uid="uid://kbhqi36gcpxf" path="res://assets/角色立绘/手下/扯领子5.png" id="texture_10"]
+[ext_resource type="Texture2D" uid="uid://brdrfk274p2vm" path="res://assets/角色立绘/手下/汇报1.png" id="texture_11"]
+[ext_resource type="Texture2D" uid="uid://caftfbss03dv3" path="res://assets/角色立绘/手下/汇报2.png" id="texture_12"]
+[ext_resource type="Texture2D" uid="uid://pdw51tp3a8n4" path="res://assets/角色立绘/手下/汇报3.png" id="texture_13"]
+[ext_resource type="Texture2D" uid="uid://di35evyp4hjbj" path="res://assets/角色立绘/手下/汇报4.png" id="texture_14"]
+[ext_resource type="Texture2D" uid="uid://dnu1vfmo7ifgm" path="res://assets/角色立绘/手下/汇报5.png" id="texture_15"]
+
+[resource]
+script = ExtResource("character")
+id = &"手下"
+display_name = "手下"
+default_portrait_id = &"敬礼1"
+portraits = Dictionary[StringName, Texture2D]({
+&"扯领子1": ExtResource("texture_6"),
+&"扯领子2": ExtResource("texture_7"),
+&"扯领子3": ExtResource("texture_8"),
+&"扯领子4": ExtResource("texture_9"),
+&"扯领子5": ExtResource("texture_10"),
+&"敬礼1": ExtResource("texture_1"),
+&"敬礼2": ExtResource("texture_2"),
+&"敬礼3": ExtResource("texture_3"),
+&"敬礼4": ExtResource("texture_4"),
+&"敬礼5": ExtResource("texture_5"),
+&"汇报1": ExtResource("texture_11"),
+&"汇报2": ExtResource("texture_12"),
+&"汇报3": ExtResource("texture_13"),
+&"汇报4": ExtResource("texture_14"),
+&"汇报5": ExtResource("texture_15")
+})

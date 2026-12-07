@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://dmt6px70a2ehg"]
-
-[ext_resource type="Script" path="res://resources/dialogue/dialogue_character.gd" id="character"]
-
-[resource]
-script = ExtResource("character")
-id = &"minion"
-display_name = "手下"

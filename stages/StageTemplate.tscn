@@ -3,7 +3,8 @@
 [ext_resource type="TileSet" uid="uid://dg2rt6g3a62v0" path="res://resources/tileset/debug_tileset_2x.tres" id="1_n7jfu"]
 [ext_resource type="Script" uid="uid://dwkvmgsayqeyg" path="res://stages/StageTemplate.gd" id="1_onjlo"]
 [ext_resource type="TileSet" uid="uid://25lac0fq6kn2" path="res://resources/tileset/debug_tileset_1x.tres" id="3_d1lfo"]
-[ext_resource type="PackedScene" path="res://stages/stage_exit.tscn" id="4_stage_exit"]
+[ext_resource type="Script" uid="uid://dbo8tbdkp4u00" path="res://stages/cable_car_speed_tiles.gd" id="4_speed"]
+[ext_resource type="TileSet" uid="uid://4uhap3w1ptjc" path="res://resources/tileset/cable_car_speed.tres" id="5_lq3xu"]
 
 [node name="StageTemplate" type="Node2D" unique_id=24828507]
 script = ExtResource("1_onjlo")
@@ -17,7 +18,16 @@ tile_set = ExtResource("1_n7jfu")
 
 [node name="TileMapLayer1x" type="TileMapLayer" parent="." unique_id=209265940]
 tile_set = ExtResource("3_d1lfo")
+script = ExtResource("4_speed")
 
-[node name="StageExit" parent="." instance=ExtResource("4_stage_exit")]
+[node name="StageExits" type="Node2D" parent="." unique_id=1391806696]
 
-[node name="SpawnPoints" type="Node2D" parent="."]
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=947899771]
+
+[node name="Checkpoints" type="Node2D" parent="." unique_id=129708677]
+
+[node name="DataLayers" type="Node2D" parent="." unique_id=369184222]
+
+[node name="CableCarSpeed" type="TileMapLayer" parent="DataLayers" unique_id=751283981]
+tile_set = ExtResource("5_lq3xu")
+script = ExtResource("4_speed")

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bvvggkvlkrnew"]
+
+[ext_resource type="Script" uid="uid://cccog5vnyf3h3" path="res://hazards/homing_projectile_launcher.gd" id="1_launcher"]
+
+[node name="HomingProjectileLauncher" type="Node2D" unique_id=136330799]
+script = ExtResource("1_launcher")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=2039464945]
+points = PackedVector2Array(0, 0, -8, 8, -8, 24, 8, 24, 8, 8, 0, 0)
+width = 4.43

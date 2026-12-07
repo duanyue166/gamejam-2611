@@ -11,6 +11,9 @@ const EDGE_COLOR := Color(0.53, 0.84, 0.96, 0.9)
 @export_range(0.0, 1.0, 0.01) var jump_speed_multiplier := 0.55
 @export_range(1.0, 500.0, 1.0, "or_greater", "suffix:px/s") var sink_speed := 100.0
 
+## The vertical speed of the surface while a mechanism moves this volume.
+var surface_velocity_y := 0.0
+
 
 func _ready() -> void:
 	child_entered_tree.connect(_on_child_entered)
@@ -37,31 +40,43 @@ func fully_contains(body_shape: CollisionShape2D) -> bool:
 	var body_outline := _shape_outline(body_shape.shape)
 	if body_outline.size() < 3:
 		return false
-	var to_body := body_shape.global_transform.affine_inverse()
+	return is_zero_approx(_uncovered_area(body_outline, body_shape.global_transform, [self]))
+
+
+static func submerged_fraction(hull: RectangleShape2D, hull_transform: Transform2D, waters: Array[WaterVolume]) -> float:
+	if waters.is_empty():
+		return 0.0
+	var body_area := hull.size.x * hull.size.y
+	var dry_area := _uncovered_area(_shape_outline(hull), hull_transform, waters)
+	return clampf(1.0 - dry_area / body_area, 0.0, 1.0)
+
+
+static func _uncovered_area(body_outline: PackedVector2Array, body_transform: Transform2D, waters: Array[WaterVolume]) -> float:
+	var to_body := body_transform.affine_inverse()
 	var uncovered: Array[PackedVector2Array] = [body_outline]
-	for owner_id in get_shape_owners():
-		var child := shape_owner_get_owner(owner_id) as Node2D
-		if shape_owner_get_shape_count(owner_id) == 0 or not _is_filled_shape(child):
-			continue
-		var water_outline := to_body * child.global_transform * _child_outline(child)
-		var next_uncovered: Array[PackedVector2Array] = []
-		for outline in uncovered:
-			# A cutout has opposite winding. Clip it too so later shapes can
-			# cover the area around it without counting the cutout again.
-			var is_cutout := Geometry2D.is_polygon_clockwise(outline)
-			for piece in Geometry2D.clip_polygons(outline, water_outline):
-				if is_cutout:
-					piece.reverse()
-				next_uncovered.append(piece)
-		if next_uncovered.is_empty():
-			return true
-		uncovered = next_uncovered
+	for water in waters:
+		for owner_id in water.get_shape_owners():
+			var child := water.shape_owner_get_owner(owner_id) as Node2D
+			if water.shape_owner_get_shape_count(owner_id) == 0 or not _is_filled_shape(child):
+				continue
+			var water_outline := to_body * child.global_transform * _child_outline(child)
+			var next_uncovered: Array[PackedVector2Array] = []
+			for outline in uncovered:
+				# Clip holes as well so overlapping colliders count each area once.
+				var is_cutout := Geometry2D.is_polygon_clockwise(outline)
+				for piece in Geometry2D.clip_polygons(outline, water_outline):
+					if is_cutout:
+						piece.reverse()
+					next_uncovered.append(piece)
+			if next_uncovered.is_empty():
+				return 0.0
+			uncovered = next_uncovered
 
 	var uncovered_area := 0.0
 	for outline in uncovered:
 		for index in range(1, outline.size() - 1):
 			uncovered_area += (outline[index] - outline[0]).cross(outline[index + 1] - outline[0])
-	return is_zero_approx(uncovered_area)
+	return uncovered_area * 0.5
 
 
 func _on_child_entered(child: Node) -> void:

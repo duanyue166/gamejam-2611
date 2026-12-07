@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bfu2eds7he0pt" path="res://interaction/pressure_plate.gd" id="1_pressure_plate"]
 
 [node name="PressurePlate" type="Area2D" unique_id=1382340038]
+modulate = Color(0.8683949, 0.7288386, 1, 1)
 collision_layer = 0
 collision_mask = 24
 monitorable = false

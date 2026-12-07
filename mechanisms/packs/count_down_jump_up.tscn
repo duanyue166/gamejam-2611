@@ -60,6 +60,6 @@ position = Vector2(26, -61)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticPlatform" unique_id=1613475630]
 shape = SubResource("RectangleShape2D_g81ma")
 
-[connection signal="activated" from="InteractButton" to="CountdownPlatform" method="activate"]
-[connection signal="activated" from="InteractButton" to="CountdownPlatform2" method="activate"]
-[connection signal="activated" from="InteractButton" to="CountdownPlatform3" method="activate"]
+[connection signal="finished" from="InteractButton" to="CountdownPlatform" method="activate"]
+[connection signal="finished" from="InteractButton" to="CountdownPlatform2" method="activate"]
+[connection signal="finished" from="InteractButton" to="CountdownPlatform3" method="activate"]

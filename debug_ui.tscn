@@ -9,6 +9,10 @@ scale = Vector2(1.5, 1.5)
 transform = Transform2D(1.5, 0, 0, 1.5, 0, 0)
 script = ExtResource("1_dbg")
 
+[node name="FreeCamera" type="Camera2D" parent="."]
+enabled = false
+limit_enabled = false
+
 [node name="Panels" type="VBoxContainer" parent="." unique_id=200693562]
 custom_minimum_size = Vector2(300, 0)
 offset_left = 12.0
@@ -76,6 +80,61 @@ tooltip_text = "Left-click the scene to move there. Right-click the scene to can
 focus_mode = 0
 toggle_mode = true
 text = "Move Player"
+
+[node name="CameraButton" type="Button" parent="Panels/QuickActions/Margin/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Drag with the middle mouse button. Scroll to zoom at the cursor."
+focus_mode = 0
+disabled = true
+toggle_mode = true
+text = "Debug Camera"
+
+[node name="PlaceObjects" type="FoldableContainer" parent="Panels/QuickActions/Margin/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+folded = true
+title = "Place Objects"
+
+[node name="BallOptions" type="VBoxContainer" parent="Panels/QuickActions/Margin/Actions/PlaceObjects"]
+visible = false
+layout_mode = 2
+
+[node name="CollisionScroll" type="ScrollContainer" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions"]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="BallCollisionGrid" type="GridContainer" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions/CollisionScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 3
+
+[node name="CollisionLabel" type="Label" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions/CollisionScroll/BallCollisionGrid"]
+layout_mode = 2
+text = "Collision Layer"
+
+[node name="LayerLabel" type="Label" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions/CollisionScroll/BallCollisionGrid"]
+layout_mode = 2
+mouse_filter = 1
+tooltip_text = "Layers the ball belongs to"
+text = "Layer"
+
+[node name="MaskLabel" type="Label" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions/CollisionScroll/BallCollisionGrid"]
+layout_mode = 2
+mouse_filter = 1
+tooltip_text = "Layers the ball detects"
+text = "Mask"
+
+[node name="PlaceBallButton" type="Button" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "Left-click the scene to place one ball. Right-click the scene to cancel."
+focus_mode = 0
+toggle_mode = true
+text = "Place Ball"
 
 [node name="Panel" type="FoldableContainer" parent="Panels" unique_id=937948105]
 layout_mode = 2

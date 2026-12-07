@@ -38,7 +38,10 @@ func _on_body_entered(body: Node2D) -> void:
 	if Engine.is_editor_hint():
 		return
 	var player := body as Player
-	if player != null and player != _arrival_player and not target_stage_path.is_empty():
+	if player == null or player == _arrival_player or target_stage_path.is_empty():
+		return
+	# Mounting a stage can queue a contact before Main moves the player to the spawn.
+	if _intersects_player(player):
 		stage_change_requested.emit(player, target_stage_path, target_spawn)
 
 

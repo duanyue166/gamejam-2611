@@ -5,6 +5,16 @@
 [ext_resource type="TileSet" uid="uid://dg2rt6g3a62v0" path="res://resources/tileset/debug_tileset_2x.tres" id="3_bcjr0"]
 [ext_resource type="PackedScene" uid="uid://dq5ijwk342s7a" path="res://mechanisms/moving_platform.tscn" id="5_bhr1q"]
 [ext_resource type="PackedScene" uid="uid://cr65u2h42k6xx" path="res://hazards/spikes.tscn" id="6_spikes"]
+[ext_resource type="PackedScene" path="res://interaction/pickup.tscn" id="7_pickup"]
+[ext_resource type="PackedScene" path="res://interaction/locked_door.tscn" id="8_door"]
+[ext_resource type="Script" path="res://resources/items/inventory_item.gd" id="9_item"]
+[ext_resource type="Texture2D" path="res://assets/test/genericItem_color_155.png" id="10_key"]
+
+[sub_resource type="Resource" id="Resource_test_key"]
+script = ExtResource("9_item")
+id = &"test_key"
+display_name = "铁钥匙"
+icon = ExtResource("10_key")
 
 [node name="TestInteraction" unique_id=24828507 instance=ExtResource("1_o6he8")]
 
@@ -28,12 +38,20 @@ position = Vector2(394, -11)
 anchor_a = NodePath("../AnchorA")
 anchor_b = NodePath("../AnchorB")
 
-[node name="CollisionPolygon2D" parent="MovingPlatform" index="0" unique_id=1319349610]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="MovingPlatform" index="0" unique_id=1319349610]
 polygon = PackedVector2Array(-133, -16, 133, -16, 133, 16, -133, 16)
 
 [node name="Spikes" parent="." index="7" unique_id=1429990412 instance=ExtResource("6_spikes")]
 position = Vector2(-448, 0)
 
-[connection signal="activated" from="InteractButton" to="MovingPlatform" method="move_on"]
+[node name="KeyPickup" parent="." instance=ExtResource("7_pickup")]
+position = Vector2(-168, -32)
+item = SubResource("Resource_test_key")
+
+[node name="LockedDoor" parent="." instance=ExtResource("8_door")]
+position = Vector2(184, 0)
+required_item = SubResource("Resource_test_key")
+
+[connection signal="finished" from="InteractButton" to="MovingPlatform" method="move_on"]
 
 [editable path="MovingPlatform"]

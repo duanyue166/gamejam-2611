@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://udhpsqaaxt5r"]
+
+[ext_resource type="Script" uid="uid://bhhqp1u2mkr40" path="res://stages/room_phase.gd" id="1_5lx0c"]
+[ext_resource type="TileSet" uid="uid://25lac0fq6kn2" path="res://resources/tileset/debug_tileset_1x.tres" id="2_p1e3y"]
+[ext_resource type="TileSet" uid="uid://dg2rt6g3a62v0" path="res://resources/tileset/debug_tileset_2x.tres" id="3_heynx"]
+[ext_resource type="PackedScene" uid="uid://bvvggkvlkrnew" path="res://hazards/homing_projectile_launcher.tscn" id="4_bamm2"]
+[ext_resource type="PackedScene" uid="uid://dac3pdy8lmfa6" path="res://mechanisms/static_platform.tscn" id="5_iv3b3"]
+[ext_resource type="PackedScene" uid="uid://cierkhr74cy63" path="res://hazards/arrow_projectile.tscn" id="5_tcm6r"]
+[ext_resource type="PackedScene" uid="uid://c2dl65w8bandi" path="res://interaction/pressure_plate.tscn" id="6_ct78m"]
+[ext_resource type="PackedScene" uid="uid://dq5ijwk342s7a" path="res://mechanisms/moving_platform.tscn" id="8_heynx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
+size = Vector2(311.78015, 53.409424)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iv3b3"]
+size = Vector2(94.18262, 23.103516)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsxfr"]
+size = Vector2(272, 32)
+
+[sub_resource type="Animation" id="Animation_heynx"]
+resource_name = "new_animation"
+step = 0.2
+tracks/0/type = "method"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("HomingProjectileLauncher")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [null],
+"method": &"blast"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bamm2"]
+_data = {
+&"new_animation": SubResource("Animation_heynx")
+}
+
+[node name="RoomPhase2" type="Node2D" unique_id=1458185030]
+script = ExtResource("1_5lx0c")
+metadata/_custom_type_script = "uid://bhhqp1u2mkr40"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=901286020]
+offset_top = -1152.0
+offset_right = 1536.0
+color = Color(1, 1, 1, 0.19215687)
+metadata/_edit_lock_ = true
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=747839152]
+tile_set = ExtResource("2_p1e3y")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1951140760]
+tile_set = ExtResource("3_heynx")
+
+[node name="Timer" type="Timer" parent="." unique_id=2135274208]
+wait_time = 5.0
+autostart = true
+
+[node name="StaticPlatform" parent="." unique_id=442461930 instance=ExtResource("5_iv3b3")]
+position = Vector2(472, -208)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticPlatform" unique_id=187767865]
+position = Vector2(0, -18.704712)
+shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="PressurePlate2" parent="." unique_id=1382340038 instance=ExtResource("6_ct78m")]
+position = Vector2(472, -264)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PressurePlate2" unique_id=1607395103]
+shape = SubResource("RectangleShape2D_iv3b3")
+
+[node name="HomingProjectileLauncher" parent="." unique_id=136330799 instance=ExtResource("4_bamm2")]
+position = Vector2(48, -384)
+
+[node name="ArrowProjectile" parent="HomingProjectileLauncher" unique_id=1695144124 instance=ExtResource("5_tcm6r")]
+
+[node name="HomingProjectileLauncher2" parent="." unique_id=103125791 instance=ExtResource("4_bamm2")]
+position = Vector2(48, -768)
+
+[node name="HomingProjectileLauncher3" parent="." unique_id=993669807 instance=ExtResource("4_bamm2")]
+position = Vector2(416, -1120)
+
+[node name="HomingProjectileLauncher4" parent="." unique_id=989049995 instance=ExtResource("4_bamm2")]
+position = Vector2(1096, -1120)
+
+[node name="HomingProjectileLauncher5" parent="." unique_id=185421430 instance=ExtResource("4_bamm2")]
+position = Vector2(1472, -760)
+
+[node name="HomingProjectileLauncher6" parent="." unique_id=1646844333 instance=ExtResource("4_bamm2")]
+position = Vector2(1472, -376)
+
+[node name="MovingPlatform" parent="." unique_id=1237543025 instance=ExtResource("8_heynx")]
+position = Vector2(1264, -832)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatform" unique_id=779669040]
+shape = SubResource("RectangleShape2D_xsxfr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1674238997]
+libraries/ = SubResource("AnimationLibrary_bamm2")

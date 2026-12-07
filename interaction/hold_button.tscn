@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cv5nxjfolk4as"]
+
+[ext_resource type="PackedScene" uid="uid://yeoavjbwaut6" path="res://interaction/interact_button.tscn" id="1_button"]
+
+[node name="HoldButton" unique_id=1259936742 instance=ExtResource("1_button")]
+hold_duration = 1.0
+interaction_text = "激活按钮"

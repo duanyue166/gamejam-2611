@@ -2,17 +2,19 @@
 
 [ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
 [ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/demon_lord.tres" id="speaker_1"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_1"]
 
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……刚才这里有这么大一块石头吗？"
+portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "啧，那女巫可没说还有这个！"
+portrait_side = 0
 
 [resource]
 script = ExtResource("dialogue")

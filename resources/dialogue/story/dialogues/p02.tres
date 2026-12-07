@@ -2,48 +2,56 @@
 
 [ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
 [ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="line"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/knight.tres" id="speaker_1"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/demon_lord.tres" id="speaker_2"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/骑士.tres" id="speaker_1"]
+[ext_resource type="Resource" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_2"]
 
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "终于找到你了。"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "……人类的骑士！？"
+portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_3"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "国王陛下要你的首——"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_4"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "什么？！我的首级？！"
+portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_5"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_6"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "果然如此！你们人类终于忍不住要动手了！"
+portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_7"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "我劝你不要轻举妄动。"
+portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_8"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "少废话！既然你都找上门来了，本魔王也不会坐以待毙！"
+portrait_side = 0
 
 [resource]
 script = ExtResource("dialogue")

@@ -1,11 +1,12 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bg2gfcoa4p1up"]
 
 [ext_resource type="Script" uid="uid://bwmcma5buo5y0" path="res://stages/checkpoint_trigger.gd" id="1_checkpoint_trigger"]
 
-[node name="CheckpointTrigger" type="Area2D"]
+[node name="CheckpointTrigger" type="Area2D" unique_id=864716384]
+modulate = Color(0.4211811, 0.9110297, 0.39886266, 1)
 collision_layer = 0
 collision_mask = 520
 monitorable = false
 script = ExtResource("1_checkpoint_trigger")
 
-[node name="CheckPoint" type="Marker2D" parent="."]
+[node name="CheckPoint" type="Marker2D" parent="." unique_id=860079074]

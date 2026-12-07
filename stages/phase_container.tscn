@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://baxaiedjju0g2"]
+
+[ext_resource type="Script" uid="uid://3xmha420a0qa" path="res://stages/phase_container.gd" id="1_phase_container"]
+
+[node name="PhaseContainer" type="Node2D" unique_id=615217724]
+script = ExtResource("1_phase_container")

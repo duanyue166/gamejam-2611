@@ -3,19 +3,23 @@ extends Node
 enum Activity { MAIN_MENU, PLAYING, PAUSED, DEAD, CHANGING_STAGE, PLAYING_DIALOGUE, RETURNING_TO_CHECKPOINT }
 
 const DebugUI := preload("res://debug_ui.gd")
+const DebugLoadScene := preload("res://ui/debug_load_scene.gd")
+const DEBUG_BALL := preload("res://debug_ball.tscn")
 const Guide := preload("res://companions/guide.gd")
 
 @export var main_scene: PackedScene
 @export var initial_spawn: StringName = StageTemplate.DEFAULT_SPAWN
 
 @onready var player: Player = $Player
-@onready var _guide: Guide = $Guide
+@onready var _guide: Guide = get_node_or_null(^"Guide")
 @onready var _stage_container: Node2D = $StageContainer
 @onready var _gameplay_ui: GameplayUI = $GameplayUI
 @onready var _dialogue_ui: DialogueUI = $DialogueUI
 @onready var _stage_transition: AnimationPlayer = $StageTransition/AnimationPlayer
 @onready var _menu_ui: MenuUI = $MenuUI
+@onready var _debug_load_scene: DebugLoadScene = $DebugLoadScene
 @onready var _debug_ui: DebugUI = $DebugUI
+@onready var _camera: CameraController = $CameraController
 
 var _stage: StageTemplate
 var _stage_scene: PackedScene
@@ -28,40 +32,79 @@ var _activity := Activity.MAIN_MENU:
 
 
 func _ready() -> void:
+	#get_tree().debug_collisions_hint = true
+	
 	player.health_changed.connect(_gameplay_ui.set_health)
+	player.inventory_changed.connect(_update_inventory_ui)
+	_update_inventory_ui()
 	player.died.connect(_on_player_died)
+	player.rewound.connect(func(_from_position: Vector2) -> void: _camera.snap_to_target())
 	player.checkpoint_return_requested.connect(_on_checkpoint_return_requested)
 	_menu_ui.start_requested.connect(_start_game)
+	_menu_ui.debug_load_requested.connect(_open_debug_scene_picker)
 	_menu_ui.pause_toggled.connect(_toggle_pause)
 	_menu_ui.restart_requested.connect(_restart_stage)
 	_menu_ui.checkpoint_return_requested.connect(_return_to_checkpoint)
 	_menu_ui.revive_requested.connect(_return_to_checkpoint.bind(true))
 	_menu_ui.main_menu_requested.connect(_return_to_main_menu)
+	_debug_load_scene.cancelled.connect(_close_debug_scene_picker)
+	_debug_load_scene.scene_requested.connect(_load_debug_scene)
 	_debug_ui.spawn_teleport_requested.connect(_debug_teleport_to_spawn)
 	_debug_ui.position_teleport_requested.connect(_debug_teleport_to_position)
+	_debug_ui.ball_placement_requested.connect(_debug_place_ball)
 	_debug_ui.reload_stage_requested.connect(_restart_stage)
 	_debug_ui.respawn_requested.connect(_return_to_checkpoint.bind(true))
 	_debug_ui.set_stage_actions(false, false)
 	_show_main_menu()
 
 
+func _update_inventory_ui() -> void:
+	_gameplay_ui.set_inventory(player.get_inventory_items())
+
+
 func _show_main_menu() -> void:
 	get_tree().paused = true
-	_guide.hide()
+	if _guide != null:
+		_guide.hide()
 	_gameplay_ui.hide()
 	_menu_ui.show_main_menu()
 
 
 func _start_game() -> void:
+	_enter_stage_from_menu(main_scene, initial_spawn)
+
+
+func _open_debug_scene_picker() -> void:
+	if _activity != Activity.MAIN_MENU or not OS.is_debug_build():
+		return
+	_menu_ui.set_input_enabled(false)
+	_debug_load_scene.show_picker()
+
+
+func _close_debug_scene_picker() -> void:
+	_debug_load_scene.hide()
+	_menu_ui.set_input_enabled(true)
+
+
+func _load_debug_scene(scene: PackedScene) -> void:
+	if _debug_load_scene.visible:
+		_enter_stage_from_menu(scene, StageTemplate.DEFAULT_SPAWN)
+
+
+func _enter_stage_from_menu(scene: PackedScene, spawn_id: StringName) -> void:
 	if _activity != Activity.MAIN_MENU:
 		return
-	var stage := _instantiate_stage(main_scene, initial_spawn)
+	var stage := _instantiate_stage(scene, spawn_id)
 	if stage == null:
+		if _debug_load_scene.visible:
+			_debug_load_scene.show_load_error()
 		return
 	CurseQuest.reset()
+	player.clear_inventory()
 	_activity = Activity.CHANGING_STAGE
+	_debug_load_scene.hide()
 	await _fade_out()
-	_mount_stage(stage, main_scene, initial_spawn, true)
+	_mount_stage(stage, scene, spawn_id, true)
 	_gameplay_ui.show()
 	_menu_ui.hide_menu()
 	await _fade_in()
@@ -111,9 +154,14 @@ func _restart_stage() -> void:
 func _return_to_checkpoint(restore_health := false) -> void:
 	if not _can_restart_stage():
 		return
-	_place_player(player.checkpoint_position, restore_health)
+	_place_player_at_checkpoint(restore_health)
 	_menu_ui.hide_menu()
 	_resume_game()
+
+
+func _place_player_at_checkpoint(restore_health: bool) -> void:
+	_place_player(player.checkpoint_position, restore_health)
+	_stage.notify_checkpoint_returned(player.checkpoint_trigger)
 
 
 func _on_checkpoint_return_requested(damage: int) -> void:
@@ -127,7 +175,7 @@ func _on_checkpoint_return_requested(damage: int) -> void:
 func _recover_from_dead_zone(damage: int) -> void:
 	if _activity != Activity.RETURNING_TO_CHECKPOINT:
 		return
-	_place_player(player.checkpoint_position, false)
+	_place_player_at_checkpoint(false)
 	player.apply_dead_zone_damage(damage)
 	if _activity != Activity.RETURNING_TO_CHECKPOINT:
 		return
@@ -150,6 +198,17 @@ func _debug_teleport_to_position(viewport_position: Vector2) -> void:
 		return
 	var world_position := player.get_canvas_transform().affine_inverse() * viewport_position
 	_place_player(world_position, false)
+
+
+func _debug_place_ball(viewport_position: Vector2, collision_layer: int, collision_mask: int) -> void:
+	if _activity != Activity.PLAYING:
+		return
+	var actors := _stage.get_actor_container()
+	var ball := DEBUG_BALL.instantiate() as RigidBody2D
+	ball.collision_layer = collision_layer
+	ball.collision_mask = collision_mask
+	ball.position = actors.get_global_transform_with_canvas().affine_inverse() * viewport_position
+	actors.add_child(ball)
 
 
 func _return_to_main_menu() -> void:
@@ -195,15 +254,18 @@ func _mount_stage(stage: StageTemplate, scene: PackedScene, spawn_id: StringName
 	_arrival_spawn_id = spawn_id
 	_stage_container.add_child(_stage)
 	player.stage_actors = _stage.get_actor_container()
+	var bounds := _stage.camera_boundary.get_world_bounds() if _stage.camera_boundary != null else Rect2()
+	_camera.configure_stage(player, _stage.get_camera_event_triggers(), _stage.camera_profile, bounds, _stage.camera_fixed_point)
+	_camera.draw_debug_overlay = _stage.camera_debug_overlay
 	var spawn_position := _stage.get_spawn_point(spawn_id).global_position
-	player.checkpoint_position = spawn_position
+	player.set_checkpoint(spawn_position)
 	_place_player(spawn_position, restore_health)
 	for gate in _stage.get_gates():
 		gate.stage_change_requested.connect(_on_stage_change_requested)
 	for trigger in _stage.get_dialogue_triggers():
 		trigger.dialogue_requested.connect(_on_dialogue_requested.bind(trigger))
 	for trigger in _stage.get_checkpoint_triggers():
-		trigger.checkpoint_reached.connect(player.on_checkpoint_reached)
+		trigger.checkpoint_reached.connect(player.on_checkpoint_reached.bind(trigger))
 	_stage.on_enter(player)
 	if is_instance_valid(_debug_ui):
 		_debug_ui.set_spawn_points(StageTemplate.collect_spawn_points(_stage).keys())
@@ -215,14 +277,16 @@ func _place_player(spawn_position: Vector2, restore_health: bool) -> void:
 	else:
 		player.global_position = spawn_position
 		player.reset_for_spawn()
-	if _guide.enabled:
+	if _guide != null and _guide.enabled:
 		_guide.reset_position()
 		_guide.show()
 	for gate in _stage.get_gates():
 		gate.suppress_arrival_overlap(player)
+	_camera.snap_to_target()
 
 
 func _unmount_stage() -> void:
+	_camera.clear_stage()
 	_stage.on_exit(player)
 	player.stage_actors = null
 	_stage_container.remove_child(_stage)

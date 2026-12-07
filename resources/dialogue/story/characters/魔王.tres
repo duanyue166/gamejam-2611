@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://quusx6mnumrp"]
+
+[ext_resource type="Script" uid="uid://30mvd14cpa03" path="res://resources/dialogue/dialogue_character.gd" id="character"]
+[ext_resource type="Texture2D" uid="uid://d3uej84uild3k" path="res://assets/角色立绘/魔王/默认1.png" id="texture_1"]
+[ext_resource type="Texture2D" uid="uid://cshkm4id866b0" path="res://assets/角色立绘/魔王/默认2.png" id="texture_2"]
+[ext_resource type="Texture2D" uid="uid://b4xiuochijbeu" path="res://assets/角色立绘/魔王/默认3.png" id="texture_3"]
+[ext_resource type="Texture2D" uid="uid://c30ke26rw84ow" path="res://assets/角色立绘/魔王/默认4.png" id="texture_4"]
+[ext_resource type="Texture2D" uid="uid://chskss4hs3yu5" path="res://assets/角色立绘/魔王/默认5.png" id="texture_5"]
+[ext_resource type="Texture2D" uid="uid://dfykslpbcq5f0" path="res://assets/角色立绘/魔王/默认6.png" id="texture_6"]
+[ext_resource type="Texture2D" uid="uid://xsj0rym7immj" path="res://assets/角色立绘/魔王/抱胸1.png" id="texture_7"]
+[ext_resource type="Texture2D" uid="uid://bqsq83rs8eqjb" path="res://assets/角色立绘/魔王/抱胸2.png" id="texture_8"]
+[ext_resource type="Texture2D" uid="uid://bbh0wwqikebv2" path="res://assets/角色立绘/魔王/抱胸3.png" id="texture_9"]
+[ext_resource type="Texture2D" uid="uid://ddqr3n21bjryh" path="res://assets/角色立绘/魔王/抱胸4.png" id="texture_10"]
+[ext_resource type="Texture2D" uid="uid://c0beayqfiky63" path="res://assets/角色立绘/魔王/抱胸5.png" id="texture_11"]
+[ext_resource type="Texture2D" uid="uid://b38ag55iunlq2" path="res://assets/角色立绘/魔王/抱胸6.png" id="texture_12"]
+[ext_resource type="Texture2D" uid="uid://r2ten4bl0r6b" path="res://assets/角色立绘/魔王/指人1.png" id="texture_13"]
+[ext_resource type="Texture2D" uid="uid://bwumycf70vqj8" path="res://assets/角色立绘/魔王/指人2.png" id="texture_14"]
+[ext_resource type="Texture2D" uid="uid://b1fben6jnnaun" path="res://assets/角色立绘/魔王/指人3.png" id="texture_15"]
+[ext_resource type="Texture2D" uid="uid://cbfxea8uofx8p" path="res://assets/角色立绘/魔王/指人4.png" id="texture_16"]
+[ext_resource type="Texture2D" uid="uid://bt86iwp7k61m8" path="res://assets/角色立绘/魔王/指人5.png" id="texture_17"]
+[ext_resource type="Texture2D" uid="uid://dbceeji8fbtjb" path="res://assets/角色立绘/魔王/指人6.png" id="texture_18"]
+
+[resource]
+script = ExtResource("character")
+id = &"魔王"
+display_name = "魔王"
+default_portrait_id = &"默认1"
+portraits = Dictionary[StringName, Texture2D]({
+&"抱胸1": ExtResource("texture_7"),
+&"抱胸2": ExtResource("texture_8"),
+&"抱胸3": ExtResource("texture_9"),
+&"抱胸4": ExtResource("texture_10"),
+&"抱胸5": ExtResource("texture_11"),
+&"抱胸6": ExtResource("texture_12"),
+&"指人1": ExtResource("texture_13"),
+&"指人2": ExtResource("texture_14"),
+&"指人3": ExtResource("texture_15"),
+&"指人4": ExtResource("texture_16"),
+&"指人5": ExtResource("texture_17"),
+&"指人6": ExtResource("texture_18"),
+&"默认1": ExtResource("texture_1"),
+&"默认2": ExtResource("texture_2"),
+&"默认3": ExtResource("texture_3"),
+&"默认4": ExtResource("texture_4"),
+&"默认5": ExtResource("texture_5"),
+&"默认6": ExtResource("texture_6")
+})

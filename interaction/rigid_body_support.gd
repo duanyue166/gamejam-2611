@@ -7,10 +7,13 @@ const PLAYER_PUSHABLE_LAYER := 8
 ## Relative weight on scripted seesaws.
 @export_range(0.0, 4.0, 0.05) var seesaw_weight := 1.0
 
+var supporting_raft: WoodenRaft
+
 @onready var _rider := get_parent() as CharacterBody2D
 
 
 func apply_load(weight: Vector2, fall_speed: float) -> void:
+	supporting_raft = null
 	if not _rider.is_on_floor():
 		return
 	var capsule := rider_shape.shape as CapsuleShape2D
@@ -32,6 +35,11 @@ func apply_load(weight: Vector2, fall_speed: float) -> void:
 		return
 
 	var collider := get_collider()
+	if collider is WoodenRaft:
+		supporting_raft = collider
+		if not supporting_raft.freeze:
+			supporting_raft.apply_rider_load(weight, fall_speed, up, _rider is PlayerStone)
+		return
 	if collider is CrumblePlatform and _rider.is_in_group(&"player"):
 		collider.start_collapse()
 		return

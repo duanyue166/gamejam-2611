@@ -7,6 +7,9 @@ const PROMPT_HEAD_OFFSET := 64.0
 @onready var _prompt: Label = $InteractionPrompt
 
 var _target: Interactable
+var _pressed_target: Interactable
+var _hold_elapsed := 0.0
+var _press_finished := false
 
 
 func set_interaction_enabled(enabled: bool) -> void:
@@ -14,10 +17,18 @@ func set_interaction_enabled(enabled: bool) -> void:
 	set_physics_process(enabled)
 	_target = null
 	_prompt.hide()
+	_release_press()
 
 
-func _physics_process(_delta: float) -> void:
-	_target = _find_nearest_interactable()
+func _physics_process(delta: float) -> void:
+	_update_press(delta)
+	if not is_physics_processing() or not can_process():
+		return
+
+	if is_instance_valid(_pressed_target) and not _press_finished:
+		_target = _pressed_target
+	else:
+		_target = _find_nearest_interactable()
 	if _target == null:
 		_prompt.hide()
 		return
@@ -27,7 +38,12 @@ func _physics_process(_delta: float) -> void:
 		_prompt.hide()
 		return
 
-	var prompt_text := "%s : %s" % [key_text, _target.get_interaction_text()]
+	var prompt_text := "%s : %s" % [key_text, _target.get_interaction_text(_player)]
+	var hold_duration := _target.get_hold_duration()
+	if hold_duration > 0.0:
+		prompt_text = "长按 " + prompt_text
+		if _target == _pressed_target and not _press_finished:
+			prompt_text += " (%d%%)" % floori(_hold_elapsed / hold_duration * 100.0)
 	if _prompt.text != prompt_text:
 		_prompt.text = prompt_text
 		_prompt.reset_size()
@@ -39,21 +55,87 @@ func _physics_process(_delta: float) -> void:
 	_prompt.show()
 
 
+func _input(event: InputEvent) -> void:
+	if is_instance_valid(_pressed_target) and event.is_action_released(INTERACT_ACTION):
+		_release_press()
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	var interact_pressed := event.is_action_pressed(INTERACT_ACTION)
 	var target := _target
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		var world_position: Vector2 = get_canvas_transform().affine_inverse() * event.position
 		target = _find_nearest_interactable(world_position)
-	elif not event.is_action_pressed(INTERACT_ACTION):
+	elif not interact_pressed:
 		return
 
-	if not is_instance_valid(target) or target.is_queued_for_deletion():
+	if not _can_interact_with(target):
 		return
-	if not target.is_interactable() or not overlaps_area(target):
+	if not interact_pressed:
+		if target.get_hold_duration() <= 0.0:
+			get_viewport().set_input_as_handled()
+			target.interact(_player)
+		return
+	if is_instance_valid(_pressed_target):
 		return
 
 	get_viewport().set_input_as_handled()
-	target.interact(_player)
+	_pressed_target = target
+	_hold_elapsed = 0.0
+	_press_finished = false
+	target.on_interaction_pressed()
+	if _pressed_target == target and _can_interact_with(target) and target.get_hold_duration() <= 0.0:
+		_finish_press()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_release_press()
+
+
+func _update_press(delta: float) -> void:
+	var target := _pressed_target
+	if not is_instance_valid(target):
+		return
+	if (
+		not Input.is_action_pressed(INTERACT_ACTION)
+		or target.is_queued_for_deletion()
+		or not overlaps_area(target)
+		or not target.can_interact
+		or (not _press_finished and not target.is_interactable())
+	):
+		_release_press()
+		return
+	if _press_finished:
+		return
+
+	_hold_elapsed += delta
+	var duration := target.get_hold_duration()
+	if _hold_elapsed >= duration or is_equal_approx(_hold_elapsed, duration):
+		_finish_press()
+
+
+func _finish_press() -> void:
+	_press_finished = true
+	_pressed_target.interact(_player)
+
+
+func _release_press() -> void:
+	var target := _pressed_target
+	_pressed_target = null
+	_hold_elapsed = 0.0
+	_press_finished = false
+	if is_instance_valid(target):
+		target.on_interaction_released()
+
+
+func _can_interact_with(target: Interactable) -> bool:
+	return (
+		is_instance_valid(target)
+		and not target.is_queued_for_deletion()
+		and target.is_interactable()
+		and overlaps_area(target)
+	)
 
 
 func _find_nearest_interactable(pointer_position := Vector2.INF) -> Interactable:

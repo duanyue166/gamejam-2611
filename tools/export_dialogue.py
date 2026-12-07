@@ -1,20 +1,22 @@
 """Excel 填写规则（两个子表均使用第一行作为表头）
 
 角色注册表
-  character_id   角色 ID。同一角色的每个表情各占一行，使用相同的角色 ID。
+  character_id   角色 ID，可使用立绘文件夹名。同一角色的各张立绘使用相同的角色 ID。
   display_name   游戏里显示的角色名。同一角色的各行必须一致，可留空。
-  portrait_id    表情 ID。用 default 注册默认肖像。无肖像的角色可留空。
+  portrait_id    立绘 ID，可使用图片文件名（不含扩展名）。无立绘的角色可留空。
   texture_path   表情的 Texture2D 路径，以 res:// 开头。登记表情时必填。
   atlas_region   可选的图集裁切区域。格式为 x, y, width, height，单位为像素。
+  is_default     可选列。每个角色的默认立绘行填「是」。旧表可继续使用 default 作为默认立绘 ID。
 
 对话表
   dialogue_id    段落 ID。相同 ID 的台词生成同一个 DialogueData。
   line_order     段落内的播放顺序，填写不重复的正整数。
   speaker_id     引用 character_id。留空表示旁白。
   portrait_id    引用该角色的表情。留空使用默认肖像，旁白此列留空。
+  portrait_side  可选列。填写「左」或「右」，旁白留空。缺列或留空时，立绘沿用左侧位置。
   text           台词正文，支持单元格内换行。
 
-ID 以小写英文字母开头，可包含小写字母、数字、下划线和连字符。
+ID 以汉字或小写英文字母开头，可包含汉字、小写字母、数字、下划线和连字符。
 输出文件为 characters/<character_id>.tres 和 dialogues/<dialogue_id>.tres。
 重复导出会更新同名文件，表中删掉的 ID 对应的旧文件可手动清理。
 """
@@ -33,12 +35,18 @@ from zipfile import BadZipFile
 
 CHARACTER_COLUMNS = ('character_id', 'display_name', 'portrait_id', 'texture_path', 'atlas_region')
 DIALOGUE_COLUMNS = ('dialogue_id', 'line_order', 'speaker_id', 'portrait_id', 'text')
-ID_PATTERN = re.compile(r'[a-z][a-z0-9_-]*')
+# Keep these values in sync with DialogueLine.PortraitSide.
+PORTRAIT_SIDES = {'左': 0, '右': 1}
+ID_PATTERN = re.compile(r'[a-z\u3400-\u4dbf\u4e00-\u9fff][a-z0-9_\u3400-\u4dbf\u4e00-\u9fff-]*')
 RESERVED_FILENAMES = {'con', 'prn', 'aux', 'nul'} | {
     f'{prefix}{number}' for prefix in ('com', 'lpt') for number in range(1, 10)
 }
 SCRIPT_DIR = 'resources/dialogue'
 UID_ALPHABET = 'abcdefghijklmnopqrstuvwxy012345678'
+EXTERNAL_UID = re.compile(
+    r'^(\[ext_resource type="[^"]+")(?: uid="(uid://[a-y0-8]{1,13})")?'
+    r' path=("(?:[^"\\]|\\.)*")', re.MULTILINE,
+)
 
 
 @dataclass
@@ -51,6 +59,7 @@ class Portrait:
 class Character:
     display_name: str
     portraits: dict[str, Portrait] = field(default_factory=dict)
+    default_portrait_id: str = ''
 
 
 @dataclass
@@ -58,9 +67,10 @@ class Line:
     speaker_id: str
     portrait_id: str
     text: str
+    portrait_side: int | None = None
 
 
-def rows(workbook, sheet_name, columns):
+def rows(workbook, sheet_name, columns, *, optional_columns=()):
     if sheet_name not in workbook.sheetnames:
         raise ValueError(f'缺少子表「{sheet_name}」')
 
@@ -70,6 +80,11 @@ def rows(workbook, sheet_name, columns):
     for column in columns:
         if header.count(column) != 1:
             raise ValueError(f'「{sheet_name}」第 1 行必须包含且只包含一个 {column} 列')
+    for column in optional_columns:
+        if header.count(column) > 1:
+            raise ValueError(f'「{sheet_name}」第 1 行重复填写了 {column} 列')
+        if column in header:
+            columns += (column,)
     indices = {column: header.index(column) for column in columns}
 
     worksheet_rows = worksheet.iter_rows(min_row=2, max_col=len(header))
@@ -98,7 +113,7 @@ def read_id(row, location, column, *, optional=False, filename=False):
     if not value and optional:
         return ''
     if not ID_PATTERN.fullmatch(value):
-        raise ValueError(f'{location}的 {column} 必须以小写英文字母开头，仅可包含小写字母、数字、下划线和连字符')
+        raise ValueError(f'{location}的 {column} 必须以汉字或小写英文字母开头，仅可包含汉字、小写字母、数字、下划线和连字符')
     if filename and value in RESERVED_FILENAMES:
         raise ValueError(f'{location}的 {column}「{value}」是系统保留的文件名')
     return value
@@ -129,7 +144,7 @@ def read_portrait(texture_path, region_text, location, project_root):
 
 def read_characters(workbook, project_root):
     characters = {}
-    for location, row in rows(workbook, '角色注册表', CHARACTER_COLUMNS):
+    for location, row in rows(workbook, '角色注册表', CHARACTER_COLUMNS, optional_columns=('is_default',)):
         character_id = read_id(row, location, 'character_id', filename=True)
         display_name = read_text(row['display_name'], location, 'display_name').strip()
         character = characters.setdefault(character_id, Character(display_name))
@@ -139,6 +154,15 @@ def read_characters(workbook, project_root):
         portrait_id = read_id(row, location, 'portrait_id', optional=True)
         texture_path = read_text(row['texture_path'], location, 'texture_path').strip()
         region = read_text(row['atlas_region'], location, 'atlas_region').strip()
+        default_marker = read_text(row.get('is_default'), location, 'is_default').strip()
+        if default_marker not in ('', '是'):
+            raise ValueError(f'{location}的 is_default 只能填写「是」或留空')
+        if default_marker:
+            if not portrait_id:
+                raise ValueError(f'{location}需要为默认立绘填写 portrait_id')
+            if character.default_portrait_id:
+                raise ValueError(f'{location}的角色 {character_id} 已登记默认立绘')
+            character.default_portrait_id = portrait_id
         if portrait_id:
             if portrait_id in character.portraits:
                 raise ValueError(f'{location}重复登记了角色 {character_id} 的表情 {portrait_id}')
@@ -150,7 +174,7 @@ def read_characters(workbook, project_root):
 
 def read_dialogues(workbook, characters):
     dialogues = {}
-    for location, row in rows(workbook, '对话表', DIALOGUE_COLUMNS):
+    for location, row in rows(workbook, '对话表', DIALOGUE_COLUMNS, optional_columns=('portrait_side',)):
         dialogue_id = read_id(row, location, 'dialogue_id', filename=True)
         order = row['line_order']
         if type(order) not in (int, float) or order <= 0 or order % 1 != 0:
@@ -170,10 +194,17 @@ def read_dialogues(workbook, characters):
             if portrait_id not in characters[speaker_id].portraits:
                 raise ValueError(f'{location}引用了角色 {speaker_id} 未登记的表情 {portrait_id}')
 
+        side_text = read_text(row.get('portrait_side'), location, 'portrait_side').strip()
+        portrait_side = PORTRAIT_SIDES.get(side_text)
+        if side_text and portrait_side is None:
+            raise ValueError(f'{location}的 portrait_side 只能填写「左」或「右」')
+        if portrait_side is not None and not speaker_id:
+            raise ValueError(f'{location}是旁白，portrait_side 应留空')
+
         text = read_text(row['text'], location, 'text')
         if not text.strip():
             raise ValueError(f'{location}的 text 不能为空')
-        lines[order] = Line(speaker_id, portrait_id, text)
+        lines[order] = Line(speaker_id, portrait_id, text, portrait_side)
 
     return dialogues
 
@@ -185,6 +216,19 @@ def quote(value):
 
 def external(resource_type, path, resource_id):
     return f'[ext_resource type="{resource_type}" path={quote(path)} id="{resource_id}"]'
+
+
+def preserve_external_uids(contents, previous_contents):
+    uids = {path: uid for _, uid, path in EXTERNAL_UID.findall(previous_contents) if uid}
+
+    def add_uid(match):
+        resource_type, uid, path = match.groups()
+        uid = uid or uids.get(path)
+        if uid:
+            return f'{resource_type} uid="{uid}" path={path}'
+        return match.group()
+
+    return EXTERNAL_UID.sub(add_uid, contents)
 
 
 def resource_uid(path, project_root):
@@ -238,6 +282,8 @@ def render_character(character_id, character, uid):
         '[resource]', 'script = ExtResource("character")',
         f'id = &{quote(character_id)}', f'display_name = {quote(character.display_name)}',
     ]
+    if character.default_portrait_id:
+        resource.append(f'default_portrait_id = &{quote(character.default_portrait_id)}')
     if entries:
         portraits = ',\n'.join(entries)
         resource.append(f'portraits = Dictionary[StringName, Texture2D]({{\n{portraits}\n}})')
@@ -268,6 +314,8 @@ def render_dialogue(dialogue_id, lines, characters_path, uid):
         line_fields.append(f'text = {quote(line.text)}')
         if line.portrait_id:
             line_fields.append(f'portrait_id = &{quote(line.portrait_id)}')
+        if line.portrait_side is not None:
+            line_fields.append(f'portrait_side = {line.portrait_side}')
         line_sections.append('\n'.join(line_fields))
         line_refs.append(f'SubResource("{resource_id}")')
 
@@ -292,6 +340,8 @@ def write_resources(output_dir, resources):
             if path.is_dir():
                 raise ValueError(f'输出文件路径已被文件夹占用：{path}')
             path.parent.mkdir(parents=True, exist_ok=True)
+            if path.is_file():
+                contents = preserve_external_uids(contents, path.read_text(encoding='utf-8-sig'))
             staged_path = staging / path.relative_to(output_dir)
             staged_path.parent.mkdir(exist_ok=True)
             staged_path.write_text(contents, encoding='utf-8', newline='\n')

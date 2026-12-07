@@ -1,22 +1,198 @@
 [gd_scene format=3 uid="uid://15ofoi27363d"]
 
 [ext_resource type="Script" uid="uid://bhxjqf4akyp2e" path="res://ui/gameplay_ui.gd" id="1_ui"]
-[ext_resource type="Texture2D" uid="uid://cjnynxuy6f86u" path="res://assets/test/ui/heart.png" id="2_full"]
-[ext_resource type="Texture2D" uid="uid://ca6nprubeblyv" path="res://assets/test/ui/heart_empty.png" id="3_empty"]
+[ext_resource type="Texture2D" uid="uid://d1m6rndjlsoiq" path="res://assets/UI相关/血量-拥有的生命.png" id="2_w5py3"]
+[ext_resource type="Texture2D" uid="uid://cfqub5yd24dp" path="res://assets/UI相关/血量-失去的生命.png" id="3_hp7tp"]
+[ext_resource type="Texture2D" uid="uid://bl2xki2em7uit" path="res://assets/UI相关/布局参考.jpg" id="4_hirpm"]
+[ext_resource type="Texture2D" uid="uid://xfurgdfebhmn" path="res://assets/UI相关/血量旁边的图标.png" id="5_w5py3"]
+[ext_resource type="Texture2D" uid="uid://cafglrt5us02w" path="res://assets/UI相关/暂停键（常态）.png" id="6_hp7tp"]
+[ext_resource type="Texture2D" uid="uid://iew1mdq1hjxv" path="res://assets/UI相关/暂停键（暂停时）.png" id="7_bs7q0"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_item"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.06, 0.08, 0.11, 0.94)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.71, 0.53, 0.65)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="Theme" id="Theme_inventory"]
+default_font_size = 22
+Label/colors/font_color = Color(0.96, 0.92, 0.83, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_item")
+
+[sub_resource type="Animation" id="Animation_hp7tp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/MarginContainer/VBoxContainer/HBoxContainer/Control2/暂停指示器:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_hp7tp")]
+}
+
+[sub_resource type="Animation" id="Animation_bs7q0"]
+resource_name = "paused"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/MarginContainer/VBoxContainer/HBoxContainer/Control2/暂停指示器:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_bs7q0")]
+}
+
+[sub_resource type="Animation" id="Animation_yvhg4"]
+resource_name = "playing"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/MarginContainer/VBoxContainer/HBoxContainer/Control2/暂停指示器:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_hp7tp")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_y35y6"]
+_data = {
+&"RESET": SubResource("Animation_hp7tp"),
+&"paused": SubResource("Animation_bs7q0"),
+&"playing": SubResource("Animation_yvhg4")
+}
 
 [node name="GameplayUI" type="CanvasLayer" unique_id=1018322951]
 layer = 10
 script = ExtResource("1_ui")
-full_heart_texture = ExtResource("2_full")
-empty_heart_texture = ExtResource("3_empty")
+full_heart_texture = ExtResource("2_w5py3")
+empty_heart_texture = ExtResource("3_hp7tp")
 
-[node name="Hearts" type="HFlowContainer" parent="." unique_id=1155363151]
+[node name="布局参考" type="Sprite2D" parent="." unique_id=236729961]
+visible = false
+position = Vector2(960, 540)
+scale = Vector2(1.0089332, 1)
+texture = ExtResource("4_hirpm")
+
+[node name="Inventory" type="VBoxContainer" parent="." unique_id=1333482164]
 texture_filter = 1
-anchors_preset = 10
+anchors_preset = -1
+anchor_left = 0.5
 anchor_right = 1.0
-offset_left = 24.0
-offset_top = 24.0
-offset_right = -24.0
-offset_bottom = 72.0
+offset_left = -272.0
+offset_top = 64.0
+offset_right = -296.0
+offset_bottom = 101.0
+grow_horizontal = 0
+mouse_filter = 2
+theme = SubResource("Theme_inventory")
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="Inventory" unique_id=1435759543]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.06, 0.08, 0.11, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 2
+text = "物品栏（空）"
+horizontal_alignment = 2
+
+[node name="Items" type="HFlowContainer" parent="Inventory" unique_id=413257792]
+layout_mode = 2
 mouse_filter = 2
 theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+alignment = 2
+
+[node name="血量旁边的图标" type="Sprite2D" parent="." unique_id=167041771]
+visible = false
+position = Vector2(104, 96)
+scale = Vector2(0.7282609, 0.7282608)
+texture = ExtResource("5_w5py3")
+
+[node name="PauseButton" type="AnimatedSprite2D" parent="." unique_id=837012873]
+
+[node name="Control" type="Control" parent="." unique_id=1614411562]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_behavior_recursive = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=514337692]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 32
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer" unique_id=1831860139]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/VBoxContainer" unique_id=1366221962]
+custom_minimum_size = Vector2(0, 128)
+custom_maximum_size = Vector2(-1, 128)
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="血量旁边的图标" type="TextureRect" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1368386272]
+layout_mode = 2
+texture = ExtResource("5_w5py3")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Hearts" type="HFlowContainer" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1155363151]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(0, 64)
+custom_maximum_size = Vector2(-1, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/h_separation = 6
+
+[node name="Control" type="Control" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=406150642]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Control2" type="Control" parent="Control/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1679355792]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+
+[node name="暂停指示器" type="TextureRect" parent="Control/MarginContainer/VBoxContainer/HBoxContainer/Control2" unique_id=801628265]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 52.910053
+grow_horizontal = 2
+texture = ExtResource("6_hp7tp")
+expand_mode = 5
+stretch_mode = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=884617859]
+libraries/ = SubResource("AnimationLibrary_y35y6")

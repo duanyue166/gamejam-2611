@@ -1,18 +1,46 @@
+@tool
+class_name RollingRock
 extends RigidBody2D
 
 const MIN_HIT_SPEED := 40.0
+const BASE_VISUAL_SCALE := 2.25
+const BASE_BODY_RADIUS := 136.0
+const BASE_HITBOX_RADIUS := 144.0
+const BASE_DEAD_ZONE_RADIUS := 152.0
 
+## Multiplier for the rock's visible size and all three collision radii.
+@export_range(0.001, 4.0, 0.001, "or_greater", "suffix:×") var size_scale := 1.0:
+	set(value):
+		if not is_finite(value) or value <= 0.0:
+			return
+		size_scale = value
+		if is_node_ready():
+			_apply_size()
 ## Signed horizontal speed at release. Set to zero to let the slope start the roll.
 @export_range(-2000.0, 2000.0, 1.0, "suffix:px/s") var initial_speed := 280.0
 
+@onready var _visual: Node2D = $RockVisual
 @onready var _hitbox_shape: CollisionShape2D = $Hitbox/CollisionShape2D
+@onready var _dead_zone_shape: CollisionShape2D = $DeadZone/CollisionShape2D
 @onready var _shape: CircleShape2D = $CollisionShape2D.shape
+@onready var _hitbox_circle: CircleShape2D = _hitbox_shape.shape
+@onready var _dead_zone_circle: CircleShape2D = _dead_zone_shape.shape
 
 var _released := false
+var _spawn_transform: Transform2D
 
 
 func _ready() -> void:
+	_apply_size()
+	_spawn_transform = transform
 	set_physics_process(false)
+
+
+func _apply_size() -> void:
+	_visual.scale = Vector2.ONE * BASE_VISUAL_SCALE * size_scale
+	_shape.radius = BASE_BODY_RADIUS * size_scale
+	_hitbox_circle.radius = BASE_HITBOX_RADIUS * size_scale
+	_dead_zone_circle.radius = BASE_DEAD_ZONE_RADIUS * size_scale
 
 
 ## Connect a trigger signal such as body_entered to release this rock.
@@ -24,6 +52,8 @@ func roll(_trigger: Variant = null) -> void:
 
 
 func _start_rolling() -> void:
+	if not _released or is_physics_processing():
+		return
 	freeze = false
 	sleeping = false
 	linear_velocity = Vector2(initial_speed, 0.0)
@@ -31,7 +61,24 @@ func _start_rolling() -> void:
 	set_physics_process(true)
 
 
+func reset() -> void:
+	_released = false
+	set_physics_process(false)
+	freeze = true
+	linear_velocity = Vector2.ZERO
+	angular_velocity = 0.0
+	transform = _spawn_transform
+	reset_physics_interpolation()
+	_set_hazard_shapes_disabled(true)
+
+
 func _physics_process(_delta: float) -> void:
-	var stopped := linear_velocity.length_squared() < MIN_HIT_SPEED * MIN_HIT_SPEED
-	if _hitbox_shape.disabled != stopped:
-		_hitbox_shape.disabled = stopped
+	var stopped := freeze or sleeping or linear_velocity.length_squared() < MIN_HIT_SPEED * MIN_HIT_SPEED
+	_set_hazard_shapes_disabled(stopped)
+
+
+func _set_hazard_shapes_disabled(disabled: bool) -> void:
+	if _hitbox_shape.disabled != disabled:
+		_hitbox_shape.disabled = disabled
+	if _dead_zone_shape.disabled != disabled:
+		_dead_zone_shape.disabled = disabled
