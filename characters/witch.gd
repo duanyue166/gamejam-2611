@@ -1,5 +1,7 @@
 extends DialogueTrigger
 
+# The blink frames go between source frames 2 and 5.
+const BLINK_INSERT_FRAME := 2
 const FIRST_MEETING := preload("res://resources/dialogue/story/dialogues/p10.tres")
 const MATERIALS_COMPLETE := preload("res://resources/dialogue/story/dialogues/p12.tres")
 const ALTAR_HINTS: Array[DialogueData] = [
@@ -21,9 +23,33 @@ const MATERIAL_TOPICS := {
 	],
 }
 
+@onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var _blink_timer: Timer = $BlinkTimer
 @onready var _interaction_shape: CollisionShape2D = $CollisionShape2D
 
 var _topic_index := 0
+
+
+func _ready() -> void:
+	_sprite.frame_changed.connect(_on_sprite_frame_changed)
+	_sprite.animation_finished.connect(_on_sprite_animation_finished)
+	_schedule_blink()
+
+
+func _schedule_blink() -> void:
+	_blink_timer.start(randf_range(3.0, 5.0))
+
+
+func _on_sprite_frame_changed() -> void:
+	if _sprite.animation == &"idle" and _sprite.frame == BLINK_INSERT_FRAME and _blink_timer.is_stopped():
+		_sprite.play(&"blink")
+
+
+func _on_sprite_animation_finished() -> void:
+	if _sprite.animation == &"blink":
+		_schedule_blink()
+		_sprite.play(&"idle")
+		_sprite.set_frame_and_progress(BLINK_INSERT_FRAME, 0.0)
 
 
 func accepts_pointer_at(world_position: Vector2) -> bool:

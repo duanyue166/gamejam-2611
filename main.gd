@@ -5,13 +5,11 @@ enum Activity { MAIN_MENU, PLAYING, PAUSED, DEAD, CHANGING_STAGE, PLAYING_DIALOG
 const DebugUI := preload("res://debug_ui.gd")
 const DebugLoadScene := preload("res://ui/debug_load_scene.gd")
 const DEBUG_BALL := preload("res://debug_ball.tscn")
-const Guide := preload("res://companions/guide.gd")
 
 @export var main_scene: PackedScene
 @export var initial_spawn: StringName = StageTemplate.DEFAULT_SPAWN
 
 @onready var player: Player = $Player
-@onready var _guide: Guide = get_node_or_null(^"Guide")
 @onready var _stage_container: Node2D = $StageContainer
 @onready var _gameplay_ui: GameplayUI = $GameplayUI
 @onready var _dialogue_ui: DialogueUI = $DialogueUI
@@ -64,8 +62,6 @@ func _update_inventory_ui() -> void:
 
 func _show_main_menu() -> void:
 	get_tree().paused = true
-	if _guide != null:
-		_guide.hide()
 	_gameplay_ui.hide()
 	_menu_ui.show_main_menu()
 
@@ -277,9 +273,6 @@ func _place_player(spawn_position: Vector2, restore_health: bool) -> void:
 	else:
 		player.global_position = spawn_position
 		player.reset_for_spawn()
-	if _guide != null and _guide.enabled:
-		_guide.reset_position()
-		_guide.show()
 	for gate in _stage.get_gates():
 		gate.suppress_arrival_overlap(player)
 	_camera.snap_to_target()

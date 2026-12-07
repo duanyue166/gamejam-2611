@@ -1,230 +1,71 @@
 [gd_scene format=3 uid="uid://cjstl5wuvkcax"]
 
 [ext_resource type="Script" uid="uid://dhfmwg4lcb4xh" path="res://companions/guide.gd" id="1_guide"]
-[ext_resource type="Texture2D" uid="uid://cjiqnkx6mxhr6" path="res://assets/characters/guide.png" id="2_sprite"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fall_1"]
-atlas = ExtResource("2_sprite")
-region = Rect2(288, 112, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fall_2"]
-atlas = ExtResource("2_sprite")
-region = Rect2(336, 112, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fall_3"]
-atlas = ExtResource("2_sprite")
-region = Rect2(0, 168, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_1"]
-atlas = ExtResource("2_sprite")
-region = Rect2(0, 0, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_2"]
-atlas = ExtResource("2_sprite")
-region = Rect2(48, 0, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_idle_3"]
-atlas = ExtResource("2_sprite")
-region = Rect2(96, 0, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jump_1"]
-atlas = ExtResource("2_sprite")
-region = Rect2(96, 112, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jump_2"]
-atlas = ExtResource("2_sprite")
-region = Rect2(144, 112, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jump_3"]
-atlas = ExtResource("2_sprite")
-region = Rect2(192, 112, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jump_4"]
-atlas = ExtResource("2_sprite")
-region = Rect2(240, 112, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_run_1"]
-atlas = ExtResource("2_sprite")
-region = Rect2(240, 56, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_run_2"]
-atlas = ExtResource("2_sprite")
-region = Rect2(288, 56, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_run_3"]
-atlas = ExtResource("2_sprite")
-region = Rect2(336, 56, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_run_4"]
-atlas = ExtResource("2_sprite")
-region = Rect2(0, 112, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_run_5"]
-atlas = ExtResource("2_sprite")
-region = Rect2(48, 112, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_1"]
-atlas = ExtResource("2_sprite")
-region = Rect2(144, 0, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_2"]
-atlas = ExtResource("2_sprite")
-region = Rect2(192, 0, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_3"]
-atlas = ExtResource("2_sprite")
-region = Rect2(240, 0, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_4"]
-atlas = ExtResource("2_sprite")
-region = Rect2(288, 0, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_5"]
-atlas = ExtResource("2_sprite")
-region = Rect2(336, 0, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_6"]
-atlas = ExtResource("2_sprite")
-region = Rect2(0, 56, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_7"]
-atlas = ExtResource("2_sprite")
-region = Rect2(48, 56, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_8"]
-atlas = ExtResource("2_sprite")
-region = Rect2(96, 56, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_9"]
-atlas = ExtResource("2_sprite")
-region = Rect2(144, 56, 48, 56)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_walk_10"]
-atlas = ExtResource("2_sprite")
-region = Rect2(192, 56, 48, 56)
+[ext_resource type="Texture2D" uid="uid://dvy6jkryopfae" path="res://assets/角色局内/手下/1.png" id="1_idle"]
+[ext_resource type="Texture2D" uid="uid://1hpiiwgofe8l" path="res://assets/角色局内/手下/2.png" id="2_idle"]
+[ext_resource type="Texture2D" uid="uid://cbxha0gq27yke" path="res://assets/角色局内/手下/3.png" id="3_idle"]
+[ext_resource type="Texture2D" uid="uid://dchd4srlf8wpm" path="res://assets/角色局内/手下/4.png" id="4_idle"]
+[ext_resource type="Texture2D" uid="uid://esu55dmvlgk2" path="res://assets/角色局内/手下/5.png" id="5_idle"]
+[ext_resource type="Texture2D" uid="uid://dspwtw2sufcik" path="res://assets/角色局内/手下/6.png" id="6_idle"]
+[ext_resource type="Texture2D" uid="uid://cfgq6dhcyi2rw" path="res://assets/角色局内/手下/7.png" id="7_idle"]
+[ext_resource type="Texture2D" uid="uid://cd23wtstgd81t" path="res://assets/角色局内/手下/8.png" id="8_idle"]
+[ext_resource type="Texture2D" uid="uid://cd5737uw5rnhc" path="res://assets/角色局内/手下/9.png" id="9_idle"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_guide"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fall_1")
+"texture": ExtResource("1_idle")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fall_2")
+"texture": ExtResource("2_idle")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_fall_3")
-}],
-"loop": 1,
-"name": &"fall",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_idle_1")
+"texture": ExtResource("3_idle")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_idle_2")
+"texture": ExtResource("4_idle")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_idle_3")
+"texture": ExtResource("5_idle")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_idle")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_idle")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_idle")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_idle")
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 7.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jump_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jump_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jump_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_jump_4")
-}],
-"loop": 0,
-"name": &"jump",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_run_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_run_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_run_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_run_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_run_5")
-}],
-"loop": 1,
-"name": &"run",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_walk_1")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_walk_2")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_walk_3")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_walk_4")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_walk_5")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_walk_6")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_walk_7")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_walk_8")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_walk_9")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_walk_10")
-}],
-"loop": 1,
-"name": &"walk",
-"speed": 10.0
+"speed": 6.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_guide"]
-radius = 14.0
-height = 90.0
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_guide"]
+size = Vector2(112, 164)
 
-[node name="Guide" type="CharacterBody2D" unique_id=1884436840]
-process_physics_priority = 1
-collision_layer = 0
-collision_mask = 17
-floor_constant_speed = true
-floor_snap_length = 4.0
+[node name="Guide" type="Area2D" unique_id=1884436840]
+collision_layer = 2
+collision_mask = 8
 script = ExtResource("1_guide")
+interaction_text = "与手下交谈"
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=764414573]
 texture_filter = 1
-position = Vector2(0, -56)
-scale = Vector2(2.75, 2.75)
+position = Vector2(0, -88)
+scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_guide")
 animation = &"idle"
+autoplay = "idle"
+flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=748622342]
-position = Vector2(0, -47)
-shape = SubResource("CapsuleShape2D_guide")
+position = Vector2(0, -82)
+shape = SubResource("RectangleShape2D_guide")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

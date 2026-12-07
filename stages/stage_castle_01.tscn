@@ -10,6 +10,7 @@
 [ext_resource type="Resource" uid="uid://cf76n4v8uswtd" path="res://resources/dialogue/story/dialogues/p08.tres" id="8_q24qu"]
 [ext_resource type="Resource" uid="uid://8gisvlxukpi2" path="res://resources/dialogue/story/dialogues/p09.tres" id="9_rjlcj"]
 [ext_resource type="PackedScene" uid="uid://ijs06tw0jee8" path="res://stages/stage_exit.tscn" id="10_k16ax"]
+[ext_resource type="PackedScene" uid="uid://cjstl5wuvkcax" path="res://companions/guide.tscn" id="11_guide"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
 size = Vector2(256, 64)
@@ -37,25 +38,28 @@ position = Vector2(600, 512)
 [node name="TileMapLayer1x" parent="." index="3" unique_id=209265940]
 tile_map_data = PackedByteArray("AABcABMAAAAAAAAAAABdABMAAAAAAAAAAABbABMAAAAAAAAAAABWABEAAAAAAAAAAABXABEAAAAAAAAAAABYABEAAAAAAAAAAABbAA4AAAAAAAAAAABcAA4AAAAAAAAAAABdAA4AAAAAAAAAAAA=")
 
-[node name="Right" type="Marker2D" parent="SpawnPoints" index="0" unique_id=995614491]
+[node name="Right" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="0" unique_id=995614491]
 position = Vector2(8680, 768)
 
-[node name="BreakablePlank" parent="." index="6" unique_id=697154010 instance=ExtResource("2_oqwxw")]
+[node name="Guide2" parent="." index="6" unique_id=1884436840 instance=ExtResource("11_guide")]
+position = Vector2(4096, 768)
+
+[node name="BreakablePlank" parent="." index="7" unique_id=697154010 instance=ExtResource("2_oqwxw")]
 position = Vector2(4360, 776)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="BreakablePlank" index="0" unique_id=1949621263]
 position = Vector2(120, 24)
 shape = SubResource("RectangleShape2D_g81ma")
 
-[node name="DialogueTrigger" parent="." index="7" unique_id=1829152971 instance=ExtResource("3_2l5xu")]
+[node name="DialogueTrigger" parent="." index="8" unique_id=1829152971 instance=ExtResource("3_2l5xu")]
 position = Vector2(4200, 696)
 dialogue = ExtResource("4_5gfqt")
 
-[node name="DialogueTrigger2" parent="." index="8" unique_id=619253579 instance=ExtResource("3_2l5xu")]
-position = Vector2(968, 440)
+[node name="Guide" parent="." index="9" unique_id=619253579 instance=ExtResource("11_guide")]
+position = Vector2(968, 512)
 dialogue = ExtResource("5_5gfqt")
 
-[node name="Node2D" type="Node2D" parent="." index="9" unique_id=1586673697]
+[node name="Node2D" type="Node2D" parent="." index="10" unique_id=1586673697]
 
 [node name="A" type="Marker2D" parent="Node2D" index="0" unique_id=1617799370]
 position = Vector2(7296, 784)
@@ -72,22 +76,22 @@ move_speed = 499.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Node2D/MovingPlatform" index="0" unique_id=1294864310]
 shape = SubResource("RectangleShape2D_xsxfr")
 
-[node name="PressurePlate" parent="." index="10" unique_id=1382340038 instance=ExtResource("7_wp65j")]
+[node name="PressurePlate" parent="." index="11" unique_id=1382340038 instance=ExtResource("7_wp65j")]
 position = Vector2(7093.42, 1073.6249)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PressurePlate" index="0" unique_id=952468645]
 position = Vector2(9.580078, 70.37512)
 shape = SubResource("RectangleShape2D_cdsmi")
 
-[node name="DialogueTrigger3" parent="." index="11" unique_id=896589994 instance=ExtResource("3_2l5xu")]
+[node name="DialogueTrigger3" parent="." index="12" unique_id=896589994 instance=ExtResource("3_2l5xu")]
 position = Vector2(6848, 696)
 dialogue = ExtResource("8_q24qu")
 
-[node name="DialogueTrigger4" parent="." index="12" unique_id=471493249 instance=ExtResource("3_2l5xu")]
+[node name="DialogueTrigger4" parent="." index="13" unique_id=471493249 instance=ExtResource("3_2l5xu")]
 position = Vector2(7944, 696)
 dialogue = ExtResource("9_rjlcj")
 
-[node name="Node2D2" type="Node2D" parent="." index="13" unique_id=633105885]
+[node name="Node2D2" type="Node2D" parent="." index="14" unique_id=633105885]
 
 [node name="MovingPlatform2" parent="Node2D2" index="0" unique_id=844230256 node_paths=PackedStringArray("anchor_a", "anchor_b") instance=ExtResource("6_mgmwg")]
 position = Vector2(7232, 576)
@@ -105,7 +109,7 @@ position = Vector2(7232, 576)
 [node name="B" type="Marker2D" parent="Node2D2" index="2" unique_id=1285519438]
 position = Vector2(7232, 1024)
 
-[node name="StageExit2" parent="." index="14" unique_id=1659673753 instance=ExtResource("10_k16ax")]
+[node name="StageExit2" parent="." index="15" unique_id=1659673753 instance=ExtResource("10_k16ax")]
 position = Vector2(8208, 640)
 target_stage_path = "res://stages/stage_forest_01.tscn"
 target_spawn = &"Left"
