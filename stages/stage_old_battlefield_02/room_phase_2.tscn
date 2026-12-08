@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://cierkhr74cy63" path="res://hazards/arrow_projectile.tscn" id="4_0yiby"]
 [ext_resource type="PackedScene" uid="uid://c2dl65w8bandi" path="res://interaction/pressure_plate.tscn" id="6_baou3"]
 [ext_resource type="PackedScene" path="res://mechanisms/breakable_plank.tscn" id="7_goxt4"]
+[ext_resource type="Texture2D" uid="uid://bbuvtg8bxluix" path="res://assets/地图/洞穴/背景/近景石头2.png" id="10_faw67"]
+[ext_resource type="PackedScene" uid="uid://dac3pdy8lmfa6" path="res://mechanisms/static_platform.tscn" id="11_f7rtm"]
 [ext_resource type="TileSet" uid="uid://h45sbh2sj6bt" path="res://resources/tileset/floating_platforms.tres" id="platform_art"]
 [ext_resource type="TileSet" uid="uid://cqldgglw3jv8d" path="res://resources/tileset/terrain.tres" id="terrain_art"]
 
@@ -16,11 +18,16 @@ size = Vector2(188.36523, 46.20703)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
 size = Vector2(384, 80)
 
-[node name="RoomPhase2" type="Node2D" unique_id=1458185030]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_smoke"]
+size = Vector2(3312, 2688)
+
+[node name="RoomPhase2" type="Node2D" unique_id=1458185030 node_paths=PackedStringArray("smoke_area")]
 script = ExtResource("1_iu24k")
+smoke_area = NodePath("SmokeArea")
 metadata/_custom_type_script = "uid://bhhqp1u2mkr40"
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=597809546]
+visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -32,7 +39,7 @@ color = Color(1, 1, 1, 0.19215687)
 [node name="TerrainLayer" type="TileMapLayer" parent="." unique_id=786231146]
 z_index = -1
 position = Vector2(372, 356)
-tile_map_data = PackedByteArray("AAABAPb/AAACAAIAAAACAPb/AAACAAIAAAADAPb/AAACAAIAAAAEAPb/AAACAAIAAAAFAPb/AAACAAIAAAAGAPb/AAACAAIAAAAHAPb/AAACAAIAAAAIAPb/AAACAAIAAAAJAPb/AAACAAIAAAAKAPb/AAACAAIAAAALAPb/AAADAAIAAAABAPf/AAAFAAIAAAACAPf/AAAFAAIAAAADAPf/AAAFAAIAAAAEAPf/AAAFAAIAAAAFAPf/AAAFAAIAAAAGAPf/AAAFAAIAAAAHAPf/AAAFAAIAAAAIAPf/AAAFAAIAAAAJAPf/AAAFAAIAAAAKAPf/AAAFAAIAAAALAPf/AAAFAAIAAAABAPj/AAAFAAIAAAABAPn/AAAFAAIAAAABAPr/AAAFAAIAAAAEAPr/AAAGAAIAABABAPv/AAAFAAIAAAAEAPv/AAAFAAIAAAAFAPv/AAAGAAIAABABAPz/AAAFAAIAAAACAPz/AAACAAIAAAADAPz/AAACAAIAAAAEAPz/AAAFAAIAAAAFAPz/AAAFAAIAAAAGAPz/AAACAAIAAAAHAPz/AAADAAIAAAALAPz/AAAGAAIAAAAMAPz/AAACAAIAAAANAPz/AAADAAIAAAAKAP3/AAAGAAIAAAALAP3/AAAFAAIAAAAMAP3/AAAFAAIAAAANAP3/AAAFAAIAAAD+//7/AAAGAAIAABAJAP7/AAAGAAIAAAAKAP7/AAAFAAIAAAALAP7/AAAFAAIAAAD+////AAAFAAIAAAD/////AAAGAAIAABAIAP//AAAGAAIAAAAJAP//AAAFAAIAAAAKAP//AAAFAAIAAAALAP//AAAFAAIAAAA=")
+tile_map_data = PackedByteArray("AAABAPb/AAAGAAIAAAACAPb/AAACAAIAAAADAPb/AAACAAIAAAAEAPb/AAACAAIAAAAFAPb/AAACAAIAAAAGAPb/AAACAAIAAAAHAPb/AAACAAIAAAAIAPb/AAACAAIAAAAJAPb/AAACAAIAAAAKAPb/AAACAAIAAAALAPb/AAADAAIAAAABAPf/AAACAAIAAGABAPj/AAACAAIAAGABAPr/AAACAAIAAGABAPv/AAAGAAIAACAEAPv/AAACAAIAADAFAPv/AAACAAIAADACAPv/AAACAAIAADADAPv/AAACAAIAADAFAPr/AAACAAIAAAAGAPv/AAACAAIAADAGAPr/AAAGAAIAABAEAPr/AAAAAAIAAAABAPn/AAACAAIAAGALAPz/AAAGAAIAAAALAP3/AAAFAAIAAAAKAP3/AAAGAAIAAAA=")
 tile_set = ExtResource("terrain_art")
 
 [node name="PlatformLayer" type="TileMapLayer" parent="." unique_id=1355865120]
@@ -133,16 +140,59 @@ collision_mask = 537
 position = Vector2(944, -416)
 
 [node name="PressurePlate" parent="LowerLanding" unique_id=1382340038 instance=ExtResource("6_baou3")]
-position = Vector2(0, -112)
+position = Vector2(-3, -336)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LowerLanding/PressurePlate" unique_id=1544457765]
 shape = SubResource("RectangleShape2D_goxt4")
 
 [node name="BreakablePlank" parent="LowerLanding" unique_id=231492335 instance=ExtResource("7_goxt4")]
-position = Vector2(16, -568)
+z_index = -2
+position = Vector2(80, -484)
+scale = Vector2(1.1783222, 1.1783222)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LowerLanding/BreakablePlank" unique_id=1909219522]
 shape = SubResource("RectangleShape2D_g81ma")
+
+[node name="SmokeArea" type="Area2D" parent="." unique_id=2050634444]
+position = Vector2(944, -528)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SmokeArea" unique_id=986116663]
+position = Vector2(536, -662)
+shape = SubResource("RectangleShape2D_smoke")
+debug_color = Color(0.54, 0.45, 0.65, 0.19)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=1363512156]
+z_index = -2
+
+[node name="近景石头2" type="Sprite2D" parent="Node2D" unique_id=450772786]
+modulate = Color(0.81, 0.43739998, 0.78516, 1)
+position = Vector2(1552.9325, -965.99994)
+scale = Vector2(0.35455576, 0.30813658)
+texture = ExtResource("10_faw67")
+
+[node name="近景石头4" type="Sprite2D" parent="Node2D" unique_id=1967254849]
+modulate = Color(0.81, 0.43739998, 0.78516, 1)
+position = Vector2(859, -741.99994)
+scale = Vector2(0.65177816, 0.4702872)
+texture = ExtResource("10_faw67")
+
+[node name="近景石头3" type="Sprite2D" parent="Node2D" unique_id=871610644]
+modulate = Color(0.81, 0.43739998, 0.78516, 1)
+position = Vector2(1385.9324, -950.0001)
+rotation = -2.0943952
+scale = Vector2(0.31065935, 0.35435936)
+texture = ExtResource("10_faw67")
+
+[node name="StaticPlatform" parent="." unique_id=442461930 instance=ExtResource("11_f7rtm")]
+z_index = -2
+position = Vector2(2106, -694)
+scale = Vector2(2.38263, 2.38263)
+platform_material = 2
+platform_piece = 2
 
 [connection signal="timeout" from="Timer" to="Volley/HomingProjectileLauncher" method="blast"]
 [connection signal="pressed" from="LowerLanding/PressurePlate" to="." method="finished"]

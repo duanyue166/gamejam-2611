@@ -12,7 +12,7 @@ dest_files=["res://.godot/imported/局内暂停.mp3-be0c65a4bd23c2a572830c090847
 
 [params]
 
-loop=false
+loop=true
 loop_offset=0
 bpm=0
 beat_count=0

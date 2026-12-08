@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://effects/curved_rope_2d.gd" id="1_rope"]
+
+[sub_resource type="Curve2D" id="Curve2D_rope"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, 140, 110, 0, 0, -140, 110, 0, 0, 480, 0)
+}
+point_count = 2
+
+[node name="CurvedRope2D" type="Path2D"]
+curve = SubResource("Curve2D_rope")
+script = ExtResource("1_rope")

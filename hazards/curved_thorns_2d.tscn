@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://hazards/curved_thorns_2d.gd" id="1_thorns"]
+
+[sub_resource type="Curve2D" id="Curve2D_thorns"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(0, 0, -28.94, -66.57, -137.53, 73.64, -53.9, 35.26, 53.9, -35.26, -85.99, -108.3, -38.14, -41.32, 38.14, 41.32, 79.52, -90.63, 29.61, -37.86, -29.61, 37.86, 88.19, 52.94, 34.85, 19.48, -34.85, -19.48, -30.08, 79.65, -11.46, 29.69, 11.46, -29.69, -66.32, -12.18, -23.04, -5.95, 23.04, 5.95, 0.1, -49.71, 3.19, -15.65, 0, 0, 31.5, -5.65)
+}
+point_count = 8
+
+[node name="CurvedThorns2D" type="Path2D"]
+curve = SubResource("Curve2D_thorns")
+script = ExtResource("1_thorns")

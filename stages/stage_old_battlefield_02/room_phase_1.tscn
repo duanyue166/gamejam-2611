@@ -21,11 +21,16 @@ size = Vector2(188.36523, 46.20703)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cdsmi"]
 size = Vector2(40, 96)
 
-[node name="RoomPhase1" type="Node2D" unique_id=2141457506]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_smoke"]
+size = Vector2(3312, 2688)
+
+[node name="RoomPhase1" type="Node2D" unique_id=2141457506 node_paths=PackedStringArray("smoke_area")]
 script = ExtResource("1_05n8n")
+smoke_area = NodePath("SmokeArea")
 metadata/_custom_type_script = "uid://bhhqp1u2mkr40"
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=1636793317]
+visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -224,6 +229,18 @@ scale = Vector2(3.329158, 3.329158)
 [node name="Thorns" parent="." unique_id=1620938131 instance=ExtResource("7_w5ahe")]
 position = Vector2(1592.0001, -1624)
 scale = Vector2(1.854193, 1.854193)
+
+[node name="SmokeArea" type="Area2D" parent="." unique_id=1295064772]
+position = Vector2(2600, -1688)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SmokeArea" unique_id=480484772]
+position = Vector2(-1120, 498)
+shape = SubResource("RectangleShape2D_smoke")
+debug_color = Color(0.54, 0.45, 0.65, 0.19)
 
 [connection signal="pressed" from="ArrowClimb/ArrowTrap/PressurePlate2" to="ArrowClimb/ArrowTrap/ArrowTrap" method="blast"]
 [connection signal="pressed" from="ArrowClimb/ArrowTrap2/PressurePlate2" to="ArrowClimb/ArrowTrap2/ArrowTrap" method="blast"]

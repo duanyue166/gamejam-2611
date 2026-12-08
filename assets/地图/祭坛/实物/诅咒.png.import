@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dpti7ohndsl8t"
-path="res://.godot/imported/witch_idle.png-584efc24466fd9317229c6b8a2316ddd.ctex"
+uid="uid://dbx6i8635euaw"
+path="res://.godot/imported/诅咒.png-7d1adbbd7ccf5132bb06448ff18178ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/witch_idle.png"
-dest_files=["res://.godot/imported/witch_idle.png-584efc24466fd9317229c6b8a2316ddd.ctex"]
+source_file="res://assets/地图/祭坛/实物/诅咒.png"
+dest_files=["res://.godot/imported/诅咒.png-7d1adbbd7ccf5132bb06448ff18178ef.ctex"]
 
 [params]
 

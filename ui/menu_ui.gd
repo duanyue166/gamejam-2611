@@ -2,7 +2,6 @@ class_name MenuUI
 extends CanvasLayer
 
 signal start_requested
-signal debug_load_requested
 signal pause_toggled
 signal restart_requested
 signal checkpoint_return_requested
@@ -15,16 +14,15 @@ const SETTINGS_PATH := "user://settings.cfg"
 const TEXT_SPEED_PREVIEW := "这是一段对话。这里可以预览文字出现的速度。"
 
 @onready var _overlay: Control = $Overlay
-@onready var _background: Control = %Background
+@onready var _title_background: Control = %TitleBackground
 @onready var _dimmer: ColorRect = %Dimmer
-@onready var _main_menu: MarginContainer = %MainMenu
+@onready var _main_menu: Control = %MainMenu
 @onready var _modal: CenterContainer = %Modal
 @onready var _pause_menu: PanelContainer = %PauseMenu
 @onready var _death_menu: VBoxContainer = %DeathMenu
 @onready var _settings_menu: VBoxContainer = %SettingsMenu
-@onready var _start: Button = %Start
-@onready var _load_scene: Button = %LoadScene
-@onready var _settings_button: Button = %Settings
+@onready var _start: TextureButton = %Start
+@onready var _settings_button: TextureButton = %Settings
 @onready var _continue: Button = %Continue
 @onready var _revive: Button = %Revive
 @onready var _fullscreen: CheckButton = %Fullscreen
@@ -37,13 +35,11 @@ var _settings_return_screen: Control
 
 
 func _ready() -> void:
-	for button: BaseButton in [_start, _load_scene, _settings_button, _continue,
+	for button: BaseButton in [_start, _settings_button, _continue,
 			%ReturnToCheckpoint, %Restart, %MainMenuButton, %PauseSettings, _revive]:
 		button.pressed.connect(AudioManager.sfx.play_event.bind(&"ui_confirm"))
 	%SettingsBack.pressed.connect(AudioManager.sfx.play_event.bind(&"ui_cancel"))
 	_start.pressed.connect(start_requested.emit)
-	_load_scene.visible = OS.is_debug_build()
-	_load_scene.pressed.connect(debug_load_requested.emit)
 	_settings_button.pressed.connect(_show_settings)
 	%PauseSettings.pressed.connect(_show_settings)
 	%Quit.pressed.connect(get_tree().quit)
@@ -126,7 +122,7 @@ func _show_screen(screen: Control) -> void:
 		_text_speed_preview.finish_reveal()
 	_screen = screen
 	var title_background := screen == _main_menu or (screen == _settings_menu and _settings_return_screen == _main_menu)
-	_background.visible = title_background
+	_title_background.visible = title_background
 	_dimmer.visible = not title_background
 	_main_menu.visible = screen == _main_menu
 	_modal.visible = screen != _main_menu

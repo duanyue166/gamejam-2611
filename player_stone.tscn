@@ -72,6 +72,14 @@ collision_layer = 512
 collision_mask = 129
 script = ExtResource("4_stone")
 
+[node name="VFX" type="AnimatedSprite2D" parent="." unique_id=1551547153]
+position = Vector2(-6.9999995, -49)
+scale = Vector2(1.6083335, 1.6083333)
+sprite_frames = ExtResource("3_q5mt5")
+animation = &"pound"
+frame = 49
+frame_progress = 0.5162588
+
 [node name="PlayerStone" type="Sprite2D" parent="." unique_id=1747483239]
 position = Vector2(0, -82)
 texture = ExtResource("2_vuwoh")
@@ -85,11 +93,6 @@ seesaw_weight = 1.6
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=920371546]
 libraries/ = SubResource("AnimationLibrary_1ew6o")
 
-[node name="VFX" type="AnimatedSprite2D" parent="." unique_id=1551547153]
-visible = false
-position = Vector2(0, -88)
-sprite_frames = ExtResource("3_q5mt5")
-
 [node name="LandingSound" type="AudioStreamPlayer2D" parent="." unique_id=560122419]
 max_distance = 1300.0
 bus = &"SFX"
@@ -97,6 +100,7 @@ script = ExtResource("7_landing_sound")
 event = &"stone_land"
 
 [node name="Platform" type="AnimatableBody2D" parent="." unique_id=1206930740]
+visible = false
 collision_layer = 16
 collision_mask = 0
 sync_to_physics = false
@@ -112,6 +116,7 @@ wait_time = 3.0
 one_shot = true
 
 [node name="FallingAttackArea" type="Area2D" parent="." unique_id=1100786144]
+visible = false
 position = Vector2(-16, 0)
 collision_layer = 0
 collision_mask = 32
@@ -147,11 +152,12 @@ scale_amount_max = 12.0
 color_ramp = SubResource("Gradient_shatter")
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=110562148]
+visible = false
 position = Vector2(0, -66)
 shape = SubResource("CapsuleShape2D_1ew6o")
 debug_color = Color(0.9728084, 0, 0.44177988, 0.41960785)
 
-[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]
 [connection signal="animation_finished" from="VFX" to="VFX" method="hide"]
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_finished"]
 [connection signal="timeout" from="PlatformTimer" to="." method="fade_out"]
 [connection signal="finished" from="ShatterFragments" to="." method="queue_free"]

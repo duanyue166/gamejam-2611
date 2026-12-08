@@ -3,7 +3,7 @@ extends Node
 enum Activity { MAIN_MENU, PLAYING, PAUSED, DEAD, CHANGING_STAGE, PLAYING_DIALOGUE, RETURNING_TO_CHECKPOINT }
 
 const DebugUI := preload("res://debug_ui.gd")
-const DebugLoadScene := preload("res://ui/debug_load_scene.gd")
+const DebugMenu := preload("res://ui/debug_load_scene.gd")
 const DEBUG_BALL := preload("res://debug_ball.tscn")
 const CameraEventSceneEdits := preload("res://camera/camera_event_scene_edits.gd")
 
@@ -18,7 +18,7 @@ const CameraEventSceneEdits := preload("res://camera/camera_event_scene_edits.gd
 @onready var _dialogue_ui: DialogueUI = $DialogueUI
 @onready var _stage_transition: AnimationPlayer = $StageTransition/AnimationPlayer
 @onready var _menu_ui: MenuUI = $MenuUI
-@onready var _debug_load_scene: DebugLoadScene = $DebugLoadScene
+@onready var _debug_menu: DebugMenu = $DebugMenu
 @onready var _debug_ui: DebugUI = $DebugUI
 @onready var _camera: CameraController = $CameraController
 
@@ -29,6 +29,8 @@ var _checkpoint_return_pending := false
 var _activity := Activity.MAIN_MENU:
 	set(value):
 		_activity = value
+		if is_instance_valid(_debug_menu):
+			_debug_menu.set_available(value == Activity.MAIN_MENU)
 		if is_instance_valid(_debug_ui):
 			_debug_ui.set_stage_actions(value == Activity.PLAYING, _can_restart_stage())
 
@@ -45,7 +47,6 @@ func _ready() -> void:
 	player.rewound.connect(func(_from_position: Vector2) -> void: _camera.snap_to_target())
 	player.checkpoint_return_requested.connect(_on_checkpoint_return_requested)
 	_menu_ui.start_requested.connect(_start_game)
-	_menu_ui.debug_load_requested.connect(_open_debug_scene_picker)
 	_menu_ui.pause_toggled.connect(_toggle_pause)
 	_menu_ui.restart_requested.connect(_restart_stage)
 	_menu_ui.checkpoint_return_requested.connect(_return_to_checkpoint)
@@ -54,8 +55,10 @@ func _ready() -> void:
 	_menu_ui.main_menu_requested.connect(_return_to_main_menu)
 	_dialogue_ui.set_text_speed(_menu_ui.get_text_speed())
 	_menu_ui.text_speed_changed.connect(_dialogue_ui.set_text_speed)
-	_debug_load_scene.cancelled.connect(_close_debug_scene_picker)
-	_debug_load_scene.scene_requested.connect(_load_debug_scene)
+	_debug_menu.picker_requested.connect(_open_debug_scene_picker)
+	_debug_menu.picker_closed.connect(_close_debug_scene_picker)
+	_debug_menu.scene_requested.connect(_load_debug_scene)
+	_debug_menu.set_available(true)
 	_debug_ui.spawn_teleport_requested.connect(_debug_teleport_to_spawn)
 	_debug_ui.position_teleport_requested.connect(_debug_teleport_to_position)
 	_debug_ui.ball_placement_requested.connect(_debug_place_ball)
@@ -73,6 +76,7 @@ func _update_inventory_ui() -> void:
 
 func _show_main_menu() -> void:
 	get_tree().paused = true
+	AudioManager.bgm.discard_paused_music()
 	AudioManager.bgm.set_ducked(false)
 	_play_bgm(main_menu_bgm)
 	_gameplay_ui.hide()
@@ -87,16 +91,15 @@ func _open_debug_scene_picker() -> void:
 	if _activity != Activity.MAIN_MENU or not OS.is_debug_build():
 		return
 	_menu_ui.set_input_enabled(false)
-	_debug_load_scene.show_picker()
+	_debug_menu.show_picker()
 
 
 func _close_debug_scene_picker() -> void:
-	_debug_load_scene.hide()
 	_menu_ui.set_input_enabled(true)
 
 
 func _load_debug_scene(scene: PackedScene) -> void:
-	if _debug_load_scene.visible:
+	if _debug_menu.is_picker_open():
 		_enter_stage_from_menu(scene, StageTemplate.DEFAULT_SPAWN)
 
 
@@ -105,13 +108,12 @@ func _enter_stage_from_menu(scene: PackedScene, spawn_id: StringName) -> void:
 		return
 	var stage := _instantiate_stage(scene, spawn_id)
 	if stage == null:
-		if _debug_load_scene.visible:
-			_debug_load_scene.show_load_error()
+		if _debug_menu.is_picker_open():
+			_debug_menu.show_load_error()
 		return
 	CurseQuest.reset()
 	player.clear_inventory()
 	_activity = Activity.CHANGING_STAGE
-	_debug_load_scene.hide()
 	await _fade_out()
 	_mount_stage(stage, scene, spawn_id, true)
 	_gameplay_ui.show()
@@ -131,21 +133,22 @@ func _toggle_pause() -> void:
 			_dialogue_ui.set_dialogue_paused(true)
 			_activity = Activity.PAUSED
 			get_tree().paused = true
-			AudioManager.bgm.set_ducked(true)
+			AudioManager.bgm.set_gameplay_paused(true)
 			_menu_ui.show_pause_menu()
 		Activity.PAUSED:
 			_menu_ui.hide_menu()
 			if _dialogue_ui.visible:
 				_activity = Activity.PLAYING_DIALOGUE
+				AudioManager.bgm.set_gameplay_paused(false)
 				get_tree().paused = false
 				_dialogue_ui.set_dialogue_paused(false)
-				AudioManager.bgm.set_ducked(false)
 			else:
 				_resume_game()
 
 
 func _resume_game() -> void:
 	_activity = Activity.PLAYING
+	AudioManager.bgm.set_gameplay_paused(false)
 	get_tree().paused = false
 	AudioManager.bgm.set_ducked(false)
 

@@ -1,10 +1,13 @@
 extends CanvasLayer
 
 signal scene_requested(scene: PackedScene)
-signal cancelled
+signal picker_requested
+signal picker_closed
 
 @export var scenes: Array[PackedScene] = []
 
+@onready var _launcher: Button = $LoadScene
+@onready var _picker: ColorRect = $Overlay
 @onready var _scene_list: ItemList = %SceneList
 @onready var _status: Label = %Status
 @onready var _enter: Button = %Enter
@@ -12,6 +15,7 @@ signal cancelled
 
 
 func _ready() -> void:
+	_launcher.pressed.connect(picker_requested.emit)
 	_scene_list.item_activated.connect(_request_scene)
 	_scene_list.item_selected.connect(func(_index: int) -> void: _status.hide())
 	_enter.pressed.connect(_request_selected_scene)
@@ -19,9 +23,34 @@ func _ready() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if visible and event is InputEventKey and event.is_action_pressed(&"ui_cancel"):
+	if not event is InputEventKey or not event.pressed:
+		return
+	if event.keycode == KEY_F1:
+		get_viewport().set_input_as_handled()
+		if not event.echo:
+			if visible:
+				hide()
+				if _picker.visible:
+					_close_picker()
+			else:
+				show()
+	elif is_picker_open() and event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_cancel()
+
+
+func set_available(available: bool) -> void:
+	if available and OS.is_debug_build():
+		process_mode = Node.PROCESS_MODE_ALWAYS
+	else:
+		process_mode = Node.PROCESS_MODE_DISABLED
+		hide()
+		_picker.hide()
+		_launcher.show()
+
+
+func is_picker_open() -> bool:
+	return visible and _picker.visible
 
 
 func show_picker() -> void:
@@ -42,7 +71,8 @@ func show_picker() -> void:
 	_status.text = "没有配置可进入的场景"
 	_status.visible = not has_scenes
 	_enter.disabled = not has_scenes
-	show()
+	_launcher.hide()
+	_picker.show()
 	if has_scenes:
 		_scene_list.select(0)
 		_scene_list.ensure_current_is_visible()
@@ -66,4 +96,10 @@ func _request_scene(index: int) -> void:
 
 func _cancel() -> void:
 	AudioManager.sfx.play_event(&"ui_cancel")
-	cancelled.emit()
+	_close_picker()
+
+
+func _close_picker() -> void:
+	_picker.hide()
+	_launcher.show()
+	picker_closed.emit()

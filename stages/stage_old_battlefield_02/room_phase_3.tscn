@@ -6,9 +6,9 @@
 [ext_resource type="PackedScene" uid="uid://bvvggkvlkrnew" path="res://hazards/homing_projectile_launcher.tscn" id="4_bamm2"]
 [ext_resource type="PackedScene" uid="uid://dac3pdy8lmfa6" path="res://mechanisms/static_platform.tscn" id="5_iv3b3"]
 [ext_resource type="PackedScene" uid="uid://cierkhr74cy63" path="res://hazards/arrow_projectile.tscn" id="5_tcm6r"]
-[ext_resource type="PackedScene" uid="uid://c2dl65w8bandi" path="res://interaction/pressure_plate.tscn" id="6_ct78m"]
 [ext_resource type="PackedScene" uid="uid://dq5ijwk342s7a" path="res://mechanisms/moving_platform.tscn" id="8_heynx"]
-[ext_resource type="Texture2D" uid="uid://l3sijpvvwnok" path="res://assets/地图/旧战场/土块/浮空石块-单个.png" id="ledge_art"]
+[ext_resource type="Script" uid="uid://qgo5sdckw7uw" path="res://mechanisms/rhythm_controller.gd" id="12_1lgql"]
+[ext_resource type="Script" uid="uid://cgtd3elevn4iv" path="res://mechanisms/rhythm_emitter.gd" id="13_l7ss7"]
 [ext_resource type="TileSet" uid="uid://h45sbh2sj6bt" path="res://resources/tileset/floating_platforms.tres" id="platform_art"]
 [ext_resource type="TileSet" uid="uid://cqldgglw3jv8d" path="res://resources/tileset/terrain.tres" id="terrain_art"]
 
@@ -35,20 +35,12 @@ _data = {
 &"new_animation": SubResource("Animation_heynx")
 }
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
-size = Vector2(623.5603, 106.81885)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_iv3b3"]
-size = Vector2(188.36523, 46.20703)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_xsxfr"]
-size = Vector2(544, 64)
-
-[node name="RoomPhase2" type="Node2D" unique_id=1458185030]
+[node name="RoomPhase3" type="Node2D" unique_id=1458185030]
 script = ExtResource("1_5lx0c")
 metadata/_custom_type_script = "uid://bhhqp1u2mkr40"
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=185964244]
+visible = false
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
@@ -77,10 +69,6 @@ visible = false
 enabled = false
 tile_set = ExtResource("3_heynx")
 
-[node name="Timer" type="Timer" parent="." unique_id=2135274208]
-wait_time = 5.0
-autostart = true
-
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1674238997]
 libraries/ = SubResource("AnimationLibrary_bamm2")
 
@@ -107,38 +95,133 @@ position = Vector2(1408, 16)
 [node name="HomingProjectileLauncher6" parent="Volley" unique_id=1646844333 instance=ExtResource("4_bamm2")]
 position = Vector2(1408, 784)
 
-[node name="LowerLanding" type="Node2D" parent="." unique_id=1254868597]
-position = Vector2(944, -416)
+[node name="RhythmController" type="Node" parent="." unique_id=1864033330 node_paths=PackedStringArray("beat_0/emitter", "beat_1/emitter")]
+script = ExtResource("12_1lgql")
+period = 10.0
+entry_count = 2
+beat_0/emitter = NodePath("PlatformMoveOn")
+beat_0/time_offset = 0.0
+beat_0/one_shot = false
+beat_1/emitter = NodePath("PlatformMoveBack")
+beat_1/time_offset = 5.0
+beat_1/one_shot = false
+metadata/_custom_type_script = "uid://qgo5sdckw7uw"
 
-[node name="StaticPlatform" parent="LowerLanding" unique_id=442461930 instance=ExtResource("5_iv3b3")]
-position = Vector2(0, -37.409)
+[node name="PlatformMoveOn" type="Node" parent="RhythmController" unique_id=1803594640]
+script = ExtResource("13_l7ss7")
+metadata/_custom_type_script = "uid://cgtd3elevn4iv"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerLanding/StaticPlatform" unique_id=187767865]
-visible = false
-shape = SubResource("RectangleShape2D_g81ma")
+[node name="PlatformMoveBack" type="Node" parent="RhythmController" unique_id=314129299]
+script = ExtResource("13_l7ss7")
+metadata/_custom_type_script = "uid://cgtd3elevn4iv"
 
-[node name="SurfaceArt" type="Sprite2D" parent="LowerLanding/StaticPlatform" unique_id=49438182]
-position = Vector2(0, -53.409)
-scale = Vector2(1.667274, 0.83479)
-texture = ExtResource("ledge_art")
-centered = false
-offset = Vector2(-187, 0)
+[node name="FinalElevator" type="Node2D" parent="." unique_id=58169696]
 
-[node name="PressurePlate2" parent="LowerLanding" unique_id=1382340038 instance=ExtResource("6_ct78m")]
-position = Vector2(0, -112)
+[node name="FinalElevator" parent="FinalElevator" unique_id=1237543025 instance=ExtResource("8_heynx")]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerLanding/PressurePlate2" unique_id=1607395103]
-shape = SubResource("RectangleShape2D_iv3b3")
+[node name="Platform4" type="Marker2D" parent="FinalElevator/FinalElevator" unique_id=1125304806]
+position = Vector2(2376, -1736)
 
-[node name="MovingPlatform" parent="LowerLanding" unique_id=1237543025 instance=ExtResource("8_heynx")]
-position = Vector2(1584, -1248)
+[node name="StaticPlatform" parent="FinalElevator/FinalElevator/Platform4" unique_id=1902796761 instance=ExtResource("5_iv3b3")]
+position = Vector2(-208, 0)
+scale = Vector2(2.0411806, 2.0411806)
+jump_through_from_below = true
+platform_material = 2
+platform_piece = 0
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerLanding/MovingPlatform" unique_id=779669040]
-shape = SubResource("RectangleShape2D_xsxfr")
+[node name="StaticPlatform2" parent="FinalElevator/FinalElevator/Platform4" unique_id=1439700868 instance=ExtResource("5_iv3b3")]
+position = Vector2(184, 0)
+scale = Vector2(2.0411806, 2.0411806)
+jump_through_from_below = true
+platform_material = 2
+platform_piece = 2
 
-[node name="SurfaceArt" type="Sprite2D" parent="LowerLanding/MovingPlatform" unique_id=974315382]
-position = Vector2(0, -32)
-scale = Vector2(1.454546, 0.63927)
-texture = ExtResource("ledge_art")
-centered = false
-offset = Vector2(-187, 0)
+[node name="A" type="Marker2D" parent="FinalElevator" unique_id=1713177709]
+position = Vector2(2370, -1729.6753)
+
+[node name="B" type="Marker2D" parent="FinalElevator" unique_id=982068960]
+position = Vector2(2370, -64)
+
+[node name="ToBeVanished" type="Node2D" parent="." unique_id=1982218190]
+
+[node name="Swing" type="Node2D" parent="ToBeVanished" unique_id=1089524027]
+
+[node name="MovingPlatform" parent="ToBeVanished/Swing" unique_id=976665819 node_paths=PackedStringArray("anchor_a", "anchor_b") instance=ExtResource("8_heynx")]
+position = Vector2(960, -942)
+anchor_a = NodePath("../A")
+anchor_b = NodePath("../B")
+move_speed = 549.0
+
+[node name="StaticPlatform" parent="ToBeVanished/Swing/MovingPlatform" unique_id=1719365538 instance=ExtResource("5_iv3b3")]
+position = Vector2(-159.99998, 0)
+scale = Vector2(1.6551191, 1.6551191)
+jump_through_from_below = true
+platform_material = 2
+platform_piece = 0
+
+[node name="StaticPlatform2" parent="ToBeVanished/Swing/MovingPlatform" unique_id=1271496288 instance=ExtResource("5_iv3b3")]
+position = Vector2(157.24242, 0)
+scale = Vector2(1.6551191, 1.6551191)
+jump_through_from_below = true
+platform_material = 2
+platform_piece = 2
+
+[node name="A" type="Marker2D" parent="ToBeVanished/Swing" unique_id=1788333069]
+position = Vector2(960, -942)
+
+[node name="B" type="Marker2D" parent="ToBeVanished/Swing" unique_id=2006311745]
+position = Vector2(2528, -942)
+
+[node name="Platform" type="Marker2D" parent="ToBeVanished" unique_id=239613676]
+position = Vector2(952, -480)
+
+[node name="StaticPlatform" parent="ToBeVanished/Platform" unique_id=442461930 instance=ExtResource("5_iv3b3")]
+position = Vector2(-208, 0)
+scale = Vector2(2.0411806, 2.0411806)
+jump_through_from_below = true
+platform_material = 2
+platform_piece = 0
+
+[node name="StaticPlatform2" parent="ToBeVanished/Platform" unique_id=537645579 instance=ExtResource("5_iv3b3")]
+position = Vector2(184, 0)
+scale = Vector2(2.0411806, 2.0411806)
+jump_through_from_below = true
+platform_material = 2
+platform_piece = 2
+
+[node name="Platform2" type="Marker2D" parent="ToBeVanished" unique_id=59155266]
+position = Vector2(2376, -480)
+
+[node name="StaticPlatform" parent="ToBeVanished/Platform2" unique_id=1803704628 instance=ExtResource("5_iv3b3")]
+position = Vector2(-208, 0)
+scale = Vector2(2.0411806, 2.0411806)
+jump_through_from_below = true
+platform_material = 2
+platform_piece = 0
+
+[node name="StaticPlatform2" parent="ToBeVanished/Platform2" unique_id=1721112452 instance=ExtResource("5_iv3b3")]
+position = Vector2(184, 0)
+scale = Vector2(2.0411806, 2.0411806)
+jump_through_from_below = true
+platform_material = 2
+platform_piece = 2
+
+[node name="Platform3" type="Marker2D" parent="ToBeVanished" unique_id=765616583]
+position = Vector2(952, -1398)
+
+[node name="StaticPlatform" parent="ToBeVanished/Platform3" unique_id=1745392756 instance=ExtResource("5_iv3b3")]
+position = Vector2(-208, 0)
+scale = Vector2(2.0411806, 2.0411806)
+jump_through_from_below = true
+platform_material = 2
+platform_piece = 0
+
+[node name="StaticPlatform2" parent="ToBeVanished/Platform3" unique_id=470093355 instance=ExtResource("5_iv3b3")]
+position = Vector2(184, 0)
+scale = Vector2(2.0411806, 2.0411806)
+jump_through_from_below = true
+platform_material = 2
+platform_piece = 2
+
+[connection signal="triggered" from="RhythmController/PlatformMoveOn" to="ToBeVanished/Swing/MovingPlatform" method="move_on"]
+[connection signal="triggered" from="RhythmController/PlatformMoveBack" to="ToBeVanished/Swing/MovingPlatform" method="move_back"]

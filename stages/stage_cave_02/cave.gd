@@ -11,13 +11,14 @@ const DRAIN_DURATION := 3.2
 @onready var _pool_down_1: InteractButton = $Reservoir/PoolDown1
 @onready var _pool_down_2: InteractButton = $Reservoir/PoolDown2
 @onready var _stone: RollingRock = $RollingGallery/Boulder
+@onready var _boulder_release: InteractButton = $RollingGallery/Release
 @onready var _east_lift: MovingPlatform = $Reservoir/Lift
 @onready var _echo: Timer = $Resonance/Echo
 
 var _player: Player
 var _player_support: RigidBodySupport
 var _reservoir_step: ReservoirStep = ReservoirStep.AT_A
-var _brake_struck := false
+var _boulder_reached_chute := false
 var _resonance_open := false
 var _east_lift_raised := false
 var _visited_checkpoints: Dictionary[CheckpointTrigger, bool] = {}
@@ -27,6 +28,8 @@ func _ready() -> void:
 	super()
 	_pool.position.y = $Reservoir/WaterHigh.position.y
 	_reset_ship_to_departure(ReservoirStep.AT_A)
+	# Let the boulder settle against the closed gate under gravity.
+	_stone.roll()
 	checkpoint_returned.connect(_reset_transient_mechanisms)
 	for post in get_checkpoint_triggers():
 		post.checkpoint_reached.connect(_light_checkpoint.bind(post))
@@ -59,10 +62,11 @@ func _reset_transient_mechanisms() -> void:
 	for rockfall in get_tree().get_nodes_in_group(&"cave_02_rockfalls"):
 		if is_ancestor_of(rockfall):
 			rockfall.reset()
-	if not _brake_struck:
-		$RollingGallery/ReleaseTimer.stop()
+	if not _boulder_reached_chute and not _boulder_release.can_interact:
 		_stone.reset()
-		$RollingGallery/Release.can_interact = true
+		$RollingGallery/Gate.reset()
+		_stone.roll()
+		_boulder_release.can_interact = true
 	_echo.stop()
 	_on_echo_expired()
 	match _reservoir_step:
@@ -156,19 +160,18 @@ func _toggle_east_lift() -> void:
 
 
 func _on_boulder_release_activated() -> void:
-	$RollingGallery/Release.can_interact = false
-	$RollingGallery/ReleaseTimer.start()
+	_boulder_release.can_interact = false
+	$RollingGallery/Gate.start_opening()
 
 
-func _on_brake_entered(body: Node2D) -> void:
-	if body != _stone or _brake_struck:
-		return
-	_brake_struck = true
-	$RollingGallery/Brake/Crystal.modulate = Color("#b1f6d6")
-	$RollingGallery/Gate.open()
+func _on_boulder_gate_opened() -> void:
+	# The resting boulder can sleep while it is blocked by the gate.
+	_stone.sleeping = false
 
 
 func _set_boulder_chute_pressed(pressed: bool) -> void:
+	if pressed:
+		_boulder_reached_chute = true
 	var collider: CollisionShape2D = $RollingGallery/BoulderChute/PlayerSupport/CollisionShape2D
 	var shape: RectangleShape2D = collider.shape
 	var compressed_ratio := float(PressurePlate.STONE_PRESSED.get_height()) / PressurePlate.STONE_IDLE.get_height()

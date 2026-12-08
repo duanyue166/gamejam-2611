@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjiqnkx6mxhr6"
-path="res://.godot/imported/guide.png-a876d72b98354e721fc64d0c57601562.ctex"
+uid="uid://d215nv8ss3uan"
+path="res://.godot/imported/封面-底.png-5dab6abebeabc3f1d13071f3bf0285d2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/guide.png"
-dest_files=["res://.godot/imported/guide.png-a876d72b98354e721fc64d0c57601562.ctex"]
+source_file="res://assets/封面/封面-底.png"
+dest_files=["res://.godot/imported/封面-底.png-5dab6abebeabc3f1d13071f3bf0285d2.ctex"]
 
 [params]
 

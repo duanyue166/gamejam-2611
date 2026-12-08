@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwgkduujpfpy0"
-path="res://.godot/imported/curse_ingredients.png-c77d8d02f8aa57fb446a0d43cc45fb63.ctex"
+uid="uid://dpti7ohndsl8t"
+path="res://.godot/imported/witch_idle.png-c23b216930c88ce9c2bda1a65f669030.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/characters/curse_ingredients.png"
-dest_files=["res://.godot/imported/curse_ingredients.png-c77d8d02f8aa57fb446a0d43cc45fb63.ctex"]
+source_file="res://assets/test/characters/witch_idle.png"
+dest_files=["res://.godot/imported/witch_idle.png-c23b216930c88ce9c2bda1a65f669030.ctex"]
 
 [params]
 

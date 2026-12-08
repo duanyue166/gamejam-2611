@@ -55,5 +55,5 @@ enabled = true
 
 [node name="MenuUI" parent="." unique_id=386296029 instance=ExtResource("8_menu_ui")]
 
-[node name="DebugLoadScene" parent="." unique_id=1751022616 instance=ExtResource("12_debug_load_scene")]
+[node name="DebugMenu" parent="." unique_id=1751022616 instance=ExtResource("12_debug_load_scene")]
 scenes = Array[PackedScene]([ExtResource("14_castle"), ExtResource("15_forest_01"), ExtResource("16_forest_02"), ExtResource("17_witch_house"), ExtResource("18_cave_01"), ExtResource("19_cave_02"), ExtResource("20_battlefield_01"), ExtResource("21_battlefield_02"), ExtResource("23_altar"), ExtResource("20_82xsv"), ExtResource("25_audio_test")])

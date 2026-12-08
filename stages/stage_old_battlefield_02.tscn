@@ -1,28 +1,43 @@
 [gd_scene format=4 uid="uid://cevyo4wxiqenr"]
 
-[ext_resource type="PackedScene" uid="uid://dt0acnut7n1w" path="res://stages/StageTemplate.tscn" id="1_181po"]
-[ext_resource type="PackedScene" uid="uid://baxaiedjju0g2" path="res://stages/phase_container.tscn" id="2_8gxp0"]
-[ext_resource type="PackedScene" uid="uid://ijs06tw0jee8" path="res://stages/stage_exit.tscn" id="2_j7mmq"]
-[ext_resource type="PackedScene" uid="uid://cetpfn0fnpev5" path="res://stages/stage_old_battlefield_02/room_phase_1.tscn" id="3_eg7gw"]
-[ext_resource type="PackedScene" uid="uid://bh34ga6fr5erf" path="res://stages/stage_old_battlefield_02/room_phase_2.tscn" id="4_hveob"]
-[ext_resource type="PackedScene" uid="uid://beslbkxkhyu30" path="res://mechanisms/water.tscn" id="5_7vbc7"]
-[ext_resource type="AudioStream" uid="uid://ta0q1wor83g1" path="res://assets/音效素材/场景bgm/遗迹2.mp3" id="bgm"]
-[ext_resource type="Texture2D" uid="uid://bbhb11slrjb2r" path="res://assets/地图/旧战场/背景/背景底图.png" id="bg_base"]
-[ext_resource type="Texture2D" uid="uid://db0k54pculvb1" path="res://assets/地图/旧战场/背景/远远景.png" id="bg_fartexturerect"]
-[ext_resource type="Texture2D" uid="uid://df1ybb5y7pix8" path="res://assets/地图/旧战场/背景/中景树.png" id="bg_midgroundeastmidground"]
-[ext_resource type="Texture2D" uid="uid://cnih7rvxllndo" path="res://assets/地图/旧战场/背景/中景废墟.png" id="bg_midgroundwestmidground"]
-[ext_resource type="Texture2D" uid="uid://tbmajrshw6w3" path="res://assets/地图/旧战场/背景/前景废墟2.png" id="bg_neardetailseastforeground"]
-[ext_resource type="Texture2D" uid="uid://7gq5k44l12d1" path="res://assets/地图/旧战场/背景/前景废墟1.png" id="bg_neardetailswestforeground"]
-[ext_resource type="Texture2D" uid="uid://jbga50i2xii6" path="res://assets/地图/旧战场/背景/远景.png" id="bg_neartexturerect"]
+[ext_resource type="PackedScene" uid="uid://dt0acnut7n1w" path="res://stages/StageTemplate.tscn" id="1_j365t"]
+[ext_resource type="AudioStream" uid="uid://ta0q1wor83g1" path="res://assets/音效素材/场景bgm/遗迹2.mp3" id="2_itagv"]
+[ext_resource type="PackedScene" uid="uid://ijs06tw0jee8" path="res://stages/stage_exit.tscn" id="3_l37w7"]
+[ext_resource type="Script" uid="uid://b0461t6ocvh5u" path="res://camera/camera_event_trigger.gd" id="4_imuvo"]
+[ext_resource type="Script" uid="uid://cnp4jodc5w37y" path="res://camera/camera_profile.gd" id="5_yvim6"]
+[ext_resource type="Texture2D" uid="uid://bbhb11slrjb2r" path="res://assets/地图/旧战场/背景/背景底图.png" id="6_yblh8"]
+[ext_resource type="Texture2D" uid="uid://db0k54pculvb1" path="res://assets/地图/旧战场/背景/远远景.png" id="7_6i6ef"]
+[ext_resource type="Texture2D" uid="uid://jbga50i2xii6" path="res://assets/地图/旧战场/背景/远景.png" id="8_i0hsi"]
+[ext_resource type="Texture2D" uid="uid://cnih7rvxllndo" path="res://assets/地图/旧战场/背景/中景废墟.png" id="9_xb2g0"]
+[ext_resource type="Texture2D" uid="uid://df1ybb5y7pix8" path="res://assets/地图/旧战场/背景/中景树.png" id="10_fdyhy"]
+[ext_resource type="Texture2D" uid="uid://7gq5k44l12d1" path="res://assets/地图/旧战场/背景/前景废墟1.png" id="11_mpxdq"]
+[ext_resource type="Texture2D" uid="uid://tbmajrshw6w3" path="res://assets/地图/旧战场/背景/前景废墟2.png" id="12_k8ohr"]
+[ext_resource type="PackedScene" uid="uid://baxaiedjju0g2" path="res://stages/phase_container.tscn" id="13_6070o"]
+[ext_resource type="PackedScene" uid="uid://cetpfn0fnpev5" path="res://stages/stage_old_battlefield_02/room_phase_1.tscn" id="14_c45ql"]
+[ext_resource type="PackedScene" uid="uid://bh34ga6fr5erf" path="res://stages/stage_old_battlefield_02/room_phase_2.tscn" id="15_kqlfy"]
+[ext_resource type="PackedScene" uid="uid://udhpsqaaxt5r" path="res://stages/stage_old_battlefield_02/room_phase_3.tscn" id="16_2d7d2"]
+[ext_resource type="PackedScene" uid="uid://beslbkxkhyu30" path="res://mechanisms/water.tscn" id="16_281dy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xsxfr"]
 size = Vector2(768.00006, 240)
 
+[sub_resource type="Resource" id="Resource_jpqou"]
+script = ExtResource("5_yvim6")
+follow_mode = 0
+anchor = Vector2(0.5, 0.6)
+target_offset = Vector2(0, -200)
+zoom = Vector2(0.401, 0.401)
+position_duration = 1.0
+zoom_duration = 1.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3pgpm"]
+size = Vector2(3458.6191, 2671.7524)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
 size = Vector2(768, 3232)
 
-[node name="Stage_OldBattlefield_02" unique_id=24828507 instance=ExtResource("1_181po")]
-bgm = ExtResource("bgm")
+[node name="Stage_OldBattlefield_02" unique_id=24828507 instance=ExtResource("1_j365t")]
+bgm = ExtResource("2_itagv")
 
 [node name="TerrainLayer" parent="." index="0" unique_id=1612407890]
 z_index = -1
@@ -45,7 +60,7 @@ enabled = false
 [node name="SpawnPoint" parent="." index="5" unique_id=1601979544]
 position = Vector2(-4096, -3454)
 
-[node name="StageExit" parent="StageExits" parent_id_path=PackedInt32Array(1391806696) index="0" unique_id=1659673753 instance=ExtResource("2_j7mmq")]
+[node name="StageExit" parent="StageExits" parent_id_path=PackedInt32Array(1391806696) index="0" unique_id=1659673753 instance=ExtResource("3_l37w7")]
 position = Vector2(1152, 1144)
 target_stage_path = "res://stages/stage_cave_01.tscn"
 target_spawn = &"FromOldBattlefield"
@@ -54,9 +69,31 @@ target_spawn = &"FromOldBattlefield"
 shape = SubResource("RectangleShape2D_xsxfr")
 debug_color = Color(0.8863375, 0.00029860318, 0.8066901, 0.41960785)
 
+[node name="CameraEvent1" type="Area2D" parent="CameraEvents" parent_id_path=PackedInt32Array(1944152295) index="0" unique_id=391324653 node_paths=PackedStringArray("fixed_point")]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+script = ExtResource("4_imuvo")
+region = Rect2(-5310.5664, -4621.304, 3458.6191, 2671.7524)
+overrides = 5
+profile = SubResource("Resource_jpqou")
+fixed_point = NodePath("CameraEventFixedPoint")
+metadata/_edit_lock_ = true
+
+[node name="CameraEventShape" type="CollisionShape2D" parent="CameraEvents/CameraEvent1" index="0" unique_id=195100034]
+position = Vector2(-3581.2568, -3285.428)
+shape = SubResource("RectangleShape2D_3pgpm")
+disabled = true
+metadata/_edit_lock_ = true
+
+[node name="CameraEventFixedPoint" type="Marker2D" parent="CameraEvents/CameraEvent1" index="1" unique_id=1542183718]
+position = Vector2(-3463.4712, -3235.3633)
+metadata/_edit_lock_ = true
+
 [node name="Static" parent="StageBackground" parent_id_path=PackedInt32Array(390412010) index="0" unique_id=1491337374]
 self_modulate = Color(0.96, 0.93, 1, 1)
-texture = ExtResource("bg_base")
+texture = ExtResource("6_yblh8")
 
 [node name="Far" parent="StageBackground" parent_id_path=PackedInt32Array(390412010) index="1" unique_id=985150344]
 repeat_size = Vector2(2560, 0)
@@ -68,7 +105,7 @@ self_modulate = Color(0.96, 0.93, 1, 1)
 offset_top = 475.0
 offset_right = 2560.0
 offset_bottom = 1225.0
-texture = ExtResource("bg_fartexturerect")
+texture = ExtResource("7_6i6ef")
 expand_mode = 1
 
 [node name="Near" parent="StageBackground" parent_id_path=PackedInt32Array(390412010) index="2" unique_id=391896520]
@@ -82,7 +119,7 @@ self_modulate = Color(0.96, 0.93, 1, 1)
 offset_top = 465.0
 offset_right = 2560.0
 offset_bottom = 1215.0
-texture = ExtResource("bg_neartexturerect")
+texture = ExtResource("8_i0hsi")
 expand_mode = 1
 
 [node name="Midground" type="Parallax2D" parent="StageBackground" parent_id_path=PackedInt32Array(390412010) index="3" unique_id=1574373994]
@@ -98,7 +135,7 @@ offset_top = 490.0
 offset_right = 620.0
 offset_bottom = 1077.0
 mouse_filter = 2
-texture = ExtResource("bg_midgroundwestmidground")
+texture = ExtResource("9_xb2g0")
 expand_mode = 1
 
 [node name="EastMidground" type="TextureRect" parent="StageBackground/Midground" index="1" unique_id=350850142]
@@ -108,7 +145,7 @@ offset_top = 315.0
 offset_right = 1890.0
 offset_bottom = 1092.0
 mouse_filter = 2
-texture = ExtResource("bg_midgroundeastmidground")
+texture = ExtResource("10_fdyhy")
 expand_mode = 1
 
 [node name="NearDetails" type="Parallax2D" parent="StageBackground" parent_id_path=PackedInt32Array(390412010) index="4" unique_id=699805560]
@@ -124,7 +161,7 @@ offset_top = 465.0
 offset_right = 2060.0
 offset_bottom = 1027.0
 mouse_filter = 2
-texture = ExtResource("bg_neardetailswestforeground")
+texture = ExtResource("11_mpxdq")
 expand_mode = 1
 
 [node name="EastForeground" type="TextureRect" parent="StageBackground/NearDetails" index="1" unique_id=1899987977]
@@ -134,19 +171,21 @@ offset_top = 345.0
 offset_right = 525.0
 offset_bottom = 1137.0
 mouse_filter = 2
-texture = ExtResource("bg_neardetailseastforeground")
+texture = ExtResource("12_k8ohr")
 expand_mode = 1
 
 [node name="TrialRoom" type="Node2D" parent="." index="14" unique_id=1839635348]
+z_index = -1
 position = Vector2(-4864, -2048)
 
-[node name="PhaseContainer" parent="TrialRoom" index="0" unique_id=615217724 instance=ExtResource("2_8gxp0")]
-phases = Array[PackedScene]([ExtResource("3_eg7gw"), ExtResource("4_hveob")])
+[node name="PhaseContainer" parent="TrialRoom" index="0" unique_id=615217724 instance=ExtResource("13_6070o")]
+position = Vector2(24, 64)
+phases = Array[PackedScene]([ExtResource("14_c45ql"), ExtResource("15_kqlfy"), ExtResource("16_2d7d2")])
 
 [node name="FloodedExit" type="Node2D" parent="." index="15" unique_id=2114166159]
 position = Vector2(1152, 0)
 
-[node name="Water" parent="FloodedExit" index="0" unique_id=1433096805 instance=ExtResource("5_7vbc7")]
+[node name="Water" parent="FloodedExit" index="0" unique_id=1433096805 instance=ExtResource("16_281dy")]
 position = Vector2(0, -836.378)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FloodedExit/Water" index="0" unique_id=1883517358]

@@ -2,24 +2,31 @@
 
 [ext_resource type="Script" uid="uid://dlbhib4alqfg8" path="res://ui/menu_ui.gd" id="1_ui"]
 [ext_resource type="Theme" uid="uid://bs53cdrntin3p" path="res://ui/menu_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" uid="uid://sdojdb5jhksl" path="res://assets/test/bg/1.png" id="3_sky"]
-[ext_resource type="Texture2D" uid="uid://b44vo3yb37bu3" path="res://assets/test/bg/2.png" id="4_clouds"]
-[ext_resource type="Texture2D" uid="uid://dx7yswei61khx" path="res://assets/test/bg/4.png" id="5_horizon"]
+[ext_resource type="Texture2D" uid="uid://d215nv8ss3uan" path="res://assets/封面/封面-底.png" id="4_jlhdk"]
 [ext_resource type="Texture2D" uid="uid://77vmkam1hn3f" path="res://assets/UI相关/暂停界面.png" id="6_vq5kd"]
 [ext_resource type="Texture2D" uid="uid://253o5j4a8cbi" path="res://assets/UI相关/暂停界面-继续游戏.png" id="7_ceemc"]
 [ext_resource type="Texture2D" uid="uid://mckexqg37a0s" path="res://assets/UI相关/暂停界面布局参考.PNG" id="7_ck7k3"]
 [ext_resource type="Texture2D" uid="uid://44dm6shh3v84" path="res://assets/UI相关/暂停界面-重新开始.png" id="8_ceemc"]
 [ext_resource type="Texture2D" uid="uid://c18yocfvctc6v" path="res://assets/UI相关/暂停界面-返回主菜单.png" id="9_jlhdk"]
-[ext_resource type="Script" path="res://ui/dialogue_typewriter.gd" id="10_typewriter"]
+[ext_resource type="Script" uid="uid://lsy7e6goc3ej" path="res://ui/dialogue_typewriter.gd" id="10_typewriter"]
+[ext_resource type="Texture2D" uid="uid://c32fbafp0r1we" path="res://assets/封面/开始游戏.png" id="11_start"]
+[ext_resource type="Texture2D" uid="uid://26eoax8obred" path="res://assets/封面/设置.png" id="12_settings"]
+[ext_resource type="Texture2D" uid="uid://dg70c8b16jp5q" path="res://assets/封面/退出游戏.png" id="13_quit"]
 
-[sub_resource type="Gradient" id="Gradient_shade"]
-offsets = PackedFloat32Array(0, 0.45, 1)
-colors = PackedColorArray(0.045, 0.028, 0.09, 0.88, 0.06, 0.04, 0.12, 0.74, 0.07, 0.035, 0.14, 0.05)
+[sub_resource type="AtlasTexture" id="AtlasTexture_Start"]
+atlas = ExtResource("11_start")
+region = Rect2(252, 699, 393, 123)
+filter_clip = true
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_shade"]
-gradient = SubResource("Gradient_shade")
-width = 512
-height = 1
+[sub_resource type="AtlasTexture" id="AtlasTexture_Settings"]
+atlas = ExtResource("12_settings")
+region = Rect2(53, 808, 237, 129)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_Quit"]
+atlas = ExtResource("13_quit")
+region = Rect2(341, 883, 358, 131)
+filter_clip = true
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xsxfr"]
 texture = ExtResource("6_vq5kd")
@@ -58,7 +65,43 @@ grow_vertical = 2
 focus_behavior_recursive = 1
 theme = ExtResource("2_theme")
 
-[node name="Background" type="Control" parent="Overlay" unique_id=1318215586]
+[node name="TitleBackground" type="ColorRect" parent="Overlay" unique_id=1318215586]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.045, 0.012, 0.015, 1)
+
+[node name="TitleLayout" type="AspectRatioContainer" parent="Overlay/TitleBackground"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+ratio = 1.7777778
+
+[node name="TitleFrame" type="Control" parent="Overlay/TitleBackground/TitleLayout"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Cover" type="TextureRect" parent="Overlay/TitleBackground/TitleLayout/TitleFrame" unique_id=642343700]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_jlhdk")
+expand_mode = 1
+
+[node name="MainMenu" type="Control" parent="Overlay/TitleBackground/TitleLayout/TitleFrame" unique_id=371913152]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -68,55 +111,67 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Sky" type="TextureRect" parent="Overlay/Background" unique_id=1625178182]
-texture_filter = 1
+[node name="Start" type="TextureButton" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu" unique_id=1510045895]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("3_sky")
-expand_mode = 1
-stretch_mode = 6
+anchor_left = 0.12187500
+anchor_top = 0.63333333
+anchor_right = 0.34322917
+anchor_bottom = 0.76203704
+focus_mode = 0
+mouse_default_cursor_shape = 2
+accessibility_name = "开始游戏"
 
-[node name="Clouds" type="TextureRect" parent="Overlay/Background" unique_id=1384785690]
-modulate = Color(1, 1, 1, 0.68)
-texture_filter = 1
+[node name="Lettering" type="TextureRect" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu/Start"]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchor_left = 0.04235294
+anchor_top = 0.10791367
+anchor_right = 0.96705882
+anchor_bottom = 0.99280576
 mouse_filter = 2
-texture = ExtResource("4_clouds")
+texture = SubResource("AtlasTexture_Start")
 expand_mode = 1
-stretch_mode = 6
 
-[node name="Horizon" type="TextureRect" parent="Overlay/Background" unique_id=1408953987]
-texture_filter = 1
+[node name="Settings" type="TextureButton" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu" unique_id=484415074]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchor_left = 0.01979167
+anchor_top = 0.76296296
+anchor_right = 0.15885417
+anchor_bottom = 0.87962963
+focus_mode = 0
+mouse_default_cursor_shape = 2
+accessibility_name = "设置"
+
+[node name="Lettering" type="TextureRect" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu/Settings"]
+layout_mode = 1
+anchor_left = 0.05617978
+anchor_top = -0.12698413
+anchor_right = 0.94382022
+anchor_bottom = 0.89682540
 mouse_filter = 2
-texture = ExtResource("5_horizon")
+texture = SubResource("AtlasTexture_Settings")
 expand_mode = 1
-stretch_mode = 6
 
-[node name="Shade" type="TextureRect" parent="Overlay/Background" unique_id=193106514]
+[node name="Quit" type="TextureButton" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu" unique_id=286491228]
+unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchor_left = 0.16927083
+anchor_top = 0.80740741
+anchor_right = 0.37083333
+anchor_bottom = 0.94907407
+focus_mode = 0
+mouse_default_cursor_shape = 2
+accessibility_name = "退出游戏"
+
+[node name="Lettering" type="TextureRect" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu/Quit"]
+layout_mode = 1
+anchor_left = 0.04134367
+anchor_top = 0.07189542
+anchor_right = 0.96640827
+anchor_bottom = 0.92810458
 mouse_filter = 2
-texture = SubResource("GradientTexture2D_shade")
+texture = SubResource("AtlasTexture_Quit")
 expand_mode = 1
 
 [node name="Dimmer" type="ColorRect" parent="Overlay" unique_id=1674836904]
@@ -130,74 +185,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0.035, 0.022, 0.07, 0.69)
-
-[node name="MainMenu" type="MarginContainer" parent="Overlay" unique_id=371913152]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -216.0
-offset_right = 216.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="Content" type="VBoxContainer" parent="Overlay/MainMenu" unique_id=1874130530]
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
-mouse_filter = 2
-theme_override_constants/separation = 38
-
-[node name="Brand" type="VBoxContainer" parent="Overlay/MainMenu/Content" unique_id=635717636]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 18
-
-[node name="Title" type="Label" parent="Overlay/MainMenu/Content/Brand" unique_id=1018116289]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.99, 0.96, 0.92, 1)
-theme_override_colors/font_shadow_color = Color(0.08, 0.04, 0.15, 0.8)
-theme_override_constants/shadow_offset_x = 0
-theme_override_constants/shadow_offset_y = 6
-theme_override_font_sizes/font_size = 116
-
-[node name="Actions" type="VBoxContainer" parent="Overlay/MainMenu/Content" unique_id=591632937]
-custom_minimum_size = Vector2(432, 0)
-layout_mode = 2
-size_flags_horizontal = 0
-mouse_filter = 2
-theme_override_constants/separation = 15
-
-[node name="Start" type="Button" parent="Overlay/MainMenu/Content/Actions" unique_id=1510045895]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 72)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "开始游戏"
-
-[node name="LoadScene" type="Button" parent="Overlay/MainMenu/Content/Actions" unique_id=1008216801]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 72)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "加载场景"
-
-[node name="Settings" type="Button" parent="Overlay/MainMenu/Content/Actions" unique_id=484415074]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 68)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "设置"
-
-[node name="Quit" type="Button" parent="Overlay/MainMenu/Content/Actions" unique_id=286491228]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 68)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "退出游戏"
 
 [node name="Modal" type="CenterContainer" parent="Overlay" unique_id=609875795]
 unique_name_in_owner = true
@@ -266,7 +253,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_jlhdk")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_jlhdk")
 theme_override_styles/hover = SubResource("StyleBoxTexture_jlhdk")
 
-[node name="SettingsMargin" type="MarginContainer" parent="Overlay/Modal/PauseMenu"]
+[node name="SettingsMargin" type="MarginContainer" parent="Overlay/Modal/PauseMenu" unique_id=161457904]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
@@ -274,7 +261,7 @@ mouse_filter = 2
 theme_override_constants/margin_right = 199
 theme_override_constants/margin_bottom = 200
 
-[node name="PauseSettings" type="Button" parent="Overlay/Modal/PauseMenu/SettingsMargin"]
+[node name="PauseSettings" type="Button" parent="Overlay/Modal/PauseMenu/SettingsMargin" unique_id=96807625]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(160, 54)
 layout_mode = 2
@@ -349,24 +336,24 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="Music" type="VBoxContainer" parent="Overlay/Modal/SettingsMenu"]
+[node name="Music" type="VBoxContainer" parent="Overlay/Modal/SettingsMenu" unique_id=1843978838]
 layout_mode = 2
 
-[node name="Header" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/Music"]
+[node name="Header" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/Music" unique_id=1453729073]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/Music/Header"]
+[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/Music/Header" unique_id=694578542]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "背景音乐"
 
-[node name="MusicVolumeValue" type="Label" parent="Overlay/Modal/SettingsMenu/Music/Header"]
+[node name="MusicVolumeValue" type="Label" parent="Overlay/Modal/SettingsMenu/Music/Header" unique_id=1426676838]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.86, 0.82, 1)
 text = "100%"
 
-[node name="MusicVolume" type="HSlider" parent="Overlay/Modal/SettingsMenu/Music"]
+[node name="MusicVolume" type="HSlider" parent="Overlay/Modal/SettingsMenu/Music" unique_id=665225816]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
@@ -376,24 +363,24 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="Effects" type="VBoxContainer" parent="Overlay/Modal/SettingsMenu"]
+[node name="Effects" type="VBoxContainer" parent="Overlay/Modal/SettingsMenu" unique_id=886364158]
 layout_mode = 2
 
-[node name="Header" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/Effects"]
+[node name="Header" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/Effects" unique_id=98484778]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/Effects/Header"]
+[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/Effects/Header" unique_id=1183681503]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "游戏音效"
 
-[node name="EffectsVolumeValue" type="Label" parent="Overlay/Modal/SettingsMenu/Effects/Header"]
+[node name="EffectsVolumeValue" type="Label" parent="Overlay/Modal/SettingsMenu/Effects/Header" unique_id=1767237773]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.86, 0.82, 1)
 text = "100%"
 
-[node name="EffectsVolume" type="HSlider" parent="Overlay/Modal/SettingsMenu/Effects"]
+[node name="EffectsVolume" type="HSlider" parent="Overlay/Modal/SettingsMenu/Effects" unique_id=1364132291]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
@@ -403,24 +390,24 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="UI" type="VBoxContainer" parent="Overlay/Modal/SettingsMenu"]
+[node name="UI" type="VBoxContainer" parent="Overlay/Modal/SettingsMenu" unique_id=1153636842]
 layout_mode = 2
 
-[node name="Header" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/UI"]
+[node name="Header" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/UI" unique_id=2073907430]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/UI/Header"]
+[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/UI/Header" unique_id=2005864397]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "界面音效"
 
-[node name="UIVolumeValue" type="Label" parent="Overlay/Modal/SettingsMenu/UI/Header"]
+[node name="UIVolumeValue" type="Label" parent="Overlay/Modal/SettingsMenu/UI/Header" unique_id=1381243869]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.68, 0.86, 0.82, 1)
 text = "100%"
 
-[node name="UIVolume" type="HSlider" parent="Overlay/Modal/SettingsMenu/UI"]
+[node name="UIVolume" type="HSlider" parent="Overlay/Modal/SettingsMenu/UI" unique_id=1606760004]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
@@ -430,16 +417,16 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="TextSpeedControls" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu"]
+[node name="TextSpeedControls" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu" unique_id=792366859]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/TextSpeedControls"]
+[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/TextSpeedControls" unique_id=4837041]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "文字速度"
 
-[node name="TextSpeed" type="OptionButton" parent="Overlay/Modal/SettingsMenu/TextSpeedControls"]
+[node name="TextSpeed" type="OptionButton" parent="Overlay/Modal/SettingsMenu/TextSpeedControls" unique_id=744326634]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 48)
 layout_mode = 2
@@ -453,14 +440,14 @@ popup/item_1/id = 1
 popup/item_2/text = "快"
 popup/item_2/id = 2
 
-[node name="ReplayTextSpeed" type="Button" parent="Overlay/Modal/SettingsMenu/TextSpeedControls"]
+[node name="ReplayTextSpeed" type="Button" parent="Overlay/Modal/SettingsMenu/TextSpeedControls" unique_id=1621475376]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(112, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "演示"
 
-[node name="TextSpeedPreview" type="RichTextLabel" parent="Overlay/Modal/SettingsMenu"]
+[node name="TextSpeedPreview" type="RichTextLabel" parent="Overlay/Modal/SettingsMenu" unique_id=802279507]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 79)
 layout_mode = 2

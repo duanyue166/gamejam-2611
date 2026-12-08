@@ -24,6 +24,7 @@
 [ext_resource type="AudioStream" path="res://audio/clips/dialogue_type.wav" id="22_dialogue_type"]
 [ext_resource type="AudioStream" path="res://audio/clips/rewind_finish.wav" id="23_rewind_finish"]
 [ext_resource type="AudioStream" path="res://audio/clips/jump_land.wav" id="24_jump_land"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/系统音/局内暂停.mp3" id="25_pause_music"]
 
 [sub_resource type="Resource" id="Cue_sword"]
 script = ExtResource("4_cue")
@@ -104,9 +105,13 @@ script = ExtResource("1_manager")
 script = ExtResource("2_bgm")
 
 [node name="PlayerA" type="AudioStreamPlayer" parent="BGMController"]
-bus = &"BGM"
+bus = &"SceneBGM"
 
 [node name="PlayerB" type="AudioStreamPlayer" parent="BGMController"]
+bus = &"SceneBGM"
+
+[node name="PausePlayer" type="AudioStreamPlayer" parent="BGMController"]
+stream = ExtResource("25_pause_music")
 bus = &"BGM"
 
 [node name="SFXController" type="Node" parent="."]

@@ -7,6 +7,8 @@ signal phase_changed(index: int, phase: RoomPhase)
 ## Emitted when the last phase finishes. That phase stays in the room.
 signal completed
 
+const PhaseSmoke := preload("res://effects/phase_smoke_transition.gd")
+
 ## Packed scenes with RoomPhase roots, in play order.
 @export var phases: Array[PackedScene] = []:
 	set(value):
@@ -25,6 +27,7 @@ signal completed
 
 var _active_index := -1
 var _active_phase: RoomPhase
+var _smoke: PhaseSmoke
 var _preview: RoomPhase
 var _preview_update_pending := false
 
@@ -46,12 +49,28 @@ func get_active_phase() -> RoomPhase:
 
 func restart_current_phase() -> void:
 	if _active_index >= 0:
+		_clear_smoke()
 		_mount_phase(_active_index)
 
 
 func _on_phase_finished(phase: RoomPhase) -> void:
-	if is_instance_valid(phase) and phase == _active_phase:
-		_advance_phase()
+	if not is_instance_valid(phase) or phase != _active_phase:
+		return
+	_clear_smoke()
+	if is_instance_valid(phase.smoke_area):
+		var smoke := PhaseSmoke.new()
+		add_child(smoke, false, Node.INTERNAL_MODE_BACK)
+		if smoke.play(phase.smoke_area, _advance_phase):
+			_smoke = smoke
+			return
+		smoke.queue_free()
+	_advance_phase()
+
+
+func _clear_smoke() -> void:
+	if is_instance_valid(_smoke):
+		_smoke.cancel()
+	_smoke = null
 
 
 func _mount_phase(index: int) -> void:

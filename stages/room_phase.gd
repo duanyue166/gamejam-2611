@@ -5,6 +5,9 @@ extends Node2D
 ## Emitted once when this phase is finished.
 signal phase_finished
 
+## Optional smoke origin. A RectangleShape2D child of this Area2D defines the smoke bounds.
+@export var smoke_area: Area2D
+
 var _is_finished := false
 
 
