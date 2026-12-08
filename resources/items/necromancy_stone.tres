@@ -1,14 +1,10 @@
 [gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://d8oh74ib45su"]
 
+[ext_resource type="Texture2D" uid="uid://c5d1mhtflw5tw" path="res://assets/地图/道具/亡灵石.png" id="1_hnudc"]
 [ext_resource type="Script" uid="uid://c10kyd3ovm3y" path="res://resources/items/inventory_item.gd" id="1_item"]
-[ext_resource type="Texture2D" uid="uid://bwgkduujpfpy0" path="res://assets/characters/curse_ingredients.png" id="2_ingredients"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_stone"]
-atlas = ExtResource("2_ingredients")
-region = Rect2(0, 0, 24, 24)
 
 [resource]
 script = ExtResource("1_item")
 id = &"necromancy_stone"
 display_name = "亡灵石"
-icon = SubResource("AtlasTexture_stone")
+icon = ExtResource("1_hnudc")

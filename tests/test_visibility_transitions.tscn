@@ -1,0 +1,307 @@
+[gd_scene format=3 uid="uid://dxhq6ejn8s07"]
+
+[ext_resource type="Script" uid="uid://rc4wixcmo2ca" path="res://tests/test_visibility_transitions.gd" id="1_demo"]
+[ext_resource type="PackedScene" uid="uid://b0y2d4otbpris" path="res://mechanisms/countdown_platform.tscn" id="2_countdown"]
+[ext_resource type="PackedScene" path="res://mechanisms/crumble_platform.tscn" id="3_crumble"]
+[ext_resource type="Script" uid="uid://d1l7m4qsdk7w6" path="res://effects/visibility_transition_2d.gd" id="4_transition"]
+[ext_resource type="Script" uid="uid://bmn2qqm6nxa81" path="res://effects/paper_flip_effect.gd" id="5_flip"]
+[ext_resource type="Texture2D" uid="uid://d0jks6xr85u6a" path="res://assets/角色局内/女巫/1.png" id="6_witch"]
+[ext_resource type="PackedScene" uid="uid://dac3pdy8lmfa6" path="res://mechanisms/static_platform.tscn" id="7_static"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+bg_color = Color(0.18, 0.16, 0.2, 1)
+border_width_bottom = 2
+border_color = Color(0.34, 0.27, 0.34, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="Theme" id="Theme_demo"]
+default_font_size = 26
+Label/colors/font_color = Color(0.97, 0.91, 0.83, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_card")
+
+[sub_resource type="Resource" id="Resource_character_flip"]
+resource_local_to_scene = true
+script = ExtResource("5_flip")
+depth_skew = 0.32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_preview"]
+size = Vector2(192, 24)
+
+[node name="TestVisibilityTransitions" type="Control" unique_id=93826983]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_demo")
+script = ExtResource("1_demo")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1724367071]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.1, 0.095, 0.13, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1303171491]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=1008014189]
+custom_minimum_size = Vector2(1550, 0)
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Title" type="Label" parent="Center/Content" unique_id=162260973]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "出现与消失"
+
+[node name="PlatformMaterial" type="OptionButton" parent="Center/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(250, 44)
+layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "切换三种平台共用的浮空石块材质"
+
+[node name="Cards" type="HBoxContainer" parent="Center/Content" unique_id=134613455]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="StaticCard" type="PanelContainer" parent="Center/Content/Cards"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Center/Content/Cards/StaticCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Content/Cards/StaticCard/Content"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "静态平台"
+
+[node name="Preview" type="Control" parent="Center/Content/Cards/StaticCard/Content"]
+custom_minimum_size = Vector2(0, 330)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Anchor" type="Control" parent="Center/Content/Cards/StaticCard/Content/Preview"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="StaticPlatform" parent="Center/Content/Cards/StaticCard/Content/Preview/Anchor" instance=ExtResource("7_static")]
+unique_name_in_owner = true
+position = Vector2(0, -35)
+scale = Vector2(1.45, 1.45)
+platform_material = 1
+
+[node name="Shape" type="CollisionShape2D" parent="Center/Content/Cards/StaticCard/Content/Preview/Anchor/StaticPlatform"]
+shape = SubResource("RectangleShape2D_preview")
+
+[node name="Hint" type="Label" parent="Center/Content/Cards/StaticCard/Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.71, 0.66, 1)
+text = "待机时轻微浮动。"
+
+[node name="TimedCard" type="PanelContainer" parent="Center/Content/Cards" unique_id=817904743]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Center/Content/Cards/TimedCard" unique_id=127338759]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Content/Cards/TimedCard/Content" unique_id=942689323]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "倒计时平台"
+
+[node name="Preview" type="Control" parent="Center/Content/Cards/TimedCard/Content" unique_id=1751138235]
+custom_minimum_size = Vector2(0, 330)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Anchor" type="Control" parent="Center/Content/Cards/TimedCard/Content/Preview" unique_id=978320767]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Countdown" parent="Center/Content/Cards/TimedCard/Content/Preview/Anchor" unique_id=482243879 instance=ExtResource("2_countdown")]
+unique_name_in_owner = true
+position = Vector2(0, -35)
+scale = Vector2(1.45, 1.45)
+platform_material = 1
+
+[node name="Activate" type="Button" parent="Center/Content/Cards/TimedCard/Content" unique_id=833819992]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "展开平台"
+
+[node name="Hint" type="Label" parent="Center/Content/Cards/TimedCard/Content" unique_id=556173590]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.71, 0.66, 1)
+text = "3 秒后松裂，再按重计。"
+
+[node name="CrumbleCard" type="PanelContainer" parent="Center/Content/Cards" unique_id=1924824676]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Center/Content/Cards/CrumbleCard" unique_id=1579229115]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Content/Cards/CrumbleCard/Content" unique_id=1701438710]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "脆弱平台"
+
+[node name="Preview" type="Control" parent="Center/Content/Cards/CrumbleCard/Content" unique_id=304642619]
+custom_minimum_size = Vector2(0, 330)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Anchor" type="Control" parent="Center/Content/Cards/CrumbleCard/Content/Preview" unique_id=477785523]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Crumble" parent="Center/Content/Cards/CrumbleCard/Content/Preview/Anchor" unique_id=1395227446 instance=ExtResource("3_crumble")]
+unique_name_in_owner = true
+position = Vector2(0, -35)
+scale = Vector2(1.45, 1.45)
+platform_material = 1
+restore_delay = 1.3
+
+[node name="Shape" type="CollisionPolygon2D" parent="Center/Content/Cards/CrumbleCard/Content/Preview/Anchor/Crumble" unique_id=1102535099]
+polygon = PackedVector2Array(-96, -12, 96, -12, 96, 12, -96, 12)
+
+[node name="Collapse" type="Button" parent="Center/Content/Cards/CrumbleCard/Content" unique_id=832517303]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "模拟踩踏"
+
+[node name="Hint" type="Label" parent="Center/Content/Cards/CrumbleCard/Content" unique_id=693698987]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.71, 0.66, 1)
+text = "待机带裂，踩踏后碎块下坠。"
+
+[node name="CharacterCard" type="PanelContainer" parent="Center/Content/Cards" unique_id=1165094147]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Content" type="VBoxContainer" parent="Center/Content/Cards/CharacterCard" unique_id=621631673]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="Center/Content/Cards/CharacterCard/Content" unique_id=598092505]
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "角色登场"
+
+[node name="Preview" type="Control" parent="Center/Content/Cards/CharacterCard/Content" unique_id=1494323539]
+custom_minimum_size = Vector2(0, 330)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Anchor" type="Control" parent="Center/Content/Cards/CharacterCard/Content/Preview" unique_id=764563416]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Character" type="Node2D" parent="Center/Content/Cards/CharacterCard/Content/Preview/Anchor" unique_id=462491850]
+unique_name_in_owner = true
+position = Vector2(0, 138)
+script = ExtResource("4_transition")
+effect = SubResource("Resource_character_flip")
+
+[node name="Witch" type="Sprite2D" parent="Center/Content/Cards/CharacterCard/Content/Preview/Anchor/Character" unique_id=876636989]
+position = Vector2(-8.4, -148)
+scale = Vector2(0.84, 0.84)
+texture = ExtResource("6_witch")
+
+[node name="ToggleCharacter" type="Button" parent="Center/Content/Cards/CharacterCard/Content" unique_id=1892079516]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "收起角色"
+
+[node name="Playback" type="HBoxContainer" parent="Center/Content/Cards/CharacterCard/Content" unique_id=1302037167]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Style" type="OptionButton" parent="Center/Content/Cards/CharacterCard/Content/Playback" unique_id=1569972399]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Speed" type="OptionButton" parent="Center/Content/Cards/CharacterCard/Content/Playback" unique_id=1528407914]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+
+[node name="FlipSettings" type="HBoxContainer" parent="Center/Content/Cards/CharacterCard/Content" unique_id=1096536483]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="AxisLabel" type="Label" parent="Center/Content/Cards/CharacterCard/Content/FlipSettings" unique_id=2111775624]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(148, 0)
+layout_mode = 2
+text = "翻转轴  0°"
+
+[node name="Axis" type="HSlider" parent="Center/Content/Cards/CharacterCard/Content/FlipSettings" unique_id=812993790]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 180.0
+step = 5.0
+
+[node name="Reverse" type="CheckBox" parent="Center/Content/Cards/CharacterCard/Content/FlipSettings" unique_id=1863089963]
+unique_name_in_owner = true
+layout_mode = 2
+text = "反向"

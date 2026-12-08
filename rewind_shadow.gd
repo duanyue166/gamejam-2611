@@ -6,10 +6,16 @@ signal expired(shadow: RewindShadow)
 @onready var sprite: Sprite2D = $Shadow
 @onready var timer: Timer = $Timer
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var _hold_sound: AudioStreamPlayer = $HoldSound
 
 func _ready() -> void:
 	animation_player.play("fade_in")
-	
+
+
+func start_hold_sound() -> void:
+	_hold_sound.play()
+
+
 func capture_frame(source: AnimatedSprite2D) -> void:
 	var frame_texture := source.sprite_frames.get_frame_texture(source.animation, source.frame)
 	if frame_texture is AtlasTexture:
@@ -29,10 +35,11 @@ func capture_frame(source: AnimatedSprite2D) -> void:
 
 
 func consume() -> void:
+	_hold_sound.stop()
 	timer.stop()
 	queue_free()
 
 
 func _on_timer_timeout() -> void:
-	expired.emit(self)
 	consume()
+	expired.emit(self)

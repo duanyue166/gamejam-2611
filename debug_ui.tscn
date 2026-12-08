@@ -81,6 +81,12 @@ focus_mode = 0
 toggle_mode = true
 text = "Move Player"
 
+[node name="CollisionShapes" type="CheckBox" parent="Panels/QuickActions/Margin/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+text = "Show Collision Shapes"
+
 [node name="CameraButton" type="Button" parent="Panels/QuickActions/Margin/Actions"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -89,6 +95,14 @@ focus_mode = 0
 disabled = true
 toggle_mode = true
 text = "Debug Camera"
+
+[node name="CameraTools" type="MenuButton" parent="Panels/QuickActions/Margin/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "编辑相机区域并自动保存到关卡文件。请从 Godot 编辑器运行项目。"
+focus_mode = 0
+disabled = true
+text = "Camera Tools ▾"
 
 [node name="PlaceObjects" type="FoldableContainer" parent="Panels/QuickActions/Margin/Actions"]
 unique_name_in_owner = true

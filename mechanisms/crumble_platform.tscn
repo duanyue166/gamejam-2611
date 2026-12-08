@@ -1,13 +1,26 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" uid="uid://dkd2q137b2sxb" path="res://mechanisms/crumble_platform.gd" id="1_platform"]
+[ext_resource type="Script" path="res://effects/visibility_transition_2d.gd" id="2_transition"]
+[ext_resource type="Script" path="res://effects/paper_flip_effect.gd" id="3_flip"]
+
+[sub_resource type="Resource" id="Resource_flip"]
+script = ExtResource("3_flip")
+pivot_offset = Vector2(0, 8)
 
 [node name="CrumblePlatform" type="StaticBody2D"]
 collision_mask = 0
 script = ExtResource("1_platform")
+platform_material = 1
 
 [node name="Timer" type="Timer" parent="."]
 process_callback = 0
 one_shot = true
 
+[node name="Visual" type="Node2D" parent="."]
+script = ExtResource("2_transition")
+effect = SubResource("Resource_flip")
+exit_duration = 0.32
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="transition_finished" from="Visual" to="." method="_on_transition_finished"]

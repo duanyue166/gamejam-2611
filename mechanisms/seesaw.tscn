@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://mechanisms/seesaw.gd" id="1_seesaw"]
+[ext_resource type="Texture2D" path="res://assets/场景物件/森林-原木.png" id="2_log"]
 
 [node name="Seesaw" type="Node2D"]
 process_physics_priority = 10
@@ -14,11 +15,14 @@ polygon = PackedVector2Array(-13, 0, 13, 0, 52, 104, 63, 104, 63, 118, -63, 118,
 color = Color(0.38, 0.28, 0.2, 1)
 polygon = PackedVector2Array(-9, 16, 9, 16, 34, 103, -34, 103)
 
-[node name="Beam" type="AnimatableBody2D" parent="."]
+[node name="Beam" type="AnimatableBody2D" parent="." groups=["vertical_platform_launch"]]
 collision_mask = 0
 
 [node name="Surface" type="CollisionPolygon2D" parent="Beam"]
 polygon = PackedVector2Array(-240, -12, 240, -12, 240, 12, -240, 12)
+
+[node name="Log" type="Sprite2D" parent="Beam"]
+texture = ExtResource("2_log")
 
 [node name="Axle" type="Polygon2D" parent="."]
 color = Color(0.74, 0.65, 0.51, 1)

@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://yeoavjbwaut6" path="res://interaction/interact_button.tscn" id="2_07igo"]
 [ext_resource type="PackedScene" uid="uid://dq5ijwk342s7a" path="res://mechanisms/moving_platform.tscn" id="3_pyxry"]
 [ext_resource type="PackedScene" uid="uid://cr65u2h42k6xx" path="res://hazards/spikes.tscn" id="4_q0kar"]
-[ext_resource type="PackedScene" uid="uid://bkmq8jer8li1v" path="res://hazards/falling_spikes.tscn" id="5_jef1v"]
+[ext_resource type="PackedScene" uid="uid://bkmq8jer8li1v" path="res://hazards/falling_arrows.tscn" id="5_jef1v"]
 [ext_resource type="PackedScene" path="res://enemies/slime.tscn" id="6_slime"]
 [ext_resource type="PackedScene" uid="uid://ijs06tw0jee8" path="res://stages/stage_exit.tscn" id="7_stage_exit"]
 
@@ -79,51 +79,31 @@ position = Vector2(1072, 1056)
 [node name="Spikes4" parent="Hazards" index="3" unique_id=135766427 instance=ExtResource("4_q0kar")]
 position = Vector2(1168, 1056)
 
-[node name="FallingSpikes" type="Node" parent="Hazards" index="4" unique_id=1218642359]
+[node name="FallingArrows" parent="Hazards" index="4" unique_id=1218642359 instance=ExtResource("5_jef1v")]
+arrow_count = 12
+start_offset = Vector2(2320, 1920)
 
-[node name="Area2D" type="Area2D" parent="Hazards/FallingSpikes" index="0" unique_id=848160797]
+[node name="Area2D" type="Area2D" parent="Hazards/FallingArrows" index="0" unique_id=848160797]
 position = Vector2(2304, 1920)
 collision_layer = 0
 collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/FallingSpikes/Area2D" index="0" unique_id=2142502348]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/FallingArrows/Area2D" index="0" unique_id=2142502348]
 position = Vector2(192, 208)
 shape = SubResource("RectangleShape2D_g81ma")
 
-[node name="FallingSpikes" parent="Hazards/FallingSpikes" index="1" unique_id=200583936 instance=ExtResource("5_jef1v")]
-position = Vector2(2352, 1920)
+[node name="FallingArrows2" parent="Hazards" index="5" unique_id=1498818910 instance=ExtResource("5_jef1v")]
+arrow_count = 12
+start_offset = Vector2(3216, 1920)
 
-[node name="FallingSpikes2" parent="Hazards/FallingSpikes" index="2" unique_id=1688206938 instance=ExtResource("5_jef1v")]
-position = Vector2(2448, 1920)
-
-[node name="FallingSpikes3" parent="Hazards/FallingSpikes" index="3" unique_id=132095723 instance=ExtResource("5_jef1v")]
-position = Vector2(2544, 1920)
-
-[node name="FallingSpikes4" parent="Hazards/FallingSpikes" index="4" unique_id=259764246 instance=ExtResource("5_jef1v")]
-position = Vector2(2640, 1920)
-
-[node name="FallingSpikes2" type="Node" parent="Hazards" index="5" unique_id=1498818910]
-
-[node name="Area2D" type="Area2D" parent="Hazards/FallingSpikes2" index="0" unique_id=1926979667]
+[node name="Area2D" type="Area2D" parent="Hazards/FallingArrows2" index="0" unique_id=1926979667]
 position = Vector2(3200, 1920)
 collision_layer = 0
 collision_mask = 8
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/FallingSpikes2/Area2D" index="0" unique_id=577045333]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hazards/FallingArrows2/Area2D" index="0" unique_id=577045333]
 position = Vector2(192, 208)
 shape = SubResource("RectangleShape2D_g81ma")
-
-[node name="FallingSpikes" parent="Hazards/FallingSpikes2" index="1" unique_id=1699792413 instance=ExtResource("5_jef1v")]
-position = Vector2(3248, 1920)
-
-[node name="FallingSpikes2" parent="Hazards/FallingSpikes2" index="2" unique_id=4139611 instance=ExtResource("5_jef1v")]
-position = Vector2(3344, 1920)
-
-[node name="FallingSpikes3" parent="Hazards/FallingSpikes2" index="3" unique_id=1738734105 instance=ExtResource("5_jef1v")]
-position = Vector2(3440, 1920)
-
-[node name="FallingSpikes4" parent="Hazards/FallingSpikes2" index="4" unique_id=1323743800 instance=ExtResource("5_jef1v")]
-position = Vector2(3536, 1920)
 
 [node name="Spikes13" parent="Hazards" index="6" unique_id=969440856 instance=ExtResource("4_q0kar")]
 position = Vector2(5408, 2304)
@@ -205,12 +185,6 @@ position = Vector2(4896, 768)
 [node name="Spikes2" parent="." index="11" unique_id=399518172 instance=ExtResource("4_q0kar")]
 position = Vector2(4616, 768)
 
+[connection signal="body_entered" from="Hazards/FallingArrows2/Area2D" to="Hazards/FallingArrows2" method="fall"]
+[connection signal="body_entered" from="Hazards/FallingArrows/Area2D" to="Hazards/FallingArrows" method="fall"]
 [connection signal="finished" from="InteractButton" to="Platform/MovingPlatform" method="move_on"]
-[connection signal="body_entered" from="Hazards/FallingSpikes/Area2D" to="Hazards/FallingSpikes/FallingSpikes" method="fall"]
-[connection signal="body_entered" from="Hazards/FallingSpikes/Area2D" to="Hazards/FallingSpikes/FallingSpikes2" method="fall"]
-[connection signal="body_entered" from="Hazards/FallingSpikes/Area2D" to="Hazards/FallingSpikes/FallingSpikes3" method="fall"]
-[connection signal="body_entered" from="Hazards/FallingSpikes/Area2D" to="Hazards/FallingSpikes/FallingSpikes4" method="fall"]
-[connection signal="body_entered" from="Hazards/FallingSpikes2/Area2D" to="Hazards/FallingSpikes2/FallingSpikes" method="fall"]
-[connection signal="body_entered" from="Hazards/FallingSpikes2/Area2D" to="Hazards/FallingSpikes2/FallingSpikes2" method="fall"]
-[connection signal="body_entered" from="Hazards/FallingSpikes2/Area2D" to="Hazards/FallingSpikes2/FallingSpikes3" method="fall"]
-[connection signal="body_entered" from="Hazards/FallingSpikes2/Area2D" to="Hazards/FallingSpikes2/FallingSpikes4" method="fall"]

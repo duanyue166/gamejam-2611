@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" uid="uid://cbfjk21fwm5y8" path="res://mechanisms/wooden_raft.gd" id="1_raft"]
+[ext_resource type="Texture2D" uid="uid://b4h3jgrr8wwno" path="res://assets/场景物件/木筏.png" id="2_artwork"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hull"]
 resource_local_to_scene = true
@@ -18,3 +19,7 @@ script = ExtResource("1_raft")
 
 [node name="Hull" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_hull")
+
+[node name="Artwork" type="Sprite2D" parent="."]
+texture = ExtResource("2_artwork")
+centered = false

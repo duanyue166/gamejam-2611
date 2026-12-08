@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://hazards/arrow_projectile.tscn" id="arrow"]
+
+[node name="ArenaArrow" groups=["arena_projectile"] instance=ExtResource("arrow")]
+collision_mask = 4633
+breaks_stone = true
+damages_knight = true

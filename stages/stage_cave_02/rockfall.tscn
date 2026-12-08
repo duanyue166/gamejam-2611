@@ -1,10 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://stages/stage_cave_02/rockfall.gd" id="logic"]
+
 [ext_resource type="PackedScene" path="res://hazards/falling_rock.tscn" id="falling_rock"]
 
 [sub_resource type="RectangleShape2D" id="ApproachShape"]
-size = Vector2(126, 380)
+size = Vector2(252, 760)
 
 [node name="Rockfall" type="Node2D" groups=["cave_02_rockfalls"]]
 script = ExtResource("logic")
@@ -12,22 +13,22 @@ script = ExtResource("logic")
 [node name="Warning" type="Polygon2D" parent="."]
 visible = false
 color = Color(1, 0.48, 0.23, 0.28)
-polygon = PackedVector2Array(-48, -292, 48, -292, 48, 0, -48, 0)
+polygon = PackedVector2Array(-96, -584, 96, -584, 96, 0, -96, 0)
 
 [node name="ImpactEdge" type="Line2D" parent="Warning"]
-points = PackedVector2Array(-51, -3, 51, -3)
+points = PackedVector2Array(-102, -6, 102, -6)
 width = 6.0
 default_color = Color(0.97, 0.61, 0.30, 1)
 
 [node name="ReleasePoint" type="Marker2D" parent="."]
-position = Vector2(0, -325)
+position = Vector2(0, -650)
 
 [node name="HangingRock" parent="." instance=ExtResource("falling_rock")]
-position = Vector2(0, -325)
-fall_speed = 960.0
+position = Vector2(0, -650)
+fall_speed = 1920.0
 
 [node name="Approach" type="Area2D" parent="."]
-position = Vector2(0, -181)
+position = Vector2(0, -362)
 collision_layer = 0
 collision_mask = 520
 monitorable = false
@@ -40,4 +41,5 @@ process_callback = 0
 one_shot = true
 
 [connection signal="body_entered" from="Approach" to="." method="_on_approach_entered"]
+
 [connection signal="timeout" from="Timer" to="." method="_release"]

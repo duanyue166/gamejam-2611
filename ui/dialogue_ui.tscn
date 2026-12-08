@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b1dl4g11scpn3"]
 
 [ext_resource type="Script" uid="uid://crr5mdi3i5q10" path="res://ui/dialogue_ui.gd" id="1_ui"]
+[ext_resource type="Script" path="res://ui/dialogue_typewriter.gd" id="3_typewriter"]
 [ext_resource type="Theme" uid="uid://dpkanx7fjjvt6" path="res://ui/dialogue_theme.tres" id="2_theme"]
 [ext_resource type="Texture2D" uid="uid://bl2xki2em7uit" path="res://assets/UI相关/布局参考.jpg" id="3_u2tjw"]
 [ext_resource type="Texture2D" uid="uid://xsj0rym7immj" path="res://assets/角色立绘/魔王/抱胸1.png" id="4_ypk35"]
@@ -11,7 +12,6 @@
 texture = ExtResource("6_lk7ga")
 
 [node name="DialogueUI" type="CanvasLayer" unique_id=60733078]
-process_mode = 2
 layer = 90
 script = ExtResource("1_ui")
 
@@ -31,6 +31,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+focus_behavior_recursive = 1
 theme = ExtResource("2_theme")
 
 [node name="Backdrop" type="ColorRect" parent="Overlay" unique_id=1557830174]
@@ -116,6 +117,7 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"DialogueText"
 theme_override_colors/default_color = Color(0.25, 0.223875, 0.16749999, 1)
+script = ExtResource("3_typewriter")
 text = "测试文本测试文本测试文本测试文本，测试文本测试文本测试文本；测试文本测试文本测试文本测试文本
 测试文本测试文本测试文本测试文本测试文本"
 
@@ -123,5 +125,5 @@ text = "测试文本测试文本测试文本测试文本，测试文本测试文
 layout_mode = 2
 theme_type_variation = &"DialogueHint"
 theme_override_colors/font_color = Color(0.42, 0.2898, 0.29196995, 1)
-text = "E 继续"
+text = "E 显示全文 / 继续"
 horizontal_alignment = 2

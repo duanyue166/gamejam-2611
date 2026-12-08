@@ -10,6 +10,12 @@
 [ext_resource type="Texture2D" uid="uid://cfgq6dhcyi2rw" path="res://assets/角色局内/手下/7.png" id="7_idle"]
 [ext_resource type="Texture2D" uid="uid://cd23wtstgd81t" path="res://assets/角色局内/手下/8.png" id="8_idle"]
 [ext_resource type="Texture2D" uid="uid://cd5737uw5rnhc" path="res://assets/角色局内/手下/9.png" id="9_idle"]
+[ext_resource type="Script" uid="uid://d1l7m4qsdk7w6" path="res://effects/visibility_transition_2d.gd" id="10_transition"]
+[ext_resource type="Script" uid="uid://bmn2qqm6nxa81" path="res://effects/paper_flip_effect.gd" id="11_flip"]
+
+[sub_resource type="Resource" id="Resource_guide_flip"]
+script = ExtResource("11_flip")
+pivot_offset = Vector2(0, 88)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_guide"]
 animations = [{
@@ -47,7 +53,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_guide"]
-size = Vector2(112, 164)
+size = Vector2(250, 342)
 
 [node name="Guide" type="Area2D" unique_id=1884436840]
 collision_layer = 2
@@ -55,10 +61,14 @@ collision_mask = 8
 script = ExtResource("1_guide")
 interaction_text = "与手下交谈"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=764414573]
+[node name="Visual" type="Node2D" parent="." unique_id=1711410281]
+script = ExtResource("10_transition")
+effect = SubResource("Resource_guide_flip")
+starts_revealed = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" unique_id=764414573]
 texture_filter = 1
 position = Vector2(0, -88)
-scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_guide")
 animation = &"idle"
 autoplay = "idle"

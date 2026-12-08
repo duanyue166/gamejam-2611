@@ -2,9 +2,6 @@
 class_name Seesaw
 extends Node2D
 
-const PlatformSurface := preload("res://mechanisms/platform_surface.gd")
-const WOOD_COLOR := Color(0.49, 0.31, 0.18)
-const EDGE_COLOR := Color(0.78, 0.58, 0.36)
 const HALF_THICKNESS := 12.0
 const BASE_HEIGHT := 118.0
 const TIP_CLEARANCE := 16.0
@@ -40,11 +37,11 @@ var _landing_offset := 0.0
 
 @onready var _beam: AnimatableBody2D = $Beam
 @onready var _surface: CollisionPolygon2D = $Beam/Surface
+@onready var _log: Sprite2D = $Beam/Log
 @onready var _support: Polygon2D = $Support
 
 
 func _ready() -> void:
-	_surface.draw.connect(_draw_beam)
 	_resize_beam()
 	set_physics_process(not Engine.is_editor_hint())
 
@@ -81,7 +78,7 @@ func _resize_beam() -> void:
 		Vector2(half_length, HALF_THICKNESS),
 		Vector2(-half_length, HALF_THICKNESS),
 	])
-	_surface.queue_redraw()
+	_log.scale = Vector2(beam_length, HALF_THICKNESS * 2.0) / _log.texture.get_size()
 	_resize_support()
 
 
@@ -89,10 +86,3 @@ func _resize_support() -> void:
 	var angle := deg_to_rad(max_tilt)
 	var lowest_tip := beam_length * 0.5 * sin(angle) + HALF_THICKNESS * cos(angle)
 	_support.scale.y = maxf(1.0, (lowest_tip + TIP_CLEARANCE) / BASE_HEIGHT)
-
-
-func _draw_beam() -> void:
-	PlatformSurface.draw_collision(_surface, WOOD_COLOR, EDGE_COLOR)
-	for tip in [-1.0, 1.0]:
-		var band_x: float = tip * (beam_length * 0.5 - 24.0)
-		_surface.draw_rect(Rect2(band_x - 5.0, -HALF_THICKNESS + 2.0, 10.0, 20.0), Color(0.30, 0.25, 0.22))

@@ -24,6 +24,8 @@ class AreaShape:
 @export_range(1, 32, 1, "or_greater") var arrows_per_blast := 1
 ## Damage per arrow. Set to zero for a harmless arrow.
 @export_range(0, 20, 1, "or_greater") var arrow_damage := 1
+## Optional projectile with encounter-specific collision and stone-breaking rules.
+@export var arrow_scene: PackedScene = ARROW_SCENE
 
 var _point_probe := RectangleShape2D.new()
 var _segment_probe := SegmentShape2D.new()
@@ -49,12 +51,19 @@ func _fire_arrows() -> void:
 	var target := _area_shapes(target_area)
 	if source.is_empty() or target.is_empty():
 		return
+	var scene := arrow_scene if arrow_scene != null else ARROW_SCENE
 	for _index in range(arrows_per_blast):
 		var start := _sample_point(source.pick_random())
 		var entry := _target_entry(start, _sample_point(target.pick_random()), target)
 		if start == entry:
 			continue
-		var arrow := ARROW_SCENE.instantiate() as ArrowProjectile
+		var instance := scene.instantiate()
+		var arrow := instance as ArrowProjectile
+		if arrow == null:
+			if instance != null:
+				instance.free()
+			push_warning("ArrowTrap needs an ArrowProjectile scene.")
+			return
 		_has_fired = true
 		add_child(arrow)
 		arrow.launch(start, entry, arrow_speed, arrow_damage)

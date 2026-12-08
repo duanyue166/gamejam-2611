@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://d2efwvn5xp32y" path="res://main.gd" id="1_lquwl"]
 [ext_resource type="PackedScene" uid="uid://b0hrb8xrj1w4d" path="res://player.tscn" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://bjxhtf4rawcxo" path="res://debug_ui.tscn" id="3_h2yge"]
-[ext_resource type="PackedScene" uid="uid://ksu861xvggho" path="res://tests/test_bg.tscn" id="4_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://15ofoi27363d" path="res://ui/gameplay_ui.tscn" id="5_gameplay_ui"]
 [ext_resource type="PackedScene" uid="uid://c5w4xdectf017" path="res://ui/stage_transition.tscn" id="6_stage_transition"]
 [ext_resource type="PackedScene" uid="uid://b1dl4g11scpn3" path="res://ui/dialogue_ui.tscn" id="7_dialogue_ui"]
@@ -16,13 +15,17 @@
 [ext_resource type="PackedScene" uid="uid://dlkueokghsagy" path="res://stages/stage_witch_house_01.tscn" id="17_witch_house"]
 [ext_resource type="PackedScene" uid="uid://brhrkv0too46m" path="res://stages/stage_cave_01.tscn" id="18_cave_01"]
 [ext_resource type="PackedScene" uid="uid://dtic3epn20263" path="res://stages/stage_cave_02.tscn" id="19_cave_02"]
+[ext_resource type="PackedScene" uid="uid://c3qomea8evq3x" path="res://tests/test_stage_camera.tscn" id="20_82xsv"]
 [ext_resource type="PackedScene" uid="uid://bya8g6vuea0k" path="res://stages/stage_old_battlefield_01.tscn" id="20_battlefield_01"]
 [ext_resource type="PackedScene" uid="uid://cevyo4wxiqenr" path="res://stages/stage_old_battlefield_02.tscn" id="21_battlefield_02"]
 [ext_resource type="PackedScene" uid="uid://bns0daycp1s5p" path="res://stages/stage_altar.tscn" id="23_altar"]
+[ext_resource type="AudioStream" uid="uid://6m3ngnmh2qvu" path="res://assets/音效素材/系统音/主页待机8bit.mp3" id="24_menu_bgm"]
+[ext_resource type="PackedScene" path="res://tests/audio_test_stage.tscn" id="25_audio_test"]
 
 [node name="Main" type="Node" unique_id=1521315473]
 script = ExtResource("1_lquwl")
 main_scene = ExtResource("14_castle")
+main_menu_bgm = ExtResource("24_menu_bgm")
 
 [node name="EffectLayer" type="Node2D" parent="." unique_id=1832524616]
 
@@ -37,11 +40,12 @@ follow_target = NodePath("../Player")
 position = Vector2(-2, 0)
 rewind_effect_layer = NodePath("../EffectLayer")
 
+[node name="AudioListener2D" type="AudioListener2D" parent="Player" unique_id=1801062549]
+current = true
+
 [node name="DebugUI" parent="." unique_id=2095391 instance=ExtResource("3_h2yge")]
 visible = false
 enabled = true
-
-[node name="TestBG" parent="." unique_id=1759486048 instance=ExtResource("4_1bvp3")]
 
 [node name="GameplayUI" parent="." unique_id=796664516 instance=ExtResource("5_gameplay_ui")]
 
@@ -52,4 +56,4 @@ enabled = true
 [node name="MenuUI" parent="." unique_id=386296029 instance=ExtResource("8_menu_ui")]
 
 [node name="DebugLoadScene" parent="." unique_id=1751022616 instance=ExtResource("12_debug_load_scene")]
-scenes = Array[PackedScene]([ExtResource("14_castle"), ExtResource("15_forest_01"), ExtResource("16_forest_02"), ExtResource("17_witch_house"), ExtResource("18_cave_01"), ExtResource("19_cave_02"), ExtResource("20_battlefield_01"), ExtResource("21_battlefield_02"), ExtResource("23_altar")])
+scenes = Array[PackedScene]([ExtResource("14_castle"), ExtResource("15_forest_01"), ExtResource("16_forest_02"), ExtResource("17_witch_house"), ExtResource("18_cave_01"), ExtResource("19_cave_02"), ExtResource("20_battlefield_01"), ExtResource("21_battlefield_02"), ExtResource("23_altar"), ExtResource("20_82xsv"), ExtResource("25_audio_test")])

@@ -1,14 +1,10 @@
 [gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://cidukfh0m47ye"]
 
 [ext_resource type="Script" uid="uid://c10kyd3ovm3y" path="res://resources/items/inventory_item.gd" id="1_item"]
-[ext_resource type="Texture2D" uid="uid://bwgkduujpfpy0" path="res://assets/characters/curse_ingredients.png" id="2_ingredients"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_fang"]
-atlas = ExtResource("2_ingredients")
-region = Rect2(48, 0, 24, 24)
+[ext_resource type="Texture2D" uid="uid://1vwev4sy0sgn" path="res://assets/地图/道具/龙牙.png" id="1_vdpbe"]
 
 [resource]
 script = ExtResource("1_item")
 id = &"dragon_fang"
 display_name = "龙牙"
-icon = SubResource("AtlasTexture_fang")
+icon = ExtResource("1_vdpbe")

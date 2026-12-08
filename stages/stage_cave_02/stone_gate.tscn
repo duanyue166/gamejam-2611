@@ -1,23 +1,21 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cau5j1a0midgl"]
 
-[ext_resource type="Script" path="res://stages/stage_cave_02/stone_gate.gd" id="logic"]
+[ext_resource type="Script" uid="uid://dxhocqdn5bh7u" path="res://stages/stage_cave_02/stone_gate.gd" id="logic"]
+
+[ext_resource type="Texture2D" uid="uid://caq7rywfl8ulo" path="res://assets/场景物件/石门.png" id="stone"]
 
 [sub_resource type="RectangleShape2D" id="GateShape"]
-size = Vector2(70, 330)
+size = Vector2(140, 660)
 
-[node name="StoneGate" type="StaticBody2D"]
+[node name="StoneGate" type="AnimatableBody2D" unique_id=1019688456]
 collision_mask = 0
 script = ExtResource("logic")
 
-[node name="Shape" type="CollisionShape2D" parent="."]
-position = Vector2(0, -165)
+[node name="Shape" type="CollisionShape2D" parent="." unique_id=1373296268]
+position = Vector2(0, -330)
 shape = SubResource("GateShape")
 
-[node name="Slab" type="Polygon2D" parent="."]
-color = Color(0.35, 0.27, 0.41, 1)
-polygon = PackedVector2Array(-35, -330, 35, -330, 35, -8, 15, 0, -22, 0, -35, -14)
-
-[node name="Inlay" type="Line2D" parent="Slab"]
-points = PackedVector2Array(0, -289, 18, -267, 0, -246, -18, -267, 0, -289)
-width = 5.0
-default_color = Color(0.65, 0.55, 0.76, 1)
+[node name="Slab" type="Sprite2D" parent="." unique_id=639422432]
+position = Vector2(0, -330)
+scale = Vector2(1.666667, 1.375)
+texture = ExtResource("stone")

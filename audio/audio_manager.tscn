@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://audio/audio_manager.gd" id="1_manager"]
+[ext_resource type="Script" path="res://audio/bgm_controller.gd" id="2_bgm"]
+[ext_resource type="Script" path="res://audio/sfx_controller.gd" id="3_sfx"]
+[ext_resource type="Script" path="res://audio/sfx_cue.gd" id="4_cue"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/剑1.mp3" id="5_sword_1"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/剑2.mp3" id="6_sword_2"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/剑3.mp3" id="7_sword_3"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/剑4.mp3" id="8_sword_4"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/系统音/得到物品.mp3" id="9_item"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/UI点击音/肯定.mp3" id="10_confirm"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/UI点击音/否定.mp3" id="11_cancel"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/开关.mp3" id="12_switch"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/蝙蝠.mp3" id="13_bat"]
+[ext_resource type="AudioStream" path="res://audio/clips/stone_transform.wav" id="14_stone_transform"]
+[ext_resource type="AudioStream" path="res://audio/clips/stone_land.wav" id="15_stone_land"]
+[ext_resource type="AudioStream" path="res://audio/clips/footstep_normal_1.wav" id="16_normal_1"]
+[ext_resource type="AudioStream" path="res://audio/clips/footstep_normal_2.wav" id="17_normal_2"]
+[ext_resource type="AudioStream" path="res://audio/clips/footstep_normal_3.wav" id="18_normal_3"]
+[ext_resource type="AudioStream" path="res://audio/clips/footstep_forest_1.wav" id="19_forest_1"]
+[ext_resource type="AudioStream" path="res://audio/clips/footstep_forest_2.wav" id="20_forest_2"]
+[ext_resource type="AudioStream" path="res://audio/clips/footstep_forest_3.wav" id="21_forest_3"]
+[ext_resource type="AudioStream" path="res://audio/clips/dialogue_type.wav" id="22_dialogue_type"]
+[ext_resource type="AudioStream" path="res://audio/clips/rewind_finish.wav" id="23_rewind_finish"]
+[ext_resource type="AudioStream" path="res://audio/clips/jump_land.wav" id="24_jump_land"]
+
+[sub_resource type="Resource" id="Cue_sword"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("5_sword_1"), ExtResource("6_sword_2"), ExtResource("7_sword_3"), ExtResource("8_sword_4")])
+avoid_immediate_repeat = true
+pitch_min = 0.96
+pitch_max = 1.04
+
+[sub_resource type="Resource" id="Cue_item"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("9_item")])
+
+[sub_resource type="Resource" id="Cue_confirm"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("10_confirm")])
+bus = "UI"
+
+[sub_resource type="Resource" id="Cue_cancel"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("11_cancel")])
+bus = "UI"
+
+[sub_resource type="Resource" id="Cue_switch"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("12_switch")])
+
+[sub_resource type="Resource" id="Cue_bat"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("13_bat")])
+pitch_min = 0.95
+pitch_max = 1.05
+
+[sub_resource type="Resource" id="Cue_stone_transform"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("14_stone_transform")])
+
+[sub_resource type="Resource" id="Cue_stone_land"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("15_stone_land")])
+
+[sub_resource type="Resource" id="Cue_rewind_finish"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("23_rewind_finish")])
+
+[sub_resource type="Resource" id="Cue_jump_land"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("24_jump_land")])
+
+[sub_resource type="Resource" id="Cue_footstep_normal"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("16_normal_1"), ExtResource("17_normal_2"), ExtResource("18_normal_3")])
+avoid_immediate_repeat = true
+volume_db = -3.0
+pitch_min = 0.96
+pitch_max = 1.04
+
+[sub_resource type="Resource" id="Cue_footstep_forest"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("19_forest_1"), ExtResource("20_forest_2"), ExtResource("21_forest_3")])
+avoid_immediate_repeat = true
+volume_db = -3.0
+pitch_min = 0.96
+pitch_max = 1.04
+
+[sub_resource type="Resource" id="Cue_dialogue_type"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("22_dialogue_type")])
+bus = "UI"
+volume_db = -5.0
+pitch_min = 0.97
+pitch_max = 1.07
+
+[node name="AudioManager" type="Node"]
+process_mode = 3
+script = ExtResource("1_manager")
+
+[node name="BGMController" type="Node" parent="."]
+script = ExtResource("2_bgm")
+
+[node name="PlayerA" type="AudioStreamPlayer" parent="BGMController"]
+bus = &"BGM"
+
+[node name="PlayerB" type="AudioStreamPlayer" parent="BGMController"]
+bus = &"BGM"
+
+[node name="SFXController" type="Node" parent="."]
+script = ExtResource("3_sfx")
+cues = Dictionary[StringName, ExtResource("4_cue")]({
+&"bat_dive": SubResource("Cue_bat"),
+&"dialogue_type": SubResource("Cue_dialogue_type"),
+&"footstep_forest": SubResource("Cue_footstep_forest"),
+&"footstep_normal": SubResource("Cue_footstep_normal"),
+&"item_obtained": SubResource("Cue_item"),
+&"jump_land": SubResource("Cue_jump_land"),
+&"rewind_finish": SubResource("Cue_rewind_finish"),
+&"stone_land": SubResource("Cue_stone_land"),
+&"stone_transform": SubResource("Cue_stone_transform"),
+&"switch_activated": SubResource("Cue_switch"),
+&"sword_swing": SubResource("Cue_sword"),
+&"ui_cancel": SubResource("Cue_cancel"),
+&"ui_confirm": SubResource("Cue_confirm")
+})

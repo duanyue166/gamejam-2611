@@ -3,9 +3,9 @@ class_name WoodenRaft
 extends RigidBody2D
 ## As a child of a MovingPlatform, follows its horizontal route while floating freely.
 
-const WOOD_COLOR := Color(0.52, 0.32, 0.17)
-const EDGE_COLOR := Color(0.77, 0.54, 0.30)
-const ROPE_COLOR := Color(0.31, 0.23, 0.16)
+# Deck bounds in the texture, excluding the raised ends.
+const DECK_TOP_Y := 22.0
+const DECK_HEIGHT := 24.0
 
 ## Hull and deck size in pixels. Keep the raft level when placing it.
 @export var hull_size := Vector2(220.0, 28.0):
@@ -16,7 +16,7 @@ const ROPE_COLOR := Color(0.31, 0.23, 0.16)
 
 @export_group("Buoyancy")
 ## Maximum buoyancy in multiples of the raft's own weight.
-@export_range(1.0, 8.0, 0.05, "or_greater") var buoyancy := 2.2
+@export_range(1.0, 8.0, 0.05, "or_greater") var buoyancy := 3.3
 ## Vertical damping while submerged. Higher values slow the sinking and rising.
 @export_range(0.0, 40.0, 0.5, "or_greater") var water_drag := 14.0
 
@@ -33,6 +33,7 @@ var _guide_offset_x := 0.0
 
 @onready var _collider: CollisionShape2D = $Hull
 @onready var _hull := _collider.shape as RectangleShape2D
+@onready var _artwork: Sprite2D = $Artwork
 
 
 func _ready() -> void:
@@ -113,16 +114,5 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 
 func _resize_hull() -> void:
 	_hull.size = hull_size
-	queue_redraw()
-
-
-func _draw() -> void:
-	var deck := Rect2(-hull_size * 0.5, hull_size)
-	draw_rect(deck, WOOD_COLOR)
-	draw_rect(deck, EDGE_COLOR, false, 2.0)
-	for fraction in [0.3, 0.65]:
-		var plank_y: float = deck.position.y + deck.size.y * fraction
-		draw_line(Vector2(deck.position.x, plank_y), Vector2(deck.end.x, plank_y), ROPE_COLOR)
-	for fraction in [0.15, 0.85]:
-		var rope_x: float = deck.position.x + deck.size.x * fraction
-		draw_rect(Rect2(rope_x - deck.size.x * 0.015, deck.position.y, deck.size.x * 0.03, deck.size.y), ROPE_COLOR)
+	_artwork.scale = hull_size / Vector2(_artwork.texture.get_width(), DECK_HEIGHT)
+	_artwork.position = _collider.position - hull_size * 0.5 - Vector2(0.0, DECK_TOP_Y * _artwork.scale.y)

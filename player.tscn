@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b0hrb8xrj1w4d"]
 
 [ext_resource type="Script" uid="uid://ngyshsce2hlu" path="res://player.gd" id="1_b26j0"]
-[ext_resource type="Resource" uid="uid://1kds5lshpwby" path="res://resources/default_movement_data.tres" id="2_n7ghd"]
+[ext_resource type="Resource" uid="uid://bwwy3offh85f7" path="res://resources/default_movement_data.tres" id="2_n7ghd"]
 [ext_resource type="Texture2D" uid="uid://cyd8olscdneir" path="res://assets/角色局内/魔王/攻击/1.png" id="3_pylmc"]
 [ext_resource type="Texture2D" uid="uid://rail08x46dkj" path="res://assets/角色局内/魔王/攻击/2.png" id="4_pbfsw"]
 [ext_resource type="Texture2D" uid="uid://cl5gw5yuyjvpp" path="res://assets/角色局内/魔王/攻击/3.png" id="5_5tmop"]
@@ -24,7 +24,6 @@
 [ext_resource type="Texture2D" uid="uid://bxnm2q7oamhby" path="res://assets/角色局内/魔王/待机/7.png" id="19_tkwlq"]
 [ext_resource type="Texture2D" uid="uid://2r48kvveagd7" path="res://assets/角色局内/魔王/待机/8.png" id="20_hl5qd"]
 [ext_resource type="Texture2D" uid="uid://1rnbbysde4tq" path="res://assets/角色局内/魔王/待机/9.png" id="21_ek41f"]
-[ext_resource type="Texture2D" uid="uid://ct3mr50x370my" path="res://assets/角色局内/魔王/跳跃/1.png" id="22_tkwlq"]
 [ext_resource type="Texture2D" uid="uid://7rp0oxxbdlbg" path="res://assets/角色局内/魔王/跳跃/2.png" id="23_hl5qd"]
 [ext_resource type="Texture2D" uid="uid://ccdm4wvcnks1t" path="res://assets/角色局内/魔王/跳跃/3.png" id="24_ek41f"]
 [ext_resource type="Texture2D" uid="uid://bkxy7tnyc4c0" path="res://assets/角色局内/魔王/跳跃/4.png" id="25_khis8"]
@@ -129,9 +128,6 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("22_tkwlq")
-}, {
-"duration": 1.0,
 "texture": ExtResource("23_hl5qd")
 }, {
 "duration": 1.0,
@@ -203,7 +199,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_interaction"]
-radius = 96.0833
+radius = 193.02332
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_interaction_prompt"]
 content_margin_left = 12.0
@@ -388,19 +384,20 @@ _data = {
 
 [node name="Player" type="CharacterBody2D" unique_id=1532610965 groups=["player"]]
 collision_layer = 8
-collision_mask = 177
+collision_mask = 8369
 floor_stop_on_slope = false
 floor_constant_speed = true
-floor_snap_length = 16.9
+floor_max_angle = 0.80285144
+floor_snap_length = 18.0
 script = ExtResource("1_b26j0")
 movement_data = ExtResource("2_n7ghd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1252094324]
 texture_filter = 1
 position = Vector2(0, -84)
-scale = Vector2(-0.5, 0.5)
+scale = Vector2(-1, 1)
 sprite_frames = SubResource("SpriteFrames_g81ma")
-animation = &"jump"
+animation = &"attack"
 frame = 3
 frame_progress = 1.0
 

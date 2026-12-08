@@ -62,6 +62,10 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 
+func get_flight_velocity() -> Vector2:
+	return Vector2.RIGHT.rotated(global_rotation) * _speed
+
+
 func _on_launch() -> void:
 	pass
 

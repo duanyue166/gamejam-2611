@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://dbpwsib80jw8g" path="res://assets/test/player/male_hero_template-design.png" id="1_86kq4"]
 [ext_resource type="Shader" uid="uid://dmep2e14dcior" path="res://resources/rewind_shadow.gdshader" id="2_shadow"]
 [ext_resource type="Script" uid="uid://cg71puhq5d80e" path="res://rewind_shadow.gd" id="3_script"]
+[ext_resource type="AudioStream" path="res://audio/clips/rewind_hold.wav" id="4_hold"]
 
 [sub_resource type="Animation" id="Animation_l53sd"]
 length = 0.001
@@ -89,6 +90,11 @@ autostart = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1109502094]
 libraries/ = SubResource("AnimationLibrary_uea5k")
+
+[node name="HoldSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_hold")
+volume_db = -6.0
+bus = &"SFX"
 
 [node name="Shadow" type="Sprite2D" parent="." unique_id=1522557516]
 texture_filter = 1

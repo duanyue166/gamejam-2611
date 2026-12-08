@@ -1,20 +1,15 @@
 [gd_scene format=3 uid="uid://cierkhr74cy63"]
 
 [ext_resource type="Script" uid="uid://b2j6dvjkb6nsq" path="res://hazards/arrow_projectile.gd" id="1_arrow"]
+[ext_resource type="Texture2D" path="res://assets/场景物件/飞箭.png" id="2_arrow"]
 
 [node name="ArrowProjectile" type="Node2D" unique_id=1695144124]
 top_level = true
 script = ExtResource("1_arrow")
 collision_mask = 25
 
-[node name="Shaft" type="Polygon2D" parent="." unique_id=606673633]
-color = Color(0.82, 0.58, 0.33, 1)
-polygon = PackedVector2Array(-33, -2, -8, -2, -8, 2, -33, 2)
-
-[node name="Fletching" type="Polygon2D" parent="." unique_id=881125905]
-color = Color(0.88, 0.34, 0.22, 1)
-polygon = PackedVector2Array(-34, -5, -27, -5, -23, 0, -27, 5, -34, 5, -30, 0)
-
-[node name="Tip" type="Polygon2D" parent="." unique_id=2018267999]
-color = Color(0.96, 0.86, 0.62, 1)
-polygon = PackedVector2Array(-11, -6, 0, 0, -11, 6, -8, 0)
+[node name="ArrowSprite" type="Sprite2D" parent="." unique_id=606673633]
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("2_arrow")
+centered = false
+offset = Vector2(-197, -20)

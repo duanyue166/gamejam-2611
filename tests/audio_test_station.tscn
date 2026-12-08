@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/audio_test_station.gd" id="1_station"]
+
+[sub_resource type="RectangleShape2D" id="InteractionShape"]
+size = Vector2(160, 220)
+
+[node name="AudioTestStation" type="Area2D"]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_station")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -135)
+shape = SubResource("InteractionShape")
+
+[node name="Post" type="Polygon2D" parent="."]
+color = Color(0.145, 0.2, 0.235, 1)
+polygon = PackedVector2Array(-9, -76, 9, -76, 9, 0, -9, 0)
+
+[node name="Sign" type="Polygon2D" parent="."]
+color = Color(0.106, 0.177, 0.215, 1)
+polygon = PackedVector2Array(-128, -147, 128, -147, 128, -69, -128, -69)
+
+[node name="Edge" type="Line2D" parent="."]
+points = PackedVector2Array(-128, -69, -128, -147, 128, -147, 128, -69)
+width = 3.0
+default_color = Color(0.459, 0.69, 0.659, 1)
+
+[node name="Name" type="Label" parent="."]
+offset_left = -122.0
+offset_top = -145.0
+offset_right = 122.0
+offset_bottom = -71.0
+theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.893, 0.962, 0.938, 1)
+horizontal_alignment = 1
+vertical_alignment = 1

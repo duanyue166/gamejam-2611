@@ -9,6 +9,8 @@ signal respawn_requested
 const CAMERA_ZOOM_STEP := 1.2
 const CAMERA_ZOOM_MIN := 0.05
 const CAMERA_ZOOM_MAX := 8.0
+const CameraEventEditor := preload("res://camera/debug_camera_event_editor.gd")
+const CameraEventSceneEdits := preload("res://camera/camera_event_scene_edits.gd")
 
 @export var enabled: bool
 @export var player: Node
@@ -26,7 +28,9 @@ const CAMERA_ZOOM_MAX := 8.0
 @onready var reload_button: Button = %ReloadButton
 @onready var respawn_button: Button = %RespawnButton
 @onready var move_button: Button = %MoveButton
+@onready var collision_shapes: CheckBox = %CollisionShapes
 @onready var camera_button: Button = %CameraButton
+@onready var camera_tools: MenuButton = %CameraTools
 @onready var place_objects: FoldableContainer = %PlaceObjects
 @onready var ball_collision_grid: GridContainer = %BallCollisionGrid
 @onready var place_ball_button: Button = %PlaceBallButton
@@ -39,6 +43,10 @@ var _follow_camera: Camera2D
 var _camera_dragging := false
 var _ball_layer_options: Dictionary[int, CheckBox] = {}
 var _ball_mask_options: Dictionary[int, CheckBox] = {}
+var _camera_event_editor: CameraEventEditor
+var _editing_stage: StageTemplate
+var _stage_camera: CameraController
+var _camera_was_free := false
 
 func _ready() -> void:
 	if not enabled:
@@ -49,11 +57,24 @@ func _ready() -> void:
 	reload_button.pressed.connect(reload_stage_requested.emit)
 	respawn_button.pressed.connect(respawn_requested.emit)
 	move_button.toggled.connect(_set_picking_position)
+	if OS.is_debug_build():
+		collision_shapes.set_pressed_no_signal(get_tree().debug_collisions_hint)
+		collision_shapes.toggled.connect(_set_collision_shapes_visible)
+	else:
+		collision_shapes.hide()
 	camera_button.toggled.connect(_set_camera_debug)
+	camera_tools.get_popup().add_item("CameraEvent 编辑", 0)
+	camera_tools.get_popup().id_pressed.connect(func(_id: int): _open_camera_event_editor())
+	_camera_event_editor = CameraEventEditor.new()
+	add_child(_camera_event_editor)
+	_camera_event_editor.close_requested.connect(_close_camera_event_editor)
+	_camera_event_editor.center_requested.connect(_center_debug_camera)
+	_camera_event_editor.preview_toggled.connect(_set_camera_event_preview)
 	place_objects.folding_changed.connect(_on_place_objects_folding_changed)
 	place_ball_button.toggled.connect(_set_placing_ball)
 	_build_ball_collision_options()
 	get_window().focus_exited.connect(_stop_camera_drag)
+	get_window().focus_exited.connect(_camera_event_editor.cancel_drag)
 	if player == null:
 		player = _find_player()
 	_data = player.get("movement_data") if player else null
@@ -69,6 +90,10 @@ func _ready() -> void:
 	_build_rows()
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(_camera_event_editor) and _camera_event_editor.visible:
+		if _camera_event_editor.handle_drag(event) or (event is InputEventKey and _camera_event_editor.handle_shortcut(event)):
+			get_viewport().set_input_as_handled()
+			return
 	if not _camera_dragging:
 		return
 	# Keep the drag active across UI controls and catch the release there too.
@@ -92,6 +117,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _free_camera.enabled and _handle_camera_mouse_button(event):
 			get_viewport().set_input_as_handled()
 			return
+		if _camera_event_editor.visible and _camera_event_editor.handle_world_click(event):
+			get_viewport().set_input_as_handled()
+			return
 		if place_ball_button.button_pressed and event.button_index in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]:
 			if get_viewport().gui_get_hovered_control() != null:
 				return
@@ -110,7 +138,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			if event.button_index == MOUSE_BUTTON_LEFT:
 				position_teleport_requested.emit(event.position)
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == toggle_key:
-		panels.visible = not panels.visible
+		if _camera_event_editor.visible:
+			_close_camera_event_editor()
+		else:
+			panels.visible = not panels.visible
 		_cancel_pending_scene_click()
 		get_viewport().set_input_as_handled()
 
@@ -129,12 +160,74 @@ func set_stage_actions(can_control_scene: bool, can_restart: bool) -> void:
 	teleport_button.disabled = spawn_picker.disabled
 	move_button.disabled = not can_control_scene
 	camera_button.disabled = not can_control_scene
+	camera_tools.disabled = not can_control_scene or not CameraEventSceneEdits.can_save(_editing_stage)
 	place_ball_button.disabled = not can_control_scene
 	reload_button.disabled = not can_restart
 	respawn_button.disabled = not can_restart
 	if not can_control_scene:
+		_close_camera_event_editor()
 		_cancel_pending_scene_click()
 		camera_button.button_pressed = false
+
+func set_camera_event_stage(stage: StageTemplate, camera: CameraController) -> void:
+	_close_camera_event_editor()
+	_editing_stage = stage
+	_stage_camera = camera
+	camera_tools.disabled = camera_button.disabled or not CameraEventSceneEdits.can_save(stage)
+
+func handle_camera_event_cancel() -> bool:
+	if not is_instance_valid(_camera_event_editor) or not _camera_event_editor.visible:
+		return false
+	_camera_event_editor.cancel_or_close()
+	return true
+
+func _open_camera_event_editor() -> void:
+	if camera_tools.disabled or _camera_event_editor.visible:
+		return
+	_cancel_pending_scene_click()
+	_camera_was_free = _free_camera.enabled
+	if not _camera_was_free:
+		camera_button.button_pressed = true
+	if not _free_camera.enabled:
+		return
+	panels.hide()
+	_camera_event_editor.open(_editing_stage, _stage_camera)
+	_set_camera_event_preview(false)
+
+func _close_camera_event_editor() -> void:
+	if not is_instance_valid(_camera_event_editor) or not _camera_event_editor.visible:
+		return
+	var focused := get_viewport().gui_get_focus_owner()
+	if focused != null and _camera_event_editor.is_ancestor_of(focused):
+		focused.release_focus()
+	_camera_event_editor.close()
+	_set_camera_event_preview(true)
+	_stop_camera_drag()
+	if not _camera_was_free:
+		camera_button.button_pressed = false
+	panels.show()
+
+func _set_camera_event_preview(running: bool) -> void:
+	get_tree().paused = not running
+
+func _center_debug_camera(world_position: Vector2) -> void:
+	_free_camera.position = world_position
+	_free_camera.force_update_scroll()
+
+func _set_collision_shapes_visible(show_shapes: bool) -> void:
+	var tree := get_tree()
+	tree.debug_collisions_hint = show_shapes
+	_refresh_collision_debug_draw(tree.root)
+
+func _refresh_collision_debug_draw(node: Node) -> void:
+	if node is CollisionShape2D or node is CollisionPolygon2D or node is RayCast2D or node is ShapeCast2D:
+		node.queue_redraw()
+	elif node is TileMapLayer and node.collision_visibility_mode == TileMapLayer.DEBUG_VISIBILITY_MODE_DEFAULT:
+		# Changing the hint alone does not invalidate existing tile debug drawing.
+		node.collision_visibility_mode = TileMapLayer.DEBUG_VISIBILITY_MODE_FORCE_SHOW
+		node.collision_visibility_mode = TileMapLayer.DEBUG_VISIBILITY_MODE_DEFAULT
+	for child in node.get_children(true):
+		_refresh_collision_debug_draw(child)
 
 func _set_camera_debug(active: bool) -> void:
 	if active:
@@ -146,6 +239,7 @@ func _set_camera_debug(active: bool) -> void:
 		_free_camera.zoom = _follow_camera.zoom
 		_free_camera.enabled = true
 		_free_camera.make_current()
+		_free_camera.force_update_scroll()
 	else:
 		_stop_camera_drag()
 		if is_instance_valid(_follow_camera):

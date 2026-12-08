@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="1_main"]
+[ext_resource type="PackedScene" path="res://tests/audio_test_stage.tscn" id="2_stage"]
+
+[node name="AudioTest" instance=ExtResource("1_main")]
+main_scene = ExtResource("2_stage")
+start_in_stage = true

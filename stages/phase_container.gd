@@ -37,9 +37,26 @@ func _ready() -> void:
 
 
 func _advance_phase() -> void:
+	_mount_phase(_active_index + 1)
+
+
+func get_active_phase() -> RoomPhase:
+	return _active_phase
+
+
+func restart_current_phase() -> void:
+	if _active_index >= 0:
+		_mount_phase(_active_index)
+
+
+func _on_phase_finished(phase: RoomPhase) -> void:
+	if is_instance_valid(phase) and phase == _active_phase:
+		_advance_phase()
+
+
+func _mount_phase(index: int) -> void:
 	if not is_inside_tree() or is_queued_for_deletion():
 		return
-	var index := _active_index + 1
 	if index >= phases.size():
 		if _active_index >= 0:
 			completed.emit()
@@ -54,7 +71,7 @@ func _advance_phase() -> void:
 	_active_index = index
 	_active_phase = phase
 	# A mechanism can finish during a physics callback.
-	phase.phase_finished.connect(_advance_phase, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
+	phase.phase_finished.connect(_on_phase_finished.bind(phase), CONNECT_DEFERRED | CONNECT_ONE_SHOT)
 	add_child(phase)
 	phase_changed.emit(index, phase)
 

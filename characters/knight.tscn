@@ -21,7 +21,6 @@
 [ext_resource type="Texture2D" uid="uid://dd5gsnlg881a8" path="res://assets/角色局内/骑士/待机/6.png" id="19_y76g7"]
 [ext_resource type="Texture2D" uid="uid://djiyul78hs4ll" path="res://assets/角色局内/骑士/待机/7.png" id="20_tdngx"]
 [ext_resource type="Texture2D" uid="uid://c2ww0fm0u0vjk" path="res://assets/角色局内/骑士/待机/8.png" id="21_nflgx"]
-[ext_resource type="Texture2D" uid="uid://c8q4rwsnf2tan" path="res://assets/角色局内/骑士/跳跃/1.png" id="22_7et7v"]
 [ext_resource type="Texture2D" uid="uid://d3nckt5y2nm5t" path="res://assets/角色局内/骑士/跳跃/2.png" id="23_h1ng4"]
 [ext_resource type="Texture2D" uid="uid://bsapwmlm0jelr" path="res://assets/角色局内/骑士/跳跃/3.png" id="24_6whfh"]
 [ext_resource type="Texture2D" uid="uid://dni688err4kwx" path="res://assets/角色局内/骑士/跳跃/4.png" id="25_p6gcs"]
@@ -32,29 +31,23 @@
 [ext_resource type="Texture2D" uid="uid://ciarqu2xhl21f" path="res://assets/角色局内/骑士/跑步/3.png" id="30_yqy1e"]
 [ext_resource type="Shape2D" uid="uid://dea0f3pb4jfbn" path="res://resources/collision_shapes/player_default_collision_shape.tres" id="31_43oi3"]
 [ext_resource type="Texture2D" uid="uid://bd761l5biy6cr" path="res://assets/角色局内/骑士/跑步/4.png" id="31_y76g7"]
-[ext_resource type="Script" uid="uid://okd0etht3yp0" path="res://interaction/rigid_body_support.gd" id="32_3gh47"]
 [ext_resource type="Texture2D" uid="uid://c3qafbmrjupy1" path="res://assets/角色局内/骑士/跑步/5.png" id="32_tdngx"]
-[ext_resource type="Script" uid="uid://bc401l5yoexw8" path="res://interaction/player_interaction_area.gd" id="33_0wcfi"]
-[ext_resource type="Script" uid="uid://cct03a0aq3qcr" path="res://combat/enemy_attack_area.gd" id="34_ur051"]
+[ext_resource type="Script" uid="uid://c6pso4iiy8uia" path="res://characters/knight.gd" id="34_knight"]
+[ext_resource type="PackedScene" uid="uid://cierkhr74cy63" path="res://hazards/arrow_projectile.tscn" id="arrow"]
+[ext_resource type="Script" uid="uid://b3u5uwuwg2he5" path="res://characters/knight/brain.gd" id="brain"]
+[ext_resource type="Shader" uid="uid://1lhnwhf1qlx0" path="res://enemies/altar_guardian_hit.gdshader" id="hit_flash"]
+[ext_resource type="Script" uid="uid://q4tsjcf0by0y" path="res://characters/knight/hurtbox.gd" id="hurtbox"]
+[ext_resource type="Script" uid="uid://cccog5vnyf3h3" path="res://hazards/homing_projectile_launcher.gd" id="launcher"]
+
+[sub_resource type="ShaderMaterial" id="HitFlash"]
+resource_local_to_scene = true
+shader = ExtResource("hit_flash")
+shader_parameter/flash_amount = 0.0
+shader_parameter/flash_color = Color(1, 0.1, 0.08, 1)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ytk75"]
 animations = [{
 "frames": [{
-"duration": 1.0,
-"texture": ExtResource("1_p6gcs")
-}, {
-"duration": 1.0,
-"texture": ExtResource("2_doihm")
-}, {
-"duration": 1.0,
-"texture": ExtResource("3_bik36")
-}, {
-"duration": 1.0,
-"texture": ExtResource("4_6ryti")
-}, {
-"duration": 1.0,
-"texture": ExtResource("5_yqy1e")
-}, {
 "duration": 1.0,
 "texture": ExtResource("6_y76g7")
 }, {
@@ -77,6 +70,45 @@ animations = [{
 }],
 "loop": 0,
 "name": &"attack_end",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_p6gcs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_doihm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bik36")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6ryti")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_yqy1e")
+}],
+"loop": 0,
+"name": &"attack_start",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_bik36")
+}],
+"loop": 0,
+"name": &"defense",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("30_yqy1e")
+}, {
+"duration": 1.0,
+"texture": ExtResource("31_y76g7")
+}],
+"loop": 0,
+"name": &"dodge",
 "speed": 10.0
 }, {
 "frames": [{
@@ -137,22 +169,19 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("22_7et7v")
-}, {
-"duration": 1.0,
 "texture": ExtResource("23_h1ng4")
 }, {
 "duration": 1.0,
 "texture": ExtResource("24_6whfh")
-}, {
-"duration": 1.0,
-"texture": ExtResource("25_p6gcs")
 }],
 "loop": 0,
 "name": &"jump",
-"speed": 10.0
+"speed": 12.0
 }, {
 "frames": [{
+"duration": 1.0,
+"texture": ExtResource("25_p6gcs")
+}, {
 "duration": 1.0,
 "texture": ExtResource("26_tw0ps")
 }, {
@@ -184,25 +213,6 @@ animations = [{
 "speed": 8.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_3b4po"]
-radius = 96.0833
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ktw6s"]
-content_margin_left = 12.0
-content_margin_top = 5.0
-content_margin_right = 12.0
-content_margin_bottom = 5.0
-bg_color = Color(0.06, 0.08, 0.11, 0.94)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.8, 0.71, 0.53, 0.65)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_right = 7
-corner_radius_bottom_left = 7
-
 [sub_resource type="Animation" id="Animation_urp6f"]
 length = 0.001
 tracks/0/type = "value"
@@ -215,7 +225,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [PackedVector2Array(52, -114, 74, -114, 105, -106, 135, -80, 143, -69, 143, -43, 130, -19, 104, -5, 77, -5, 45, -11, 51, -23, 62, -23, 86, -40, 92, -59, 89, -80, 81, -93, 67, -104, 45, -113)]
+"values": [PackedVector2Array(-43, -3, -43, -15, -25, -48, -10, -47, 17, -53, 47, -63, 55, -62, 67, -73, 64, -61, 57, -54, 41, -44, 43, -42, 30, -35, 8, -28, -29, -16)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -244,8 +254,8 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_ivps1"]
 resource_name = "attack"
-length = 0.42858573344498874
-step = 0.14285715
+length = 0.2
+step = 0.1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -253,10 +263,10 @@ tracks/0/path = NodePath("AttackArea/CollisionPolygon2D:polygon")
 tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.2857143),
+"times": PackedFloat32Array(0, 0.1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
-"values": [PackedVector2Array(52, -114, 74, -114, 105, -106, 135, -80, 143, -69, 143, -43, 130, -19, 104, -5, 77, -5, 45, -11, 51, -23, 62, -23, 86, -40, 92, -59, 89, -80, 81, -93, 67, -104, 45, -113), PackedVector2Array(87, -111, 112, -104, 136, -87, 148, -64, 148, -42, 136, -18, 115, -4, 99, -1, 74, -4, 42, -9, 48, -19, 77, -13, 99, -10, 116, -35, 121, -68, 107, -94)]
+"values": [PackedVector2Array(-43, -3, -43, -15, -25, -48, -10, -47, 17, -53, 47, -63, 55, -62, 67, -73, 64, -61, 57, -54, 41, -44, 43, -42, 30, -35, 8, -28, -29, -16), PackedVector2Array(54, -145, 54, -128, 67, -116, 79, -101, 87, -82, 89, -62, 86, -44, 76, -24, 60, -12, 41, -4, 12, 0, -13, -3, -34, -11, -55, -27, -53, -42, -41, -37, -20, -36, 0, -39, 19, -47, 33, -59, 42, -75, 46, -95, 44, -108, 32, -109, 41, -126)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -265,7 +275,7 @@ tracks/1/path = NodePath("AttackArea/CollisionPolygon2D:disabled")
 tracks/1/interp = 0
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.42858574),
+"times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -277,7 +287,7 @@ tracks/2/path = NodePath("AttackArea/CollisionPolygon2D:visible")
 tracks/2/interp = 0
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0, 0.42858574),
+"times": PackedFloat32Array(0, 0.2),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
@@ -290,69 +300,58 @@ _data = {
 }
 
 [node name="Knight" type="CharacterBody2D" unique_id=747069720]
+process_physics_priority = 1
+collision_layer = 4096
+collision_mask = 1041
+script = ExtResource("34_knight")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=371837992]
 texture_filter = 1
+material = SubResource("HitFlash")
 position = Vector2(6, -93)
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_ytk75")
-animation = &"run"
-frame = 4
-frame_progress = 0.12867402
+animation = &"attack"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1215343131]
 position = Vector2(0, -80)
 shape = ExtResource("31_43oi3")
 
-[node name="RigidBodySupport" type="RayCast2D" parent="." unique_id=1101209927]
-position = Vector2(0, -49)
-enabled = false
-script = ExtResource("32_3gh47")
-
-[node name="InteractionArea" type="Area2D" parent="." unique_id=1366471624]
-position = Vector2(0, -97)
-collision_layer = 0
-collision_mask = 2
-monitorable = false
-script = ExtResource("33_0wcfi")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=92587175]
-position = Vector2(0, 1)
-shape = SubResource("CircleShape2D_3b4po")
-debug_color = Color(0.6745098, 0.30588236, 1, 0.41960785)
-
-[node name="InteractionPrompt" type="Label" parent="InteractionArea" unique_id=417777993]
-visible = false
-z_index = 10
-theme_override_colors/font_color = Color(0.99, 0.96, 0.88, 1)
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_ktw6s")
-horizontal_alignment = 1
-
-[node name="HazardDetector" type="Area2D" parent="." unique_id=1701482616]
-position = Vector2(0, -49)
-collision_layer = 0
-collision_mask = 4
-monitorable = false
-
-[node name="HazardBox" type="CollisionShape2D" parent="HazardDetector" unique_id=1591028449]
-position = Vector2(0, -31)
-shape = ExtResource("31_43oi3")
-
 [node name="AttackArea" type="Area2D" parent="." unique_id=1354481929]
-position = Vector2(-8, -8)
 collision_layer = 0
-collision_mask = 32
+collision_mask = 552
 monitorable = false
-script = ExtResource("34_ur051")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AttackArea" unique_id=516244041]
 visible = false
-scale = Vector2(0.8188775, 1)
-polygon = PackedVector2Array(52, -114, 74, -114, 105, -106, 135, -80, 143, -69, 143, -43, 130, -19, 104, -5, 77, -5, 45, -11, 51, -23, 62, -23, 86, -40, 92, -59, 89, -80, 81, -93, 67, -104, 45, -113)
+polygon = PackedVector2Array(-43, -3, -43, -15, -25, -48, -10, -47, 17, -53, 47, -63, 55, -62, 67, -73, 64, -61, 57, -54, 41, -44, 43, -42, 30, -35, 8, -28, -29, -16)
 disabled = true
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1134510602]
+callback_mode_process = 2
 libraries/ = SubResource("AnimationLibrary_7jkxn")
 
-[connection signal="area_entered" from="AttackArea" to="AttackArea" method="hit_enemy"]
+[node name="Brain" type="Node" parent="." unique_id=575166741]
+script = ExtResource("brain")
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=28552073]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("hurtbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1214301978]
+position = Vector2(0, -80)
+shape = ExtResource("31_43oi3")
+
+[node name="Launcher" type="Node2D" parent="." unique_id=811032921 node_paths=PackedStringArray("projectile_template")]
+position = Vector2(0, -114)
+script = ExtResource("launcher")
+projectile_template = NodePath("Arrow")
+projectile_speed = 490.0
+projectile_lifetime = 4.5
+
+[node name="Arrow" parent="Launcher" unique_id=1597440344 instance=ExtResource("arrow")]
+collision_mask = 537
+breaks_stone = true
+explosive = true

@@ -35,8 +35,14 @@ func hit_enemy(area: Area2D) -> void:
 	if _hit_enemies.has(enemy_id):
 		return
 	_hit_enemies[enemy_id] = true
-	enemy.take_damage(damage, get_parent())
+	var source := self if is_in_group(&"stone_impact") else get_parent()
+	enemy.take_damage(damage, source)
 
 
 func reset_hits() -> void:
 	_hit_enemies.clear()
+
+
+## A second area of the same attack can cover new targets without hitting one twice.
+func exclude_hits_from(area: EnemyAttackArea) -> void:
+	_hit_enemies.merge(area._hit_enemies)

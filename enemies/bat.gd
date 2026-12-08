@@ -1,8 +1,9 @@
 extends Enemy
 
+signal dive_started
+
 enum State { IDLE, AIM, DIVE, RETREAT }
 
-const WORLD_COLLISION_MASK := 1 << 0
 const PLAYER_COLLISION_MASK := 1 << 3
 
 @export_group("Detection")
@@ -39,7 +40,7 @@ var _player_query := PhysicsShapeQueryParameters2D.new()
 
 func _ready() -> void:
 	_world_query.shape = _collision_shape.shape
-	_world_query.collision_mask = WORLD_COLLISION_MASK
+	_world_query.collision_mask = collision_mask
 	_player_query.shape = _collision_shape.shape
 	_player_query.collision_mask = PLAYER_COLLISION_MASK
 
@@ -76,6 +77,7 @@ func _physics_process(delta: float) -> void:
 				_dive_direction = offset.normalized()
 				_distance_left = maxf(dive_distance, offset.length()) if offset != Vector2.ZERO else 0.0
 				_state = State.DIVE
+				dive_started.emit()
 		State.DIVE:
 			_dive(delta)
 		State.RETREAT:

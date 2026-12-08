@@ -13,6 +13,10 @@ func on_interaction_pressed() -> void:
 	pass
 
 
+func on_interaction_progress(_progress: float) -> void:
+	pass
+
+
 func on_interaction_released() -> void:
 	pass
 

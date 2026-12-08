@@ -8,6 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://de5y31c5u8e20" path="res://assets/角色局内/女巫/5.png" id="6_383lm"]
 [ext_resource type="Texture2D" uid="uid://4mam5dflg0gn" path="res://assets/角色局内/女巫/6.png" id="7_5mdyt"]
 [ext_resource type="Texture2D" uid="uid://bety70mhr68w" path="res://assets/角色局内/女巫/7.png" id="8_i18gy"]
+[ext_resource type="Script" uid="uid://d1l7m4qsdk7w6" path="res://effects/visibility_transition_2d.gd" id="9_transition"]
+[ext_resource type="Script" uid="uid://bmn2qqm6nxa81" path="res://effects/paper_flip_effect.gd" id="10_flip"]
+
+[sub_resource type="Resource" id="Resource_witch_flip"]
+script = ExtResource("10_flip")
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_witch"]
 animations = [{
@@ -44,7 +49,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_witch"]
-size = Vector2(168, 155)
+size = Vector2(284, 354)
 
 [node name="Witch" type="Area2D" unique_id=1008812104]
 collision_layer = 2
@@ -52,10 +57,14 @@ collision_mask = 8
 script = ExtResource("1_witch")
 interaction_text = "与女巫交谈"
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1891454592]
+[node name="Visual" type="Node2D" parent="." unique_id=30727064]
+script = ExtResource("9_transition")
+effect = SubResource("Resource_witch_flip")
+starts_revealed = false
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" unique_id=1891454592]
 texture_filter = 1
-position = Vector2(0, -87)
-scale = Vector2(0.5, 0.5)
+position = Vector2(0, -173)
 sprite_frames = SubResource("SpriteFrames_witch")
 animation = &"blink"
 autoplay = "idle"
@@ -67,7 +76,7 @@ flip_h = true
 one_shot = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1358415636]
-position = Vector2(0, -77.5)
+position = Vector2(0, -177)
 shape = SubResource("RectangleShape2D_witch")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

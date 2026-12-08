@@ -113,6 +113,8 @@ func _update_press(delta: float) -> void:
 	var duration := target.get_hold_duration()
 	if _hold_elapsed >= duration or is_equal_approx(_hold_elapsed, duration):
 		_finish_press()
+	else:
+		target.on_interaction_progress(_hold_elapsed / duration)
 
 
 func _finish_press() -> void:

@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://characters/knight.tscn" id="1_knight"]
+[ext_resource type="PackedScene" path="res://player.tscn" id="2_player"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1600, 80)
+
+[node name="TestKnight" type="Node2D"]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(960, 740)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="Polygon2D" type="Polygon2D" parent="Floor"]
+color = Color(0.38, 0.39, 0.43, 1)
+polygon = PackedVector2Array(-800, -40, 800, -40, 800, 40, -800, 40)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(780, 700)
+
+[node name="Knight" parent="." instance=ExtResource("1_knight")]
+position = Vector2(1040, 700)
+starts_facing_right = false
+debug_control_enabled = true
+
+[node name="Controls" type="Label" parent="."]
+offset_left = 160.0
+offset_top = 160.0
+theme_override_font_sizes/font_size = 28
+text = "骑士：F / G 移动，T 跳跃，R 攻击，Y 格挡\n玩家：A / D 移动，空格跳跃，C 攻击"

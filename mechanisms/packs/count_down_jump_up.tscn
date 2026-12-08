@@ -12,7 +12,7 @@ size = Vector2(168, 20)
 [node name="CountdownPlatform" parent="." unique_id=1010250108 instance=ExtResource("1_moyod")]
 position = Vector2(618, 341)
 
-[node name="Label3" type="Label" parent="CountdownPlatform" unique_id=1768238360]
+[node name="Label3" type="Label" parent="CountdownPlatform/Visual" unique_id=1768238360]
 offset_left = -71.0
 offset_top = -38.0
 offset_right = 59.0
@@ -23,7 +23,7 @@ text = "倒计时平台"
 [node name="CountdownPlatform2" parent="." unique_id=288962988 instance=ExtResource("1_moyod")]
 position = Vector2(129, 216)
 
-[node name="Label3" type="Label" parent="CountdownPlatform2" unique_id=1299421035]
+[node name="Label3" type="Label" parent="CountdownPlatform2/Visual" unique_id=1299421035]
 offset_left = -71.0
 offset_top = -38.0
 offset_right = 59.0
@@ -34,7 +34,7 @@ text = "倒计时平台"
 [node name="CountdownPlatform3" parent="." unique_id=103145194 instance=ExtResource("1_moyod")]
 position = Vector2(462, -19)
 
-[node name="Label3" type="Label" parent="CountdownPlatform3" unique_id=1298772649]
+[node name="Label3" type="Label" parent="CountdownPlatform3/Visual" unique_id=1298772649]
 offset_left = -71.0
 offset_top = -38.0
 offset_right = 59.0
@@ -63,3 +63,7 @@ shape = SubResource("RectangleShape2D_g81ma")
 [connection signal="finished" from="InteractButton" to="CountdownPlatform" method="activate"]
 [connection signal="finished" from="InteractButton" to="CountdownPlatform2" method="activate"]
 [connection signal="finished" from="InteractButton" to="CountdownPlatform3" method="activate"]
+
+[editable path="CountdownPlatform"]
+[editable path="CountdownPlatform2"]
+[editable path="CountdownPlatform3"]

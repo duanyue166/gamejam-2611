@@ -168,14 +168,7 @@ position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_gosjh")
 
 [node name="Trampoline" parent="B" index="3" unique_id=752445194 instance=ExtResource("5_5jaxn")]
-modulate = Color(3.1766297e-06, 0.66097784, 0.40798846, 1)
 position = Vector2(1470, 3828)
-
-[node name="ColorRect" type="ColorRect" parent="B/Trampoline" index="1" unique_id=1920515389]
-offset_left = -94.0
-offset_top = -12.0
-offset_right = 98.0
-offset_bottom = 12.0
 
 [node name="FlatMedal1" type="Sprite2D" parent="B" index="4" unique_id=1033994215]
 position = Vector2(1788, 2667)
@@ -230,18 +223,11 @@ text = "下一个"
 [node name="PressurePlate" parent="C/Mushroom" index="0" unique_id=1382340038 instance=ExtResource("8_momfm")]
 position = Vector2(738, 4441)
 
-[node name="ColorRect" type="ColorRect" parent="C/Mushroom/PressurePlate" index="0" unique_id=151409644]
-offset_left = -114.0
-offset_top = 23.0
-offset_right = 70.0
-offset_bottom = 39.0
-color = Color(0.5370113, 0.5370113, 0.5370113, 1)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="C/Mushroom/PressurePlate" index="1" unique_id=1414744231]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="C/Mushroom/PressurePlate" index="0" unique_id=1414744231]
 position = Vector2(-22, 32)
 shape = SubResource("RectangleShape2D_xsxfr")
 
-[node name="Label2" type="Label" parent="C/Mushroom/PressurePlate" index="2" unique_id=1248486795]
+[node name="Label2" type="Label" parent="C/Mushroom/PressurePlate" index="1" unique_id=1248486795]
 offset_left = -106.0
 offset_top = -17.0
 offset_right = 71.0
@@ -265,14 +251,7 @@ anchor_b = NodePath("../B")
 move_speed = 549.0
 
 [node name="Trampoline" parent="C/Mushroom/MovingPlatform" index="0" unique_id=2145945955 instance=ExtResource("5_5jaxn")]
-modulate = Color(0.40392157, 0.8627451, 0.6627451, 1)
 position = Vector2(32, -8.000001)
-
-[node name="ColorRect" type="ColorRect" parent="C/Mushroom/MovingPlatform/Trampoline" index="1" unique_id=963034311]
-offset_left = -94.0
-offset_top = -12.0
-offset_right = 98.0
-offset_bottom = 12.0
 
 [node name="Label2" type="Label" parent="C/Mushroom/MovingPlatform" index="1" unique_id=1662369946]
 offset_left = -8.0
@@ -286,24 +265,17 @@ text = "蘑菇蹦床"
 
 [node name="PressurePlate2" parent="C/Bridge" index="0" unique_id=59415461 instance=ExtResource("8_momfm")]
 position = Vector2(1328, 4808)
+texture_variant = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="C/Bridge/PressurePlate2" index="0" unique_id=1050980379]
 position = Vector2(176, -72)
 shape = SubResource("RectangleShape2D_xsxfr")
 
-[node name="ColorRect" type="ColorRect" parent="C/Bridge/PressurePlate2" index="1" unique_id=2062937277]
-offset_left = 80.0
-offset_top = -88.0
-offset_right = 216.0
-offset_bottom = -64.0
-color = Color(0.4506483, 0.4506483, 0.45064825, 1)
-
-[node name="Label2" type="Label" parent="C/Bridge/PressurePlate2/ColorRect" index="0" unique_id=2134410489]
-layout_mode = 0
-offset_left = 24.0
-offset_top = -24.0
-offset_right = 117.0
-offset_bottom = 16.0
+[node name="Label2" type="Label" parent="C/Bridge/PressurePlate2" index="1" unique_id=2134410489]
+offset_left = 104.0
+offset_top = -112.0
+offset_right = 197.0
+offset_bottom = -72.0
 theme_override_font_sizes/font_size = 28
 text = "桥-踏板"
 
@@ -451,7 +423,7 @@ node_a = NodePath("../Pivot")
 node_b = NodePath("../Beam")
 softness = 0.52
 
-[node name="Beam" type="RigidBody2D" parent="E/Seesaw" index="1" unique_id=722705371]
+[node name="Beam" type="RigidBody2D" parent="E/Seesaw" index="1" unique_id=722705371 groups=["vertical_platform_launch"]]
 collision_layer = 129
 mass = 1.925
 angular_damp_mode = 1

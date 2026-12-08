@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cii41t6efvk5d"]
 
 [ext_resource type="Script" uid="uid://cqtewxdtn3u20" path="res://enemies/bat.gd" id="1_bat"]
+[ext_resource type="Script" path="res://audio/spatial_sfx.gd" id="2_sound"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
 size = Vector2(50, 30)
@@ -37,3 +38,11 @@ polygon = PackedVector2Array(2, -4, 7, -3, 11, -4, 17, -7, 15, 0, 10, 2, 7, 0, 4
 [node name="Fangs" type="Polygon2D" parent="Visual" unique_id=1517512282]
 color = Color(0.85, 0.78, 0.85, 1)
 polygon = PackedVector2Array(8, 7, 19, 4, 16, 11, 14, 7, 10, 13)
+
+[node name="DiveSound" type="AudioStreamPlayer2D" parent="."]
+max_distance = 1000.0
+bus = &"SFX"
+script = ExtResource("2_sound")
+event = &"bat_dive"
+
+[connection signal="dive_started" from="." to="DiveSound" method="play_event"]

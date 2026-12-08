@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://cpvlxtji2iufl" path="res://hazards/falling_hazard.gd" id="1_fall"]
+[ext_resource type="Texture2D" path="res://assets/场景物件/飞箭.png" id="2_arrow"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_arrow"]
+radius = 6.0
+height = 68.0
+
+[node name="FallingArrow" type="Area2D"]
+collision_layer = 4
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_fall")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -2)
+shape = SubResource("CapsuleShape2D_arrow")
+
+[node name="ArrowSprite" type="Sprite2D" parent="."]
+position = Vector2(0, 32)
+rotation = 1.5707964
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("2_arrow")
+centered = false
+offset = Vector2(-197, -20)

@@ -135,7 +135,7 @@ _data = {
 [node name="AltarGuardian" type="CharacterBody2D" unique_id=1481011300]
 process_physics_priority = 1
 collision_layer = 32
-collision_mask = 25
+collision_mask = 1049
 platform_floor_layers = 17
 script = ExtResource("1_guardian")
 

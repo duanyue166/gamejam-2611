@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://yeoavjbwaut6"]
 
 [ext_resource type="Script" uid="uid://b5wjhgq3ef261" path="res://interaction/interact_button.gd" id="1_button"]
+[ext_resource type="Script" path="res://audio/spatial_sfx.gd" id="2_sound"]
+[ext_resource type="Texture2D" path="res://assets/场景物件/拉杆.png" id="3_handle"]
+[ext_resource type="Texture2D" path="res://assets/场景物件/拉板底座.png" id="4_base"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_interaction"]
 size = Vector2(72, 72)
@@ -17,12 +20,22 @@ position = Vector2(0, -28)
 shape = SubResource("RectangleShape2D_interaction")
 debug_color = Color(0.6745098, 0.30588236, 1, 0.41960785)
 
-[node name="Handle" type="Polygon2D" parent="." unique_id=138251763]
-position = Vector2(0, -13)
+[node name="Handle" type="Sprite2D" parent="." unique_id=138251763]
+position = Vector2(0, -14)
 rotation = -0.9599311
-color = Color(0.94, 0.65, 0.28, 1)
-polygon = PackedVector2Array(-3, 0, -3, -21, -7, -21, -7, -31, 7, -31, 7, -21, 3, -21, 3, 0)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("3_handle")
+offset = Vector2(0, -51)
 
-[node name="Base" type="Polygon2D" parent="." unique_id=744980206]
-color = Color(0.28, 0.34, 0.41, 1)
-polygon = PackedVector2Array(-18, 0, -18, -8, -10, -15, 10, -15, 18, -8, 18, 0)
+[node name="Base" type="Sprite2D" parent="." unique_id=744980206]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("4_base")
+offset = Vector2(0, -33.5)
+
+[node name="ActivationSound" type="AudioStreamPlayer2D" parent="."]
+max_distance = 550.0
+bus = &"SFX"
+script = ExtResource("2_sound")
+event = &"switch_activated"
+
+[connection signal="finished" from="." to="ActivationSound" method="play_event"]

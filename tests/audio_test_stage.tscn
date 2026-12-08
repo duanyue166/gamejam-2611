@@ -1,0 +1,252 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://stages/StageTemplate.tscn" id="1_template"]
+[ext_resource type="PackedScene" path="res://tests/audio_test_station.tscn" id="2_station"]
+[ext_resource type="Script" path="res://interaction/dialogue_trigger.gd" id="3_trigger"]
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="4_data"]
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="5_line"]
+[ext_resource type="Script" path="res://camera/camera_profile.gd" id="6_profile"]
+[ext_resource type="Script" path="res://camera/camera_boundary.gd" id="7_boundary"]
+
+[sub_resource type="Resource" id="FirstLine"]
+script = ExtResource("5_line")
+text = "文字会逐字出现，并伴随打字音。按 E 可显示这一行的全文。"
+
+[sub_resource type="Resource" id="SecondLine"]
+script = ExtResource("5_line")
+text = "读完后按 E 继续。可以在暂停菜单的设置中切换文字速度。"
+
+[sub_resource type="Resource" id="AudioTestDialogue"]
+script = ExtResource("4_data")
+id = &"audio_test"
+lines = Array[ExtResource("5_line")]([SubResource("FirstLine"), SubResource("SecondLine")])
+
+[sub_resource type="RectangleShape2D" id="SideWall"]
+size = Vector2(32, 3200)
+
+[sub_resource type="Resource" id="AudioTestCamera"]
+script = ExtResource("6_profile")
+follow_mode = 2
+target_offset = Vector2(0, -295)
+zoom = Vector2(0.66, 0.66)
+
+[node name="AudioTestStage" node_paths=PackedStringArray("camera_boundary") instance=ExtResource("1_template")]
+camera_profile = SubResource("AudioTestCamera")
+camera_boundary = NodePath("CameraBoundary")
+
+[node name="PlatformLayer" parent="." index="1" unique_id=598591730]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAEAAAABAAAAAAABAAEAAAACAAAAAAABAAEAAAADAAAAAAABAAEAAAAEAAAAAAABAAEAAAAFAAAAAAABAAAAAAAGAAAAAAABAAAAAAAHAAAAAAABAAAAAAAIAAAAAAABAAAAAAAJAAAAAAABAAAAAAA=")
+
+[node name="SpawnPoint" parent="." index="3" unique_id=1601979544]
+position = Vector2(355, -94)
+
+[node name="StageBackground" parent="." index="10" unique_id=390412010]
+visible = false
+
+[node name="Backdrop" type="CanvasLayer" parent="."]
+layer = -9
+
+[node name="Color" type="ColorRect" parent="Backdrop"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.086, 0.132, 0.168, 1)
+
+[node name="SideWalls" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="Left" type="CollisionShape2D" parent="SideWalls"]
+position = Vector2(-12, -1500)
+shape = SubResource("SideWall")
+
+[node name="Right" type="CollisionShape2D" parent="SideWalls"]
+position = Vector2(4152, -1500)
+shape = SubResource("SideWall")
+
+[node name="Title" type="Label" parent="."]
+offset_left = 120.0
+offset_top = -700.0
+offset_right = 1970.0
+offset_bottom = -595.0
+theme_override_colors/font_color = Color(0.93, 0.96, 0.925, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.09, 0.115, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 86
+text = "音效测试"
+horizontal_alignment = 1
+
+[node name="Controls" type="Label" parent="."]
+offset_left = 120.0
+offset_top = -575.0
+offset_right = 1970.0
+offset_bottom = -505.0
+theme_override_colors/font_color = Color(0.93, 0.96, 0.925, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.09, 0.115, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 53
+text = "← / → 移动   ·   E 试听   ·   空格跳跃   ·   U 石化"
+horizontal_alignment = 1
+
+[node name="NormalFloor" type="Label" parent="."]
+offset_left = 120.0
+offset_top = -456.0
+offset_right = 1970.0
+offset_bottom = -393.0
+theme_override_colors/font_color = Color(0.76, 0.84, 0.87, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.09, 0.115, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 48
+text = "普通地面"
+horizontal_alignment = 1
+
+[node name="ForestFloor" type="Label" parent="."]
+offset_left = 2130.0
+offset_top = -456.0
+offset_right = 4020.0
+offset_bottom = -393.0
+theme_override_colors/font_color = Color(0.71, 0.91, 0.73, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.09, 0.115, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 48
+text = "森林地面"
+horizontal_alignment = 1
+
+[node name="RewindHint" type="Label" parent="."]
+offset_left = 120.0
+offset_top = -377.0
+offset_right = 1970.0
+offset_bottom = -321.0
+theme_override_colors/font_color = Color(0.93, 0.96, 0.925, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.09, 0.115, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 40
+text = "H / V 放置回溯点，再按一次回溯"
+horizontal_alignment = 1
+
+
+[node name="Sword" parent="." index="15" instance=ExtResource("2_station")]
+position = Vector2(355, 0)
+interaction_text = "试听挥剑"
+event = &"sword_swing"
+
+[node name="Name" parent="Sword" index="3"]
+text = "挥剑"
+
+[node name="Transform" parent="." index="16" instance=ExtResource("2_station")]
+position = Vector2(715, 0)
+interaction_text = "试听石化变化"
+event = &"stone_transform"
+
+[node name="Name" parent="Transform" index="3"]
+text = "石化变化"
+
+[node name="Impact" parent="." index="17" instance=ExtResource("2_station")]
+position = Vector2(1075, 0)
+interaction_text = "试听石化落地"
+event = &"stone_land"
+
+[node name="Name" parent="Impact" index="3"]
+text = "石化落地"
+
+[node name="NormalStep" parent="." index="18" instance=ExtResource("2_station")]
+position = Vector2(1435, 0)
+interaction_text = "试听普通脚步"
+event = &"footstep_normal"
+
+[node name="Name" parent="NormalStep" index="3"]
+text = "普通脚步"
+
+[node name="Switch" parent="." index="19" instance=ExtResource("2_station")]
+position = Vector2(1795, 0)
+interaction_text = "试听拉杆"
+event = &"switch_activated"
+
+[node name="Name" parent="Switch" index="3"]
+text = "拉杆"
+
+[node name="ForestStep" parent="." index="20" instance=ExtResource("2_station")]
+position = Vector2(2260, 0)
+interaction_text = "试听森林脚步"
+event = &"footstep_forest"
+
+[node name="Name" parent="ForestStep" index="3"]
+text = "森林脚步"
+
+[node name="Bat" parent="." index="21" instance=ExtResource("2_station")]
+position = Vector2(2605, 0)
+interaction_text = "试听蝙蝠"
+event = &"bat_dive"
+
+[node name="Name" parent="Bat" index="3"]
+text = "蝙蝠"
+
+[node name="Pickup" parent="." index="22" instance=ExtResource("2_station")]
+position = Vector2(2950, 0)
+interaction_text = "试听拾取"
+event = &"item_obtained"
+
+[node name="Name" parent="Pickup" index="3"]
+text = "拾取"
+
+[node name="Confirm" parent="." index="23" instance=ExtResource("2_station")]
+position = Vector2(3295, 0)
+interaction_text = "试听界面确认"
+event = &"ui_confirm"
+
+[node name="Name" parent="Confirm" index="3"]
+text = "界面确认"
+
+[node name="Cancel" parent="." index="24" instance=ExtResource("2_station")]
+position = Vector2(3640, 0)
+interaction_text = "试听界面返回"
+event = &"ui_cancel"
+
+[node name="Name" parent="Cancel" index="3"]
+text = "界面返回"
+
+[node name="Dialogue" parent="." index="25" instance=ExtResource("2_station")]
+position = Vector2(3985, 0)
+interaction_text = "试听对话打字"
+script = ExtResource("3_trigger")
+dialogue = SubResource("AudioTestDialogue")
+repeatable = true
+
+[node name="Name" parent="Dialogue" index="3"]
+text = "对话打字"
+
+[node name="JumpLanding" parent="." instance=ExtResource("2_station")]
+position = Vector2(100, 0)
+interaction_text = "试听跳落地"
+event = &"jump_land"
+
+[node name="Name" parent="JumpLanding" index="3"]
+text = "跳落地"
+
+[node name="RewindFinish" parent="." instance=ExtResource("2_station")]
+position = Vector2(2030, 0)
+interaction_text = "试听回溯结束"
+event = &"rewind_finish"
+
+[node name="Name" parent="RewindFinish" index="3"]
+text = "回溯结束"
+
+[node name="CameraBoundary" type="Node2D" parent="."]
+script = ExtResource("7_boundary")
+bounds = Rect2(-40, -1250, 4220, 1640)
+
+[editable path="Sword"]
+[editable path="Transform"]
+[editable path="Impact"]
+[editable path="NormalStep"]
+[editable path="Switch"]
+[editable path="ForestStep"]
+[editable path="Bat"]
+[editable path="Pickup"]
+[editable path="Confirm"]
+[editable path="Cancel"]
+[editable path="Dialogue"]
+[editable path="JumpLanding"]
+[editable path="RewindFinish"]

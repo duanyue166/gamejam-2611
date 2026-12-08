@@ -110,7 +110,7 @@ func _on_ship_arrived() -> void:
 func _on_pool_down_1_finished() -> void:
 	_set_reservoir_step(ReservoirStep.DRAINING_TO_MID)
 	_save_reservoir_checkpoint(_pool_down_1)
-	$ReservoirHazards.collision_layer = 0
+	await $Reservoir/StoneGateUp.open()
 	$Reservoir/EastDockStep.show()
 	$Reservoir/EastDockStep/CollisionShape2D.disabled = false
 	await _lower_water($Reservoir/WaterMid.position.y)
@@ -123,6 +123,7 @@ func _on_pool_down_1_finished() -> void:
 func _on_pool_down_2_finished() -> void:
 	_set_reservoir_step(ReservoirStep.DRAINING_TO_LOW)
 	_save_reservoir_checkpoint(_pool_down_2)
+	await $Reservoir/StoneGateLow.open()
 	await _lower_water($Reservoir/WaterLow.position.y)
 	_set_reservoir_step(ReservoirStep.COMPLETE)
 
@@ -165,6 +166,13 @@ func _on_brake_entered(body: Node2D) -> void:
 	_brake_struck = true
 	$RollingGallery/Brake/Crystal.modulate = Color("#b1f6d6")
 	$RollingGallery/Gate.open()
+
+
+func _set_boulder_chute_pressed(pressed: bool) -> void:
+	var collider: CollisionShape2D = $RollingGallery/BoulderChute/PlayerSupport/CollisionShape2D
+	var shape: RectangleShape2D = collider.shape
+	var compressed_ratio := float(PressurePlate.STONE_PRESSED.get_height()) / PressurePlate.STONE_IDLE.get_height()
+	collider.position.y = shape.size.y * (1.0 - compressed_ratio) if pressed else 0.0
 
 
 func _on_low_crystal_activated() -> void:

@@ -15,13 +15,13 @@ func _ready() -> void:
 	_scene_list.item_activated.connect(_request_scene)
 	_scene_list.item_selected.connect(func(_index: int) -> void: _status.hide())
 	_enter.pressed.connect(_request_selected_scene)
-	_back.pressed.connect(cancelled.emit)
+	_back.pressed.connect(_cancel)
 
 
 func _input(event: InputEvent) -> void:
-	if visible and event.is_action_pressed(&"ui_cancel"):
+	if visible and event is InputEventKey and event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
-		cancelled.emit()
+		_cancel()
 
 
 func show_picker() -> void:
@@ -46,9 +46,6 @@ func show_picker() -> void:
 	if has_scenes:
 		_scene_list.select(0)
 		_scene_list.ensure_current_is_visible()
-		_scene_list.grab_focus()
-	else:
-		_back.grab_focus()
 
 
 func show_load_error() -> void:
@@ -63,4 +60,10 @@ func _request_selected_scene() -> void:
 
 
 func _request_scene(index: int) -> void:
+	AudioManager.sfx.play_event(&"ui_confirm")
 	scene_requested.emit(_scene_list.get_item_metadata(index) as PackedScene)
+
+
+func _cancel() -> void:
+	AudioManager.sfx.play_event(&"ui_cancel")
+	cancelled.emit()

@@ -1,4 +1,4 @@
-extends DialogueTrigger
+extends ProximityDialogueCharacter
 
 # The blink frames go between source frames 2 and 5.
 const BLINK_INSERT_FRAME := 2
@@ -23,14 +23,14 @@ const MATERIAL_TOPICS := {
 	],
 }
 
-@onready var _sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var _sprite: AnimatedSprite2D = $Visual/AnimatedSprite2D
 @onready var _blink_timer: Timer = $BlinkTimer
-@onready var _interaction_shape: CollisionShape2D = $CollisionShape2D
 
 var _topic_index := 0
 
 
 func _ready() -> void:
+	super._ready()
 	_sprite.frame_changed.connect(_on_sprite_frame_changed)
 	_sprite.animation_finished.connect(_on_sprite_animation_finished)
 	_schedule_blink()
@@ -50,10 +50,6 @@ func _on_sprite_animation_finished() -> void:
 		_schedule_blink()
 		_sprite.play(&"idle")
 		_sprite.set_frame_and_progress(BLINK_INSERT_FRAME, 0.0)
-
-
-func accepts_pointer_at(world_position: Vector2) -> bool:
-	return _interaction_shape.shape.get_rect().has_point(_interaction_shape.to_local(world_position))
 
 
 func mark_finished(played_dialogue: DialogueData) -> void:

@@ -1,8 +1,18 @@
+@tool
 class_name Trampoline
 extends StaticBody2D
 
 ## Base launch strength in pixels of vertical rise for an upward-facing bed.
 @export_range(1.0, 2048.0, 1.0, "or_greater", "suffix:px") var bounce_height: float = 320.0
+
+@onready var _bed: CollisionShape2D = $CollisionShape2D
+@onready var _mushroom: AnimatedSprite2D = $CollisionShape2D/Mushroom
+
+
+func _ready() -> void:
+	_fit_mushroom()
+	if Engine.is_editor_hint():
+		_bed.draw.connect(_fit_mushroom)
 
 
 static func get_bounce_velocity(body: CharacterBody2D, incoming_velocity: Vector2, gravity: Vector2, delta: float, fall_height: float) -> Vector2:
@@ -20,8 +30,7 @@ static func get_bounce_velocity(body: CharacterBody2D, incoming_velocity: Vector
 		if approach_speed >= -0.01 and (not landed or approach_speed > 0.01):
 			continue
 		var opposing_gravity := maxf(-gravity.dot(normal), 0.0)
-		var launch_speed := trampoline._get_launch_speed(gravity.length(), opposing_gravity, delta, fall_height)
-		return normal * launch_speed
+		return trampoline._bounce(normal, gravity.length(), opposing_gravity, delta, fall_height)
 	return Vector2.ZERO
 
 
@@ -38,8 +47,29 @@ static func get_side_bounce_velocity(body: CharacterBody2D, incoming_velocity: V
 			continue
 		var normal := trampoline._get_active_normal(contact)
 		if normal.dot(-direction) >= 0.9999:
-			return normal * trampoline._get_launch_speed(gravity.length(), 0.0, delta, 0.0)
+			return trampoline._bounce(normal, gravity.length(), 0.0, delta, 0.0)
 	return Vector2.ZERO
+
+
+func _fit_mushroom() -> void:
+	if _bed.shape == null:
+		return
+	var bounds := _bed.shape.get_rect()
+	var frame_width := _mushroom.sprite_frames.get_frame_texture(&"idle", 0).get_width()
+	_mushroom.position = Vector2(bounds.get_center().x, bounds.position.y)
+	_mushroom.scale = Vector2.ONE * (bounds.size.x / frame_width)
+
+
+func _bounce(normal: Vector2, gravity: float, opposing_gravity: float, delta: float, fall_height: float) -> Vector2:
+	var speed := _get_launch_speed(gravity, opposing_gravity, delta, fall_height)
+	if speed > 0.0:
+		_mushroom.play(&"bounce")
+		_mushroom.set_frame_and_progress(0, 0.0)
+	return normal * speed
+
+
+func _on_bounce_animation_finished() -> void:
+	_mushroom.animation = &"idle"
 
 
 func _get_active_normal(contact: KinematicCollision2D) -> Vector2:

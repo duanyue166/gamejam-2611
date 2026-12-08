@@ -5,9 +5,12 @@ enum Activity { MAIN_MENU, PLAYING, PAUSED, DEAD, CHANGING_STAGE, PLAYING_DIALOG
 const DebugUI := preload("res://debug_ui.gd")
 const DebugLoadScene := preload("res://ui/debug_load_scene.gd")
 const DEBUG_BALL := preload("res://debug_ball.tscn")
+const CameraEventSceneEdits := preload("res://camera/camera_event_scene_edits.gd")
 
 @export var main_scene: PackedScene
 @export var initial_spawn: StringName = StageTemplate.DEFAULT_SPAWN
+@export var main_menu_bgm: AudioStream
+@export var start_in_stage := false
 
 @onready var player: Player = $Player
 @onready var _stage_container: Node2D = $StageContainer
@@ -22,6 +25,7 @@ const DEBUG_BALL := preload("res://debug_ball.tscn")
 var _stage: StageTemplate
 var _stage_scene: PackedScene
 var _arrival_spawn_id: StringName
+var _checkpoint_return_pending := false
 var _activity := Activity.MAIN_MENU:
 	set(value):
 		_activity = value
@@ -34,6 +38,8 @@ func _ready() -> void:
 	
 	player.health_changed.connect(_gameplay_ui.set_health)
 	player.inventory_changed.connect(_update_inventory_ui)
+	player.item_added.connect(AudioManager.sfx.play_event.bind(&"item_obtained"))
+	player.attack_started.connect(AudioManager.sfx.play_event.bind(&"sword_swing"))
 	_update_inventory_ui()
 	player.died.connect(_on_player_died)
 	player.rewound.connect(func(_from_position: Vector2) -> void: _camera.snap_to_target())
@@ -44,7 +50,10 @@ func _ready() -> void:
 	_menu_ui.restart_requested.connect(_restart_stage)
 	_menu_ui.checkpoint_return_requested.connect(_return_to_checkpoint)
 	_menu_ui.revive_requested.connect(_return_to_checkpoint.bind(true))
+	_menu_ui.quick_respawn_requested.connect(_on_quick_respawn_requested)
 	_menu_ui.main_menu_requested.connect(_return_to_main_menu)
+	_dialogue_ui.set_text_speed(_menu_ui.get_text_speed())
+	_menu_ui.text_speed_changed.connect(_dialogue_ui.set_text_speed)
 	_debug_load_scene.cancelled.connect(_close_debug_scene_picker)
 	_debug_load_scene.scene_requested.connect(_load_debug_scene)
 	_debug_ui.spawn_teleport_requested.connect(_debug_teleport_to_spawn)
@@ -54,6 +63,8 @@ func _ready() -> void:
 	_debug_ui.respawn_requested.connect(_return_to_checkpoint.bind(true))
 	_debug_ui.set_stage_actions(false, false)
 	_show_main_menu()
+	if start_in_stage:
+		_start_game.call_deferred()
 
 
 func _update_inventory_ui() -> void:
@@ -62,6 +73,8 @@ func _update_inventory_ui() -> void:
 
 func _show_main_menu() -> void:
 	get_tree().paused = true
+	AudioManager.bgm.set_ducked(false)
+	_play_bgm(main_menu_bgm)
 	_gameplay_ui.hide()
 	_menu_ui.show_main_menu()
 
@@ -108,19 +121,33 @@ func _enter_stage_from_menu(scene: PackedScene, spawn_id: StringName) -> void:
 
 
 func _toggle_pause() -> void:
+	if is_instance_valid(_debug_ui) and _debug_ui.handle_camera_event_cancel():
+		return
 	match _activity:
-		Activity.PLAYING:
+		Activity.PLAYING, Activity.PLAYING_DIALOGUE:
+			# The dialogue request sets the activity before the UI opens on a deferred call.
+			if _activity == Activity.PLAYING_DIALOGUE and not _dialogue_ui.visible:
+				return
+			_dialogue_ui.set_dialogue_paused(true)
 			_activity = Activity.PAUSED
 			get_tree().paused = true
+			AudioManager.bgm.set_ducked(true)
 			_menu_ui.show_pause_menu()
 		Activity.PAUSED:
 			_menu_ui.hide_menu()
-			_resume_game()
+			if _dialogue_ui.visible:
+				_activity = Activity.PLAYING_DIALOGUE
+				get_tree().paused = false
+				_dialogue_ui.set_dialogue_paused(false)
+				AudioManager.bgm.set_ducked(false)
+			else:
+				_resume_game()
 
 
 func _resume_game() -> void:
 	_activity = Activity.PLAYING
 	get_tree().paused = false
+	AudioManager.bgm.set_ducked(false)
 
 
 func _can_restart_stage() -> bool:
@@ -147,9 +174,16 @@ func _restart_stage() -> void:
 	_resume_game()
 
 
+func _on_quick_respawn_requested() -> void:
+	if _activity in [Activity.PLAYING, Activity.DEAD]:
+		get_viewport().set_input_as_handled()
+		_return_to_checkpoint(true)
+
+
 func _return_to_checkpoint(restore_health := false) -> void:
 	if not _can_restart_stage():
 		return
+	_dialogue_ui.close_dialogue(false)
 	_place_player_at_checkpoint(restore_health)
 	_menu_ui.hide_menu()
 	_resume_game()
@@ -161,22 +195,23 @@ func _place_player_at_checkpoint(restore_health: bool) -> void:
 
 
 func _on_checkpoint_return_requested(damage: int) -> void:
-	if _activity != Activity.PLAYING:
+	if _checkpoint_return_pending or _activity not in [Activity.PLAYING, Activity.PLAYING_DIALOGUE]:
 		return
-	_activity = Activity.RETURNING_TO_CHECKPOINT
+	if _activity == Activity.PLAYING:
+		_activity = Activity.RETURNING_TO_CHECKPOINT
 	# Teleport after the Area2D physics callback and coalesce overlapping dead zones.
+	_checkpoint_return_pending = true
 	_recover_from_dead_zone.call_deferred(damage)
 
 
 func _recover_from_dead_zone(damage: int) -> void:
-	if _activity != Activity.RETURNING_TO_CHECKPOINT:
-		return
-	_place_player_at_checkpoint(false)
-	player.apply_dead_zone_damage(damage)
-	if _activity != Activity.RETURNING_TO_CHECKPOINT:
-		return
-	# Restoring the player's collider after petrification can report an old overlap.
-	await get_tree().physics_frame
+	# A deferred dialogue can fail to open and restore PLAYING before recovery runs.
+	if _activity in [Activity.RETURNING_TO_CHECKPOINT, Activity.PLAYING_DIALOGUE, Activity.PLAYING]:
+		_place_player_at_checkpoint(false)
+		player.apply_dead_zone_damage(damage)
+		# Restoring the player's collider after petrification can report an old overlap.
+		await get_tree().physics_frame
+	_checkpoint_return_pending = false
 	if _activity == Activity.RETURNING_TO_CHECKPOINT:
 		_activity = Activity.PLAYING
 
@@ -241,6 +276,7 @@ func _show_death_menu() -> void:
 	if _activity != Activity.DEAD:
 		return
 	get_tree().paused = true
+	AudioManager.bgm.set_ducked(true)
 	_menu_ui.show_death_menu()
 
 
@@ -262,9 +298,18 @@ func _mount_stage(stage: StageTemplate, scene: PackedScene, spawn_id: StringName
 		trigger.dialogue_requested.connect(_on_dialogue_requested.bind(trigger))
 	for trigger in _stage.get_checkpoint_triggers():
 		trigger.checkpoint_reached.connect(player.on_checkpoint_reached.bind(trigger))
+	_play_bgm(_stage.bgm)
 	_stage.on_enter(player)
 	if is_instance_valid(_debug_ui):
+		_debug_ui.set_camera_event_stage(_stage, _camera)
 		_debug_ui.set_spawn_points(StageTemplate.collect_spawn_points(_stage).keys())
+
+
+func _play_bgm(stream: AudioStream) -> void:
+	if stream == null:
+		AudioManager.bgm.stop_music()
+	else:
+		AudioManager.bgm.play(stream)
 
 
 func _place_player(spawn_position: Vector2, restore_health: bool) -> void:
@@ -279,6 +324,10 @@ func _place_player(spawn_position: Vector2, restore_health: bool) -> void:
 
 
 func _unmount_stage() -> void:
+	_dialogue_ui.close_dialogue(false)
+	AudioManager.sfx.stop_gameplay()
+	if is_instance_valid(_debug_ui):
+		_debug_ui.set_camera_event_stage(null, null)
 	_camera.clear_stage()
 	_stage.on_exit(player)
 	player.stage_actors = null
@@ -341,26 +390,28 @@ func _on_dialogue_requested(body: Player, dialogue: DialogueData, trigger: Dialo
 	if _activity != Activity.PLAYING or body != player or player.health <= 0:
 		return
 	_activity = Activity.PLAYING_DIALOGUE
+	player.set_dialogue_active(true)
 	_play_dialogue.call_deferred(dialogue, trigger)
 
 
 func _play_dialogue(dialogue: DialogueData, trigger: DialogueTrigger) -> void:
 	if _activity != Activity.PLAYING_DIALOGUE:
 		return
-	if not is_instance_valid(trigger) or not _stage.is_ancestor_of(trigger):
+	if (
+		not is_instance_valid(trigger)
+		or not _stage.is_ancestor_of(trigger)
+		or not _dialogue_ui.play_dialogue(dialogue)
+	):
+		player.set_dialogue_active(false)
 		_activity = Activity.PLAYING
 		return
-	if not _dialogue_ui.play_dialogue(dialogue):
-		_activity = Activity.PLAYING
+	var completed: bool = await _dialogue_ui.dialogue_finished
+	player.set_dialogue_active(false)
+	if not completed:
 		return
-	trigger.mark_started()
-	var tree := get_tree()
-	var was_paused := tree.paused
-	tree.paused = true
-	await _dialogue_ui.dialogue_finished
 	if is_instance_valid(trigger):
+		trigger.mark_played()
 		trigger.mark_finished(dialogue)
-	tree.paused = was_paused
 	_activity = Activity.PLAYING
 
 
@@ -369,7 +420,7 @@ func _instantiate_stage(scene: PackedScene, spawn_id: StringName) -> StageTempla
 		push_error("No initial stage configured.")
 		return null
 
-	var instance := scene.instantiate()
+	var instance := CameraEventSceneEdits.instantiate_scene(scene)
 	var stage := instance as StageTemplate
 	if stage == null:
 		if instance != null:
@@ -380,4 +431,5 @@ func _instantiate_stage(scene: PackedScene, spawn_id: StringName) -> StageTempla
 		stage.free()
 		push_error("Spawn point '%s' not found in %s" % [spawn_id, scene.resource_path])
 		return null
+	CameraEventSceneEdits.apply_saved_overrides(stage)
 	return stage

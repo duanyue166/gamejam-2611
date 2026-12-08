@@ -10,6 +10,11 @@ const DEFAULT_SPAWN := &"default"
 @export var camera_boundary: CameraBoundary
 @export var camera_fixed_point: Node2D
 @export var camera_debug_overlay := false
+@export_storage var camera_event_overrides: Dictionary[NodePath, Dictionary] = {}
+
+@export_group("Audio")
+## Music for this stage. An empty stream fades out the previous stage's music.
+@export var bgm: AudioStream
 
 
 func _ready() -> void:

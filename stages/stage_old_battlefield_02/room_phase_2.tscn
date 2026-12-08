@@ -7,125 +7,150 @@
 [ext_resource type="PackedScene" uid="uid://cierkhr74cy63" path="res://hazards/arrow_projectile.tscn" id="4_0yiby"]
 [ext_resource type="PackedScene" uid="uid://c2dl65w8bandi" path="res://interaction/pressure_plate.tscn" id="6_baou3"]
 [ext_resource type="PackedScene" path="res://mechanisms/breakable_plank.tscn" id="7_goxt4"]
+[ext_resource type="TileSet" uid="uid://h45sbh2sj6bt" path="res://resources/tileset/floating_platforms.tres" id="platform_art"]
+[ext_resource type="TileSet" uid="uid://cqldgglw3jv8d" path="res://resources/tileset/terrain.tres" id="terrain_art"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_goxt4"]
-size = Vector2(94.18262, 23.103516)
+size = Vector2(188.36523, 46.20703)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
-size = Vector2(192, 40)
+size = Vector2(384, 80)
 
 [node name="RoomPhase2" type="Node2D" unique_id=1458185030]
 script = ExtResource("1_iu24k")
 metadata/_custom_type_script = "uid://bhhqp1u2mkr40"
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=901286020]
-offset_top = -1152.0
-offset_right = 1536.0
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=597809546]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -2176.0
+offset_right = 2984.0
+grow_vertical = 0
 color = Color(1, 1, 1, 0.19215687)
-metadata/_edit_lock_ = true
+
+[node name="TerrainLayer" type="TileMapLayer" parent="." unique_id=786231146]
+z_index = -1
+position = Vector2(372, 356)
+tile_map_data = PackedByteArray("AAABAPb/AAACAAIAAAACAPb/AAACAAIAAAADAPb/AAACAAIAAAAEAPb/AAACAAIAAAAFAPb/AAACAAIAAAAGAPb/AAACAAIAAAAHAPb/AAACAAIAAAAIAPb/AAACAAIAAAAJAPb/AAACAAIAAAAKAPb/AAACAAIAAAALAPb/AAADAAIAAAABAPf/AAAFAAIAAAACAPf/AAAFAAIAAAADAPf/AAAFAAIAAAAEAPf/AAAFAAIAAAAFAPf/AAAFAAIAAAAGAPf/AAAFAAIAAAAHAPf/AAAFAAIAAAAIAPf/AAAFAAIAAAAJAPf/AAAFAAIAAAAKAPf/AAAFAAIAAAALAPf/AAAFAAIAAAABAPj/AAAFAAIAAAABAPn/AAAFAAIAAAABAPr/AAAFAAIAAAAEAPr/AAAGAAIAABABAPv/AAAFAAIAAAAEAPv/AAAFAAIAAAAFAPv/AAAGAAIAABABAPz/AAAFAAIAAAACAPz/AAACAAIAAAADAPz/AAACAAIAAAAEAPz/AAAFAAIAAAAFAPz/AAAFAAIAAAAGAPz/AAACAAIAAAAHAPz/AAADAAIAAAALAPz/AAAGAAIAAAAMAPz/AAACAAIAAAANAPz/AAADAAIAAAAKAP3/AAAGAAIAAAALAP3/AAAFAAIAAAAMAP3/AAAFAAIAAAANAP3/AAAFAAIAAAD+//7/AAAGAAIAABAJAP7/AAAGAAIAAAAKAP7/AAAFAAIAAAALAP7/AAAFAAIAAAD+////AAAFAAIAAAD/////AAAGAAIAABAIAP//AAAGAAIAAAAJAP//AAAFAAIAAAAKAP//AAAFAAIAAAALAP//AAAFAAIAAAA=")
+tile_set = ExtResource("terrain_art")
+
+[node name="PlatformLayer" type="TileMapLayer" parent="." unique_id=1355865120]
+z_index = -2
+tile_set = ExtResource("platform_art")
+physics_quadrant_size = 1
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=747839152]
+visible = false
 tile_map_data = PackedByteArray("AAARAPL/AAAAAAAAAAARAPP/AAAAAAAAAAASAPL/AAAAAAAAAAASAPP/AAAAAAAAAAATAPL/AAAAAAAAAAATAPP/AAAAAAAAAAAUAPL/AAAAAAAAAAAUAPP/AAAAAAAAAAAVAPL/AAAAAAAAAAAVAPP/AAAAAAAAAAAFAPL/AAAAAAAAAAAFAPP/AAAAAAAAAAAGAPL/AAAAAAAAAAAGAPP/AAAAAAAAAAAHAPL/AAAAAAAAAAAHAPP/AAAAAAAAAAAIAPL/AAAAAAAAAAAIAPP/AAAAAAAAAAAJAPL/AAAAAAAAAAAJAPP/AAAAAAAAAAAKAPL/AAAAAAAAAAAKAPP/AAAAAAAAAAALAPL/AAAAAAAAAAALAPP/AAAAAAAAAAAMAPL/AAAAAAAAAAAMAPP/AAAAAAAAAAANAPL/AAAAAAAAAAANAPP/AAAAAAAAAAAOAPL/AAAAAAAAAAAOAPP/AAAAAAAAAAAPAPL/AAAAAAAAAAAPAPP/AAAAAAAAAAAQAPL/AAAAAAAAAAAQAPP/AAAAAAAAAAAFAPT/AAAAAAAAAAAFAPX/AAAAAAAAAAAFAPb/AAAAAAAAAAAFAPf/AAAAAAAAAAAFAPj/AAAAAAAAAAAFAPn/AAAAAAAAAAAFAPr/AAAAAAAAAAAEAPX/AAAAAAAAAAADAPX/AAAAAAAAAAAAAPn/AAAAAAAAAAABAPn/AAAAAAAAAAAFAPv/AAAAAAAAAAAFAPz/AAAAAAAAAAAGAPz/AAAAAAAAAAAHAPz/AAAAAAAAAAAIAPz/AAAAAAAAAAAJAPz/AAAAAAAAAAAKAPz/AAAAAAAAAAALAPz/AAAAAAAAAAAMAPz/AAAAAAAAAAANAPz/AAAAAAAAAAAOAPz/AAAAAAAAAAAPAPz/AAAAAAAAAAAQAPz/AAAAAAAAAAAJAPj/AAAAAAAAAAAJAPn/AAAAAAAAAAAJAPr/AAAAAAAAAAAJAPv/AAAAAAAAAAA=")
+enabled = false
 tile_set = ExtResource("2_vif03")
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="." unique_id=1951140760]
+visible = false
 tile_map_data = PackedByteArray("AAABAP//AAACAAEAAFAAAP//AAACAAAAAAAJAP//AAACAAEAAAAKAP7/AAACAAEAAAALAP//AAACAAAAAAAKAP//AAACAAAAAAALAP7/AAACAAAAAAAFAPz/AAACAAEAAFAGAP3/AAACAAEAAFAFAP3/AAACAAAAAAA=")
+enabled = false
 tile_set = ExtResource("3_0yiby")
-
-[node name="HomingProjectileLauncher" parent="." unique_id=1593576 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
-position = Vector2(896, -1128)
-launch_anchor = NodePath(".")
-projectile_template = NodePath("ArrowProjectile")
-sight_range = 400.0
-
-[node name="ArrowProjectile" parent="HomingProjectileLauncher" unique_id=1695144124 instance=ExtResource("4_0yiby")]
-position = Vector2(896, -1128)
-collision_mask = 537
-
-[node name="HomingProjectileLauncher2" parent="." unique_id=1458471091 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
-position = Vector2(384, -1128)
-launch_anchor = NodePath(".")
-projectile_template = NodePath("ArrowProjectile")
-sight_range = 400.0
-
-[node name="ArrowProjectile" parent="HomingProjectileLauncher2" unique_id=999369489 instance=ExtResource("4_0yiby")]
-position = Vector2(896, -1128)
-collision_mask = 537
-
-[node name="HomingProjectileLauncher3" parent="." unique_id=824065580 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
-position = Vector2(16, -832)
-launch_anchor = NodePath(".")
-projectile_template = NodePath("ArrowProjectile")
-sight_range = 400.0
-
-[node name="ArrowProjectile" parent="HomingProjectileLauncher3" unique_id=1478723991 instance=ExtResource("4_0yiby")]
-position = Vector2(896, -1128)
-collision_mask = 537
-
-[node name="HomingProjectileLauncher4" parent="." unique_id=1415317668 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
-position = Vector2(408, -184)
-launch_anchor = NodePath(".")
-projectile_template = NodePath("ArrowProjectile")
-sight_range = 400.0
-
-[node name="ArrowProjectile" parent="HomingProjectileLauncher4" unique_id=2030262507 instance=ExtResource("4_0yiby")]
-position = Vector2(896, -1128)
-collision_mask = 537
-
-[node name="HomingProjectileLauncher5" parent="." unique_id=2105184718 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
-position = Vector2(896, -184)
-launch_anchor = NodePath(".")
-projectile_template = NodePath("ArrowProjectile")
-sight_range = 400.0
-
-[node name="ArrowProjectile" parent="HomingProjectileLauncher5" unique_id=1234805640 instance=ExtResource("4_0yiby")]
-position = Vector2(896, -1128)
-collision_mask = 537
-
-[node name="HomingProjectileLauncher6" parent="." unique_id=1777448717 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
-position = Vector2(904, -752)
-launch_anchor = NodePath(".")
-projectile_template = NodePath("ArrowProjectile")
-sight_range = 400.0
-
-[node name="ArrowProjectile" parent="HomingProjectileLauncher6" unique_id=1739188003 instance=ExtResource("4_0yiby")]
-position = Vector2(896, -1128)
-collision_mask = 537
-
-[node name="HomingProjectileLauncher7" parent="." unique_id=602025294 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
-position = Vector2(496, -752)
-launch_anchor = NodePath(".")
-projectile_template = NodePath("ArrowProjectile")
-sight_range = 400.0
-
-[node name="ArrowProjectile" parent="HomingProjectileLauncher7" unique_id=366469569 instance=ExtResource("4_0yiby")]
-position = Vector2(896, -1128)
-collision_mask = 537
 
 [node name="Timer" type="Timer" parent="." unique_id=2135274208]
 wait_time = 5.0
 autostart = true
 
-[node name="PressurePlate" parent="." unique_id=1382340038 instance=ExtResource("6_baou3")]
-position = Vector2(472, -264)
+[node name="Volley" type="Node2D" parent="." unique_id=2053909669]
+position = Vector2(1536, -1536)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PressurePlate" unique_id=1544457765]
+[node name="HomingProjectileLauncher" parent="Volley" unique_id=1593576 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
+position = Vector2(256, -720)
+launch_anchor = NodePath(".")
+projectile_template = NodePath("ArrowProjectile")
+sight_range = 400.0
+
+[node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher" unique_id=1695144124 instance=ExtResource("4_0yiby")]
+position = Vector2(1792, -2256)
+collision_mask = 537
+
+[node name="HomingProjectileLauncher2" parent="Volley" unique_id=1458471091 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
+position = Vector2(-768, -720)
+launch_anchor = NodePath(".")
+projectile_template = NodePath("ArrowProjectile")
+sight_range = 400.0
+
+[node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher2" unique_id=999369489 instance=ExtResource("4_0yiby")]
+position = Vector2(1792, -2256)
+collision_mask = 537
+
+[node name="HomingProjectileLauncher3" parent="Volley" unique_id=824065580 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
+position = Vector2(-1504, -128)
+launch_anchor = NodePath(".")
+projectile_template = NodePath("ArrowProjectile")
+sight_range = 400.0
+
+[node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher3" unique_id=1478723991 instance=ExtResource("4_0yiby")]
+position = Vector2(1792, -2256)
+collision_mask = 537
+
+[node name="HomingProjectileLauncher4" parent="Volley" unique_id=1415317668 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
+position = Vector2(-720, 1168)
+launch_anchor = NodePath(".")
+projectile_template = NodePath("ArrowProjectile")
+sight_range = 400.0
+
+[node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher4" unique_id=2030262507 instance=ExtResource("4_0yiby")]
+position = Vector2(1792, -2256)
+collision_mask = 537
+
+[node name="HomingProjectileLauncher5" parent="Volley" unique_id=2105184718 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
+position = Vector2(256, 1168)
+launch_anchor = NodePath(".")
+projectile_template = NodePath("ArrowProjectile")
+sight_range = 400.0
+
+[node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher5" unique_id=1234805640 instance=ExtResource("4_0yiby")]
+position = Vector2(1792, -2256)
+collision_mask = 537
+
+[node name="HomingProjectileLauncher6" parent="Volley" unique_id=1777448717 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
+position = Vector2(272, 32)
+launch_anchor = NodePath(".")
+projectile_template = NodePath("ArrowProjectile")
+sight_range = 400.0
+
+[node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher6" unique_id=1739188003 instance=ExtResource("4_0yiby")]
+position = Vector2(1792, -2256)
+collision_mask = 537
+
+[node name="HomingProjectileLauncher7" parent="Volley" unique_id=602025294 node_paths=PackedStringArray("launch_anchor", "projectile_template") instance=ExtResource("3_6hsbk")]
+position = Vector2(-544, 32)
+launch_anchor = NodePath(".")
+projectile_template = NodePath("ArrowProjectile")
+sight_range = 400.0
+
+[node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher7" unique_id=366469569 instance=ExtResource("4_0yiby")]
+position = Vector2(1792, -2256)
+collision_mask = 537
+
+[node name="LowerLanding" type="Node2D" parent="." unique_id=988801079]
+position = Vector2(944, -416)
+
+[node name="PressurePlate" parent="LowerLanding" unique_id=1382340038 instance=ExtResource("6_baou3")]
+position = Vector2(0, -112)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerLanding/PressurePlate" unique_id=1544457765]
 shape = SubResource("RectangleShape2D_goxt4")
 
-[node name="BreakablePlank" parent="." unique_id=231492335 instance=ExtResource("7_goxt4")]
-position = Vector2(384, -512)
+[node name="BreakablePlank" parent="LowerLanding" unique_id=231492335 instance=ExtResource("7_goxt4")]
+position = Vector2(16, -568)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="BreakablePlank" unique_id=1909219522]
-position = Vector2(96, 20)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LowerLanding/BreakablePlank" unique_id=1909219522]
 shape = SubResource("RectangleShape2D_g81ma")
 
-[connection signal="timeout" from="Timer" to="HomingProjectileLauncher" method="blast"]
-[connection signal="pressed" from="PressurePlate" to="." method="finished"]
+[connection signal="timeout" from="Timer" to="Volley/HomingProjectileLauncher" method="blast"]
+[connection signal="pressed" from="LowerLanding/PressurePlate" to="." method="finished"]
 
-[editable path="HomingProjectileLauncher/ArrowProjectile"]
-[editable path="HomingProjectileLauncher2/ArrowProjectile"]
-[editable path="HomingProjectileLauncher3/ArrowProjectile"]
-[editable path="HomingProjectileLauncher4/ArrowProjectile"]
-[editable path="HomingProjectileLauncher5/ArrowProjectile"]
-[editable path="HomingProjectileLauncher6/ArrowProjectile"]
-[editable path="HomingProjectileLauncher7/ArrowProjectile"]
+[editable path="Volley/HomingProjectileLauncher/ArrowProjectile"]
+[editable path="Volley/HomingProjectileLauncher2/ArrowProjectile"]
+[editable path="Volley/HomingProjectileLauncher3/ArrowProjectile"]
+[editable path="Volley/HomingProjectileLauncher4/ArrowProjectile"]
+[editable path="Volley/HomingProjectileLauncher5/ArrowProjectile"]
+[editable path="Volley/HomingProjectileLauncher6/ArrowProjectile"]
+[editable path="Volley/HomingProjectileLauncher7/ArrowProjectile"]

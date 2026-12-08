@@ -3,7 +3,6 @@ class_name RollingRock
 extends RigidBody2D
 
 const MIN_HIT_SPEED := 40.0
-const BASE_VISUAL_SCALE := 2.25
 const BASE_BODY_RADIUS := 136.0
 const BASE_HITBOX_RADIUS := 144.0
 const BASE_DEAD_ZONE_RADIUS := 152.0
@@ -19,7 +18,7 @@ const BASE_DEAD_ZONE_RADIUS := 152.0
 ## Signed horizontal speed at release. Set to zero to let the slope start the roll.
 @export_range(-2000.0, 2000.0, 1.0, "suffix:px/s") var initial_speed := 280.0
 
-@onready var _visual: Node2D = $RockVisual
+@onready var _visual: Sprite2D = $RockVisual
 @onready var _hitbox_shape: CollisionShape2D = $Hitbox/CollisionShape2D
 @onready var _dead_zone_shape: CollisionShape2D = $DeadZone/CollisionShape2D
 @onready var _shape: CircleShape2D = $CollisionShape2D.shape
@@ -37,7 +36,7 @@ func _ready() -> void:
 
 
 func _apply_size() -> void:
-	_visual.scale = Vector2.ONE * BASE_VISUAL_SCALE * size_scale
+	_visual.scale = Vector2.ONE * (BASE_BODY_RADIUS * 2.0 / _visual.texture.get_height()) * size_scale
 	_shape.radius = BASE_BODY_RADIUS * size_scale
 	_hitbox_circle.radius = BASE_HITBOX_RADIUS * size_scale
 	_dead_zone_circle.radius = BASE_DEAD_ZONE_RADIUS * size_scale

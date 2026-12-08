@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="KnightPhaseProfile" format=3 uid="uid://cdjxvh0hhsyi5"]
+
+[ext_resource type="Script" uid="uid://f1u8g6t83ete" path="res://characters/knight/phase_profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+frontal_guard = 0.73
+guard_cooldown = 0.98
+parry_counter_chance = 0.55

@@ -10,7 +10,7 @@ signal dialogue_requested(player: Player, dialogue: DialogueData)
 var _has_played := false
 
 
-func mark_started() -> void:
+func mark_played() -> void:
 	_has_played = true
 
 

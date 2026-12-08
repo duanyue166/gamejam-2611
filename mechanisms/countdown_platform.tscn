@@ -1,9 +1,15 @@
 [gd_scene format=3 uid="uid://b0y2d4otbpris"]
 
 [ext_resource type="Script" uid="uid://7xnahdxwhqms" path="res://mechanisms/countdown_platform.gd" id="1_platform"]
+[ext_resource type="Script" path="res://effects/visibility_transition_2d.gd" id="2_transition"]
+[ext_resource type="Script" path="res://effects/paper_flip_effect.gd" id="3_flip"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
 size = Vector2(192, 24)
+
+[sub_resource type="Resource" id="Resource_flip"]
+script = ExtResource("3_flip")
+pivot_offset = Vector2(0, 12)
 
 [node name="CountdownPlatform" type="StaticBody2D"]
 collision_mask = 0
@@ -13,11 +19,16 @@ script = ExtResource("1_platform")
 disabled = true
 shape = SubResource("RectangleShape2D_platform")
 
-[node name="Surface" type="Polygon2D" parent="."]
+[node name="Visual" type="Node2D" parent="." unique_id=1204481655]
+script = ExtResource("2_transition")
+effect = SubResource("Resource_flip")
+starts_revealed = false
+
+[node name="Surface" type="Polygon2D" parent="Visual"]
 color = Color(0.28, 0.34, 0.41, 1)
 polygon = PackedVector2Array(-96, -12, 96, -12, 96, 12, -96, 12)
 
-[node name="Trim" type="Polygon2D" parent="Surface"]
+[node name="Trim" type="Polygon2D" parent="Visual/Surface"]
 color = Color(0.94, 0.65, 0.28, 1)
 polygon = PackedVector2Array(-96, -12, 96, -12, 96, -8, -96, -8)
 
@@ -26,3 +37,4 @@ process_callback = 0
 one_shot = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="transition_finished" from="Visual" to="." method="_on_transition_finished"]

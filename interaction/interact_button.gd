@@ -1,6 +1,9 @@
 class_name InteractButton
 extends Interactable
 
+const ACTIVE_ROTATION := 55.0
+const HANDLE_TRAVEL_TIME := 0.15
+
 ## Emitted when the player starts pressing the button.
 signal pressed
 ## Emitted when the required hold duration is reached.
@@ -14,9 +17,10 @@ signal released
 @export_range(0.0, 10.0, 0.05, "or_greater", "suffix:s") var hold_duration := 0.0
 
 var _has_finished := false
-var _press_tween: Tween
+var _handle_tween: Tween
+var _hold_start_rotation := 0.0
 
-@onready var _handle: Polygon2D = $Handle
+@onready var _handle: Sprite2D = $Handle
 @onready var _rest_rotation: float = _handle.rotation_degrees
 
 
@@ -25,20 +29,30 @@ func interact(_player: Node2D) -> void:
 		return
 
 	_has_finished = true
-	if _press_tween != null:
-		_press_tween.kill()
-	_press_tween = create_tween()
-	_press_tween.tween_property(_handle, ^"rotation_degrees", 55.0, 0.15)
-	if not one_shot:
-		_press_tween.tween_property(_handle, ^"rotation_degrees", _rest_rotation, 0.15)
+	if hold_duration > 0.0:
+		_handle.rotation_degrees = ACTIVE_ROTATION
+	else:
+		_animate_handle(ACTIVE_ROTATION)
+		if not one_shot:
+			_handle_tween.tween_property(_handle, ^"rotation_degrees", _rest_rotation, HANDLE_TRAVEL_TIME)
 	finished.emit()
 
 
 func on_interaction_pressed() -> void:
+	if hold_duration > 0.0:
+		if _handle_tween != null:
+			_handle_tween.kill()
+		_hold_start_rotation = _handle.rotation_degrees
 	pressed.emit()
 
 
+func on_interaction_progress(progress: float) -> void:
+	_handle.rotation_degrees = lerpf(_hold_start_rotation, ACTIVE_ROTATION, progress)
+
+
 func on_interaction_released() -> void:
+	if hold_duration > 0.0 and (not _has_finished or not one_shot):
+		_animate_handle(_rest_rotation)
 	released.emit()
 
 
@@ -48,3 +62,10 @@ func get_hold_duration() -> float:
 
 func is_interactable() -> bool:
 	return super.is_interactable() and (not one_shot or not _has_finished)
+
+
+func _animate_handle(target_rotation: float) -> void:
+	if _handle_tween != null:
+		_handle_tween.kill()
+	_handle_tween = create_tween()
+	_handle_tween.tween_property(_handle, ^"rotation_degrees", target_rotation, HANDLE_TRAVEL_TIME)

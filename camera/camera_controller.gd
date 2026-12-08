@@ -42,6 +42,7 @@ func _ready() -> void:
 	limit_enabled = false
 	z_index = 20
 	get_viewport().size_changed.connect(_on_viewport_size_changed)
+	DEFAULT_PROFILE.changed.connect(_on_default_profile_changed)
 	snap_to_target()
 
 
@@ -66,6 +67,11 @@ func clear_stage() -> void:
 	_base_bounds = Rect2()
 	_base_fixed_point = null
 	draw_debug_overlay = false
+
+
+func refresh_stage_triggers(triggers: Array[CameraEventTrigger]) -> void:
+	_triggers.assign(triggers)
+	snap_to_target()
 
 
 ## Set the base camera instruction for this stage. Active zones can override its fields.
@@ -252,11 +258,21 @@ func _on_viewport_size_changed() -> void:
 		_advance_camera(0.0)
 
 
+func _on_default_profile_changed() -> void:
+	if _base_profile == DEFAULT_PROFILE or _active_triggers.any(
+			func(trigger: CameraEventTrigger) -> bool:
+				return is_instance_valid(trigger) and trigger.profile == DEFAULT_PROFILE
+	):
+		snap_to_target()
+
+
 func _draw() -> void:
 	if not draw_debug_overlay or _view == null:
 		return
 	var size := get_viewport_rect().size / zoom
-	var width := 2.0 / minf(zoom.x, zoom.y)
+	var display_camera := get_viewport().get_camera_2d()
+	var display_zoom := display_camera.zoom if display_camera != null else zoom
+	var width := 2.0 / minf(display_zoom.x, display_zoom.y)
 	var view := Rect2(-size * 0.5, size)
 	draw_rect(view.grow(-width), Color(0.35, 1.0, 0.55, 0.6), false, width)
 	if _bounds.has_area():

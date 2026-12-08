@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bp7ccgj5sky32"]
 
 [ext_resource type="Script" uid="uid://rllaaewhh7qm" path="res://hazards/rolling_rock.gd" id="1_roll"]
-[ext_resource type="PackedScene" path="res://hazards/rock_visual.tscn" id="2_visual"]
+[ext_resource type="Texture2D" path="res://assets/场景物件/滚石.png" id="2_visual"]
 [ext_resource type="Script" uid="uid://m4qgsoyiv3hn" path="res://hazards/dead_zone.gd" id="3_b7gpe"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rock"]
@@ -26,8 +26,8 @@ freeze = true
 continuous_cd = 2
 script = ExtResource("1_roll")
 
-[node name="RockVisual" parent="." unique_id=769204571 instance=ExtResource("2_visual")]
-scale = Vector2(2.25, 2.25)
+[node name="RockVisual" type="Sprite2D" parent="." unique_id=769204571]
+texture = ExtResource("2_visual")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1745504540]
 shape = SubResource("CircleShape2D_rock")

@@ -56,11 +56,11 @@ content_margin_left = 16.0
 content_margin_top = 10.0
 content_margin_right = 16.0
 content_margin_bottom = 10.0
-bg_color = Color(0.045, 0.065, 0.10, 0.92)
+bg_color = Color(0.045, 0.065, 0.1, 0.92)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
-corner_radius_bottom_left = 8
 corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="TestStageCamera" unique_id=698063025 node_paths=PackedStringArray("camera_boundary") instance=ExtResource("1_template")]
 script = ExtResource("2_stage")
@@ -68,39 +68,19 @@ camera_profile = SubResource("Explore")
 camera_boundary = NodePath("StageBoundary")
 camera_debug_overlay = true
 
-[node name="SpawnPoint" parent="." index="1" unique_id=1601979544]
+[node name="SpawnPoint" parent="." index="3" unique_id=1601979544]
 position = Vector2(-210, -20)
-
-[node name="Framing" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="0" unique_id=1458195274]
-position = Vector2(1050, -20)
-
-[node name="CloseUp" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="1" unique_id=1520141736]
-position = Vector2(1780, -20)
-
-[node name="Fixed" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="2" unique_id=569030471]
-position = Vector2(3070, -20)
-
-[node name="Boundary" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="3" unique_id=1979790334]
-position = Vector2(5100, -20)
 
 [node name="StageBoundary" type="Node2D" parent="." index="7" unique_id=716878591]
 script = ExtResource("4_boundary")
 bounds = Rect2(-1200, -1080, 6700, 1380)
-
-[node name="RightBoundary" type="Node2D" parent="." index="8" unique_id=1056984119]
-script = ExtResource("4_boundary")
-bounds = Rect2(3200, -900, 2300, 1060)
-
-[node name="FixedPoint" type="Marker2D" parent="." index="9" unique_id=766360869]
-position = Vector2(2960, -320)
-
-[node name="CameraEvents" type="Node2D" parent="." index="10" unique_id=1944152295]
 
 [node name="Framing" type="Node2D" parent="CameraEvents" index="0" unique_id=1037104576]
 script = ExtResource("5_trigger")
 region = Rect2(700, -1080, 1630, 1370)
 overrides = 18
 profile = SubResource("Framing")
+metadata/_edit_lock_ = true
 
 [node name="CloseUp" type="Node2D" parent="CameraEvents" index="1" unique_id=828253690]
 script = ExtResource("5_trigger")
@@ -108,19 +88,31 @@ region = Rect2(1490, -1080, 550, 1370)
 priority = 10
 overrides = 20
 profile = SubResource("CloseUp")
+metadata/_edit_lock_ = true
 
 [node name="Fixed" type="Node2D" parent="CameraEvents" index="2" unique_id=1229004336 node_paths=PackedStringArray("fixed_point")]
 script = ExtResource("5_trigger")
 region = Rect2(2330, -1080, 1230, 1370)
 profile = SubResource("Fixed")
-fixed_point = NodePath("../../FixedPoint")
+fixed_point = NodePath("FixedPoint")
+metadata/_edit_lock_ = true
+
+[node name="FixedPoint" type="Marker2D" parent="CameraEvents/Fixed" unique_id=766360869]
+position = Vector2(2960, -320)
+metadata/_edit_lock_ = true
 
 [node name="Direct" type="Node2D" parent="CameraEvents" index="3" unique_id=7046111 node_paths=PackedStringArray("boundary")]
 script = ExtResource("5_trigger")
 region = Rect2(3560, -1080, 1940, 1370)
 overrides = 31
 profile = SubResource("Direct")
-boundary = NodePath("../../RightBoundary")
+boundary = NodePath("RightBoundary")
+metadata/_edit_lock_ = true
+
+[node name="RightBoundary" type="Node2D" parent="CameraEvents/Direct" unique_id=1056984119]
+script = ExtResource("4_boundary")
+bounds = Rect2(3200, -900, 2300, 1060)
+metadata/_edit_lock_ = true
 
 [node name="Backdrop" type="Polygon2D" parent="." index="11" unique_id=1334929376]
 z_index = -2
@@ -220,10 +212,11 @@ offset_top = -630.0
 theme_override_font_sizes/font_size = 32
 text = "紧跟随与边界"
 
-[node name="CameraLegend" type="CanvasLayer" parent="." index="20"]
+[node name="CameraLegend" type="CanvasLayer" parent="." index="20" unique_id=730497791]
 layer = 9
 
-[node name="Panel" type="PanelContainer" parent="CameraLegend"]
+[node name="Panel" type="PanelContainer" parent="CameraLegend" index="0" unique_id=1122347294]
+anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 24.0
@@ -233,10 +226,24 @@ offset_bottom = -24.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("LegendPanel")
 
-[node name="Legend" type="RichTextLabel" parent="CameraLegend/Panel"]
+[node name="Legend" type="RichTextLabel" parent="CameraLegend/Panel" index="0" unique_id=1500996447]
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 22
 bbcode_enabled = true
-text = "[color=#ff6347]○[/color] 跟随点（默认在玩家脚下）\n[color=#ffff00]□[/color] 自由活动区   [color=#00ffff]+[/color] 目标镜头中心\n[color=#59ff8c]□[/color] 当前画面     [color=#40a6ff]□[/color] 相机边界"
+text = "[color=#ff6347]○[/color] 跟随点（默认在玩家脚下）
+[color=#ffff00]□[/color] 自由活动区   [color=#00ffff]+[/color] 目标镜头中心
+[color=#59ff8c]□[/color] 当前画面     [color=#40a6ff]□[/color] 相机边界"
 scroll_active = false
+
+[node name="Framing" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="0" unique_id=1458195274]
+position = Vector2(1050, -20)
+
+[node name="CloseUp" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="1" unique_id=1520141736]
+position = Vector2(1780, -20)
+
+[node name="Fixed" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="2" unique_id=569030471]
+position = Vector2(3070, -20)
+
+[node name="Boundary" type="Marker2D" parent="SpawnPoints" parent_id_path=PackedInt32Array(947899771) index="3" unique_id=1979790334]
+position = Vector2(5100, -20)

@@ -3,6 +3,8 @@ extends CharacterBody2D
 
 signal health_changed(current_health: int, maximum_health: int)
 signal inventory_changed
+signal item_added
+signal attack_started
 signal died
 signal rewound(from_position: Vector2)
 signal checkpoint_return_requested(damage: int)
@@ -27,11 +29,14 @@ const RUN_SPEED_RATIO := 0.7
 const RUN_EXIT_RATIO := 0.75
 const COYOTE_TIME := 0.1
 const INVULNERABILITY_DURATION := 1.0
-const STONE_EXIT_INVULNERABILITY_DURATION := 1.0
 const BLINK_INTERVAL := 0.1
 const KNOCKBACK_DURATION := 0.2
 const HURT_BOUNCE_SPEED := 320.0
 const STONE_BREAKER_MASK := 1 << 8
+const FOOTSTEP_DISTANCE := 245.0
+const FOOTSTEP_START_DISTANCE := 65.0
+const FOOTSTEP_SURFACE := &"footstep_surface"
+const VERTICAL_PLATFORM_LAUNCH := &"vertical_platform_launch"
 const REWIND_SHADOW_SCENE: PackedScene = preload("res://rewind_shadow.tscn")
 const PLAYER_STONE_SCENE: PackedScene = preload("res://player_stone.tscn")
 
@@ -39,6 +44,8 @@ const PLAYER_STONE_SCENE: PackedScene = preload("res://player_stone.tscn")
 @export var enable_walk := false
 @export var rewind_effect_layer: Node2D
 @export_range(1, 99, 1, "or_greater") var max_health: int = 5
+## Damage protection after returning to human form.
+@export_range(0.0, 1.0, 0.01, "or_greater", "suffix:s") var stone_exit_invulnerability_duration := 0.1
 
 var stage_actors: Node2D
 var checkpoint_position: Vector2
@@ -54,6 +61,7 @@ var checkpoint_trigger: CheckpointTrigger
 @onready var _sword_slash: Polygon2D = $AttackArea/SwordSlash
 @onready var _attack_animation_player: AnimationPlayer = $AnimationPlayer
 @onready var _default_floor_snap_length := floor_snap_length
+@onready var _sfx: SFXController = get_node("/root/AudioManager/SFXController")
 
 var could_air_jump := false
 var could_air_dash := true
@@ -68,8 +76,11 @@ var _animation_state := AnimationState.IDLE
 var _landing_next_state := AnimationState.IDLE
 var _rewind_shadow: RewindShadow
 var _stone: PlayerStone
+var _dialogue_active := false
 var _invulnerability_left := 0.0
+var _stone_exit_invulnerability_left := 0.0
 var _knockback_time_left := 0.0
+var _sword_recovery_left := 0.0
 var _knockback_velocity := 0.0
 var _airborne_peak := 0.0
 var _can_cut_jump := false
@@ -82,6 +93,7 @@ var _stone_breaker_query := PhysicsShapeQueryParameters2D.new()
 var _stone_shape_offset: Transform2D
 var _shatter_sources: Array[int] = []
 var _inventory: Dictionary[StringName, InventoryItem] = {}
+var _footstep_distance_left := FOOTSTEP_START_DISTANCE
 
 func _ready() -> void:
 	_airborne_peak = global_position.dot(up_direction)
@@ -94,7 +106,13 @@ func _ready() -> void:
 	sprite.frame_changed.connect(_on_sprite_frame_changed)
 	_change_animation_state(AnimationState.IDLE, true)
 
+
+func _exit_tree() -> void:
+	_clear_rewind_anchor()
+
+
 func _physics_process(delta: float) -> void:
+	_sword_recovery_left = maxf(0.0, _sword_recovery_left - delta)
 	if _collision_shape.disabled and not is_petrified():
 		_collision_shape.disabled = false
 	_update_invulnerability(delta)
@@ -102,7 +120,7 @@ func _physics_process(delta: float) -> void:
 		_update_water()
 		if health == 0:
 			return
-	if health > 0 and Input.is_action_just_pressed(&"ability_2"):
+	if health > 0 and _control_just_pressed(&"ability_2"):
 		if is_petrified():
 			_leave_stone(StoneExit.FADE)
 			_update_water()
@@ -113,15 +131,16 @@ func _physics_process(delta: float) -> void:
 	if is_petrified():
 		if health == 0:
 			return
-		if Input.is_action_just_pressed(&"ability_1") and _has_rewind_anchor():
+		if _control_just_pressed(&"ability_1") and _has_rewind_anchor():
 			_use_rewind()
 		else:
 			_stone.move_as_stone(delta, _water.sink_speed if _water != null else INF)
 			global_position = _stone.global_position
-			var contacts := _get_stone_breakers()
-			if not contacts.is_empty():
-				_shatter_sources = contacts
-				_leave_stone(StoneExit.SHATTER)
+			if not _dialogue_active:
+				var contacts := _get_stone_breakers()
+				if not contacts.is_empty():
+					_shatter_sources = contacts
+					_leave_stone(StoneExit.SHATTER)
 			_update_water()
 		return
 
@@ -129,13 +148,15 @@ func _physics_process(delta: float) -> void:
 	gravity_flip_cooldown_left = maxf(gravity_flip_cooldown_left - delta, 0.0)
 	update_dash_timers(delta)
 	if health == 0 or _animation_state == AnimationState.HURT or _knockback_time_left > 0.0:
+		_footstep_distance_left = FOOTSTEP_START_DISTANCE
 		_move_while_hurt(delta)
 		return
 
-	if Input.is_action_just_pressed(&"ability_1") and _use_rewind():
+	if _control_just_pressed(&"ability_1") and _use_rewind():
+		_footstep_distance_left = FOOTSTEP_START_DISTANCE
 		return
 
-	var input_axis := Input.get_axis("move_left", "move_right")
+	var input_axis := 0.0 if _dialogue_active else Input.get_axis(&"move_left", &"move_right")
 	coyote_time_left = maxf(coyote_time_left - delta, 0.0)
 	var flipped := handle_gravity_flip()
 	handle_dash(input_axis)
@@ -165,9 +186,11 @@ func _physics_process(delta: float) -> void:
 		coyote_time_left = COYOTE_TIME
 	var just_landed := not was_on_floor and is_on_floor() and not _just_launched
 	update_animation(input_axis, attack_requested, just_landed)
+	_update_footsteps(delta, input_axis, was_on_floor)
 
 
 func _move_with_trampoline(delta: float) -> void:
+	var was_on_floor := is_on_floor() or _just_launched
 	_just_launched = false
 	if _water != null:
 		var move_speed := _get_move_speed()
@@ -175,11 +198,14 @@ func _move_with_trampoline(delta: float) -> void:
 		velocity.y = minf(velocity.y, _water.sink_speed)
 	var incoming_velocity := velocity
 	var fall_speed := 0.0 if is_on_floor() else -incoming_velocity.dot(up_direction)
-	move_and_slide()
+	_move_with_platform_launch()
+	var on_floor := is_on_floor()
+	if on_floor and not was_on_floor and health > 0:
+		_sfx.play_event(&"jump_land")
 	floor_snap_length = 5.0 if _is_on_no_snap_platform() else _default_floor_snap_length
 	var elevation := global_position.dot(up_direction)
 	var fall_height := _airborne_peak - elevation
-	_airborne_peak = elevation if is_on_floor() else maxf(_airborne_peak, elevation)
+	_airborne_peak = elevation if on_floor else maxf(_airborne_peak, elevation)
 	if health <= 0:
 		return
 	_update_water()
@@ -203,20 +229,124 @@ func _move_with_trampoline(delta: float) -> void:
 	_can_cut_jump = false
 
 
-func _is_on_no_snap_platform() -> bool:
+func _move_with_platform_launch() -> void:
+	var leave_mode := platform_on_leave
+	var platform := _get_floor_platform() if leave_mode != PLATFORM_ON_LEAVE_DO_NOTHING else null
+	if platform == null or not platform.is_in_group(VERTICAL_PLATFORM_LAUNCH) \
+			or (platform.collision_layer & platform_floor_layers) == 0:
+		move_and_slide()
+		return
+
+	# Read the current velocity at the rider, including the beam's rotation.
+	var state := PhysicsServer2D.body_get_direct_state(platform.get_rid())
+	var platform_velocity := get_platform_velocity()
+	if state != null:
+		platform_velocity = state.get_velocity_at_local_position(global_position - state.transform.origin)
+	var launch_speed := maxf(platform_velocity.dot(up_direction), 0.0)
+	platform_on_leave = PLATFORM_ON_LEAVE_DO_NOTHING
+	move_and_slide()
+	platform_on_leave = leave_mode
+	if not is_on_floor() and not is_on_wall():
+		velocity += up_direction * launch_speed
+
+
+func _get_floor_platform() -> PhysicsBody2D:
 	if not is_on_floor():
-		return false
-	# Floor snap can find support without adding a slide collision.
-	var probe_distance := maxf(_default_floor_snap_length, safe_margin)
-	var contact := move_and_collide(-up_direction * probe_distance, true, safe_margin, true)
-	if contact == null or contact.get_angle(up_direction) > floor_max_angle:
+		return null
+	for index in range(get_slide_collision_count() - 1, -1, -1):
+		var contact := get_slide_collision(index)
+		if contact.get_angle(up_direction) <= floor_max_angle:
+			return contact.get_collider() as PhysicsBody2D
+	var contact := _probe_floor()
+	return contact.get_collider() as PhysicsBody2D if contact != null else null
+
+
+func _is_on_no_snap_platform() -> bool:
+	var contact := _probe_floor()
+	if contact == null:
 		return false
 	var platform := contact.get_collider() as Node
 	return platform != null and platform.is_in_group(&"no_snap")
 
 
+func _probe_floor() -> KinematicCollision2D:
+	if not is_on_floor():
+		return null
+	# Floor snap can find support without adding a slide collision.
+	var probe_distance := maxf(_default_floor_snap_length, safe_margin)
+	var contact := move_and_collide(-up_direction * probe_distance, true, safe_margin, true)
+	if contact == null or contact.get_angle(up_direction) > floor_max_angle:
+		return null
+	return contact
+
+
+func _update_footsteps(delta: float, input_axis: float, was_on_floor: bool) -> void:
+	var walking := _animation_state in [AnimationState.WALK, AnimationState.RUN]
+	if not walking or input_axis == 0.0 or not was_on_floor or not is_on_floor() \
+			or _just_launched or dash_time_left > 0.0 or _water != null:
+		_footstep_distance_left = FOOTSTEP_START_DISTANCE
+		return
+	var ground_velocity := get_real_velocity() - get_platform_velocity()
+	var speed := ground_velocity.x * signf(input_axis)
+	if speed <= MOVE_MIN_SPEED:
+		return
+	_footstep_distance_left -= speed * delta
+	if _footstep_distance_left > 0.0:
+		return
+	var floor_contact := _probe_floor()
+	if floor_contact == null:
+		for index in get_slide_collision_count():
+			var contact := get_slide_collision(index)
+			if contact.get_angle(up_direction) <= floor_max_angle:
+				floor_contact = contact
+				break
+	var surface := _get_footstep_surface(floor_contact)
+	_sfx.play_event(&"footstep_forest" if surface == &"forest" else &"footstep_normal")
+	_footstep_distance_left += FOOTSTEP_DISTANCE
+
+
+func _get_footstep_surface(contact: KinematicCollision2D) -> StringName:
+	if contact == null:
+		return &"normal"
+	var collider := contact.get_collider() as Node
+	if collider is TileMapLayer and collider.tile_set != null:
+		var layer: TileMapLayer = collider
+		var data_layer := layer.tile_set.get_custom_data_layer_by_name(FOOTSTEP_SURFACE)
+		if data_layer >= 0:
+			var coords := layer.get_coords_for_body_rid(contact.get_collider_rid())
+			if layer.physics_quadrant_size != 1:
+				coords = layer.local_to_map(layer.to_local(contact.get_position() - up_direction))
+			var cell := layer.get_cell_tile_data(coords)
+			if cell != null:
+				var surface := StringName(cell.get_custom_data_by_layer_id(data_layer))
+				if not surface.is_empty():
+					return surface
+	return StringName(collider.get_meta(FOOTSTEP_SURFACE, &"normal")) if collider != null else &"normal"
+
+
+func set_dialogue_active(active: bool) -> void:
+	_dialogue_active = active
+	$InteractionArea.set_interaction_enabled(not active and health > 0 and not is_petrified())
+
+
+func _control_just_pressed(action: StringName) -> bool:
+	return not _dialogue_active and Input.is_action_just_pressed(action)
+
+
 func is_petrified() -> bool:
 	return is_instance_valid(_stone)
+
+
+func get_petrified_platform() -> PhysicsBody2D:
+	return _stone.platform if is_petrified() else null
+
+
+## Consume one stone-breaking hit using the normal shell exit and protection.
+func shatter_petrification() -> bool:
+	if _dialogue_active or not is_petrified():
+		return false
+	_leave_stone(StoneExit.SHATTER)
+	return true
 
 
 func get_projectile_target_position() -> Vector2:
@@ -232,13 +362,17 @@ static func from_body(body: Node2D) -> Player:
 
 
 func _petrify() -> void:
+	_footstep_distance_left = FOOTSTEP_START_DISTANCE
 	_stone = PLAYER_STONE_SCENE.instantiate() as PlayerStone
 	_stone.controlling_player = self
 	var stone_parent: Node = stage_actors if is_instance_valid(stage_actors) else get_parent()
 	stone_parent.add_child(_stone)
 	_stone.global_position = global_position
 	_stone.reset_physics_interpolation()
-	_stone.begin(up_direction, velocity, is_on_floor(), _airborne_peak, movement_data.gravity_scale)
+	_stone.begin(
+		up_direction, velocity, is_on_floor() and not _just_launched,
+		_airborne_peak, movement_data.gravity_scale, floor_snap_length
+	)
 	_stone_breaker_query.shape = _stone.collision_shape.shape
 	_stone_breaker_query.margin = _stone.safe_margin + 0.1
 	_stone_shape_offset = global_transform.affine_inverse() * _stone.collision_shape.global_transform
@@ -259,6 +393,7 @@ func _petrify() -> void:
 	if is_attacking():
 		_change_animation_state(AnimationState.IDLE)
 	sprite.hide()
+	_sfx.play_event(&"stone_transform")
 
 
 func _leave_stone(exit: StoneExit) -> void:
@@ -277,8 +412,8 @@ func _leave_stone(exit: StoneExit) -> void:
 			stone.shatter()
 	# After a rewind, keep the collider off until physics has moved it to the anchor.
 	_collision_shape.disabled = exit == StoneExit.PLATFORM
-	$InteractionArea.set_interaction_enabled(true)
-	_invulnerability_left = maxf(_invulnerability_left, STONE_EXIT_INVULNERABILITY_DURATION)
+	$InteractionArea.set_interaction_enabled(not _dialogue_active)
+	_stone_exit_invulnerability_left = stone_exit_invulnerability_duration
 	sprite.show()
 	_change_animation_state(AnimationState.IDLE, true)
 
@@ -297,10 +432,10 @@ func _has_rewind_anchor() -> bool:
 
 func _use_rewind() -> bool:
 	if _has_rewind_anchor():
-		var anchor := _rewind_shadow
+		var anchor_position := _rewind_shadow.global_position
 		var from_position := global_position
-		_rewind_shadow = null
-		global_position = anchor.global_position
+		_clear_rewind_anchor()
+		global_position = anchor_position
 		reset_physics_interpolation()
 		if is_petrified():
 			_leave_stone(StoneExit.PLATFORM)
@@ -311,7 +446,7 @@ func _use_rewind() -> bool:
 		_can_cut_jump = false
 		_just_launched = false
 		_ascending_from_trampoline = false
-		anchor.consume()
+		_sfx.play_event(&"rewind_finish")
 		rewound.emit(from_position)
 		_update_water()
 		return true
@@ -323,7 +458,15 @@ func _use_rewind() -> bool:
 		shadow.capture_frame(sprite)
 		shadow.expired.connect(_on_rewind_shadow_expired)
 		_rewind_shadow = shadow
+		shadow.start_hold_sound()
 	return false
+
+
+func _clear_rewind_anchor() -> void:
+	if _has_rewind_anchor():
+		_rewind_shadow.consume()
+	_rewind_shadow = null
+
 
 func _on_rewind_shadow_expired(shadow: RewindShadow) -> void:
 	if _rewind_shadow == shadow:
@@ -345,7 +488,7 @@ func handle_gravity_flip() -> bool:
 		return false
 	if gravity_flip_cooldown_left > 0.0:
 		return false
-	if not Input.is_action_just_pressed("flip_gravity"):
+	if not _control_just_pressed(&"flip_gravity"):
 		return false
 	set_gravity_inverted(gravity_sign > 0.0)
 	gravity_flip_cooldown_left = movement_data.gravity_flip_cooldown
@@ -373,7 +516,7 @@ func handle_dash(input_axis: float) -> void:
 		return
 	if dash_time_left > 0.0 or dash_cooldown_left > 0.0:
 		return
-	if not Input.is_action_just_pressed("dash"):
+	if not _control_just_pressed(&"dash"):
 		return
 	if not is_on_floor():
 		if not could_air_dash:
@@ -451,10 +594,12 @@ func handle_jump():
 				return
 
 func _jump_just_pressed() -> bool:
-	return Input.is_action_just_pressed(&"jump") or Input.is_action_just_pressed(&"jump_space")
+	return _control_just_pressed(&"jump") or _control_just_pressed(&"jump_space")
 
 func _jump_just_released() -> bool:
-	return Input.is_action_just_released(&"jump") or Input.is_action_just_released(&"jump_space")
+	return not _dialogue_active and (
+		Input.is_action_just_released(&"jump") or Input.is_action_just_released(&"jump_space")
+	)
 
 func _get_move_speed() -> float:
 	return movement_data.speed if _water == null else movement_data.speed * _water.move_speed_multiplier
@@ -529,6 +674,7 @@ func _change_animation_state(next_state: AnimationState, restart := false) -> vo
 		_update_attack_area_direction()
 		_attack_animation_player.play(ANIMATIONS[next_state])
 		_attack_animation_player.advance(0.0)
+		attack_started.emit()
 
 func _update_attack_area_direction() -> void:
 	var direction := Vector2(-1.0 if sprite.flip_h else 1.0, gravity_sign)
@@ -560,9 +706,15 @@ func _on_animation_finished() -> void:
 func is_attacking() -> bool:
 	return _animation_state == AnimationState.ATTACK
 
+func recoil_from_parry(duration: float) -> void:
+	if is_attacking():
+		_sword_recovery_left = duration
+		_change_animation_state(AnimationState.ATTACK_END, true)
+
 func can_start_attack() -> bool:
 	return (
-		Input.is_action_just_pressed("attack")
+		_control_just_pressed(&"attack")
+		and _sword_recovery_left <= 0.0
 		and dash_time_left <= 0.0
 		and not is_attacking()
 	)
@@ -588,7 +740,7 @@ func pick_air_anim_state() -> AnimationState:
 
 
 func take_damage(amount: int, source_position: Vector2) -> void:
-	if amount <= 0 or health <= 0 or _invulnerability_left > 0.0 or is_petrified():
+	if amount <= 0 or health <= 0 or _dialogue_active or _is_invulnerable() or is_petrified():
 		return
 
 	health = maxi(health - amount, 0)
@@ -626,6 +778,7 @@ func add_item(item: InventoryItem) -> bool:
 		return false
 	_inventory[item.id] = item
 	inventory_changed.emit()
+	item_added.emit()
 	return true
 
 
@@ -661,6 +814,8 @@ func request_checkpoint_return(damage: int) -> void:
 
 
 func apply_dead_zone_damage(amount: int) -> void:
+	if _dialogue_active:
+		return
 	health = maxi(health - amount, 0)
 	_invulnerability_left = INVULNERABILITY_DURATION
 	_notify_health_changed()
@@ -674,11 +829,13 @@ func respawn(spawn_position: Vector2) -> void:
 
 
 func reset_for_spawn() -> void:
+	_clear_rewind_anchor()
 	if is_petrified():
 		_leave_stone(StoneExit.FADE)
 	_collision_shape.disabled = false
 	reset_physics_interpolation()
 	velocity = Vector2.ZERO
+	_footstep_distance_left = FOOTSTEP_START_DISTANCE
 	set_gravity_inverted(false)
 	could_air_jump = false
 	could_air_dash = true
@@ -687,18 +844,17 @@ func reset_for_spawn() -> void:
 	dash_cooldown_left = 0.0
 	gravity_flip_cooldown_left = 0.0
 	jumped_this_frame = false
+	_sword_recovery_left = 0.0
 	_invulnerability_left = 0.0
+	_stone_exit_invulnerability_left = 0.0
 	_knockback_time_left = 0.0
 	_knockback_velocity = 0.0
 	_water = null
 	_shatter_sources.clear()
-	if _has_rewind_anchor():
-		_rewind_shadow.consume()
-	_rewind_shadow = null
 
 	sprite.show()
 	_change_animation_state(AnimationState.IDLE, true)
-	$InteractionArea.set_interaction_enabled(true)
+	$InteractionArea.set_interaction_enabled(not _dialogue_active)
 
 
 func _update_water() -> void:
@@ -716,7 +872,7 @@ func _update_water() -> void:
 		checked.append(water)
 		if _water == null:
 			_water = water
-		if water.fully_contains(body_shape):
+		if not _dialogue_active and water.fully_contains(body_shape):
 			# Let the loaded raft carry the stone to the bottom before triggering death.
 			if is_petrified() and _stone.is_sinking_on_raft():
 				break
@@ -731,6 +887,7 @@ func _update_water() -> void:
 func _drown() -> void:
 	health = 0
 	_invulnerability_left = 0.0
+	_stone_exit_invulnerability_left = 0.0
 	_knockback_time_left = 0.0
 	_knockback_velocity = 0.0
 	dash_time_left = 0.0
@@ -753,7 +910,7 @@ func _check_hazards() -> void:
 		for index in range(_shatter_sources.size() - 1, -1, -1):
 			if not contacts.has(_shatter_sources[index]):
 				_shatter_sources.remove_at(index)
-	if health <= 0 or _invulnerability_left > 0.0:
+	if health <= 0 or _dialogue_active or _is_invulnerable():
 		return
 	for hazard in _hazard_detector.get_overlapping_areas():
 		if not hazard.is_queued_for_deletion() and not _shatter_sources.has(hazard.get_instance_id()):
@@ -761,7 +918,12 @@ func _check_hazards() -> void:
 			return
 
 
+func _is_invulnerable() -> bool:
+	return _invulnerability_left > 0.0 or not is_zero_approx(_stone_exit_invulnerability_left)
+
+
 func _update_invulnerability(delta: float) -> void:
+	_stone_exit_invulnerability_left = maxf(_stone_exit_invulnerability_left - delta, 0.0)
 	if _invulnerability_left <= 0.0:
 		return
 	_invulnerability_left = maxf(_invulnerability_left - delta, 0.0)

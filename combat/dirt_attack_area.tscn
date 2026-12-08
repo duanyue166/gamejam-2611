@@ -5,7 +5,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dirt"]
 size = Vector2(174, 42)
 
-[node name="DirtAttackArea" type="Area2D"]
+[node name="DirtAttackArea" type="Area2D" groups=["stone_impact"]]
 collision_layer = 0
 collision_mask = 32
 monitorable = false

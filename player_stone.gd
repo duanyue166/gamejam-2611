@@ -3,8 +3,10 @@ extends CharacterBody2D
 
 const DIRT_ATTACK_SCENE: PackedScene = preload("res://combat/dirt_attack_area.tscn")
 const CONTROLLED_COLLISION_LAYER := 10
+const PLAYER_AIR_WALL_LAYER := 14
+const TRANSFORM_FLOOR_SNAP := 2.0
 
-@onready var _platform: AnimatableBody2D = $Platform
+@onready var platform: AnimatableBody2D = $Platform
 @onready var _platform_shape: CollisionShape2D = $Platform/PlatformShape
 @onready var _platform_timer: Timer = $PlatformTimer
 @onready var _animation_player: AnimationPlayer = $AnimationPlayer
@@ -15,6 +17,7 @@ const CONTROLLED_COLLISION_LAYER := 10
 @onready var _rigid_body_support: RigidBodySupport = $RigidBodySupport
 
 var _was_on_floor := false
+var _transform_floor_snap := 0.0
 var _gravity_scale := 1.0
 var airborne_peak := 0.0
 var just_launched := false
@@ -22,6 +25,7 @@ var controlling_player: Player:
 	set(value):
 		controlling_player = value
 		set_collision_layer_value(CONTROLLED_COLLISION_LAYER, value != null)
+		set_collision_mask_value(PLAYER_AIR_WALL_LAYER, value != null)
 
 
 func _ready() -> void:
@@ -33,10 +37,14 @@ func _physics_process(delta: float) -> void:
 	move_as_stone(delta)
 
 
-func begin(player_up: Vector2, player_velocity: Vector2, grounded: bool, player_peak := -INF, gravity_scale := 1.0) -> void:
+func begin(
+	player_up: Vector2, player_velocity: Vector2, grounded: bool,
+	player_peak := -INF, gravity_scale := 1.0, player_floor_snap := TRANSFORM_FLOOR_SNAP
+) -> void:
 	up_direction = player_up
 	velocity = -up_direction * maxf(player_velocity.dot(-up_direction), 0.0)
 	_was_on_floor = grounded
+	_transform_floor_snap = maxf(player_floor_snap, TRANSFORM_FLOOR_SNAP) if grounded else 0.0
 	_gravity_scale = gravity_scale
 	var elevation := global_position.dot(up_direction)
 	airborne_peak = elevation if grounded else maxf(player_peak, elevation)
@@ -46,6 +54,12 @@ func begin(player_up: Vector2, player_velocity: Vector2, grounded: bool, player_
 		_impact.flip_v = true
 		_falling_attack.position.y = mirror_y - _falling_attack.position.y
 		_falling_attack.scale.y = -1.0
+	if grounded:
+		# The stone and player colliders have slightly different heights.
+		var previous_snap := floor_snap_length
+		floor_snap_length = maxf(previous_snap, _transform_floor_snap)
+		apply_floor_snap()
+		floor_snap_length = previous_snap
 
 
 func move_as_stone(delta: float, sink_speed := INF) -> void:
@@ -59,7 +73,7 @@ func move_as_stone(delta: float, sink_speed := INF) -> void:
 	var incoming_velocity := velocity
 	var fall_speed := 0.0 if _was_on_floor else -incoming_velocity.dot(up_direction)
 	var previous_position := global_position
-	move_and_slide()
+	_move_with_transform_snap()
 	_rigid_body_support.apply_load(gravity, fall_speed)
 	var motion := global_position - previous_position
 	var on_floor := is_on_floor()
@@ -74,17 +88,33 @@ func move_as_stone(delta: float, sink_speed := INF) -> void:
 	if not _was_on_floor and motion.dot(up_direction) < 0.0:
 		_falling_attack.hit_along_motion(motion)
 	if on_floor and not _was_on_floor:
-		_falling_attack.reset_hits()
 		_spawn_dirt_attack()
+		_falling_attack.reset_hits()
 		_impact.show()
 		_impact.play(&"pound")
 		_impact.set_frame_and_progress(0, 0.0)
+		$LandingSound.play_event()
 	_was_on_floor = on_floor
 	var launch_velocity := Trampoline.get_bounce_velocity(self, incoming_velocity, gravity, delta, fall_height)
 	if launch_velocity == Vector2.ZERO and not _platform_timer.is_stopped():
 		launch_velocity = Trampoline.get_side_bounce_velocity(self, incoming_velocity, gravity, delta)
 	if launch_velocity != Vector2.ZERO:
 		launch(launch_velocity)
+
+
+func _move_with_transform_snap() -> void:
+	if _transform_floor_snap == 0.0:
+		move_and_slide()
+		return
+	var previous_snap := floor_snap_length
+	var previous_leave := platform_on_leave
+	floor_snap_length = maxf(previous_snap, _transform_floor_snap)
+	# A brief loss of contact while changing colliders is not a departure from the platform.
+	platform_on_leave = PLATFORM_ON_LEAVE_DO_NOTHING
+	move_and_slide()
+	platform_on_leave = previous_leave
+	floor_snap_length = previous_snap
+	_transform_floor_snap = 0.0
 
 
 func _break_through_planks(surface_normal: Vector2, impact_speed: float) -> bool:
@@ -126,7 +156,8 @@ func is_sinking_on_raft() -> bool:
 
 
 func _spawn_dirt_attack() -> void:
-	var dirt_attack := DIRT_ATTACK_SCENE.instantiate() as Area2D
+	var dirt_attack := DIRT_ATTACK_SCENE.instantiate() as EnemyAttackArea
+	dirt_attack.exclude_hits_from(_falling_attack)
 	get_parent().add_child(dirt_attack)
 	dirt_attack.global_position = global_position
 	if up_direction == Vector2.DOWN:
@@ -153,7 +184,7 @@ func shatter() -> void:
 
 func _disable_collisions() -> void:
 	set_physics_process(false)
-	_platform.collision_layer = 0
+	platform.collision_layer = 0
 	_platform_shape.set_deferred(&"disabled", true)
 	collision_mask = 0
 
