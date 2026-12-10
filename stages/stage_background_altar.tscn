@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://bgho0dsbu38mv"]
+
+[ext_resource type="Texture2D" uid="uid://do6cvtt3tv2wr" path="res://assets/地图/祭坛/背景/背景.png" id="1_w1oml"]
+[ext_resource type="Texture2D" uid="uid://crio0xlxa1g2d" path="res://assets/地图/祭坛/背景/远景.png" id="2_71ohx"]
+[ext_resource type="Texture2D" uid="uid://1f42g21nwhde" path="res://assets/地图/祭坛/背景/中景.png" id="3_1kmbu"]
+[ext_resource type="Texture2D" uid="uid://c55xc6hf40vo7" path="res://assets/地图/祭坛/背景/前景石头1.png" id="4_8ddjj"]
+[ext_resource type="Texture2D" uid="uid://dfoaafiwmbgxj" path="res://assets/地图/祭坛/背景/前景石头2.png" id="5_3jb52"]
+[ext_resource type="Texture2D" uid="uid://bki0dv2nw5pvu" path="res://assets/地图/祭坛/背景/前景栅栏.png" id="6_mikq0"]
+[ext_resource type="Texture2D" uid="uid://b63f27pe2mwj1" path="res://assets/地图/祭坛/背景/前景柱子.png" id="7_yjhav"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_altar_column"]
+atlas = ExtResource("7_yjhav")
+region = Rect2(1276, 0, 622, 2342)
+filter_clip = true
+
+[node name="StageBackgroundAltar" type="CanvasLayer" unique_id=738152062]
+layer = -10
+
+[node name="Static" type="TextureRect" parent="." unique_id=1019543137]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_w1oml")
+expand_mode = 1
+
+[node name="Far" type="Parallax2D" parent="." unique_id=2066662352]
+scroll_scale = Vector2(0.023, 0)
+scroll_offset = Vector2(-352, 0)
+repeat_size = Vector2(4616, 0)
+repeat_times = 2
+follow_viewport = false
+
+[node name="TextureRect" type="TextureRect" parent="Far" unique_id=1992414465]
+offset_top = 520.0
+offset_right = 2308.0
+offset_bottom = 1216.0
+mouse_filter = 2
+texture = ExtResource("2_71ohx")
+expand_mode = 1
+
+[node name="Reflected" type="TextureRect" parent="Far" unique_id=1769272378]
+offset_left = 2308.0
+offset_top = 520.0
+offset_right = 4616.0
+offset_bottom = 1216.0
+mouse_filter = 2
+texture = ExtResource("2_71ohx")
+expand_mode = 1
+flip_h = true
+
+[node name="Near" type="Parallax2D" parent="." unique_id=1611950750]
+scroll_scale = Vector2(0.03, 0)
+scroll_offset = Vector2(-340, 0)
+repeat_size = Vector2(4616, 0)
+repeat_times = 2
+follow_viewport = false
+
+[node name="TextureRect" type="TextureRect" parent="Near" unique_id=1396867032]
+offset_top = 226.0
+offset_right = 2308.0
+offset_bottom = 1265.0
+mouse_filter = 2
+texture = ExtResource("3_1kmbu")
+expand_mode = 1
+
+[node name="Reflected" type="TextureRect" parent="Near" unique_id=1878090392]
+offset_left = 2308.0
+offset_top = 226.0
+offset_right = 4616.0
+offset_bottom = 1265.0
+mouse_filter = 2
+texture = ExtResource("3_1kmbu")
+expand_mode = 1
+flip_h = true
+
+[node name="NearDetails" type="Parallax2D" parent="." unique_id=1682050337]
+scroll_scale = Vector2(0.085, 0)
+scroll_offset = Vector2(-636, 0)
+repeat_size = Vector2(3300, 0)
+repeat_times = 2
+follow_viewport = false
+
+[node name="LeftRock" type="TextureRect" parent="NearDetails" unique_id=1788862314]
+offset_left = 668.0
+offset_top = 583.0
+offset_right = 1024.0
+offset_bottom = 992.0
+mouse_filter = 2
+texture = ExtResource("4_8ddjj")
+expand_mode = 1
+
+[node name="Fence" type="TextureRect" parent="NearDetails" unique_id=1197963139]
+offset_left = 858.0
+offset_top = 737.0
+offset_right = 1189.0
+offset_bottom = 1026.0
+mouse_filter = 2
+texture = ExtResource("6_mikq0")
+expand_mode = 1
+
+[node name="RightRock" type="TextureRect" parent="NearDetails/Fence" unique_id=373116880]
+layout_mode = 0
+offset_left = 242.0
+offset_top = -295.0
+offset_right = 716.0
+offset_bottom = 295.0
+mouse_filter = 2
+texture = ExtResource("5_3jb52")
+expand_mode = 1
+
+[node name="Pillars" type="Parallax2D" parent="." unique_id=278070672]
+scroll_scale = Vector2(0.118, 0)
+scroll_offset = Vector2(515, 0)
+repeat_size = Vector2(1649.045, 0)
+repeat_times = 3
+follow_viewport = false
+
+[node name="Column" type="TextureRect" parent="Pillars" unique_id=1494084180]
+offset_top = -140.0
+offset_right = 311.0
+offset_bottom = 1031.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_altar_column")
+expand_mode = 1

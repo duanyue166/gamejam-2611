@@ -29,6 +29,7 @@ var controlling_player: Player:
 
 
 func _ready() -> void:
+	add_collision_exception_with(platform)
 	airborne_peak = global_position.dot(up_direction)
 	set_physics_process(false)
 

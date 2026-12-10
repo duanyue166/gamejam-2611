@@ -21,6 +21,9 @@
 [ext_resource type="PackedScene" uid="uid://bns0daycp1s5p" path="res://stages/stage_altar.tscn" id="23_altar"]
 [ext_resource type="AudioStream" uid="uid://6m3ngnmh2qvu" path="res://assets/音效素材/系统音/主页待机8bit.mp3" id="24_menu_bgm"]
 [ext_resource type="PackedScene" path="res://tests/audio_test_stage.tscn" id="25_audio_test"]
+[ext_resource type="PackedScene" uid="uid://dyf2ce6cha2om" path="res://tests/test_stage_attack.tscn" id="26_attack_test"]
+[ext_resource type="PackedScene" path="res://tests/test_stage_events.tscn" id="27_event_test"]
+[ext_resource type="PackedScene" path="res://ui/cutscene_player.tscn" id="28_cutscene"]
 
 [node name="Main" type="Node" unique_id=1521315473]
 script = ExtResource("1_lquwl")
@@ -56,4 +59,6 @@ enabled = true
 [node name="MenuUI" parent="." unique_id=386296029 instance=ExtResource("8_menu_ui")]
 
 [node name="DebugMenu" parent="." unique_id=1751022616 instance=ExtResource("12_debug_load_scene")]
-scenes = Array[PackedScene]([ExtResource("14_castle"), ExtResource("15_forest_01"), ExtResource("16_forest_02"), ExtResource("17_witch_house"), ExtResource("18_cave_01"), ExtResource("19_cave_02"), ExtResource("20_battlefield_01"), ExtResource("21_battlefield_02"), ExtResource("23_altar"), ExtResource("20_82xsv"), ExtResource("25_audio_test")])
+scenes = Array[PackedScene]([ExtResource("14_castle"), ExtResource("15_forest_01"), ExtResource("16_forest_02"), ExtResource("17_witch_house"), ExtResource("18_cave_01"), ExtResource("19_cave_02"), ExtResource("20_battlefield_01"), ExtResource("21_battlefield_02"), ExtResource("23_altar"), ExtResource("20_82xsv"), ExtResource("25_audio_test"), ExtResource("26_attack_test"), ExtResource("27_event_test")])
+
+[node name="CutscenePlayer" parent="." instance=ExtResource("28_cutscene")]

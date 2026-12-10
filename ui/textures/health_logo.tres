@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" format=3 uid="uid://bf6xpgsqb5his"]
+
+[ext_resource type="Texture2D" uid="uid://85pq8fr0hvyd" path="res://assets/UI相关/生命值/血量旁边的图标.png" id="1"]
+
+[resource]
+atlas = ExtResource("1")
+region = Rect2(30, 14, 158, 123)
+filter_clip = true

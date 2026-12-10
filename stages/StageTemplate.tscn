@@ -8,12 +8,9 @@
 [ext_resource type="TileSet" uid="uid://25lac0fq6kn2" path="res://resources/tileset/debug_tileset_1x.tres" id="3_d1lfo"]
 [ext_resource type="Script" uid="uid://dbo8tbdkp4u00" path="res://stages/cable_car_speed_tiles.gd" id="4_speed"]
 [ext_resource type="TileSet" uid="uid://4uhap3w1ptjc" path="res://resources/tileset/cable_car_speed.tres" id="5_lq3xu"]
-[ext_resource type="Texture2D" uid="uid://b44vo3yb37bu3" path="res://assets/test/bg/2.png" id="8_4fi7k"]
-[ext_resource type="Texture2D" uid="uid://sdojdb5jhksl" path="res://assets/test/bg/1.png" id="8_yvkvt"]
-[ext_resource type="Texture2D" uid="uid://coun4fyt5sut4" path="res://assets/test/bg/3.png" id="9_yvkvt"]
 [ext_resource type="TileSet" uid="uid://c43spkuv26lyf" path="res://resources/tileset/air_walls.tres" id="10_air_walls"]
 [ext_resource type="Script" uid="uid://qmscu8xp7ac6" path="res://stages/air_wall_tiles.gd" id="11_air_walls"]
-[ext_resource type="TileSet" path="res://resources/tileset/water.tres" id="12_water"]
+[ext_resource type="TileSet" uid="uid://by8pqwdg82av3" path="res://resources/tileset/water.tres" id="12_water"]
 
 [node name="StageTemplate" type="Node2D" unique_id=24828507]
 script = ExtResource("1_onjlo")
@@ -49,6 +46,7 @@ tile_set = ExtResource("1_n7jfu")
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=947899771]
 
 [node name="Checkpoints" type="Node2D" parent="." unique_id=129708677]
+z_index = -2
 
 [node name="DataLayers" type="Node2D" parent="." unique_id=369184222]
 
@@ -60,44 +58,11 @@ script = ExtResource("4_speed")
 metadata/_edit_group_ = true
 metadata/_edit_lock_ = true
 
-[node name="StageBackground" type="CanvasLayer" parent="." unique_id=390412010]
-layer = -10
-
-[node name="Static" type="TextureRect" parent="StageBackground" unique_id=1491337374]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-texture = ExtResource("8_yvkvt")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="Far" type="Parallax2D" parent="StageBackground" unique_id=985150344]
-scroll_scale = Vector2(0.07, 0)
-repeat_size = Vector2(1920, 0)
-autoscroll = Vector2(2, 0)
-follow_viewport = false
-
-[node name="TextureRect" type="TextureRect" parent="StageBackground/Far" unique_id=1355883478]
-offset_right = 1280.0
-offset_bottom = 720.0
-mouse_filter = 2
-texture = ExtResource("8_4fi7k")
-
-[node name="Near" type="Parallax2D" parent="StageBackground" unique_id=391896520]
-scroll_scale = Vector2(0.13, 0)
-repeat_size = Vector2(3200, 0)
-autoscroll = Vector2(5, 0)
-follow_viewport = false
-
-[node name="TextureRect" type="TextureRect" parent="StageBackground/Near" unique_id=20700401]
-offset_right = 1280.0
-offset_bottom = 720.0
-mouse_filter = 2
-texture = ExtResource("9_yvkvt")
-
 [node name="WaterLayer" type="TileMapLayer" parent="." unique_id=1917680245]
 z_index = -2
 tile_set = ExtResource("12_water")
+
+[node name="StageBackground" type="CanvasLayer" parent="." unique_id=1088717938]
+layer = -6
+
+[node name="Events" type="Node2D" parent="." unique_id=1730696156]

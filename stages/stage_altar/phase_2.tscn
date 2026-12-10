@@ -1,80 +1,43 @@
-[gd_scene format=3]
-
-[ext_resource type="PackedScene" path="res://stages/stage_altar/phase_1.tscn" id="base"]
-
-[ext_resource type="Resource" path="res://characters/knight/phase_2.tres" id="profile"]
-
-[ext_resource type="PackedScene" path="res://hazards/spikes.tscn" id="spikes"]
-
-[ext_resource type="PackedScene" path="res://interaction/pressure_plate.tscn" id="plate"]
-
-[ext_resource type="PackedScene" path="res://hazards/arrow_trap.tscn" id="trap"]
+[gd_scene format=3 uid="uid://ib7k0tggr5e2"]
 
 [ext_resource type="PackedScene" path="res://stages/stage_altar/arena_arrow.tscn" id="arrow"]
+[ext_resource type="PackedScene" uid="uid://bwuddgd461qob" path="res://stages/stage_altar/phase_1.tscn" id="base"]
+[ext_resource type="Resource" uid="uid://bsd3c62a2vgu6" path="res://characters/knight/phase_2.tres" id="profile"]
+[ext_resource type="PackedScene" path="res://hazards/arrow_trap.tscn" id="trap"]
 
-[sub_resource type="RectangleShape2D" id="plate"]
-size = Vector2(136, 28)
+[sub_resource type="Curve2D" id="Curve2D_yd4iw"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(125.248825, -11.130798, -125.248825, 11.130798, -256, 200, -47.62804, 39.463234, 78.99552, -65.45343, -344, 48, -102.41677, 5.937204, 82.699684, -4.7941847, -40, 0, -76.050934, -32.840176, 52.393047, 22.62427, 208, 16, 4.3770046, -56.901062, -3.5777085, 46.510212, 312, 152, 46.583134, -2.451744, -64.02239, 3.3696, 192, 224, 61.58275, 17.826586, -39.765247, -11.510993, 8, 168, 41.096996, -4.981454, -52.14557, 6.320675, -112, 136, 91.229675, 6.3461, -91.229675, -6.3461, -256, 200)
+}
+point_count = 9
 
-[sub_resource type="RectangleShape2D" id="lane"]
-size = Vector2(10, 52)
+[sub_resource type="Curve2D" id="Curve2D_hcbmf"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(-65.4079, 57.39475, 65.4079, -57.39475, -328, 136, -58.11189, 3.8741262, 64.35522, -4.2903476, -144, 64, -62.18938, -17.10208, 45.995285, 12.648702, 48, 88, -47.466045, -4.7466044, 19.134174, 1.9134175, 176, 152, -0.600632, 19.220224, 2.179978, -69.75929, 208, 104, -20.525234, 66.70701, 8.626517, -28.036184, 184, -104, -24.171896, -16.618177, 26.551828, 18.254383, 272, -104, -38.860985, -21.166641, 38.860985, 21.166641, 360, 32, -13.333333, -5.3333335, 0, 0, 392, 0)
+}
+point_count = 9
 
-[node name="SpikeDuel" instance=ExtResource("base")]
+[node name="SpikeDuel" unique_id=1898525880 instance=ExtResource("base")]
 hint = "把地刺留在你与骑士之间。等他锁定冲锋，再回溯撤离。"
 
-[node name="Knight" parent="." index="0"]
+[node name="Knight" parent="." index="1" unique_id=879828447]
 profile = ExtResource("profile")
 
-[node name="Spikes" parent="Mechanisms" instance=ExtResource("spikes")]
-scale = Vector2(2, 1)
-position = Vector2(1790, 0)
-collision_layer = 2052
-collision_mask = 4096
-monitoring = true
-
-[node name="Plate" parent="Mechanisms" instance=ExtResource("plate")]
-position = Vector2(1090, -10)
-collision_layer = 2048
-collision_mask = 4616
-monitorable = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanisms/Plate"]
-shape = SubResource("plate")
-
-[node name="Face" type="Polygon2D" parent="Mechanisms/Plate"]
-color = Color(0.65, 0.47, 0.23, 1)
-polygon = PackedVector2Array(-68, -14, 68, -14, 68, 14, -68, 14)
-
-[node name="Volley" parent="Mechanisms" node_paths=PackedStringArray("source_area", "target_area") instance=ExtResource("trap")]
-source_area = NodePath("Source")
-target_area = NodePath("Target")
-arrow_scene = ExtResource("arrow")
+[node name="Volley" parent="Mechanisms" parent_id_path=PackedInt32Array(807001103) index="0" unique_id=66321131 instance=ExtResource("trap")]
 arrow_speed = 1300.0
 arrows_per_blast = 2
+arrow_scene = ExtResource("arrow")
 
-[node name="Source" type="Area2D" parent="Mechanisms/Volley"]
-position = Vector2(1940, -124)
-collision_layer = 0
-collision_mask = 0
-monitoring = false
-monitorable = false
+[node name="CurvedThorns2D" parent="." index="5" unique_id=2025230291]
+curve = SubResource("Curve2D_yd4iw")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanisms/Volley/Source"]
-shape = SubResource("lane")
+[node name="CurvedThorns2D2" parent="." index="6" unique_id=2108696639]
+curve = SubResource("Curve2D_hcbmf")
 
-[node name="Slot" type="Polygon2D" parent="Mechanisms/Volley/Source"]
-color = Color(0.49, 0.34, 0.29, 1)
-polygon = PackedVector2Array(-14, -32, 14, -32, 14, 32, -14, 32)
+[node name="ArrowTrap" parent="." index="7" unique_id=1496401263 instance=ExtResource("trap")]
+position = Vector2(352, -56)
 
-[node name="Target" type="Area2D" parent="Mechanisms/Volley"]
-position = Vector2(740, -124)
-collision_layer = 0
-collision_mask = 0
-monitoring = false
-monitorable = false
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanisms/Volley/Target"]
-shape = SubResource("lane")
-
-[connection signal="pressed" from="Mechanisms/Plate" to="." method="plate_pressed"]
-
-[connection signal="body_entered" from="Mechanisms/Spikes" to="." method="spike_entered"]
+[node name="Area2D" type="Area2D" parent="." index="8" unique_id=167926132]
+position = Vector2(352, -56)

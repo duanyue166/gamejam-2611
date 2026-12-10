@@ -13,37 +13,37 @@
 [node name="_StageOverview" type="Node2D" unique_id=515306262]
 
 [node name="Stage_Forest_01" parent="." unique_id=24828507 instance=ExtResource("1_1ukmr")]
-position = Vector2(-8040, -2784)
+position = Vector2(-12965, -2866)
 camera_profile = null
 
 [node name="Stage_Castle_01" parent="." unique_id=1349904287 instance=ExtResource("3_e75hf")]
-position = Vector2(-20810, -3286)
+position = Vector2(-30496, -3266)
 camera_profile = null
 
 [node name="Stage_WitchHouse_01" parent="." unique_id=908072772 instance=ExtResource("4_4uew3")]
-position = Vector2(-2216, -2416)
+position = Vector2(-979, -2004)
 camera_profile = null
 
 [node name="Stage_Cave_01" parent="." unique_id=1718818703 instance=ExtResource("5_4vhgm")]
-position = Vector2(576, 13616)
+position = Vector2(2633, 12486)
 camera_profile = null
 
 [node name="Stage_Forest_02" parent="." unique_id=1576347032 instance=ExtResource("2_e75hf")]
-position = Vector2(-3424, 5184)
+position = Vector2(344, 840)
 camera_profile = null
 
 [node name="Stage_Cave_02" parent="." unique_id=1680320301 instance=ExtResource("6_75h1g")]
-position = Vector2(-16720, 18112)
+position = Vector2(-14895, 14872)
 camera_profile = null
 
 [node name="Stage_OldBattlefield_01" parent="." unique_id=1973820512 instance=ExtResource("7_yxnv5")]
-position = Vector2(12344, -1984)
+position = Vector2(26639, -3970)
 camera_profile = null
 
 [node name="Stage_OldBattlefield_02" parent="." unique_id=2114039758 instance=ExtResource("8_05pjp")]
-position = Vector2(20784, 13544)
+position = Vector2(37702, 11539)
 camera_profile = null
 
 [node name="Stage_Altar" parent="." unique_id=1582351306 instance=ExtResource("9_1co0r")]
-position = Vector2(-10568, 5128)
+position = Vector2(-7398, 6111)
 camera_profile = null

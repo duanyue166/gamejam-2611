@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://rllaaewhh7qm" path="res://hazards/rolling_rock.gd" id="1_roll"]
 [ext_resource type="Texture2D" path="res://assets/场景物件/滚石.png" id="2_visual"]
 [ext_resource type="Script" uid="uid://m4qgsoyiv3hn" path="res://hazards/dead_zone.gd" id="3_b7gpe"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/石头滚动.wav" id="4_roll_sound"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_rock"]
 friction = 0.85
@@ -50,3 +51,8 @@ metadata/_custom_type_script = "uid://m4qgsoyiv3hn"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DeadZone" unique_id=1850924953]
 shape = SubResource("CircleShape2D_g81ma")
 disabled = true
+
+[node name="RollSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_roll_sound")
+max_distance = 1600.0
+bus = &"SFX"

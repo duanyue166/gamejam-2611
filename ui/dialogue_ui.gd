@@ -17,8 +17,13 @@ var _portrait_speakers: Dictionary[TextureRect, DialogueCharacter] = {}
 
 
 func _ready() -> void:
+	add_to_group(&"dialogue_ui")
 	set_process_input(false)
 	hide()
+
+
+func is_playing() -> bool:
+	return not _lines.is_empty()
 
 
 func play_dialogue(dialogue: DialogueData) -> bool:

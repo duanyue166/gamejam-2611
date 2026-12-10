@@ -6,34 +6,14 @@
 [ext_resource type="PackedScene" uid="uid://bvvggkvlkrnew" path="res://hazards/homing_projectile_launcher.tscn" id="4_bamm2"]
 [ext_resource type="PackedScene" uid="uid://dac3pdy8lmfa6" path="res://mechanisms/static_platform.tscn" id="5_iv3b3"]
 [ext_resource type="PackedScene" uid="uid://cierkhr74cy63" path="res://hazards/arrow_projectile.tscn" id="5_tcm6r"]
+[ext_resource type="Script" uid="uid://ds4l333s44rgj" path="res://stages/stage_old_battlefield_02/volley.gd" id="6_l7ss7"]
 [ext_resource type="PackedScene" uid="uid://dq5ijwk342s7a" path="res://mechanisms/moving_platform.tscn" id="8_heynx"]
 [ext_resource type="Script" uid="uid://qgo5sdckw7uw" path="res://mechanisms/rhythm_controller.gd" id="12_1lgql"]
+[ext_resource type="PackedScene" path="res://interaction/pickup.tscn" id="12_l7ss7"]
 [ext_resource type="Script" uid="uid://cgtd3elevn4iv" path="res://mechanisms/rhythm_emitter.gd" id="13_l7ss7"]
+[ext_resource type="Resource" uid="uid://cidukfh0m47ye" path="res://resources/items/dragon_fang.tres" id="13_p3fwf"]
 [ext_resource type="TileSet" uid="uid://h45sbh2sj6bt" path="res://resources/tileset/floating_platforms.tres" id="platform_art"]
 [ext_resource type="TileSet" uid="uid://cqldgglw3jv8d" path="res://resources/tileset/terrain.tres" id="terrain_art"]
-
-[sub_resource type="Animation" id="Animation_heynx"]
-resource_name = "new_animation"
-step = 0.2
-tracks/0/type = "method"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Volley/HomingProjectileLauncher")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [null],
-"method": &"blast"
-}]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_bamm2"]
-_data = {
-&"new_animation": SubResource("Animation_heynx")
-}
 
 [node name="RoomPhase3" type="Node2D" unique_id=1458185030]
 script = ExtResource("1_5lx0c")
@@ -69,31 +49,62 @@ visible = false
 enabled = false
 tile_set = ExtResource("3_heynx")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1674238997]
-libraries/ = SubResource("AnimationLibrary_bamm2")
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
 
 [node name="Volley" type="Node2D" parent="." unique_id=113612031]
 position = Vector2(1536, -1536)
+script = ExtResource("6_l7ss7")
 
-[node name="HomingProjectileLauncher" parent="Volley" unique_id=136330799 instance=ExtResource("4_bamm2")]
+[node name="HomingProjectileLauncher" parent="Volley" unique_id=136330799 node_paths=PackedStringArray("projectile_template") groups=["launchers"] instance=ExtResource("4_bamm2")]
 position = Vector2(-1440, 768)
+projectile_template = NodePath("ArrowProjectile")
+projectile_speed = 800.0
+projectile_lifetime = 4.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher" unique_id=1695144124 instance=ExtResource("5_tcm6r")]
 
-[node name="HomingProjectileLauncher2" parent="Volley" unique_id=103125791 instance=ExtResource("4_bamm2")]
+[node name="HomingProjectileLauncher2" parent="Volley" unique_id=103125791 node_paths=PackedStringArray("projectile_template") groups=["launchers"] instance=ExtResource("4_bamm2")]
 position = Vector2(-1440, 0)
+projectile_template = NodePath("ArrowProjectile")
+projectile_speed = 800.0
+projectile_lifetime = 4.0
 
-[node name="HomingProjectileLauncher3" parent="Volley" unique_id=993669807 instance=ExtResource("4_bamm2")]
+[node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher2" unique_id=1075933105 instance=ExtResource("5_tcm6r")]
+
+[node name="HomingProjectileLauncher3" parent="Volley" unique_id=993669807 node_paths=PackedStringArray("projectile_template") groups=["launchers"] instance=ExtResource("4_bamm2")]
 position = Vector2(-704, -704)
+projectile_template = NodePath("ArrowProjectile")
+projectile_speed = 800.0
+projectile_lifetime = 4.0
 
-[node name="HomingProjectileLauncher4" parent="Volley" unique_id=989049995 instance=ExtResource("4_bamm2")]
+[node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher3" unique_id=198950030 instance=ExtResource("5_tcm6r")]
+
+[node name="HomingProjectileLauncher4" parent="Volley" unique_id=989049995 node_paths=PackedStringArray("projectile_template") groups=["launchers"] instance=ExtResource("4_bamm2")]
 position = Vector2(656, -704)
+projectile_template = NodePath("ArrowProjectile")
+projectile_speed = 800.0
+projectile_lifetime = 4.0
 
-[node name="HomingProjectileLauncher5" parent="Volley" unique_id=185421430 instance=ExtResource("4_bamm2")]
-position = Vector2(1408, 16)
+[node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher4" unique_id=921221234 instance=ExtResource("5_tcm6r")]
+position = Vector2(2192, -2232)
 
-[node name="HomingProjectileLauncher6" parent="Volley" unique_id=1646844333 instance=ExtResource("4_bamm2")]
-position = Vector2(1408, 784)
+[node name="HomingProjectileLauncher5" parent="Volley" unique_id=185421430 node_paths=PackedStringArray("projectile_template") groups=["launchers"] instance=ExtResource("4_bamm2")]
+position = Vector2(1384, 16)
+projectile_template = NodePath("ArrowProjectile")
+projectile_speed = 800.0
+projectile_lifetime = 4.0
+
+[node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher5" unique_id=699546482 instance=ExtResource("5_tcm6r")]
+
+[node name="HomingProjectileLauncher6" parent="Volley" unique_id=1646844333 node_paths=PackedStringArray("projectile_template") groups=["launchers"] instance=ExtResource("4_bamm2")]
+position = Vector2(1384, 784)
+projectile_template = NodePath("ArrowProjectile")
+projectile_speed = 800.0
+projectile_lifetime = 4.0
+
+[node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher6" unique_id=1071212227 instance=ExtResource("5_tcm6r")]
 
 [node name="RhythmController" type="Node" parent="." unique_id=1864033330 node_paths=PackedStringArray("beat_0/emitter", "beat_1/emitter")]
 script = ExtResource("12_1lgql")
@@ -223,5 +234,13 @@ jump_through_from_below = true
 platform_material = 2
 platform_piece = 2
 
+[node name="Pickup" parent="." unique_id=1879863872 instance=ExtResource("12_l7ss7")]
+position = Vector2(2344, -1856)
+item = ExtResource("13_p3fwf")
+
+[connection signal="timeout" from="Timer" to="Volley" method="blast"]
 [connection signal="triggered" from="RhythmController/PlatformMoveOn" to="ToBeVanished/Swing/MovingPlatform" method="move_on"]
 [connection signal="triggered" from="RhythmController/PlatformMoveBack" to="ToBeVanished/Swing/MovingPlatform" method="move_back"]
+[connection signal="picked_up" from="Pickup" to="." method="finished"]
+[connection signal="picked_up" from="Pickup" to="Timer" method="stop"]
+[connection signal="picked_up" from="Pickup" to="Volley" method="disable_launchers"]

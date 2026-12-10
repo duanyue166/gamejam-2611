@@ -9,14 +9,10 @@
 [ext_resource type="Script" uid="uid://b0461t6ocvh5u" path="res://camera/camera_event_trigger.gd" id="7_5uh1i"]
 [ext_resource type="Script" uid="uid://cnp4jodc5w37y" path="res://camera/camera_profile.gd" id="8_8k2ng"]
 [ext_resource type="Script" uid="uid://b7gsrxsqp22vc" path="res://camera/camera_boundary.gd" id="9_bi02s"]
-[ext_resource type="Texture2D" uid="uid://civy8btbou4pn" path="res://assets/地图/洞穴/背景/背景.png" id="10_cppr2"]
-[ext_resource type="Texture2D" uid="uid://cxcptsolicrsb" path="res://assets/地图/洞穴/背景/远景-下.png" id="11_c8kyk"]
-[ext_resource type="Texture2D" uid="uid://toyxmj8njywn" path="res://assets/地图/洞穴/背景/远景-上.png" id="12_iaubo"]
-[ext_resource type="Texture2D" uid="uid://cgebfihtutakn" path="res://assets/地图/洞穴/背景/中景-下.png" id="13_3ky2o"]
-[ext_resource type="Texture2D" uid="uid://idsrmyo2666t" path="res://assets/地图/洞穴/背景/中景-上.png" id="14_0hbcg"]
 [ext_resource type="Texture2D" uid="uid://ddsx85ucrj3vw" path="res://assets/地图/洞穴/背景/近景石头3.png" id="15_odwl7"]
 [ext_resource type="Texture2D" uid="uid://bbuvtg8bxluix" path="res://assets/地图/洞穴/背景/近景石头2.png" id="16_cffel"]
 [ext_resource type="PackedScene" uid="uid://b23rdwq7pu53p" path="res://stages/stage_cave_02/terrain.tscn" id="17_beugc"]
+[ext_resource type="PackedScene" uid="uid://df87288uagl1d" path="res://stages/stage_background_cave.tscn" id="17_p5mo1"]
 [ext_resource type="PackedScene" path="res://mechanisms/crumble_platform.tscn" id="18_bc0k1"]
 [ext_resource type="PackedScene" path="res://mechanisms/breakable_plank.tscn" id="19_ovsis"]
 [ext_resource type="PackedScene" uid="uid://beslbkxkhyu30" path="res://mechanisms/water.tscn" id="20_1u2bw"]
@@ -30,7 +26,6 @@
 [ext_resource type="PackedScene" uid="uid://cau5j1a0midgl" path="res://stages/stage_cave_02/stone_gate.tscn" id="28_ilnfy"]
 [ext_resource type="PackedScene" path="res://hazards/curved_thorns_2d.tscn" id="28_pfqj4"]
 [ext_resource type="PackedScene" uid="uid://c2dl65w8bandi" path="res://interaction/pressure_plate.tscn" id="29_50kpg"]
-[ext_resource type="PackedScene" path="res://effects/curved_rope_2d.tscn" id="29_p5mo1"]
 [ext_resource type="PackedScene" uid="uid://b0y2d4otbpris" path="res://mechanisms/countdown_platform.tscn" id="30_waukl"]
 [ext_resource type="PackedScene" uid="uid://b32gpp6uwxsk2" path="res://hazards/dead_zone.tscn" id="31_ua7uu"]
 [ext_resource type="PackedScene" uid="uid://dophojvfe1opa" path="res://stages/stage_cave_02/rockfall.tscn" id="32_23730"]
@@ -40,6 +35,9 @@
 [ext_resource type="Texture2D" uid="uid://dvghpgj40la2r" path="res://assets/地图/森林/背景/草堆.png" id="36_1ydcc"]
 [ext_resource type="Texture2D" uid="uid://sqnww43jb8qf" path="res://assets/地图/洞穴/背景/近景龙头.png" id="37_ulgif"]
 [ext_resource type="Texture2D" uid="uid://cu0txsuqns57o" path="res://assets/地图/洞穴/背景/近景石头1.png" id="38_681ng"]
+[ext_resource type="Texture2D" uid="uid://dd2l5eb57f4b3" path="res://assets/地图/洞穴/土块/柱子（竖）.png" id="38_cum0k"]
+[ext_resource type="AudioStream" uid="uid://vslu8oty33yt" path="res://assets/音效素材/效果音/洞穴水声音效.mp3" id="cave_ambience"]
+[ext_resource type="AudioStream" uid="uid://c25g3ry2jhgbv" path="res://assets/音效素材/效果音/水流音效.mp3" id="water_flow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_gosjh"]
 size = Vector2(256, 768)
@@ -122,17 +120,24 @@ size = Vector2(561.682, 52.87362)
 [sub_resource type="RectangleShape2D" id="EastDockStepShape"]
 size = Vector2(160, 40)
 
-[sub_resource type="Curve2D" id="Curve2D_pfqj4"]
+[sub_resource type="Curve2D" id="Curve2D_y11l5"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 140, 110, 0, 0, -101.63266, 116.77419, 101.63266, -116.77419, 480, 0)
+"points": PackedVector2Array(28.736893, -4.8542433, -28.736893, 4.8542433, 135.59326, 131.71912, -14.062892, -15.625432, 13.411018, 14.901128, 127.84497, 193.70459, -20.036291, -0.6678638, 19.743092, 0.65809065, 185.95654, 209.20093, -13.968213, 13.96824, 11.905766, -11.905788, 244.06787, 197.57861, 5.9939933, 15.734267, -5.5357394, -14.531348, 247.9419, 147.21545, 14.95176, -4.2719216, -16.141836, 4.611943, 213.0752, 116.22266, 12.547347, -11.153161, -13.12787, 11.669181, 193.70459, 162.71179, 6.687677, 16.24148, -10.738599, -26.079422, 143.34131, 178.20813, -17.7215, 21.940882, 12.829548, -15.884186, 166.58594, 96.852295, -20.400543, -0.850007, 13.956151, 0.5814956, 224.69727, 77.48181, 20.901472, -24.464375, -20.901472, 24.464375, 247.9419, 127.84497)
 }
-point_count = 2
+point_count = 11
 
-[sub_resource type="Curve2D" id="Curve2D_p5mo1"]
+[sub_resource type="Curve2D" id="Curve2D_cum0k"]
 resource_local_to_scene = true
 _data = {
-"points": PackedVector2Array(0, 0, 16, 2.66667, -16, -56, -43.03769, -30.064198, 43.03769, 30.064198, 32, -48, 4.02609, -38.2479, -2.57372, 24.45037, -32, 48, -23.75532, -6.33475, 24.44402, 6.51841, 16, 104, -21.763424, -0.28704834, 21.763424, 0.28704834, 88, 80, 5.78592, 21.21506, -4.09127, -15.00131, 104, 16, 15.33764, -2.55627, -22.62742, 3.77124, 64, -8, 15.60923, -16.80994, -19.62721, 21.137, 8, 32, 17.58675, -22.86277, -9.19745, 11.95669, -40, 104, 13.49238, 6.74619, -21.33333, -10.66667, -72, 136, 5.36321, 23.24059, -3.0575, -13.24917, -104, 72, -10.87791, 8.15843, 24.97003, -18.72752, -96, 32, -30.89883, -4.41412, 32.22366, 4.60338, -8, 0, -21.31852, -24.5983, 14.92194, 17.21763, 72, 56, 16.11073, -16.11073, -24.80143, 24.80143, 96, 120, 30.73286, 16.90307, -34.49913, -18.97452, -8, 136, 18.21255, 34.90738, -13.79105, -26.43285, -64, 32, 0, 29.81424, 0, -14.36044, -104, -48, -14.30146, 1.30013, 16.15409, -1.46855, -64, -64, -16, -2.66667, 0, 0, -16, -56)
+"points": PackedVector2Array(-25.811861, -28.945288, 25.811861, 28.945288, -120.096924, 193.70459, 27.348015, -7.3629346, -17.72267, 4.771493, -182.08228, 263.43835, 1.7679149, 18.268404, -2.9118917, -30.089464, -224.69727, 228.57141, -16.021864, 25.635033, 10.690984, -17.105608, -193.70459, 143.34143, -19.897276, 3.31623, 17.089771, -2.8483102, -147.21558, 104.600464, -6.1678295, -16.19046, 7.136809, 18.734016, -100.72632, 127.84497, 19.682112, -3.8094513, -36.08325, 6.9838734, -116.22266, 185.95642, 33.781242, 14.477669, -20.763145, -8.898486, -220.82324, 151.0896, 5.872703, 21.812902, -6.307615, -23.428286, -278.93457, 116.22278, -20.62958, 12.77071, 14.934453, -9.245151, -247.9419, 50.36316, -15.390278, -8.464639, 11.201423, 6.160772, -197.57861, 65.8595, -4.02808, -11.244598, 4.02808, 11.244598, -162.71191, 100.72644)
+}
+point_count = 12
+
+[sub_resource type="Curve2D" id="Curve2D_t40eh"]
+resource_local_to_scene = true
+_data = {
+"points": PackedVector2Array(22.812168, 44.8742, -22.812168, -44.8742, -27.118408, 123.97095, -41.944347, 6.711107, 56.12077, -8.979337, 69.73389, 65.85962, -56.081913, -9.218923, 40.496822, 6.6569963, 240.1936, 61.985474, -30.739082, -27.192223, 10.098187, 8.932998, 352.54272, 112.34863, 10.047558, -8.989907, -16.80719, 15.037991, 340.92017, 151.0896, 22.204508, -3.9474642, -36.89333, 6.5588074, 278.9348, 178.20825, 37.44675, 1.3700075, -68.591064, -2.5094373, 65.85962, 197.57874, 67.09406, 14.47125, -9.189933, -1.9821396, -34.8667, 170.46008, -8.29523, 4.4241266, 33.511906, -17.873032, -30.992676, 139.46729, -37.819386, 3.4910107, 47.734386, -4.406239, 77.48193, 104.600464, -47.207882, -8.330794, 19.37017, 3.4182618, 220.82349, 116.22278, -16.679663, -10.424823, 4.8973236, 3.0608368, 271.18677, 139.46729, -12.142474, 9.714009, 9.296838, -7.437494, 317.67554, 143.34143, 9.7266245, 6.865877, -16.13841, -11.39186, 309.9275, 108.47461, 19.466833, 3.3563557, -17.997112, -3.102955, 251.81616, 96.852295, 18.002161, -3.073538, -36.22867, 6.1853795, 197.57886, 89.104126, 34.781097, -11.876468, -18.167566, 6.203556, 92.97827, 123.97095, -23.903288, -31.929964, 23.903288, 31.929964, 23.244629, 154.96375, -42.76187, 4.342989, 42.76187, -4.342989, 123.97095, 147.21545, -23.505919, 26.876005, 23.505919, -26.876005, 251.81616, 143.34143)
 }
 point_count = 20
 
@@ -169,6 +174,9 @@ size = Vector2(224, 32)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tjh3q"]
 size = Vector2(256, 40)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a81tj"]
+size = Vector2(9428, 2496)
+
 [node name="Stage_Cave_02" unique_id=24828507 instance=ExtResource("1_ofrli")]
 script = ExtResource("2_54erw")
 bgm = ExtResource("3_58ki0")
@@ -202,7 +210,7 @@ tile_map_data = PackedByteArray("AAAhAAUAAAACAAAAAAAiAAUAAAACAAAAAAAjAAUAAAACAAA
 enabled = false
 
 [node name="SpawnPoint" parent="." index="5" unique_id=1601979544]
-position = Vector2(3264, 3176)
+position = Vector2(3787.8853, 2450.5837)
 
 [node name="StageExit" parent="StageExits" parent_id_path=PackedInt32Array(1391806696) index="0" unique_id=1659673753 instance=ExtResource("5_wq45b")]
 position = Vector2(13952, 2018)
@@ -334,7 +342,10 @@ position = Vector2(0, -8)
 color = Color(0.47, 0.64, 0.66, 1)
 polygon = PackedVector2Array(-34, 0, -46, -44, -32, -78, -10, -48, 2, -110, 28, -124, 48, -86, 36, -34, 56, -64, 70, -44, 50, 0)
 
-[node name="CameraEvent1" type="Area2D" parent="CameraEvents" parent_id_path=PackedInt32Array(1944152295) index="0" unique_id=1329630465 node_paths=PackedStringArray("boundary")]
+[node name="CameraEvents" parent="." index="11" unique_id=1944152295]
+visible = false
+
+[node name="CameraEvent1" type="Area2D" parent="CameraEvents" index="0" unique_id=1329630465 node_paths=PackedStringArray("boundary")]
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -358,7 +369,7 @@ script = ExtResource("9_bi02s")
 bounds = Rect2(0, 0, 10091.272, 3934.889)
 metadata/_edit_lock_ = true
 
-[node name="CameraEvent2" type="Area2D" parent="CameraEvents" parent_id_path=PackedInt32Array(1944152295) index="1" unique_id=311094905 node_paths=PackedStringArray("fixed_point")]
+[node name="CameraEvent2" type="Area2D" parent="CameraEvents" index="1" unique_id=311094905 node_paths=PackedStringArray("fixed_point")]
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -382,7 +393,7 @@ metadata/_edit_lock_ = true
 position = Vector2(10487.91, 3543.5825)
 metadata/_edit_lock_ = true
 
-[node name="CameraEvent3" type="Area2D" parent="CameraEvents" parent_id_path=PackedInt32Array(1944152295) index="2" unique_id=1768040068 node_paths=PackedStringArray("fixed_point")]
+[node name="CameraEvent3" type="Area2D" parent="CameraEvents" index="2" unique_id=1768040068 node_paths=PackedStringArray("fixed_point")]
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -404,82 +415,9 @@ metadata/_edit_lock_ = true
 position = Vector2(4343.432, 4274.338)
 metadata/_edit_lock_ = true
 
-[node name="Static" parent="StageBackground" parent_id_path=PackedInt32Array(390412010) index="0" unique_id=1491337374]
-self_modulate = Color(0.77, 0.83, 0.8, 1)
-texture = ExtResource("10_cppr2")
+[node name="StageBackground2" parent="." index="13" unique_id=877839854 instance=ExtResource("17_p5mo1")]
 
-[node name="Far" parent="StageBackground" parent_id_path=PackedInt32Array(390412010) index="1" unique_id=985150344]
-repeat_size = Vector2(2560, 0)
-autoscroll = Vector2(0, 0)
-repeat_times = 3
-
-[node name="TextureRect" parent="StageBackground/Far" index="0" unique_id=1355883478]
-self_modulate = Color(0.77, 0.83, 0.8, 1)
-offset_top = 160.0
-offset_right = 2560.0
-offset_bottom = 1240.0
-texture = ExtResource("11_c8kyk")
-expand_mode = 1
-
-[node name="FarCeiling" type="TextureRect" parent="StageBackground/Far" index="1" unique_id=1722738808]
-self_modulate = Color(0.77, 0.83, 0.8, 0.63)
-offset_top = -24.0
-offset_right = 2560.0
-offset_bottom = 274.0
-mouse_filter = 2
-texture = ExtResource("12_iaubo")
-expand_mode = 1
-
-[node name="Near" parent="StageBackground" parent_id_path=PackedInt32Array(390412010) index="2" unique_id=391896520]
-scroll_scale = Vector2(0.16, 0)
-repeat_size = Vector2(2560, 0)
-autoscroll = Vector2(0, 0)
-repeat_times = 3
-
-[node name="TextureRect" parent="StageBackground/Near" index="0" unique_id=20700401]
-self_modulate = Color(0.77, 0.83, 0.8, 1)
-offset_top = 408.0
-offset_right = 2560.0
-offset_bottom = 1068.0
-texture = ExtResource("13_3ky2o")
-expand_mode = 1
-
-[node name="NearCeiling" type="TextureRect" parent="StageBackground/Near" index="1" unique_id=2030457629]
-self_modulate = Color(0.77, 0.83, 0.8, 0.63)
-offset_top = -32.0
-offset_right = 2560.0
-offset_bottom = 448.0
-mouse_filter = 2
-texture = ExtResource("14_0hbcg")
-expand_mode = 1
-
-[node name="NearDetails" type="Parallax2D" parent="StageBackground" parent_id_path=PackedInt32Array(390412010) index="3" unique_id=838474102]
-scroll_scale = Vector2(0.32, 0)
-repeat_size = Vector2(2560, 0)
-repeat_times = 3
-follow_viewport = false
-
-[node name="WestFormation" type="TextureRect" parent="StageBackground/NearDetails" index="0" unique_id=1964030835]
-self_modulate = Color(0.77, 0.83, 0.8, 0.73)
-offset_left = 912.0
-offset_top = 488.0
-offset_right = 1597.0
-offset_bottom = 1118.0
-mouse_filter = 2
-texture = ExtResource("15_odwl7")
-expand_mode = 1
-
-[node name="EastFormation" type="TextureRect" parent="StageBackground/NearDetails" index="1" unique_id=1520601906]
-self_modulate = Color(0.77, 0.83, 0.8, 0.73)
-offset_left = 1540.0
-offset_top = 864.0
-offset_right = 2095.0
-offset_bottom = 1229.0
-mouse_filter = 2
-texture = ExtResource("16_cffel")
-expand_mode = 1
-
-[node name="Terrain" parent="." index="13" unique_id=1172407124 instance=ExtResource("17_beugc")]
+[node name="Terrain" parent="." index="14" unique_id=1172407124 instance=ExtResource("17_beugc")]
 modulate = Color(1, 1, 1, 0.49411765)
 
 [node name="Dark" parent="Terrain/Backdrop" parent_id_path=PackedInt32Array(1172407124, 1458069703) index="0" unique_id=1662782815]
@@ -838,11 +776,11 @@ visible = false
 [node name="Layer5" parent="Terrain" index="5" unique_id=2018066736]
 visible = false
 
-[node name="CaveBounds" type="Node2D" parent="." index="14" unique_id=214899019]
+[node name="CaveBounds" type="Node2D" parent="." index="15" unique_id=214899019]
 script = ExtResource("9_bi02s")
 bounds = Rect2(-300, -4731.22, 14400, 9787.22)
 
-[node name="Approach" type="Node2D" parent="." index="15" unique_id=1412086336]
+[node name="Approach" type="Node2D" parent="." index="16" unique_id=1412086336]
 position = Vector2(11008, 2304)
 
 [node name="ScreeA" parent="Approach" index="0" unique_id=1662475363 instance=ExtResource("18_bc0k1")]
@@ -949,7 +887,7 @@ theme_override_font_sizes/font_size = 24
 text = "
 "
 
-[node name="Reservoir" type="Node2D" parent="." index="16" unique_id=1924704268]
+[node name="Reservoir" type="Node2D" parent="." index="17" unique_id=1924704268]
 position = Vector2(5632, 3328)
 
 [node name="WaterHigh" type="Marker2D" parent="Reservoir" index="0" unique_id=1985456125]
@@ -1019,7 +957,7 @@ interaction_text = "启动矿井升降台"
 position = Vector2(-5632, -3328)
 
 [node name="MovingPlatform" parent="Reservoir/Ship" index="0" unique_id=1237543025 node_paths=PackedStringArray("anchor_a", "anchor_b") instance=ExtResource("22_gabqn")]
-position = Vector2(4096, 3392)
+position = Vector2(4072, 3392)
 collision_layer = 0
 collision_mask = 0
 anchor_a = NodePath("../A")
@@ -1038,13 +976,13 @@ one_shot = false
 interaction_text = "开船去东岸"
 
 [node name="A" type="Marker2D" parent="Reservoir/Ship" index="1" unique_id=1251280537]
-position = Vector2(4096, 3392)
+position = Vector2(4072, 3392)
 
 [node name="B" type="Marker2D" parent="Reservoir/Ship" index="2" unique_id=1736758718]
-position = Vector2(11200, 3392)
+position = Vector2(11258, 3392)
 
 [node name="C" type="Marker2D" parent="Reservoir/Ship" index="3" unique_id=1451701240]
-position = Vector2(11200, 4148)
+position = Vector2(11258, 4148)
 
 [node name="D" type="Marker2D" parent="Reservoir/Ship" index="4" unique_id=1614391555]
 position = Vector2(4608, 4148)
@@ -1077,66 +1015,82 @@ polygon = PackedVector2Array(-80, 0, 80, 0, 80, 24, 60, 40, -60, 40, -80, 24)
 [node name="Thorns" type="Node2D" parent="Reservoir" index="14" unique_id=162262662]
 
 [node name="Thorns" parent="Reservoir/Thorns" index="0" unique_id=1504687171 instance=ExtResource("26_mrfgu")]
+visible = false
 position = Vector2(1137, 418)
 rotation = -1.5707964
 scale = Vector2(3.47457, 3.47457)
 
 [node name="Thorns2" parent="Reservoir/Thorns" index="1" unique_id=1837126408 instance=ExtResource("26_mrfgu")]
+visible = false
 position = Vector2(1137, 858)
 rotation = -1.5707964
 scale = Vector2(3.47457, 3.47457)
 
 [node name="Thorns3" parent="Reservoir/Thorns" index="2" unique_id=306031206 instance=ExtResource("26_mrfgu")]
+visible = false
 position = Vector2(1226, 391)
 rotation = -1.5707964
 scale = Vector2(3.47457, 3.47457)
 
 [node name="Thorns4" parent="Reservoir/Thorns" index="3" unique_id=913676192 instance=ExtResource("26_mrfgu")]
+visible = false
 position = Vector2(1226, 831)
 rotation = -1.5707964
 scale = Vector2(3.47457, 3.47457)
 
 [node name="Thorns6" parent="Reservoir/Thorns" index="4" unique_id=239984963 instance=ExtResource("26_mrfgu")]
+visible = false
 position = Vector2(1322, 697)
 rotation = -1.5707964
 scale = Vector2(3.47457, 3.47457)
 
 [node name="Thorns11" parent="Reservoir/Thorns" index="5" unique_id=1964466482 instance=ExtResource("26_mrfgu")]
+visible = false
 position = Vector2(1034, 621)
 rotation = -1.5707964
 scale = Vector2(3.47457, 3.47457)
 
 [node name="Thorns5" parent="Reservoir/Thorns" index="6" unique_id=1178095903 instance=ExtResource("26_mrfgu")]
+visible = false
 position = Vector2(2552, 536)
 rotation = 3.1415925
 scale = Vector2(3.47457, 3.47457)
 
 [node name="Thorns7" parent="Reservoir/Thorns" index="7" unique_id=767894659 instance=ExtResource("26_mrfgu")]
+visible = false
 position = Vector2(2888, 640)
 rotation = 3.1415925
 scale = Vector2(3.47457, 3.47457)
 
 [node name="Thorns12" parent="Reservoir/Thorns" index="8" unique_id=1452747757 instance=ExtResource("26_mrfgu")]
+visible = false
 position = Vector2(2793, 455)
 rotation = 3.1415925
 scale = Vector2(3.47457, 3.47457)
 
 [node name="Thorns8" parent="Reservoir/Thorns" index="9" unique_id=1362538606 instance=ExtResource("26_mrfgu")]
+visible = false
 position = Vector2(2997, 536)
 rotation = 3.1415925
 scale = Vector2(3.47457, 3.47457)
 
-[node name="CurvedRope2D" parent="Reservoir/Thorns" index="10" unique_id=1087718395 instance=ExtResource("29_p5mo1")]
-position = Vector2(0, -88)
-scale = Vector2(0.81666666, 2.0666666)
-curve = SubResource("Curve2D_pfqj4")
-
-[node name="CurvedThorns2D" parent="Reservoir/Thorns" index="11" unique_id=1550721746 instance=ExtResource("28_pfqj4")]
-position = Vector2(856, 392)
+[node name="CurvedThorns2D" parent="Reservoir/Thorns" index="10" unique_id=1550721746 instance=ExtResource("28_pfqj4")]
+position = Vector2(656, 496)
 scale = Vector2(2.065, 2.065)
-curve = SubResource("Curve2D_p5mo1")
+curve = SubResource("Curve2D_y11l5")
 
-[node name="RollingGallery" type="Node2D" parent="." index="17" unique_id=2101072703]
+[node name="CurvedThorns2D3" parent="Reservoir/Thorns" index="11" unique_id=322394818 instance=ExtResource("28_pfqj4")]
+position = Vector2(1760, 520)
+rotation = 0.22863813
+scale = Vector2(2.065, 2.065)
+curve = SubResource("Curve2D_cum0k")
+
+[node name="CurvedThorns2D2" parent="Reservoir/Thorns" index="12" unique_id=1204097287 instance=ExtResource("28_pfqj4")]
+position = Vector2(2488, 384)
+scale = Vector2(2.065, 2.065)
+curve = SubResource("Curve2D_t40eh")
+
+[node name="RollingGallery" type="Node2D" parent="." index="18" unique_id=2101072703]
 position = Vector2(2736, -288)
 
 [node name="Boulder" parent="RollingGallery" index="0" unique_id=2106357240 instance=ExtResource("27_7vlnq")]
@@ -1193,7 +1147,7 @@ monitoring = false
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="RollingGallery/ChuteHazard" index="0" unique_id=594753948]
 polygon = PackedVector2Array(0, 0, 768, 0, 768, 256, 0, 256)
 
-[node name="Resonance" type="Node2D" parent="." index="18" unique_id=1839831096]
+[node name="Resonance" type="Node2D" parent="." index="19" unique_id=1839831096]
 position = Vector2(1888, -80)
 
 [node name="Low" type="Node2D" parent="Resonance" index="0" unique_id=2004548765]
@@ -1262,7 +1216,7 @@ process_callback = 0
 wait_time = 9.3
 one_shot = true
 
-[node name="Counterweight" type="Node2D" parent="." index="19" unique_id=1286778518]
+[node name="Counterweight" type="Node2D" parent="." index="20" unique_id=1286778518]
 position = Vector2(1216, 768)
 
 [node name="LiftLower" type="Marker2D" parent="Counterweight" index="0" unique_id=1499557710]
@@ -1308,7 +1262,7 @@ texture_variant = 1
 position = Vector2(32, -18)
 shape = SubResource("RectangleShape2D_xsxfr")
 
-[node name="UpperTraverse" type="Node2D" parent="." index="20" unique_id=20901039]
+[node name="UpperTraverse" type="Node2D" parent="." index="21" unique_id=20901039]
 position = Vector2(2432, -640)
 
 [node name="ShoringWinch" parent="UpperTraverse" index="0" unique_id=1221283583 instance=ExtResource("24_7ldi6")]
@@ -1320,6 +1274,7 @@ interaction_text = "撑开前方三座限时岩台"
 position = Vector2(568, -8)
 scale = Vector2(1.518395, 1.518395)
 active_duration = 6.6
+play_countdown_audio = false
 platform_material = 1
 
 [node name="ShoringB" parent="UpperTraverse" index="2" unique_id=561292742 instance=ExtResource("30_waukl")]
@@ -1332,6 +1287,7 @@ platform_material = 1
 position = Vector2(1968, -170)
 scale = Vector2(1.518395, 1.518395)
 active_duration = 6.6
+play_countdown_audio = false
 platform_material = 1
 
 [node name="TraverseA" parent="UpperTraverse" index="4" unique_id=290157366 instance=ExtResource("18_bc0k1")]
@@ -1385,7 +1341,7 @@ theme_override_colors/font_color = Color(0.81, 0.78, 0.86, 1)
 theme_override_font_sizes/font_size = 25
 text = "北面岩脊"
 
-[node name="Chimney" type="Node2D" parent="." index="21" unique_id=2141841216]
+[node name="Chimney" type="Node2D" parent="." index="22" unique_id=2141841216]
 position = Vector2(7680, -1024)
 
 [node name="ChimneyFallA" parent="Chimney" index="0" unique_id=69215331 instance=ExtResource("32_23730")]
@@ -1456,7 +1412,7 @@ theme_override_colors/font_color = Color(0.81, 0.78, 0.86, 1)
 theme_override_font_sizes/font_size = 25
 text = "龙骨上层"
 
-[node name="Bounds" type="Node2D" parent="." index="22" unique_id=867038007]
+[node name="Bounds" type="Node2D" parent="." index="23" unique_id=867038007]
 
 [node name="ShaftBoundaries" type="Node2D" parent="Bounds" index="0" unique_id=626079659]
 
@@ -1514,7 +1470,7 @@ jump_through_from_below = true
 platform_material = 1
 platform_piece = 1
 
-[node name="DragonSanctum" type="Node2D" parent="." index="23" unique_id=1880085378]
+[node name="DragonSanctum" type="Node2D" parent="." index="24" unique_id=1880085378]
 position = Vector2(9536, -3584)
 
 [node name="DragonFang" parent="DragonSanctum" index="0" unique_id=618628798 instance=ExtResource("33_vvaun")]
@@ -1567,12 +1523,31 @@ texture = ExtResource("35_7egmr")
 centered = false
 offset = Vector2(-185.5, 0)
 
-[node name="StaticPlatform" parent="." index="24" unique_id=2132752582 instance=ExtResource("23_dwxw4")]
-z_index = -3
-position = Vector2(9096, 2750)
-rotation = 1.5707964
-scale = Vector2(-2.6962433, -2.6351132)
-platform_material = 1
+[node name="NearDetails" type="Parallax2D" parent="StageBackground" parent_id_path=PackedInt32Array(1088717938) index="0" unique_id=838474102]
+scroll_scale = Vector2(0.32, 0)
+repeat_size = Vector2(2560, 0)
+repeat_times = 3
+follow_viewport = false
+
+[node name="WestFormation" type="TextureRect" parent="StageBackground/NearDetails" index="0" unique_id=1964030835]
+self_modulate = Color(0.7719, 0.83, 0.80095, 1)
+offset_left = 912.0
+offset_top = 488.0
+offset_right = 1597.0
+offset_bottom = 1118.0
+mouse_filter = 2
+texture = ExtResource("15_odwl7")
+expand_mode = 1
+
+[node name="EastFormation" type="TextureRect" parent="StageBackground/NearDetails" index="1" unique_id=1520601906]
+self_modulate = Color(0.7719, 0.83, 0.80095, 1)
+offset_left = 2208.0
+offset_top = 864.0
+offset_right = 2763.0
+offset_bottom = 1229.0
+mouse_filter = 2
+texture = ExtResource("16_cffel")
+expand_mode = 1
 
 [node name="BG" type="Node2D" parent="." index="26" unique_id=1949379781]
 modulate = Color(1, 1, 1, 0.8784314)
@@ -1601,11 +1576,11 @@ position = Vector2(5093, 4672)
 texture = ExtResource("38_681ng")
 
 [node name="近景石头2" type="Sprite2D" parent="BG" index="4" unique_id=685188051]
-position = Vector2(8392, 4855)
+position = Vector2(7725, 4855)
 texture = ExtResource("16_cffel")
 
 [node name="近景石头3" type="Sprite2D" parent="BG" index="5" unique_id=300054410]
-position = Vector2(9114, 4833)
+position = Vector2(8447, 4833)
 texture = ExtResource("15_odwl7")
 
 [node name="近景石头4" type="Sprite2D" parent="BG" index="6" unique_id=1129414319]
@@ -1685,6 +1660,37 @@ texture = ExtResource("38_681ng")
 [node name="近景石头7" type="Sprite2D" parent="BG" index="21" unique_id=1775651045]
 position = Vector2(9816, 1600)
 texture = ExtResource("15_odwl7")
+
+[node name="SFXArea" type="Node2D" parent="." index="27" unique_id=1494979540]
+visible = false
+
+[node name="WaterSFX" type="Area2D" parent="SFXArea" index="0" unique_id=92289633]
+collision_layer = 0
+collision_mask = 520
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SFXArea/WaterSFX" index="0" unique_id=80503741]
+position = Vector2(7106, 3976)
+shape = SubResource("RectangleShape2D_a81tj")
+debug_color = Color(0.6021336, 0.5356609, 0.2542142, 0.41960785)
+
+[node name="WaterFlowSound" type="AudioStreamPlayer" parent="SFXArea/WaterSFX" index="1" unique_id=1496704618]
+stream = ExtResource("water_flow")
+bus = &"SFX"
+
+[node name="CaveAmbience" type="AudioStreamPlayer" parent="." index="28" unique_id=1835313924]
+stream = ExtResource("cave_ambience")
+autoplay = true
+bus = &"SFX"
+
+[node name="柱子（竖）" type="Sprite2D" parent="." index="29" unique_id=630612969]
+position = Vector2(9192, 2760)
+scale = Vector2(0.9717942, 1)
+texture = ExtResource("38_cum0k")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="." index="30" unique_id=1682348470]
+position = Vector2(6288, 3824)
+scale = Vector2(2.065, 2.0670571)
+color = Color(0.646, 0.7543, 0.76, 1)
 
 [connection signal="body_entered" from="Approach/ScreeA/Step" to="Approach/ScreeA" method="start_collapse" unbinds=1]
 [connection signal="body_entered" from="Approach/ScreeB/Step" to="Approach/ScreeB" method="start_collapse" unbinds=1]

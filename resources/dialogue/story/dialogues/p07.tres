@@ -9,23 +9,27 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "大人，前面的路坏了。"
+portrait_id = &"汇报4"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "连这里都没修？算了，石化应该还用得出来。"
+portrait_id = &"抱胸5"
 
 [sub_resource type="Resource" id="DialogueLine_3"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "太好了！您还有魔法！"
+portrait_id = &"汇报2"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_4"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "……你原本以为本王一点都不剩了吗？"
+portrait_id = &"抱胸5"
 
 [resource]
 script = ExtResource("dialogue")

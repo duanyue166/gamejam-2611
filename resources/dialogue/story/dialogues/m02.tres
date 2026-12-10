@@ -8,6 +8,7 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "飞那么高做什么？有本事下来！"
+portrait_id = &"指人3"
 portrait_side = 0
 
 [resource]

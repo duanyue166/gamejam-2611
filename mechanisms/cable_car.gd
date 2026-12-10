@@ -24,6 +24,8 @@ const SPEED_MULTIPLIER_DATA := "缆车速度"
 @export var auto_start: bool = false
 ## Controls whether the car stops or turns around at an endpoint.
 @export var travel_mode: TravelMode = TravelMode.ONE_WAY
+## The position to project onto the route when restarting from a checkpoint.
+@export var checkpoint_restart_point: Marker2D
 
 var _distance: float = 0.0
 var _toward_end: bool = true
@@ -79,6 +81,22 @@ func reset() -> void:
 		_apply_position(curve)
 		_platform.reset_physics_interpolation()
 	stop()
+
+
+## Repositions the car on the route and continues toward its end.
+func restart_from_checkpoint() -> void:
+	if not is_node_ready() or not is_instance_valid(checkpoint_restart_point):
+		return
+	_bind_platform()
+	_route = _find_path()
+	var curve := _get_curve()
+	if _platform == null or curve == null or is_zero_approx(curve.get_baked_length()):
+		return
+	_distance = curve.get_closest_offset(_route.to_local(checkpoint_restart_point.global_position))
+	_toward_end = true
+	_apply_position(curve)
+	_platform.reset_physics_interpolation()
+	start()
 
 
 ## Starts or redirects the car toward the first point.

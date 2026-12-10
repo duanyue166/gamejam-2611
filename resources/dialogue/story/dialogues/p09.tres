@@ -9,28 +9,33 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "可这样真的能打赢那个骑士吗？"
+portrait_id = &"扯领子4"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "……光靠这个恐怕不行。"
+portrait_id = &"抱胸5"
 
 [sub_resource type="Resource" id="DialogueLine_3"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "森林里那个女巫应该知道些办法。本王去找她。"
+portrait_id = &"抱胸1"
 
 [sub_resource type="Resource" id="DialogueLine_4"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "那我留下守城！您可一定要回来啊！"
+portrait_id = &"敬礼4"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_5"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "本王只是出趟门，又不是去送死！"
+portrait_id = &"指人3"
 
 [resource]
 script = ExtResource("dialogue")

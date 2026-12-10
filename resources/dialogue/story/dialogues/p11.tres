@@ -8,6 +8,7 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "亡灵石、鬼面花、龙牙……接下来该轮到那个骑士头疼了。"
+portrait_id = &"抱胸6"
 portrait_side = 0
 
 [resource]

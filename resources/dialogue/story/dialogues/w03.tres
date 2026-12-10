@@ -8,6 +8,7 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "花朵长得像一张脸，认起来应该不难。"
+portrait_id = &"普通1"
 portrait_side = 1
 
 [resource]

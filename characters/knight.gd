@@ -96,6 +96,32 @@ func _physics_process(delta: float) -> void:
 		wait_and_watch(profile.action_interval)
 
 
+func begin_event_control() -> bool:
+	if state in [State.DEAD, State.TRANSITION]:
+		return false
+	_close_blade()
+	_jump_target_x = INF
+	wait_and_watch(0.0)
+	return true
+
+
+func step_event_movement(destination: Vector2, speed: float, allow_jump: bool, delta: float) -> bool:
+	if state in [State.DEAD, State.TRANSITION]:
+		return false
+	var travel_speed := move_speed if speed <= 0.0 else speed
+	var grounded := is_on_floor()
+	if allow_jump and EventActorMotion.wants_jump(self, destination, jump_velocity,
+			absf(get_gravity().y * gravity_scale), travel_speed):
+		velocity.y = jump_velocity
+	if not grounded or velocity.y < 0.0:
+		velocity += get_gravity() * gravity_scale * delta
+	velocity.x = clampf((destination.x - global_position.x) / delta, -travel_speed, travel_speed)
+	set_facing(velocity.x)
+	move_and_slide()
+	_update_pose(grounded)
+	return true
+
+
 func _manual_step() -> void:
 	if state == State.GUARD:
 		_step_guard()

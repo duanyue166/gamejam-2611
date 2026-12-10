@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://dpkanx7fjjvt6"]
 
+[ext_resource type="FontFile" uid="uid://cfu0kgh6sug0p" path="res://assets/UI相关/其他/字体包/HYPixel11pxU-2.ttf" id="1_font"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dialogue"]
 content_margin_left = 44.0
 content_margin_top = 24.0
@@ -17,14 +19,15 @@ corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
 [resource]
+default_font = ExtResource("1_font")
 DialogueHint/base_type = &"Label"
 DialogueHint/colors/font_color = Color(0.67, 0.79, 0.81, 1)
 DialogueHint/font_sizes/font_size = 22
 DialogueSpeaker/base_type = &"Label"
-DialogueSpeaker/colors/font_color = Color(0.57, 0.87, 0.84, 1)
+DialogueSpeaker/colors/font_color = Color(0.5529412, 0.03137255, 0.03137255, 1)
 DialogueSpeaker/font_sizes/font_size = 32
 DialogueText/base_type = &"RichTextLabel"
-DialogueText/colors/default_color = Color(0.94, 0.96, 0.96, 1)
+DialogueText/colors/default_color = Color(0.3529412, 0.28627452, 0.28627452, 1)
 DialogueText/constants/line_separation = 8
 DialogueText/font_sizes/normal_font_size = 32
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_dialogue")

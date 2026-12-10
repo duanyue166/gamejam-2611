@@ -7,13 +7,12 @@ resource_local_to_scene = true
 size = Vector2(448, 656)
 
 [node name="DialogueTrigger" type="Area2D" unique_id=1352397465]
-collision_layer = 0
-collision_mask = 8
-monitorable = false
+collision_layer = 2
+collision_mask = 0
+monitoring = false
 script = ExtResource("1_trigger")
+interaction_text = "开始对话"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1008514937]
 shape = SubResource("RectangleShape2D_trigger")
 debug_color = Color(0.92045414, 0.38550502, 1, 0.36078432)
-
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]

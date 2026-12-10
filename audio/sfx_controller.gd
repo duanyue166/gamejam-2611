@@ -60,6 +60,26 @@ func play_event_on(event: StringName, player: AudioStreamPlayer2D) -> void:
 			_last_played[event] = stream
 
 
+## A positional one-shot can finish after its source is freed or moves away.
+static func play_event_at(event: StringName, source: Node2D) -> void:
+	if not source.is_inside_tree() or source.get_tree().paused:
+		return
+	var sfx: SFXController = source.get_node("/root/AudioManager/SFXController")
+	var cue: SFXCue = sfx.cues.get(event)
+	if cue == null or cue.streams.is_empty():
+		return
+	var player := AudioStreamPlayer2D.new()
+	player.top_level = true
+	player.position = source.global_position
+	player.max_distance = 1200.0
+	player.bus = cue.bus
+	source.get_parent().add_child(player, false, Node.INTERNAL_MODE_BACK)
+	player.finished.connect(player.queue_free)
+	sfx.play_event_on(event, player)
+	if not player.playing:
+		player.queue_free()
+
+
 func _pick_stream(event: StringName, cue: SFXCue) -> AudioStream:
 	if not cue.avoid_immediate_repeat:
 		return cue.streams.pick_random()

@@ -9,47 +9,53 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "大人？您刚刚怎么了？"
+portrait_id = &"敬礼4"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "……本王把时间倒回了七天。"
+portrait_id = &"抱胸5"
 
 [sub_resource type="Resource" id="DialogueLine_3"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "七天？为什么？！"
+portrait_id = &"扯领子3"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_4"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "七天后，王国的骑士会来取本王的首级。"
+portrait_id = &"抱胸5"
 
 [sub_resource type="Resource" id="DialogueLine_5"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "什、什么？！那我们怎么办？"
-portrait_id = &"扯领子1"
+portrait_id = &"扯领子4"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_6"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "……看来，刚才消耗的魔力比想象中多。"
+portrait_id = &"默认5"
 
 [sub_resource type="Resource" id="DialogueLine_7"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "连大人都没办法的话……"
-portrait_id = &"扯领子1"
+portrait_id = &"扯领子4"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_8"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "谁说没办法了！先出去看看。"
+portrait_id = &"指人3"
 
 [resource]
 script = ExtResource("dialogue")

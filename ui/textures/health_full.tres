@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/UI相关/生命值/血量-拥有的生命.png" id="1"]
+
+[resource]
+atlas = ExtResource("1")
+region = Rect2(200, 35, 66, 79)
+filter_clip = true

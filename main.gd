@@ -1,6 +1,6 @@
 extends Node
 
-enum Activity { MAIN_MENU, PLAYING, PAUSED, DEAD, CHANGING_STAGE, PLAYING_DIALOGUE, RETURNING_TO_CHECKPOINT }
+enum Activity { MAIN_MENU, PLAYING, PAUSED, DEAD, CHANGING_STAGE, PLAYING_DIALOGUE, RETURNING_TO_CHECKPOINT, PLAYING_CUTSCENE }
 
 const DebugUI := preload("res://debug_ui.gd")
 const DebugMenu := preload("res://ui/debug_load_scene.gd")
@@ -16,6 +16,7 @@ const CameraEventSceneEdits := preload("res://camera/camera_event_scene_edits.gd
 @onready var _stage_container: Node2D = $StageContainer
 @onready var _gameplay_ui: GameplayUI = $GameplayUI
 @onready var _dialogue_ui: DialogueUI = $DialogueUI
+@onready var _cutscene_player: CutscenePlayer = $CutscenePlayer
 @onready var _stage_transition: AnimationPlayer = $StageTransition/AnimationPlayer
 @onready var _menu_ui: MenuUI = $MenuUI
 @onready var _debug_menu: DebugMenu = $DebugMenu
@@ -29,6 +30,9 @@ var _checkpoint_return_pending := false
 var _activity := Activity.MAIN_MENU:
 	set(value):
 		_activity = value
+		if is_instance_valid(_gameplay_ui):
+			_gameplay_ui.set_pause_state(value == Activity.PAUSED,
+				value in [Activity.PLAYING, Activity.PLAYING_DIALOGUE, Activity.PAUSED])
 		if is_instance_valid(_debug_menu):
 			_debug_menu.set_available(value == Activity.MAIN_MENU)
 		if is_instance_valid(_debug_ui):
@@ -39,7 +43,11 @@ func _ready() -> void:
 	#get_tree().debug_collisions_hint = true
 	
 	player.health_changed.connect(_gameplay_ui.set_health)
+	_gameplay_ui.set_health(player.health, player.max_health)
+	_gameplay_ui.pause_toggled.connect(_toggle_pause)
+	_gameplay_ui.set_pause_state(false, false)
 	player.inventory_changed.connect(_update_inventory_ui)
+	CurseQuest.objective_changed.connect(_gameplay_ui.set_objective)
 	player.item_added.connect(AudioManager.sfx.play_event.bind(&"item_obtained"))
 	player.attack_started.connect(AudioManager.sfx.play_event.bind(&"sword_swing"))
 	_update_inventory_ui()
@@ -55,6 +63,9 @@ func _ready() -> void:
 	_menu_ui.main_menu_requested.connect(_return_to_main_menu)
 	_dialogue_ui.set_text_speed(_menu_ui.get_text_speed())
 	_menu_ui.text_speed_changed.connect(_dialogue_ui.set_text_speed)
+	_cutscene_player.can_start = _can_start_cutscene
+	_cutscene_player.cutscene_started.connect(_on_cutscene_started)
+	_cutscene_player.cutscene_finished.connect(_on_cutscene_finished)
 	_debug_menu.picker_requested.connect(_open_debug_scene_picker)
 	_debug_menu.picker_closed.connect(_close_debug_scene_picker)
 	_debug_menu.scene_requested.connect(_load_debug_scene)
@@ -71,11 +82,14 @@ func _ready() -> void:
 
 
 func _update_inventory_ui() -> void:
-	_gameplay_ui.set_inventory(player.get_inventory_items())
+	var items := player.get_inventory_items()
+	CurseQuest.sync_inventory_items(items)
+	_gameplay_ui.set_inventory(items)
+	_gameplay_ui.set_objective(CurseQuest.get_objective_text())
 
 
 func _show_main_menu() -> void:
-	get_tree().paused = true
+	EventSequenceContext.set_scene_paused(get_tree(), true)
 	AudioManager.bgm.discard_paused_music()
 	AudioManager.bgm.set_ducked(false)
 	_play_bgm(main_menu_bgm)
@@ -85,6 +99,23 @@ func _show_main_menu() -> void:
 
 func _start_game() -> void:
 	_enter_stage_from_menu(main_scene, initial_spawn)
+
+
+func play_cutscene(data: CutsceneData) -> bool:
+	return _cutscene_player.play_cutscene(data)
+
+
+func _can_start_cutscene() -> bool:
+	return _activity == Activity.PLAYING and not _dialogue_ui.is_playing()
+
+
+func _on_cutscene_started() -> void:
+	_activity = Activity.PLAYING_CUTSCENE
+
+
+func _on_cutscene_finished(_completed: bool) -> void:
+	if _activity == Activity.PLAYING_CUTSCENE:
+		_activity = Activity.PLAYING
 
 
 func _open_debug_scene_picker() -> void:
@@ -132,7 +163,7 @@ func _toggle_pause() -> void:
 				return
 			_dialogue_ui.set_dialogue_paused(true)
 			_activity = Activity.PAUSED
-			get_tree().paused = true
+			EventSequenceContext.set_scene_paused(get_tree(), true)
 			AudioManager.bgm.set_gameplay_paused(true)
 			_menu_ui.show_pause_menu()
 		Activity.PAUSED:
@@ -140,7 +171,7 @@ func _toggle_pause() -> void:
 			if _dialogue_ui.visible:
 				_activity = Activity.PLAYING_DIALOGUE
 				AudioManager.bgm.set_gameplay_paused(false)
-				get_tree().paused = false
+				EventSequenceContext.set_scene_paused(get_tree(), false)
 				_dialogue_ui.set_dialogue_paused(false)
 			else:
 				_resume_game()
@@ -149,7 +180,7 @@ func _toggle_pause() -> void:
 func _resume_game() -> void:
 	_activity = Activity.PLAYING
 	AudioManager.bgm.set_gameplay_paused(false)
-	get_tree().paused = false
+	EventSequenceContext.set_scene_paused(get_tree(), false)
 	AudioManager.bgm.set_ducked(false)
 
 
@@ -246,7 +277,7 @@ func _debug_place_ball(viewport_position: Vector2, collision_layer: int, collisi
 
 
 func _return_to_main_menu() -> void:
-	if _activity != Activity.PAUSED:
+	if _activity not in [Activity.PAUSED, Activity.DEAD]:
 		return
 	_activity = Activity.CHANGING_STAGE
 	await _fade_out()
@@ -278,7 +309,8 @@ func _on_player_died() -> void:
 func _show_death_menu() -> void:
 	if _activity != Activity.DEAD:
 		return
-	get_tree().paused = true
+	EventSequenceContext.set_scene_paused(get_tree(), true)
+	_cutscene_player.cancel_cutscene()
 	AudioManager.bgm.set_ducked(true)
 	_menu_ui.show_death_menu()
 
@@ -327,6 +359,7 @@ func _place_player(spawn_position: Vector2, restore_health: bool) -> void:
 
 
 func _unmount_stage() -> void:
+	_cutscene_player.cancel_cutscene()
 	_dialogue_ui.close_dialogue(false)
 	AudioManager.sfx.stop_gameplay()
 	if is_instance_valid(_debug_ui):
@@ -373,8 +406,8 @@ func _change_stage(stage_path: String, spawn_id: StringName) -> void:
 			return
 
 	var tree := get_tree()
-	var was_paused := tree.paused
-	tree.paused = true
+	var was_paused := EventSequenceContext.is_scene_paused(tree)
+	EventSequenceContext.set_scene_paused(tree, true)
 	await _fade_out()
 
 	if same_stage:
@@ -385,12 +418,12 @@ func _change_stage(stage_path: String, spawn_id: StringName) -> void:
 		_mount_stage(next_stage, target_stage, spawn_id, false)
 
 	await _fade_in()
-	tree.paused = was_paused
+	EventSequenceContext.set_scene_paused(tree, was_paused)
 	_activity = Activity.PLAYING
 
 
 func _on_dialogue_requested(body: Player, dialogue: DialogueData, trigger: DialogueTrigger) -> void:
-	if _activity != Activity.PLAYING or body != player or player.health <= 0:
+	if _activity != Activity.PLAYING or body != player or player.health <= 0 or player.is_input_locked():
 		return
 	_activity = Activity.PLAYING_DIALOGUE
 	player.set_dialogue_active(true)
@@ -408,6 +441,7 @@ func _play_dialogue(dialogue: DialogueData, trigger: DialogueTrigger) -> void:
 		player.set_dialogue_active(false)
 		_activity = Activity.PLAYING
 		return
+	trigger.mark_interacted()
 	var completed: bool = await _dialogue_ui.dialogue_finished
 	player.set_dialogue_active(false)
 	if not completed:
@@ -415,6 +449,7 @@ func _play_dialogue(dialogue: DialogueData, trigger: DialogueTrigger) -> void:
 	if is_instance_valid(trigger):
 		trigger.mark_played()
 		trigger.mark_finished(dialogue)
+		CurseQuest.mark_dialogue_finished(dialogue)
 	_activity = Activity.PLAYING
 
 

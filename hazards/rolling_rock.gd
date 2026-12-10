@@ -6,6 +6,7 @@ const MIN_HIT_SPEED := 40.0
 const BASE_BODY_RADIUS := 136.0
 const BASE_HITBOX_RADIUS := 144.0
 const BASE_DEAD_ZONE_RADIUS := 152.0
+const ROLL_SOUND_FADE_TIME := 0.16
 
 ## Multiplier for the rock's visible size and all three collision radii.
 @export_range(0.001, 4.0, 0.001, "or_greater", "suffix:×") var size_scale := 1.0:
@@ -24,9 +25,11 @@ const BASE_DEAD_ZONE_RADIUS := 152.0
 @onready var _shape: CircleShape2D = $CollisionShape2D.shape
 @onready var _hitbox_circle: CircleShape2D = _hitbox_shape.shape
 @onready var _dead_zone_circle: CircleShape2D = _dead_zone_shape.shape
+@onready var _roll_sound: AudioStreamPlayer2D = $RollSound
 
 var _released := false
 var _spawn_transform: Transform2D
+var _roll_sound_gain := 0.0
 
 
 func _ready() -> void:
@@ -63,6 +66,8 @@ func _start_rolling() -> void:
 func reset() -> void:
 	_released = false
 	set_physics_process(false)
+	_roll_sound.stop()
+	_roll_sound_gain = 0.0
 	freeze = true
 	linear_velocity = Vector2.ZERO
 	angular_velocity = 0.0
@@ -71,9 +76,22 @@ func reset() -> void:
 	_set_hazard_shapes_disabled(true)
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var stopped := freeze or sleeping or linear_velocity.length_squared() < MIN_HIT_SPEED * MIN_HIT_SPEED
 	_set_hazard_shapes_disabled(stopped)
+	if not Engine.is_editor_hint():
+		_update_roll_sound(stopped, delta)
+
+
+func _update_roll_sound(stopped: bool, delta: float) -> void:
+	var target_gain := 0.0 if stopped else 1.0
+	_roll_sound_gain = move_toward(_roll_sound_gain, target_gain, delta / ROLL_SOUND_FADE_TIME)
+	if is_zero_approx(_roll_sound_gain):
+		_roll_sound.stop()
+		return
+	_roll_sound.volume_db = linear_to_db(_roll_sound_gain)
+	if not _roll_sound.playing:
+		_roll_sound.play()
 
 
 func _set_hazard_shapes_disabled(disabled: bool) -> void:

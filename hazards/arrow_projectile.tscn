@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://cierkhr74cy63"]
 
 [ext_resource type="Script" uid="uid://b2j6dvjkb6nsq" path="res://hazards/arrow_projectile.gd" id="1_arrow"]
-[ext_resource type="Texture2D" path="res://assets/场景物件/飞箭.png" id="2_arrow"]
+[ext_resource type="Texture2D" uid="uid://b70xelxua26ss" path="res://assets/场景物件/飞箭.png" id="2_arrow"]
 
 [node name="ArrowProjectile" type="Node2D" unique_id=1695144124]
 top_level = true
+scale = Vector2(3.9683867, 3.9683867)
 script = ExtResource("1_arrow")
 collision_mask = 25
 

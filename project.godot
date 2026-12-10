@@ -14,12 +14,19 @@ general/accessibility_support=2
 
 [application]
 
-config/name="SevenDays"
-config/version="0.1.3"
-run/main_scene="uid://ck12oxjygim6r"
+config/name="RE：TURN"
+config/name_localized={
+"en": "RE_TURN"
+}
+config/version="0.1.5"
+run/main_scene="res://game_window.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 run/max_fps=60
+boot_splash/bg_color=Color(0.045, 0.012, 0.015, 1)
+boot_splash/image="res://assets/封面/封面-底.png"
 config/icon="res://icon.svg"
+config/macos_native_icon="uid://bb6ftjccdemi6"
+config/windows_native_icon="uid://bb6ftjccdemi6"
 
 [audio]
 
@@ -40,7 +47,7 @@ window/vsync/vsync_mode=0
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/stage_exit_inspector/plugin.cfg")
+enabled=PackedStringArray("res://addons/stage_exit_inspector/plugin.cfg", "res://addons/event_action_inspector/plugin.cfg")
 
 [input]
 

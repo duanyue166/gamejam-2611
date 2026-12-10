@@ -19,3 +19,8 @@ shape = SubResource("GateShape")
 position = Vector2(0, -330)
 scale = Vector2(1.666667, 1.375)
 texture = ExtResource("stone")
+
+[node name="OpenSound" type="AudioStreamPlayer2D" parent="."]
+position = Vector2(0, -330)
+max_distance = 1400.0
+bus = &"SFX"

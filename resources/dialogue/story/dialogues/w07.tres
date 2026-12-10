@@ -8,6 +8,7 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "先找全材料吧。祭坛入口还需要你自己来发现。"
+portrait_id = &"普通2"
 portrait_side = 1
 
 [resource]

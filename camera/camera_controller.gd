@@ -18,6 +18,7 @@ var draw_debug_overlay := false:
 var _subject: Node2D
 var _triggers: Array[CameraEventTrigger] = []
 var _active_triggers: Array[CameraEventTrigger] = []
+var _event_overrides: Dictionary[Node, CameraEventTrigger] = {}
 var _base_profile: CameraProfile = DEFAULT_PROFILE
 var _base_bounds: Rect2
 var _base_fixed_point: Node2D
@@ -60,6 +61,7 @@ func clear_stage() -> void:
 	_subject = null
 	_triggers.clear()
 	_active_triggers.clear()
+	_event_overrides.clear()
 	_view = null
 	_target = null
 	_fixed_point = null
@@ -72,6 +74,19 @@ func clear_stage() -> void:
 func refresh_stage_triggers(triggers: Array[CameraEventTrigger]) -> void:
 	_triggers.assign(triggers)
 	snap_to_target()
+
+
+## Each sequence owns one override. Removing it re-evaluates the current scene zones.
+func set_event_override(source: Node, event: CameraEventTrigger) -> void:
+	_event_overrides[source] = event
+	_update_active_triggers()
+	_refresh_view()
+
+
+func clear_event_override(source: Node) -> void:
+	if _event_overrides.erase(source):
+		_update_active_triggers()
+		_refresh_view()
 
 
 ## Set the base camera instruction for this stage. Active zones can override its fields.
@@ -110,6 +125,12 @@ func _update_active_triggers() -> bool:
 		for trigger in _triggers:
 			if is_instance_valid(trigger) and trigger.is_inside_tree() and trigger.contains_point(_subject.global_position):
 				contained.append(trigger)
+	for source in _event_overrides.keys():
+		var event := _event_overrides[source]
+		if not is_instance_valid(source) or not is_instance_valid(event) or not event.is_inside_tree():
+			_event_overrides.erase(source)
+		elif not contained.has(event):
+			contained.append(event)
 	# Keep zones already occupied in their original entry order.
 	var active: Array[CameraEventTrigger] = []
 	for trigger in _active_triggers:

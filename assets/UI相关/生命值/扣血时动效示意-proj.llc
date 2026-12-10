@@ -1,0 +1,12 @@
+{
+  version: 2,
+  mediaFileName: '扣血时动效示意.MP4',
+  cutSegments: [
+    {
+      start: 0.7957433046875,
+      end: 1.297673696875,
+      name: '1',
+      selected: true,
+    },
+  ],
+}

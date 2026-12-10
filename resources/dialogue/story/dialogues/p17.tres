@@ -9,31 +9,35 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "奉国王之命，我此次前来，是为了森林的首——"
+portrait_id = &"收剑1"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "够了！本王已经等你很久了！"
+portrait_id = &"抱胸6"
 portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_3"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "哦？"
+portrait_id = &"收剑2"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_4"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "拔剑吧！这次本王绝不会输！"
-portrait_id = &"指人1"
+portrait_id = &"指人2"
 portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_5"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……这次？"
+portrait_id = &"拔剑2"
 portrait_side = 1
 
 [resource]

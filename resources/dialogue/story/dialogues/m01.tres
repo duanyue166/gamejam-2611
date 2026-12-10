@@ -8,6 +8,7 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "什么时候连史莱姆都敢在本王的领地里乱逛了？"
+portrait_id = &"抱胸3"
 portrait_side = 0
 
 [resource]

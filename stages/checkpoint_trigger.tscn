@@ -1,12 +1,109 @@
 [gd_scene format=3 uid="uid://bg2gfcoa4p1up"]
 
 [ext_resource type="Script" uid="uid://bwmcma5buo5y0" path="res://stages/checkpoint_trigger.gd" id="1_checkpoint_trigger"]
+[ext_resource type="Texture2D" uid="uid://d3ulyhex6w4iy" path="res://assets/场景物件/存档点-已存档.png" id="2_1qjnf"]
+[ext_resource type="Texture2D" uid="uid://bv72lestvo15q" path="res://assets/场景物件/存档点-未存档.png" id="2_tky6s"]
+
+[sub_resource type="Animation" id="Animation_tky6s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("存档点未存档:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_tky6s")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("存档点未存档:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_xwwom"]
+resource_name = "checked"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("存档点未存档:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_1qjnf")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("存档点未存档:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-10.9, -15.6)]
+}
+
+[sub_resource type="Animation" id="Animation_1qjnf"]
+resource_name = "default"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("存档点未存档:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_tky6s")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("存档点未存档:offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xwwom"]
+_data = {
+&"RESET": SubResource("Animation_tky6s"),
+&"checked": SubResource("Animation_xwwom"),
+&"default": SubResource("Animation_1qjnf")
+}
 
 [node name="CheckpointTrigger" type="Area2D" unique_id=864716384]
-modulate = Color(0.4211811, 0.9110297, 0.39886266, 1)
+self_modulate = Color(0.41960785, 0.9098039, 0.4, 1)
 collision_layer = 0
 collision_mask = 520
 monitorable = false
 script = ExtResource("1_checkpoint_trigger")
 
 [node name="CheckPoint" type="Marker2D" parent="." unique_id=860079074]
+
+[node name="存档点未存档" type="Sprite2D" parent="." unique_id=308413607]
+position = Vector2(0, -160)
+texture = ExtResource("2_tky6s")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=25987129]
+libraries/ = SubResource("AnimationLibrary_xwwom")

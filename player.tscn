@@ -36,6 +36,7 @@
 [ext_resource type="Texture2D" uid="uid://cbe1034qbks02" path="res://assets/角色局内/魔王/跑步/5.png" id="33_3iwfv"]
 [ext_resource type="Texture2D" uid="uid://bbpdiuib5x6xs" path="res://assets/角色局内/魔王/跑步/6.png" id="34_qwsg1"]
 [ext_resource type="Shader" uid="uid://bflkgw8cfcqvf" path="res://combat/sword_slash.gdshader" id="35_sword_slash"]
+[ext_resource type="Script" uid="uid://dq5kvxewchngc" path="res://audio/spatial_sfx.gd" id="player_sfx"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g81ma"]
 animations = [{
@@ -394,7 +395,7 @@ movement_data = ExtResource("2_n7ghd")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1252094324]
 texture_filter = 1
-position = Vector2(0, -84)
+position = Vector2(0, -176)
 scale = Vector2(-1, 1)
 sprite_frames = SubResource("SpriteFrames_g81ma")
 animation = &"attack"
@@ -402,17 +403,17 @@ frame = 3
 frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1699179257]
-position = Vector2(0, -80)
+position = Vector2(0, -172)
 shape = ExtResource("11_ivps1")
 
 [node name="RigidBodySupport" type="RayCast2D" parent="." unique_id=1507169102 node_paths=PackedStringArray("rider_shape")]
-position = Vector2(0, -49)
+position = Vector2(0, -141)
 enabled = false
 script = ExtResource("13_rigid_body_support")
 rider_shape = NodePath("../CollisionShape2D")
 
 [node name="InteractionArea" type="Area2D" parent="." unique_id=1443650639]
-position = Vector2(0, -97)
+position = Vector2(0, -189)
 collision_layer = 0
 collision_mask = 2
 monitorable = false
@@ -432,7 +433,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_interaction_prompt")
 horizontal_alignment = 1
 
 [node name="HazardDetector" type="Area2D" parent="." unique_id=230855606]
-position = Vector2(0, -49)
+position = Vector2(0, -141)
 collision_layer = 0
 collision_mask = 4
 monitorable = false
@@ -442,7 +443,7 @@ position = Vector2(0, -31)
 shape = ExtResource("11_ivps1")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=584020482]
-position = Vector2(-8, -8)
+position = Vector2(-8, -100)
 collision_layer = 0
 collision_mask = 32
 monitorable = false
@@ -464,5 +465,19 @@ polygon = PackedVector2Array(-260, -260, 260, -260, 260, 260, -260, 260)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1720414703]
 libraries/ = SubResource("AnimationLibrary_urp6f")
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=692663974]
+process_mode = 3
+position = Vector2(0, -92)
+bus = &"SFX"
+script = ExtResource("player_sfx")
+event = &"player_hurt"
+
+[node name="WaterEnterSound" type="AudioStreamPlayer2D" parent="." unique_id=2039575722]
+process_mode = 3
+position = Vector2(0, -92)
+bus = &"SFX"
+script = ExtResource("player_sfx")
+event = &"water_enter"
 
 [connection signal="area_entered" from="AttackArea" to="AttackArea" method="hit_enemy"]

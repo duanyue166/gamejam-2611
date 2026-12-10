@@ -14,6 +14,8 @@ const DRAIN_DURATION := 3.2
 @onready var _boulder_release: InteractButton = $RollingGallery/Release
 @onready var _east_lift: MovingPlatform = $Reservoir/Lift
 @onready var _echo: Timer = $Resonance/Echo
+@onready var _water_sfx_area: Area2D = $SFXArea/WaterSFX
+@onready var _water_flow_sound: AudioStreamPlayer = $SFXArea/WaterSFX/WaterFlowSound
 
 var _player: Player
 var _player_support: RigidBodySupport
@@ -39,6 +41,21 @@ func _ready() -> void:
 func on_enter(player: Player) -> void:
 	_player = player
 	_player_support = player.get_node(^"RigidBodySupport")
+
+
+func _physics_process(_delta: float) -> void:
+	var should_play := false
+	if is_instance_valid(_player) and _pool.position.y < $Reservoir/WaterLow.position.y:
+		for body in _water_sfx_area.get_overlapping_bodies():
+			if Player.from_body(body) == _player:
+				should_play = true
+				break
+	if should_play == _water_flow_sound.playing:
+		return
+	if should_play:
+		_water_flow_sound.play()
+	else:
+		_water_flow_sound.stop()
 
 
 func _open_direct_preview() -> void:

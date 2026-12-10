@@ -8,6 +8,7 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "这条路以前有这么难走吗？"
+portrait_id = &"抱胸5"
 
 [resource]
 script = ExtResource("dialogue")

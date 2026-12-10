@@ -8,6 +8,8 @@ extends Node2D
 		region = value
 		_sync_debug_editor_shape()
 		queue_redraw()
+## Applied explicitly by an EventTrigger, independently of the player's position.
+@export var manual_only := false
 ## Higher priority wins for each overridden setting. At equal priority, the last entry wins.
 @export var priority := 0
 @export_flags("Movement", "Framing", "Zoom", "Boundary", "Transition", "Follow Target") var overrides := (
@@ -24,7 +26,7 @@ extends Node2D
 
 
 func contains_point(world_position: Vector2) -> bool:
-	return region.abs().has_point(to_local(world_position))
+	return not manual_only and region.abs().has_point(to_local(world_position))
 
 
 func _sync_debug_editor_shape() -> void:

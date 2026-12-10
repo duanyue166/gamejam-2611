@@ -12,6 +12,10 @@ signal text_speed_changed(speed: DialogueTypewriter.Speed)
 
 const SETTINGS_PATH := "user://settings.cfg"
 const TEXT_SPEED_PREVIEW := "这是一段对话。这里可以预览文字出现的速度。"
+const RESOLUTIONS: Array[Vector2i] = [Vector2i(1920, 1080), Vector2i(1280, 720)]
+const WINDOW_MODES: Array[Window.Mode] = [
+	Window.MODE_EXCLUSIVE_FULLSCREEN, Window.MODE_FULLSCREEN, Window.MODE_WINDOWED,
+]
 
 @onready var _overlay: Control = $Overlay
 @onready var _title_background: Control = %TitleBackground
@@ -19,24 +23,26 @@ const TEXT_SPEED_PREVIEW := "这是一段对话。这里可以预览文字出现
 @onready var _main_menu: Control = %MainMenu
 @onready var _modal: CenterContainer = %Modal
 @onready var _pause_menu: PanelContainer = %PauseMenu
-@onready var _death_menu: VBoxContainer = %DeathMenu
-@onready var _settings_menu: VBoxContainer = %SettingsMenu
+@onready var _death_menu: FailureUI = %DeathMenu
+@onready var _settings_menu: PanelContainer = %SettingsMenu
 @onready var _start: TextureButton = %Start
 @onready var _settings_button: TextureButton = %Settings
 @onready var _continue: Button = %Continue
-@onready var _revive: Button = %Revive
-@onready var _fullscreen: CheckButton = %Fullscreen
+@onready var _resolution_buttons: Array[CheckBox] = [%Resolution1080p, %Resolution720p]
+@onready var _window_mode_buttons: Array[CheckBox] = [%Fullscreen, %Borderless, %Windowed]
 @onready var _text_speed: OptionButton = %TextSpeed
 @onready var _text_speed_preview: DialogueTypewriter = %TextSpeedPreview
 
 var _settings := ConfigFile.new()
 var _screen: Control
 var _settings_return_screen: Control
+var _resolution := 0
+var _window_mode := Window.MODE_WINDOWED
 
 
 func _ready() -> void:
 	for button: BaseButton in [_start, _settings_button, _continue,
-			%ReturnToCheckpoint, %Restart, %MainMenuButton, %PauseSettings, _revive]:
+			%ReturnToCheckpoint, %Restart, %MainMenuButton, %PauseSettings]:
 		button.pressed.connect(AudioManager.sfx.play_event.bind(&"ui_confirm"))
 	%SettingsBack.pressed.connect(AudioManager.sfx.play_event.bind(&"ui_cancel"))
 	_start.pressed.connect(start_requested.emit)
@@ -47,7 +53,8 @@ func _ready() -> void:
 	%ReturnToCheckpoint.pressed.connect(checkpoint_return_requested.emit)
 	%Restart.pressed.connect(restart_requested.emit)
 	%MainMenuButton.pressed.connect(main_menu_requested.emit)
-	_revive.pressed.connect(revive_requested.emit)
+	_death_menu.restart_requested.connect(restart_requested.emit)
+	_death_menu.main_menu_requested.connect(main_menu_requested.emit)
 	%SettingsBack.pressed.connect(_close_settings)
 
 	_settings.load(SETTINGS_PATH)
@@ -59,13 +66,7 @@ func _ready() -> void:
 	_setup_volume(%MusicVolume, %MusicVolumeValue, &"BGM", "bgm_volume")
 	_setup_volume(%EffectsVolume, %EffectsVolumeValue, &"SFX", "sfx_volume")
 	_setup_volume(%UIVolume, %UIVolumeValue, &"UI", "ui_volume")
-	_fullscreen.disabled = Engine.is_embedded_in_editor()
-	var window_mode := get_tree().root.mode
-	var is_fullscreen := window_mode == Window.MODE_FULLSCREEN or window_mode == Window.MODE_EXCLUSIVE_FULLSCREEN
-	_fullscreen.set_pressed_no_signal(bool(_settings.get_value("display", "fullscreen", is_fullscreen)))
-	if _fullscreen.button_pressed != is_fullscreen:
-		_apply_fullscreen(_fullscreen.button_pressed)
-	_fullscreen.toggled.connect(_on_fullscreen_toggled)
+	_setup_display_settings()
 
 
 func _input(event: InputEvent) -> void:
@@ -95,10 +96,12 @@ func show_pause_menu() -> void:
 
 func show_death_menu() -> void:
 	_show_screen(_death_menu)
+	_death_menu.play_intro()
 
 
 func hide_menu() -> void:
 	_text_speed_preview.finish_reveal()
+	_death_menu.reset_intro()
 	_overlay.hide()
 	_screen = null
 
@@ -118,14 +121,16 @@ func _close_settings() -> void:
 
 
 func _show_screen(screen: Control) -> void:
+	if _screen == _death_menu and screen != _death_menu:
+		_death_menu.reset_intro()
 	if screen != _settings_menu:
 		_text_speed_preview.finish_reveal()
 	_screen = screen
 	var title_background := screen == _main_menu or (screen == _settings_menu and _settings_return_screen == _main_menu)
 	_title_background.visible = title_background
-	_dimmer.visible = not title_background
+	_dimmer.visible = not title_background and screen != _death_menu
 	_main_menu.visible = screen == _main_menu
-	_modal.visible = screen != _main_menu
+	_modal.visible = screen != _main_menu and screen != _death_menu
 	_settings_menu.visible = screen == _settings_menu
 	_pause_menu.visible = screen == _pause_menu
 	_death_menu.visible = screen == _death_menu
@@ -167,16 +172,79 @@ func _apply_volume(value: float, label: Label, bus: StringName) -> void:
 	AudioManager.set_bus_volume(bus, value)
 
 
-func _on_fullscreen_toggled(enabled: bool) -> void:
+func _setup_display_settings() -> void:
+	var window := get_window()
+	var default_mode := window.mode if window.mode in WINDOW_MODES else Window.MODE_WINDOWED
+	if _settings.has_section_key("display", "fullscreen"):
+		default_mode = Window.MODE_FULLSCREEN if _settings.get_value("display", "fullscreen") else Window.MODE_WINDOWED
+	var saved_mode := int(_settings.get_value("display", "window_mode", default_mode))
+	_window_mode = saved_mode as Window.Mode if saved_mode in WINDOW_MODES else default_mode
+	var saved_height := int(_settings.get_value("display", "resolution", 1080))
+	_resolution = 1 if saved_height == 720 else 0
+
+	_resolution_buttons[_resolution].set_pressed_no_signal(true)
+	_window_mode_buttons[WINDOW_MODES.find(_window_mode)].set_pressed_no_signal(true)
+	for index in _resolution_buttons.size():
+		_resolution_buttons[index].pressed.connect(_on_resolution_selected.bind(index))
+	for index in _window_mode_buttons.size():
+		var button := _window_mode_buttons[index]
+		button.disabled = Engine.is_embedded_in_editor()
+		if button.disabled:
+			button.tooltip_text = "可在独立游戏窗口中切换窗口大小"
+		button.pressed.connect(_on_window_mode_selected.bind(WINDOW_MODES[index]))
+
+	window.size_changed.connect(_resize_render_viewport)
+	_apply_display_settings()
+
+
+func _on_resolution_selected(index: int) -> void:
+	if index == _resolution:
+		return
+	_resolution = index
 	AudioManager.sfx.play_event(&"ui_confirm")
-	_apply_fullscreen(enabled)
-	_settings.set_value("display", "fullscreen", enabled)
+	_apply_display_settings()
+	_settings.set_value("display", "resolution", RESOLUTIONS[index].y)
 	_save_settings()
 
 
-func _apply_fullscreen(enabled: bool) -> void:
-	if not _fullscreen.disabled:
-		get_tree().root.mode = Window.MODE_FULLSCREEN if enabled else Window.MODE_WINDOWED
+func _on_window_mode_selected(mode: Window.Mode) -> void:
+	if mode == _window_mode:
+		return
+	_window_mode = mode
+	AudioManager.sfx.play_event(&"ui_confirm")
+	_apply_display_settings()
+	_settings.set_value("display", "window_mode", mode)
+	_save_settings()
+
+
+func _apply_display_settings() -> void:
+	var window := get_window()
+	if not Engine.is_embedded_in_editor() and DisplayServer.get_name() != "headless":
+		window.mode = _window_mode
+		if _window_mode == Window.MODE_WINDOWED:
+			var resolution := RESOLUTIONS[_resolution]
+			var work_area := DisplayServer.screen_get_usable_rect(window.current_screen)
+			var decorations := window.get_size_with_decorations() - window.size
+			var available := work_area.size - decorations
+			var fit := minf(1.0, minf(float(available.x) / resolution.x, float(available.y) / resolution.y))
+			window.size = Vector2i(Vector2(resolution) * fit)
+			window.move_to_center()
+	_resize_render_viewport()
+
+
+func _resize_render_viewport() -> void:
+	var viewport := get_viewport() as SubViewport
+	if viewport == null or not viewport.get_parent() is SubViewportContainer:
+		return
+	var container := viewport.get_parent() as SubViewportContainer
+	var canvas_size := get_window().get_visible_rect().size
+	# Keep the world and UI coordinates while changing the render target size.
+	var render_scale := float(RESOLUTIONS[_resolution].y) / RESOLUTIONS[0].y
+	var render_size := (canvas_size * render_scale).round()
+	viewport.size_2d_override = Vector2i(canvas_size)
+	viewport.size = Vector2i(render_size)
+	container.size = render_size
+	container.scale = canvas_size / render_size
 
 
 func _save_settings() -> void:

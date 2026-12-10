@@ -9,17 +9,20 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "货真价实的龙牙！想必经历了一场恶斗吧？"
+portrait_id = &"普通1"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "……那条龙早就死了。"
+portrait_id = &"抱胸5"
 
 [sub_resource type="Resource" id="DialogueLine_3"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "哦，那倒省事了。"
+portrait_id = &"普通3"
 portrait_side = 1
 
 [resource]

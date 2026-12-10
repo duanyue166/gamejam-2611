@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://qffx8uacshi0" path="res://assets/UI相关/其他/对话提示.png" id="1_prompt"]
+
+[node name="DialoguePrompt" type="Sprite2D"]
+z_index = 2
+texture = ExtResource("1_prompt")
+region_enabled = true
+region_rect = Rect2(1252, 666, 119, 122)

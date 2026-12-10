@@ -1,0 +1,213 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/test_stage_events.gd" id="1_stage"]
+[ext_resource type="Script" path="res://events/event_action.gd" id="2_action"]
+[ext_resource type="PackedScene" path="res://events/event_trigger.tscn" id="3_trigger"]
+[ext_resource type="PackedScene" path="res://characters/knight.tscn" id="4_knight"]
+[ext_resource type="PackedScene" path="res://enemies/slime.tscn" id="5_slime"]
+[ext_resource type="PackedScene" path="res://mechanisms/moving_platform.tscn" id="6_platform"]
+[ext_resource type="Script" path="res://camera/camera_event_trigger.gd" id="7_camera_event"]
+[ext_resource type="Script" path="res://camera/camera_profile.gd" id="8_profile"]
+[ext_resource type="Script" path="res://tests/event_trigger_custom.gd" id="9_custom"]
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="10_dialogue"]
+[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="11_line"]
+[ext_resource type="Curve" path="res://mechanisms/default_platform_move_curve.tres" id="12_curve"]
+
+[sub_resource type="Resource" id="Explore"]
+script = ExtResource("8_profile")
+target_offset = Vector2(180, -120)
+zoom = Vector2(0.8, 0.8)
+
+[sub_resource type="Resource" id="WideShot"]
+script = ExtResource("8_profile")
+follow_mode = 0
+zoom = Vector2(0.65, 0.65)
+position_duration = 0.75
+zoom_duration = 0.75
+
+[sub_resource type="Resource" id="CloseShot"]
+script = ExtResource("8_profile")
+follow_mode = 2
+target_offset = Vector2(0, -100)
+zoom = Vector2(1.15, 1.15)
+
+[sub_resource type="Resource" id="InputLock"]
+script = ExtResource("2_action")
+type = 1
+
+[sub_resource type="Resource" id="CameraWide"]
+script = ExtResource("2_action")
+type = 3
+camera_event = NodePath("../WideCameraEvent")
+
+[sub_resource type="Resource" id="KnightMove"]
+script = ExtResource("2_action")
+type = 2
+target = NodePath("../Actors/Knight")
+destination = NodePath("../KnightDestination")
+move_speed = 280.0
+wait_for_completion = false
+
+[sub_resource type="Resource" id="SlimeMove"]
+script = ExtResource("2_action")
+type = 2
+target = NodePath("../Actors/Slime")
+destination = NodePath("../SlimeDestination")
+wait_for_completion = false
+
+[sub_resource type="Resource" id="PlatformMove"]
+script = ExtResource("2_action")
+type = 2
+target = NodePath("../MovingPlatform")
+destination = NodePath("../LiftEnd")
+move_speed = 260.0
+move_curve = ExtResource("12_curve")
+wait_for_completion = false
+
+[sub_resource type="Resource" id="PlayerMove"]
+script = ExtResource("2_action")
+type = 2
+destination = NodePath("../PlayerDestination")
+move_speed = 380.0
+
+[sub_resource type="Resource" id="Pause"]
+script = ExtResource("2_action")
+type = 0
+
+[sub_resource type="Resource" id="Custom"]
+script = ExtResource("2_action")
+type = 5
+custom_script = ExtResource("9_custom")
+
+[sub_resource type="Resource" id="CameraClose"]
+script = ExtResource("2_action")
+type = 3
+camera_event = NodePath("../CloseCameraEvent")
+
+[sub_resource type="Resource" id="Line"]
+script = ExtResource("11_line")
+text = "骑士与史莱姆已到达标记，平台也已升起。此时世界暂停，演出与对话仍会继续。按空格结束对话，随后自动恢复场景控制。"
+
+[sub_resource type="Resource" id="DialogueData"]
+script = ExtResource("10_dialogue")
+id = &"event_trigger_demo"
+lines = Array[ExtResource("11_line")]([SubResource("Line")])
+
+[sub_resource type="Resource" id="Dialogue"]
+script = ExtResource("2_action")
+type = 4
+dialogue = SubResource("DialogueData")
+
+[sub_resource type="Resource" id="RestoreCamera"]
+script = ExtResource("2_action")
+type = 3
+camera_operation = 1
+
+[sub_resource type="Resource" id="Wait"]
+script = ExtResource("2_action")
+type = 6
+duration = 0.6
+
+[sub_resource type="RectangleShape2D" id="FloorShape"]
+size = Vector2(4200, 100)
+
+[sub_resource type="RectangleShape2D" id="PlatformShape"]
+size = Vector2(300, 24)
+
+[node name="TestStageEvents" type="Node2D"]
+script = ExtResource("1_stage")
+camera_profile = SubResource("Explore")
+
+[node name="SpawnPoint" type="Marker2D" parent="."]
+position = Vector2(0, -90)
+
+[node name="Actors" type="Node2D" parent="."]
+
+[node name="Knight" parent="Actors" instance=ExtResource("4_knight")]
+position = Vector2(1120, -2)
+debug_control_enabled = true
+
+[node name="Slime" parent="Actors" instance=ExtResource("5_slime")]
+position = Vector2(1660, -2)
+detection_radius = 1.0
+
+[node name="Floor" type="StaticBody2D" parent="."]
+position = Vector2(1300, 50)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+shape = SubResource("FloorShape")
+
+[node name="Visual" type="Polygon2D" parent="Floor"]
+polygon = PackedVector2Array(-2100, -50, 2100, -50, 2100, 50, -2100, 50)
+color = Color(0.16, 0.23, 0.28, 1)
+
+[node name="TriggerVisual" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(280, -420, 472, -420, 472, 0, 280, 0)
+color = Color(0.2, 0.7, 1, 0.22)
+
+[node name="PlayerDestination" type="Marker2D" parent="."]
+position = Vector2(720, -89)
+
+[node name="KnightDestination" type="Marker2D" parent="."]
+position = Vector2(940, -89)
+
+[node name="SlimeDestination" type="Marker2D" parent="."]
+position = Vector2(1300, 0)
+
+[node name="LiftStart" type="Marker2D" parent="."]
+position = Vector2(1960, -40)
+
+[node name="LiftEnd" type="Marker2D" parent="."]
+position = Vector2(1960, -460)
+
+[node name="MovingPlatform" parent="." node_paths=PackedStringArray("anchor_a", "anchor_b") instance=ExtResource("6_platform")]
+position = Vector2(1960, -40)
+collision_layer = 16
+anchor_a = NodePath("../LiftStart")
+anchor_b = NodePath("../LiftEnd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MovingPlatform"]
+shape = SubResource("PlatformShape")
+one_way_collision = true
+
+[node name="Visual" type="Polygon2D" parent="MovingPlatform"]
+polygon = PackedVector2Array(-150, -12, 150, -12, 150, 12, -150, 12)
+color = Color(0.85, 0.64, 0.32, 1)
+
+[node name="Beacon" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(860, -410, 900, -450, 940, -410, 900, -370)
+color = Color(0.25, 0.4, 0.5, 1)
+
+[node name="WideCameraPoint" type="Marker2D" parent="."]
+position = Vector2(1100, -300)
+
+[node name="WideCameraEvent" type="Node2D" parent="." node_paths=PackedStringArray("fixed_point")]
+script = ExtResource("7_camera_event")
+manual_only = true
+priority = 100
+overrides = 31
+profile = SubResource("WideShot")
+fixed_point = NodePath("../WideCameraPoint")
+
+[node name="CloseCameraEvent" type="Node2D" parent="." node_paths=PackedStringArray("follow_target")]
+script = ExtResource("7_camera_event")
+manual_only = true
+priority = 100
+overrides = 63
+profile = SubResource("CloseShot")
+follow_target = NodePath("../Actors/Knight")
+
+[node name="EventTrigger" parent="." instance=ExtResource("3_trigger")]
+position = Vector2(376, 0)
+actions = Array[ExtResource("2_action")]([SubResource("InputLock"), SubResource("CameraWide"), SubResource("KnightMove"), SubResource("SlimeMove"), SubResource("PlatformMove"), SubResource("PlayerMove"), SubResource("Pause"), SubResource("Custom"), SubResource("CameraClose"), SubResource("Dialogue"), SubResource("RestoreCamera"), SubResource("Wait")])
+
+[node name="Instructions" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Status" type="Label" parent="Instructions"]
+offset_left = 40.0
+offset_top = 30.0
+offset_right = 1700.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 28
+text = "向右走入蓝色区域触发演出。R 重置，Esc 暂停，空格继续对话。"

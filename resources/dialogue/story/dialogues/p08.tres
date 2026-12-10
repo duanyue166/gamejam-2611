@@ -8,24 +8,28 @@
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
-text = "开关在下边……可是下去之后怎么回来？"
+text = "开关在那边……可是过去之后怎么回来？"
+portrait_id = &"汇报3"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "本王还能回到刚才的位置。看好了。"
+portrait_id = &"默认4"
 
 [sub_resource type="Resource" id="DialogueLine_3"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "咦？门怎么没有变回去？"
+portrait_id = &"扯领子3"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_4"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "因为回来的只有本王。"
+portrait_id = &"抱胸6"
 
 [resource]
 script = ExtResource("dialogue")

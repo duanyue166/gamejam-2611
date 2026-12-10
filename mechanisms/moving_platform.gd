@@ -10,7 +10,7 @@ signal arrived
 ## Maps normalized time to distance traveled (0 to 1). Clear it for linear movement.
 @export var move_curve: Curve = preload("res://mechanisms/default_platform_move_curve.tres")
 
-var _target_anchor: Marker2D
+var _target_anchor: Node2D
 var _move_start: Vector2
 var _move_progress := 0.0
 var _progress_distance := 0.0
@@ -37,7 +37,21 @@ func move_back() -> void:
 	_move_to(anchor_a)
 
 
-func _move_to(anchor: Marker2D) -> void:
+func move_to_anchor(anchor: Node2D) -> void:
+	_move_to(anchor)
+
+
+func get_target_anchor() -> Node2D:
+	return _target_anchor
+
+
+func stop_moving() -> void:
+	_target_anchor = null
+	_arrival_pending = false
+	set_physics_process(false)
+
+
+func _move_to(anchor: Node2D) -> void:
 	if not is_instance_valid(anchor) or anchor == _target_anchor:
 		return
 	_target_anchor = anchor

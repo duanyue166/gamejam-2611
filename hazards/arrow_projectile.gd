@@ -16,6 +16,7 @@ func _on_launch() -> void:
 	_hit_player = false
 	_hit_query.exclude = []
 	_hit_query.hit_from_inside = true
+	SFXController.play_event_at(&"arrow_launch", self)
 
 
 func _check_impact(from: Vector2, to: Vector2) -> bool:

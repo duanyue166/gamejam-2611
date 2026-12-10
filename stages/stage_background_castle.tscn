@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://crp5oeoqlfbdk"]
+
+[ext_resource type="Texture2D" uid="uid://827gwitd4xnt" path="res://assets/地图/王宫/背景/背景.png" id="1_v6v7i"]
+[ext_resource type="Texture2D" uid="uid://iwe70h202st3" path="res://assets/地图/王宫/背景/远景1.png" id="2_g66ra"]
+[ext_resource type="Texture2D" uid="uid://b6mrjlnxlilvt" path="res://assets/地图/王宫/背景/远景2.png" id="3_qglcp"]
+
+[node name="StageBackgroundCastle" type="CanvasLayer" unique_id=1776968528]
+layer = -10
+
+[node name="Static" type="TextureRect" parent="." unique_id=37092930]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_v6v7i")
+expand_mode = 1
+stretch_mode = 6
+metadata/_edit_use_anchors_ = true
+
+[node name="Far" type="Parallax2D" parent="." unique_id=2045434815]
+scroll_scale = Vector2(0.07, 0)
+repeat_size = Vector2(1920, 0)
+follow_viewport = false
+
+[node name="TextureRect" type="TextureRect" parent="Far" unique_id=81172891]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("2_g66ra")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Near" type="Parallax2D" parent="." unique_id=1835642989]
+scroll_scale = Vector2(0.13, 0)
+repeat_size = Vector2(1920, 0)
+follow_viewport = false
+
+[node name="TextureRect" type="TextureRect" parent="Near" unique_id=305337276]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+texture = ExtResource("3_qglcp")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true

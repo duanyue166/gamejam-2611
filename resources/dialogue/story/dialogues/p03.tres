@@ -16,6 +16,7 @@ portrait_side = 1
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "怎、怎么可能……！"
+portrait_id = &"默认1"
 portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_3"]
@@ -29,6 +30,7 @@ portrait_side = 1
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "你……你别得意！"
+portrait_id = &"指人3"
 portrait_side = 0
 
 [resource]

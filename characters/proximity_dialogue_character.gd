@@ -1,3 +1,4 @@
+@tool
 class_name ProximityDialogueCharacter
 extends DialogueTrigger
 
@@ -5,21 +6,19 @@ extends DialogueTrigger
 @onready var _visual: VisibilityTransition2D = $Visual
 
 var _player_in_range := false
-var _dialogue_enabled := false
-var _dialogue_areas: Array[DialogueTrigger] = []
 
 
 func _ready() -> void:
-	if monitoring:
-		_dialogue_areas.append(self)
-	for child in get_children():
-		if child is DialogueTrigger and child.monitoring:
-			_dialogue_areas.append(child)
+	super._ready()
+	if Engine.is_editor_hint():
+		return
 	_set_dialogue_enabled(false)
 	_visual.transition_finished.connect(_on_reveal_finished)
 
 
 func _physics_process(_delta: float) -> void:
+	if Engine.is_editor_hint():
+		return
 	var player := get_tree().get_first_node_in_group(&"player") as Player
 	var in_range := player != null and _is_player_in_range(player)
 	if in_range == _player_in_range:
@@ -45,13 +44,10 @@ func _on_reveal_finished(revealed: bool) -> void:
 
 
 func _set_dialogue_enabled(enabled: bool) -> void:
-	_dialogue_enabled = enabled
-	for trigger in _dialogue_areas:
-		trigger.set_deferred(&"monitoring", enabled)
-
-
-func is_interactable() -> bool:
-	return _dialogue_enabled and super.is_interactable()
+	set_trigger_active(enabled)
+	for child in get_children():
+		if child is DialogueTrigger:
+			child.set_trigger_active(enabled)
 
 
 func accepts_pointer_at(world_position: Vector2) -> bool:

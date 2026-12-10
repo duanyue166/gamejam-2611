@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" path="res://assets/场景物件/蘑菇初始状态.png" id="2_idle"]
 [ext_resource type="Texture2D" path="res://assets/场景物件/蘑菇压缩状态.png" id="3_compressed"]
 [ext_resource type="Texture2D" path="res://assets/场景物件/蘑菇回弹.png" id="4_rebound"]
+[ext_resource type="Script" path="res://audio/spatial_sfx.gd" id="5_sound"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bed"]
 size = Vector2(192, 24)
@@ -57,5 +58,11 @@ sprite_frames = SubResource("SpriteFrames_mushroom")
 animation = &"idle"
 centered = false
 offset = Vector2(-122, 0)
+
+[node name="BounceSound" type="AudioStreamPlayer2D" parent="."]
+max_distance = 1600.0
+bus = &"SFX"
+script = ExtResource("5_sound")
+event = &"trampoline_bounce"
 
 [connection signal="animation_finished" from="CollisionShape2D/Mushroom" to="." method="_on_bounce_animation_finished"]

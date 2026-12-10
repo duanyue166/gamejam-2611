@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://main.tscn" id="1_main"]
+
+[node name="GameWindow" type="SubViewportContainer"]
+process_mode = 3
+mouse_filter = 1
+
+[node name="GameViewport" type="SubViewport" parent="."]
+process_mode = 1
+audio_listener_enable_2d = true
+size = Vector2i(1920, 1080)
+size_2d_override = Vector2i(1920, 1080)
+size_2d_override_stretch = true
+
+[node name="Main" parent="GameViewport" instance=ExtResource("1_main")]

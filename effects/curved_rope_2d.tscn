@@ -1,6 +1,6 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c6lpl874an6iq"]
 
-[ext_resource type="Script" path="res://effects/curved_rope_2d.gd" id="1_rope"]
+[ext_resource type="Script" uid="uid://40tfnwc3s0" path="res://effects/curved_rope_2d.gd" id="1_rope"]
 
 [sub_resource type="Curve2D" id="Curve2D_rope"]
 resource_local_to_scene = true
@@ -9,6 +9,6 @@ _data = {
 }
 point_count = 2
 
-[node name="CurvedRope2D" type="Path2D"]
+[node name="CurvedRope2D" type="Path2D" unique_id=534586290]
 curve = SubResource("Curve2D_rope")
 script = ExtResource("1_rope")

@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cnxh4gmk8exhx"]
+
+[ext_resource type="Script" uid="uid://cwg6jddx1qt4c" path="res://tests/terrain_junction_lab.gd" id="1"]
+
+[node name="TerrainJunctionLab" type="Node2D" unique_id=537728215]
+script = ExtResource("1")

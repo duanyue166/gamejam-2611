@@ -1,32 +1,38 @@
 [gd_scene format=3 uid="uid://7so4dwygrpk6"]
 
-[ext_resource type="Script" uid="uid://bqmdc7ga8wuv7" path="res://enemies/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://dv5tnuuqjop5c" path="res://enemies/slime.gd" id="1_slime"]
+[ext_resource type="Script" uid="uid://g44ae5cjgjug" path="res://enemies/slime_hurtbox.gd" id="2_hurtbox"]
+[ext_resource type="Texture2D" uid="uid://dm42ek8rkiyxo" path="res://assets/怪物/史莱姆/绿/1.png" id="3_green"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hurtbox"]
 size = Vector2(56, 34)
 
-[node name="Slime" type="Area2D" unique_id=677517500]
+[node name="Slime" type="CharacterBody2D" unique_id=677517500]
+collision_layer = 0
+collision_mask = 1041
+platform_floor_layers = 17
+script = ExtResource("1_slime")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -17)
+shape = SubResource("RectangleShape2D_hurtbox")
+
+[node name="Visual" type="Node2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="Visual"]
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("3_green")
+centered = false
+offset = Vector2(-95, -101)
+region_enabled = true
+region_rect = Rect2(68, 389, 190, 101)
+
+[node name="Hurtbox" type="Area2D" parent="."]
 collision_layer = 36
 collision_mask = 0
 monitoring = false
-script = ExtResource("1_enemy")
+script = ExtResource("2_hurtbox")
 
-[node name="Outline" type="Polygon2D" parent="." unique_id=1112059054]
-color = Color(0.13, 0.24, 0.16, 1)
-polygon = PackedVector2Array(-32, -3, -32, -13, -27, -22, -19, -26, -12, -35, 0, -39, 12, -36, 21, -27, 27, -24, 32, -14, 32, -4, 26, 0, -26, 0)
-
-[node name="Body" type="Polygon2D" parent="." unique_id=2105146211]
-color = Color(0.39, 0.74, 0.37, 1)
-polygon = PackedVector2Array(-28, -5, -28, -12, -24, -19, -17, -22, -9, -32, 0, -35, 10, -32, 18, -24, 24, -21, 28, -12, 28, -6, 24, -3, -24, -3)
-
-[node name="LeftEye" type="Polygon2D" parent="." unique_id=1315707243]
-color = Color(0.13, 0.24, 0.16, 1)
-polygon = PackedVector2Array(-12, -17, -8, -17, -8, -10, -12, -10)
-
-[node name="RightEye" type="Polygon2D" parent="." unique_id=265390954]
-color = Color(0.13, 0.24, 0.16, 1)
-polygon = PackedVector2Array(8, -17, 12, -17, 12, -10, 8, -10)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1085921664]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1085921664]
 position = Vector2(0, -17)
 shape = SubResource("RectangleShape2D_hurtbox")

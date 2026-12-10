@@ -1,3 +1,4 @@
+@tool
 extends ProximityDialogueCharacter
 
 # The blink frames go between source frames 2 and 5.
@@ -31,6 +32,8 @@ var _topic_index := 0
 
 func _ready() -> void:
 	super._ready()
+	if Engine.is_editor_hint():
+		return
 	_sprite.frame_changed.connect(_on_sprite_frame_changed)
 	_sprite.animation_finished.connect(_on_sprite_animation_finished)
 	_schedule_blink()
@@ -55,19 +58,16 @@ func _on_sprite_animation_finished() -> void:
 func mark_finished(played_dialogue: DialogueData) -> void:
 	if played_dialogue == FIRST_MEETING:
 		CurseQuest.met_witch = true
+		CurseQuest.objective_changed.emit(CurseQuest.get_objective_text())
 	elif played_dialogue == MATERIALS_COMPLETE:
 		CurseQuest.heard_altar_instructions = true
+		CurseQuest.objective_changed.emit(CurseQuest.get_objective_text())
 		_topic_index = 0
 	else:
 		var topic_count := MATERIAL_TOPICS.size()
 		if not CurseQuest.has_all_ingredients():
 			topic_count += ALTAR_HINTS.size()
 		_topic_index = (_topic_index + 1) % topic_count
-
-
-func _on_body_entered(body: Node2D) -> void:
-	if not CurseQuest.met_witch:
-		_request_dialogue(body)
 
 
 func _get_dialogue() -> DialogueData:

@@ -64,16 +64,15 @@ colors = PackedColorArray(0.84, 0.82, 0.76, 1, 0.56, 0.54, 0.5, 1, 0.33, 0.31, 0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_1ew6o"]
 radius = 80.0
-height = 308.0
+height = 310.0
 
 [node name="PlayerStone" type="CharacterBody2D" unique_id=655686320]
-position = Vector2(0, -88)
 collision_layer = 512
-collision_mask = 129
+collision_mask = 145
 script = ExtResource("4_stone")
 
 [node name="VFX" type="AnimatedSprite2D" parent="." unique_id=1551547153]
-position = Vector2(-6.9999995, -49)
+position = Vector2(-6.9999995, -143)
 scale = Vector2(1.6083335, 1.6083333)
 sprite_frames = ExtResource("3_q5mt5")
 animation = &"pound"
@@ -81,7 +80,7 @@ frame = 49
 frame_progress = 0.5162588
 
 [node name="PlayerStone" type="Sprite2D" parent="." unique_id=1747483239]
-position = Vector2(0, -82)
+position = Vector2(0, -176)
 texture = ExtResource("2_vuwoh")
 
 [node name="RigidBodySupport" type="RayCast2D" parent="." unique_id=1340772089 node_paths=PackedStringArray("rider_shape")]
@@ -94,19 +93,19 @@ seesaw_weight = 1.6
 libraries/ = SubResource("AnimationLibrary_1ew6o")
 
 [node name="LandingSound" type="AudioStreamPlayer2D" parent="." unique_id=560122419]
+position = Vector2(0, -94)
 max_distance = 1300.0
 bus = &"SFX"
 script = ExtResource("7_landing_sound")
 event = &"stone_land"
 
 [node name="Platform" type="AnimatableBody2D" parent="." unique_id=1206930740]
-visible = false
 collision_layer = 16
 collision_mask = 0
 sync_to_physics = false
 
 [node name="PlatformShape" type="CollisionShape2D" parent="Platform" unique_id=1076665495]
-position = Vector2(1.5, -64)
+position = Vector2(0, -152)
 shape = SubResource("RectangleShape2D_g81ma")
 one_way_collision = true
 
@@ -116,7 +115,6 @@ wait_time = 3.0
 one_shot = true
 
 [node name="FallingAttackArea" type="Area2D" parent="." unique_id=1100786144]
-visible = false
 position = Vector2(-16, 0)
 collision_layer = 0
 collision_mask = 32
@@ -126,12 +124,12 @@ script = ExtResource("5_attack")
 damage = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FallingAttackArea" unique_id=2141586849]
-position = Vector2(17.5, -65.5)
+position = Vector2(16, -153)
 shape = SubResource("RectangleShape2D_vuwoh")
 debug_color = Color(0.70181316, 0.49149835, 0.0051931157, 0.41960785)
 
 [node name="ShatterFragments" type="CPUParticles2D" parent="." unique_id=1233291340]
-position = Vector2(0, -56)
+position = Vector2(0, -150)
 emitting = false
 amount = 18
 lifetime = 0.45
@@ -152,8 +150,7 @@ scale_amount_max = 12.0
 color_ramp = SubResource("Gradient_shatter")
 
 [node name="CollisionShape" type="CollisionShape2D" parent="." unique_id=110562148]
-visible = false
-position = Vector2(0, -66)
+position = Vector2(0, -157)
 shape = SubResource("CapsuleShape2D_1ew6o")
 debug_color = Color(0.9728084, 0, 0.44177988, 0.41960785)
 

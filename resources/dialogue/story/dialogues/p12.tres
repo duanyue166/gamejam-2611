@@ -9,17 +9,20 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "三件东西，一样不少！"
+portrait_id = &"默认2"
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "还挺快嘛。把它们放进祭坛，想着你要诅咒的人，剩下的就交给祭坛了。"
+portrait_id = &"普通1"
 portrait_side = 1
 
 [sub_resource type="Resource" id="DialogueLine_3"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "就这么简单？"
+portrait_id = &"默认1"
 
 [sub_resource type="Resource" id="DialogueLine_4"]
 script = ExtResource("line")
@@ -32,6 +35,7 @@ portrait_side = 1
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……你最好没看漏什么。"
+portrait_id = &"抱胸5"
 
 [resource]
 script = ExtResource("dialogue")

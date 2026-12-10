@@ -65,6 +65,7 @@ func _bounce(normal: Vector2, gravity: float, opposing_gravity: float, delta: fl
 	if speed > 0.0:
 		_mushroom.play(&"bounce")
 		_mushroom.set_frame_and_progress(0, 0.0)
+		$BounceSound.play_event()
 	return normal * speed
 
 

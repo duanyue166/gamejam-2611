@@ -1,0 +1,104 @@
+[gd_scene format=3 uid="uid://df87288uagl1d"]
+
+[ext_resource type="Texture2D" uid="uid://civy8btbou4pn" path="res://assets/地图/洞穴/背景/背景.png" id="1_hykon"]
+[ext_resource type="Texture2D" uid="uid://cxcptsolicrsb" path="res://assets/地图/洞穴/背景/远景-下.png" id="2_2m5bm"]
+[ext_resource type="Texture2D" uid="uid://toyxmj8njywn" path="res://assets/地图/洞穴/背景/远景-上.png" id="3_8puab"]
+[ext_resource type="Texture2D" uid="uid://cgebfihtutakn" path="res://assets/地图/洞穴/背景/中景-下.png" id="4_nc8rm"]
+[ext_resource type="Texture2D" uid="uid://idsrmyo2666t" path="res://assets/地图/洞穴/背景/中景-上.png" id="5_8h83a"]
+[ext_resource type="Texture2D" uid="uid://ddsx85ucrj3vw" path="res://assets/地图/洞穴/背景/近景石头3.png" id="6_wvasq"]
+[ext_resource type="Texture2D" uid="uid://bbuvtg8bxluix" path="res://assets/地图/洞穴/背景/近景石头2.png" id="7_cgno8"]
+
+[node name="StageBackgroundCave" type="CanvasLayer" unique_id=877839854]
+layer = -10
+
+[node name="Static" type="TextureRect" parent="." unique_id=983230738]
+self_modulate = Color(0.77, 0.83, 0.8, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_hykon")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Far" type="Parallax2D" parent="." unique_id=1071602234]
+scroll_scale = Vector2(0.07, 0)
+repeat_size = Vector2(2560, 0)
+repeat_times = 3
+follow_viewport = false
+
+[node name="TextureRect" type="TextureRect" parent="Far" unique_id=861450248]
+self_modulate = Color(0.77, 0.83, 0.8, 1)
+offset_top = 160.0
+offset_right = 2560.0
+offset_bottom = 1240.0
+mouse_filter = 2
+texture = ExtResource("2_2m5bm")
+expand_mode = 1
+
+[node name="FarCeiling" type="TextureRect" parent="Far" unique_id=788883997]
+self_modulate = Color(0.7719, 0.83, 0.80095, 1)
+offset_top = -24.0
+offset_right = 2560.0
+offset_bottom = 274.0
+mouse_filter = 2
+texture = ExtResource("3_8puab")
+expand_mode = 1
+
+[node name="Near" type="Parallax2D" parent="." unique_id=1879050969]
+scroll_scale = Vector2(0.16, 0)
+repeat_size = Vector2(2560, 0)
+repeat_times = 3
+follow_viewport = false
+
+[node name="TextureRect" type="TextureRect" parent="Near" unique_id=1819328400]
+self_modulate = Color(0.7719, 0.83, 0.80095, 1)
+offset_top = 408.0
+offset_right = 2560.0
+offset_bottom = 1068.0
+mouse_filter = 2
+texture = ExtResource("4_nc8rm")
+expand_mode = 1
+
+[node name="NearCeiling" type="TextureRect" parent="Near" unique_id=1311398713]
+self_modulate = Color(0.7719, 0.83, 0.80095, 1)
+offset_top = -32.0
+offset_right = 2560.0
+offset_bottom = 448.0
+mouse_filter = 2
+texture = ExtResource("5_8h83a")
+expand_mode = 1
+
+[node name="NearDetails" type="Parallax2D" parent="." unique_id=1873182501]
+scroll_scale = Vector2(0.32, 0)
+repeat_size = Vector2(2560, 0)
+repeat_times = 5
+follow_viewport = false
+
+[node name="WestFormation" type="TextureRect" parent="NearDetails" unique_id=912910461]
+self_modulate = Color(0.7719, 0.83, 0.80095, 1)
+offset_left = 912.0
+offset_top = 488.0
+offset_right = 1597.0
+offset_bottom = 1118.0
+mouse_filter = 2
+texture = ExtResource("6_wvasq")
+expand_mode = 1
+
+[node name="NearDetails2" type="Parallax2D" parent="." unique_id=1568297283]
+scroll_scale = Vector2(0.32, 0)
+repeat_size = Vector2(5120, 0)
+repeat_times = 5
+follow_viewport = false
+
+[node name="EastFormation" type="TextureRect" parent="NearDetails2" unique_id=414797253]
+self_modulate = Color(0.7719, 0.83, 0.80095, 1)
+offset_left = 2208.0
+offset_top = 864.0
+offset_right = 2763.0
+offset_bottom = 1229.0
+mouse_filter = 2
+texture = ExtResource("7_cgno8")
+expand_mode = 1

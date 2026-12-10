@@ -4,6 +4,7 @@ extends Path2D
 ## Draws a continuous rope along the editable Path2D curve.
 
 const ROPE_TEXTURE := preload("res://assets/场景物件/绳索_无缝.png")
+const PATH_BEZIER_HANDLES := preload("res://tools/path_bezier_handles.gd")
 
 ## Width of the rope strip in local pixels, including the texture's soft edges.
 @export_range(1.0, 128.0, 0.5, "or_greater", "suffix:px") var rope_width := 20.0:
@@ -11,6 +12,16 @@ const ROPE_TEXTURE := preload("res://assets/场景物件/绳索_无缝.png")
 		rope_width = maxf(value, 1.0)
 		if _line != null:
 			_line.width = rope_width
+
+## Visual offset from the path in local pixels.
+@export var rope_offset := Vector2.ZERO:
+	set(value):
+		rope_offset = value
+		if _line != null:
+			_line.position = rope_offset
+
+## Give points created with the Path2D add-point tool editable Bezier handles.
+@export_tool_button("Generate Bezier Handles", "Curve2D") var generate_bezier_handles := _generate_bezier_handles
 
 var _line: Line2D
 var _watched_curve: Curve2D
@@ -21,6 +32,7 @@ func _enter_tree() -> void:
 		_line = Line2D.new()
 		_line.name = &"RopeLine"
 		_line.width = rope_width
+		_line.position = rope_offset
 		_line.texture = ROPE_TEXTURE
 		_line.texture_mode = Line2D.LINE_TEXTURE_TILE
 		_line.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
@@ -58,3 +70,7 @@ func _update_line() -> void:
 			if points.is_empty() or not points[-1].is_equal_approx(point):
 				points.append(point)
 	_line.points = points
+
+
+func _generate_bezier_handles() -> void:
+	PATH_BEZIER_HANDLES.generate(self)

@@ -8,6 +8,7 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "那地方过去死过不少人。亡灵石可能还留在废墟里。"
+portrait_id = &"翻书2"
 portrait_side = 1
 
 [resource]

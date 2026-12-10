@@ -6,7 +6,10 @@
 [ext_resource type="PackedScene" uid="uid://c2dl65w8bandi" path="res://interaction/pressure_plate.tscn" id="3_v1kvg"]
 [ext_resource type="PackedScene" path="res://hazards/arrow_trap.tscn" id="4_an054"]
 [ext_resource type="PackedScene" uid="uid://yeoavjbwaut6" path="res://interaction/interact_button.tscn" id="7_7gkjf"]
-[ext_resource type="PackedScene" path="res://hazards/thorns.tscn" id="7_w5ahe"]
+[ext_resource type="Script" uid="uid://40tfnwc3s0" path="res://effects/curved_rope_2d.gd" id="7_iih8m"]
+[ext_resource type="Texture2D" uid="uid://b70xelxua26ss" path="res://assets/场景物件/飞箭.png" id="8_rtrj6"]
+[ext_resource type="Texture2D" uid="uid://1vwev4sy0sgn" path="res://assets/地图/道具/龙牙.png" id="8_slrse"]
+[ext_resource type="Script" uid="uid://8sa7pwixhqpq" path="res://hazards/curved_thorns_2d.gd" id="11_iih8m"]
 [ext_resource type="Texture2D" uid="uid://l3sijpvvwnok" path="res://assets/地图/旧战场/土块/浮空石块-单个.png" id="ledge_art"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
@@ -20,6 +23,21 @@ size = Vector2(188.36523, 46.20703)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cdsmi"]
 size = Vector2(40, 96)
+
+[sub_resource type="Curve2D" id="Curve2D_82x1n"]
+_data = {
+"points": PackedVector2Array(-16.101347, -21.82267, 16.101347, 21.82267, 130, -858, -0.9350159, -29.92051, 0.6351066, 20.323412, 192, -796, 0, 0, 0, 0, 157, -811, 3.4355974, 20.040985, -4.8124213, -28.072456, 124, -804, 1.6020771, 28.436872, -0.99390626, -17.641836, 181, -861, 7.825344, 0.6791258, -7.825344, -0.6791258, 154, -872, -15.290688, -14.927274, 15.290688, 14.927274, 135, -853)
+}
+point_count = 7
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_slrse"]
+size = Vector2(33.64209, 27.16394)
+
+[sub_resource type="Curve2D" id="Curve2D_rtrj6"]
+_data = {
+"points": PackedVector2Array(0, 0, 10.666667, -18.666666, -1072, 40, -20.396078, 6.7986927, 43.006973, -14.335659, -1040, -16, -45.308167, -1.5102721, 34.74978, 1.1583258, -904, -16, -35.017517, -11.393807, 35.017517, 11.393807, -800, -8, 1.4473724, -23.324564, -1.4473724, 23.324564, -760, 32)
+}
+point_count = 5
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_smoke"]
 size = Vector2(3312, 2688)
@@ -42,7 +60,6 @@ metadata/_edit_lock_ = true
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1872086046]
 position = Vector2(992, -272)
-tile_map_data = PackedByteArray(0, 0, 254, 255, 0, 0, 0, 0, 6, 0, 2, 0, 0, 0)
 tile_set = ExtResource("2_w5ahe")
 
 [node name="LowerSteps" type="Node2D" parent="." unique_id=832344545]
@@ -160,7 +177,6 @@ shape = SubResource("RectangleShape2D_xsxfr")
 position = Vector2(2920, -1096)
 source_area = NodePath("S")
 target_area = NodePath("T")
-one_shot = true
 arrow_speed = 1800.0
 
 [node name="S" type="Area2D" parent="ArrowClimb/ArrowTrap/ArrowTrap" unique_id=209989576]
@@ -173,6 +189,36 @@ position = Vector2(-816, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ArrowClimb/ArrowTrap/ArrowTrap/T" unique_id=1645138791]
 shape = SubResource("RectangleShape2D_cdsmi")
+
+[node name="Vis" type="Node2D" parent="ArrowClimb/ArrowTrap/ArrowTrap" unique_id=1566845454]
+position = Vector2(0, 8)
+rotation = 1.5707964
+
+[node name="CurvedRope2D" type="Path2D" parent="ArrowClimb/ArrowTrap/ArrowTrap/Vis" unique_id=476366306]
+position = Vector2(-157, 833)
+curve = SubResource("Curve2D_82x1n")
+script = ExtResource("7_iih8m")
+metadata/_custom_type_script = "uid://40tfnwc3s0"
+
+[node name="飞箭" type="Sprite2D" parent="ArrowClimb/ArrowTrap/ArrowTrap/Vis" unique_id=537134835]
+position = Vector2(1, -10)
+rotation = 1.5707964
+texture = ExtResource("8_rtrj6")
+
+[node name="Vis2" type="Node2D" parent="ArrowClimb/ArrowTrap/ArrowTrap" unique_id=1039684301]
+position = Vector2(-2864, -224)
+rotation = 4.712389
+
+[node name="CurvedRope2D" type="Path2D" parent="ArrowClimb/ArrowTrap/ArrowTrap/Vis2" unique_id=1544163796]
+position = Vector2(-157, 833)
+curve = SubResource("Curve2D_82x1n")
+script = ExtResource("7_iih8m")
+metadata/_custom_type_script = "uid://40tfnwc3s0"
+
+[node name="飞箭" type="Sprite2D" parent="ArrowClimb/ArrowTrap/ArrowTrap/Vis2" unique_id=666191791]
+position = Vector2(1, -10)
+rotation = 1.5707964
+texture = ExtResource("8_rtrj6")
 
 [node name="ArrowTrap2" type="Node2D" parent="ArrowClimb" unique_id=308652522]
 position = Vector2(-3840, 576)
@@ -187,7 +233,6 @@ shape = SubResource("RectangleShape2D_xsxfr")
 position = Vector2(2680, -872)
 source_area = NodePath("S")
 target_area = NodePath("T")
-one_shot = true
 arrow_speed = 1800.0
 
 [node name="S" type="Area2D" parent="ArrowClimb/ArrowTrap2/ArrowTrap" unique_id=534987696]
@@ -225,12 +270,33 @@ offset = Vector2(-187, 0)
 [node name="InteractButton" parent="UpperLanding" unique_id=1313954042 instance=ExtResource("7_7gkjf")]
 position = Vector2(104, -24)
 scale = Vector2(3.329158, 3.329158)
+interaction_text = "拾起龙牙？"
 
-[node name="Thorns" parent="." unique_id=1620938131 instance=ExtResource("7_w5ahe")]
-position = Vector2(1592.0001, -1624)
-scale = Vector2(1.854193, 1.854193)
+[node name="CollisionShape2D" parent="UpperLanding/InteractButton" index="0" unique_id=2126888867]
+shape = SubResource("RectangleShape2D_slrse")
+
+[node name="Handle" parent="UpperLanding/InteractButton" index="1" unique_id=138251763]
+visible = false
+
+[node name="Base" parent="UpperLanding/InteractButton" index="2" unique_id=744980206]
+visible = false
+
+[node name="龙牙" type="Sprite2D" parent="UpperLanding/InteractButton" unique_id=2004993287]
+position = Vector2(-1.04904175e-05, -26.433111)
+scale = Vector2(0.26933655, 0.26933655)
+texture = ExtResource("8_slrse")
+
+[node name="CurvedThorns2D" type="Path2D" parent="UpperLanding" unique_id=1765989217]
+z_index = -1
+position = Vector2(-135.99994, 8)
+scale = Vector2(0.8457931, 1)
+curve = SubResource("Curve2D_rtrj6")
+script = ExtResource("11_iih8m")
+thorn_width = 73.0
+metadata/_custom_type_script = "uid://8sa7pwixhqpq"
 
 [node name="SmokeArea" type="Area2D" parent="." unique_id=1295064772]
+visible = false
 position = Vector2(2600, -1688)
 collision_layer = 0
 collision_mask = 0
@@ -245,3 +311,5 @@ debug_color = Color(0.54, 0.45, 0.65, 0.19)
 [connection signal="pressed" from="ArrowClimb/ArrowTrap/PressurePlate2" to="ArrowClimb/ArrowTrap/ArrowTrap" method="blast"]
 [connection signal="pressed" from="ArrowClimb/ArrowTrap2/PressurePlate2" to="ArrowClimb/ArrowTrap2/ArrowTrap" method="blast"]
 [connection signal="finished" from="UpperLanding/InteractButton" to="." method="finished"]
+
+[editable path="UpperLanding/InteractButton"]

@@ -20,6 +20,8 @@ func _init() -> void:
 func shatter() -> void:
 	if is_queued_for_deletion():
 		return
+	if not Engine.is_editor_hint():
+		SFXController.play_event_at(&"plank_break", self)
 	collision_layer = 0
 	collision_mask = 0
 	if is_visible_in_tree():

@@ -53,8 +53,10 @@ size = Vector2(284, 354)
 
 [node name="Witch" type="Area2D" unique_id=1008812104]
 collision_layer = 2
-collision_mask = 8
+collision_mask = 0
+monitoring = false
 script = ExtResource("1_witch")
+dialogue_prompt_offset = Vector2(0, -420)
 interaction_text = "与女巫交谈"
 
 [node name="Visual" type="Node2D" parent="." unique_id=30727064]
@@ -78,5 +80,3 @@ one_shot = true
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1358415636]
 position = Vector2(0, -177)
 shape = SubResource("RectangleShape2D_witch")
-
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]

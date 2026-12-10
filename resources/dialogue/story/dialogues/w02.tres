@@ -8,6 +8,7 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "拿到了？它沾过太多死人的遗念，千万要收好。"
+portrait_id = &"翻开书意味深长2"
 portrait_side = 1
 
 [resource]

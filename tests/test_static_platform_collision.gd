@@ -48,6 +48,8 @@ func _run() -> void:
 
 	await _check_custom_geometry(player_mask)
 	await _check_lift_rider(lift, player_mask)
+	for platform_layer in [1, 1 << 4]:
+		await _check_grounded_petrification(platform_layer)
 	print("StaticPlatform collision check. Failures: ", _failures)
 	quit(int(_failures > 0))
 
@@ -124,6 +126,35 @@ func _check_lift_rider(lift: MovingPlatform, player_mask: int) -> void:
 	lift.free()
 	start.free()
 	end.free()
+
+
+func _check_grounded_petrification(platform_layer: int) -> void:
+	var platform := STATIC_PLATFORM.instantiate() as StaticBody2D
+	platform.collision_layer = platform_layer
+	platform.set(&"jump_through_from_below", true)
+	root.add_child(platform)
+	var player := (load("res://player.tscn") as PackedScene).instantiate() as CharacterBody2D
+	player.position = Vector2(0, -80)
+	root.add_child(player)
+	for frame in range(30):
+		await physics_frame
+	_check(player.is_on_floor(), "The player lands on the one-way platform")
+	var standing_y := player.position.y
+
+	Input.action_press(&"ability_2")
+	await physics_frame
+	await physics_frame
+	Input.action_release(&"ability_2")
+	for frame in range(15):
+		await physics_frame
+	var stone := player.get(&"_stone") as CharacterBody2D
+	_check(stone != null and stone.is_on_floor() and absf(stone.position.y - standing_y) < 2.0,
+		"Petrifying on a one-way platform keeps the player on its surface (layer mask %d)" % platform_layer)
+
+	if stone != null:
+		stone.free()
+	player.free()
+	platform.free()
 
 
 func _add_probe(position: Vector2, radius: float, mask: int) -> CharacterBody2D:

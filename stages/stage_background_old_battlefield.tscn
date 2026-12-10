@@ -1,0 +1,119 @@
+[gd_scene format=3 uid="uid://15cmwgukctsd"]
+
+[ext_resource type="Texture2D" uid="uid://bbhb11slrjb2r" path="res://assets/地图/旧战场/背景/背景底图.png" id="1_gbs3m"]
+[ext_resource type="Texture2D" uid="uid://db0k54pculvb1" path="res://assets/地图/旧战场/背景/远远景.png" id="2_vlv42"]
+[ext_resource type="Texture2D" uid="uid://jbga50i2xii6" path="res://assets/地图/旧战场/背景/远景.png" id="3_78mkj"]
+[ext_resource type="Texture2D" uid="uid://cnih7rvxllndo" path="res://assets/地图/旧战场/背景/中景废墟.png" id="4_vlnd3"]
+[ext_resource type="Texture2D" uid="uid://df1ybb5y7pix8" path="res://assets/地图/旧战场/背景/中景树.png" id="5_v0bxo"]
+[ext_resource type="Texture2D" uid="uid://tbmajrshw6w3" path="res://assets/地图/旧战场/背景/前景废墟2.png" id="6_b84n7"]
+[ext_resource type="Texture2D" uid="uid://7gq5k44l12d1" path="res://assets/地图/旧战场/背景/前景废墟1.png" id="7_e6ro8"]
+
+[node name="StageBackgroundOldBattlefield" type="CanvasLayer" unique_id=617386194]
+layer = -10
+
+[node name="Static" type="TextureRect" parent="." unique_id=1355581993]
+self_modulate = Color(0.96, 0.93, 1, 1)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_gbs3m")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Far" type="Parallax2D" parent="." unique_id=1241681981]
+scroll_scale = Vector2(0.07, 0)
+scroll_offset = Vector2(-112, 0)
+repeat_size = Vector2(2560, 0)
+repeat_times = 3
+follow_viewport = false
+
+[node name="TextureRect" type="TextureRect" parent="Far" unique_id=1465084336]
+self_modulate = Color(0.96, 0.93, 1, 1)
+offset_top = 475.0
+offset_right = 2560.0
+offset_bottom = 1225.0
+mouse_filter = 2
+texture = ExtResource("2_vlv42")
+expand_mode = 1
+
+[node name="Near" type="Parallax2D" parent="." unique_id=366618932]
+scroll_scale = Vector2(0.16, 0)
+scroll_offset = Vector2(-112, 0)
+repeat_size = Vector2(2560, 0)
+repeat_times = 3
+follow_viewport = false
+
+[node name="TextureRect" type="TextureRect" parent="Near" unique_id=1770401025]
+self_modulate = Color(0.96, 0.93, 1, 1)
+offset_top = 472.0
+offset_right = 2560.0
+offset_bottom = 1222.0
+mouse_filter = 2
+texture = ExtResource("3_78mkj")
+expand_mode = 1
+
+[node name="Midground" type="Parallax2D" parent="." unique_id=611448028]
+scroll_scale = Vector2(0.21, 0)
+scroll_offset = Vector2(-112, 0)
+repeat_size = Vector2(5120, 0)
+repeat_times = 3
+follow_viewport = false
+
+[node name="WestMidground" type="TextureRect" parent="Midground" unique_id=479972068]
+self_modulate = Color(0.96033335, 0.93, 1, 1)
+offset_left = -368.0
+offset_top = 490.0
+offset_right = 192.0
+offset_bottom = 1077.0
+mouse_filter = 2
+texture = ExtResource("4_vlnd3")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="EastMidground" type="TextureRect" parent="Midground" unique_id=1355010377]
+self_modulate = Color(0.96033335, 0.93, 1, 1)
+offset_left = 3040.0
+offset_top = 208.0
+offset_right = 3540.0
+offset_bottom = 985.0
+mouse_filter = 2
+texture = ExtResource("5_v0bxo")
+expand_mode = 1
+
+[node name="NearDetails" type="Parallax2D" parent="." unique_id=1878146131]
+scroll_scale = Vector2(0.32, 0)
+scroll_offset = Vector2(-112, 0)
+repeat_size = Vector2(2560, 0)
+repeat_times = 3
+follow_viewport = false
+
+[node name="WestForeground" type="TextureRect" parent="NearDetails" unique_id=1022982779]
+self_modulate = Color(0.96033335, 0.93, 1, 1)
+offset_left = -60.0
+offset_top = 264.0
+offset_right = 500.0
+offset_bottom = 1056.0
+mouse_filter = 2
+texture = ExtResource("6_b84n7")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="NearDetails2" type="Parallax2D" parent="." unique_id=1176643798]
+scroll_scale = Vector2(0.32, 0)
+scroll_offset = Vector2(-112, 0)
+repeat_size = Vector2(5120, 0)
+repeat_times = 3
+follow_viewport = false
+
+[node name="EastForeground" type="TextureRect" parent="NearDetails2" unique_id=1265049470]
+self_modulate = Color(0.96033335, 0.93, 1, 1)
+offset_left = 3328.0
+offset_top = 465.0
+offset_right = 4078.0
+offset_bottom = 1027.0
+mouse_filter = 2
+texture = ExtResource("7_e6ro8")
+expand_mode = 1

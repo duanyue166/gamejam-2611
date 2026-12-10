@@ -8,6 +8,7 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "没错，就是这朵。它要是冲你笑，可要当心。"
+portrait_id = &"抱着书意味深长1"
 portrait_side = 1
 
 [resource]

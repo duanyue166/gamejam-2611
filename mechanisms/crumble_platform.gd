@@ -50,6 +50,8 @@ func _process(_delta: float) -> void:
 
 func _collapse() -> void:
 	_is_collapsed = true
+	if not Engine.is_editor_hint():
+		SFXController.play_event_at(&"platform_collapse", self)
 	set_process(false)
 	_collision_layer_before_collapse = collision_layer
 	_collision_mask_before_collapse = collision_mask

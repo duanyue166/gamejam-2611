@@ -8,6 +8,7 @@
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……本王记得这里应该有座桥的。"
+portrait_id = &"默认5"
 portrait_side = 0
 
 [resource]

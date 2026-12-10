@@ -1,15 +1,21 @@
 [gd_scene format=3 uid="uid://b1dl4g11scpn3"]
 
 [ext_resource type="Script" uid="uid://crr5mdi3i5q10" path="res://ui/dialogue_ui.gd" id="1_ui"]
-[ext_resource type="Script" path="res://ui/dialogue_typewriter.gd" id="3_typewriter"]
 [ext_resource type="Theme" uid="uid://dpkanx7fjjvt6" path="res://ui/dialogue_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" uid="uid://bl2xki2em7uit" path="res://assets/UI相关/布局参考.jpg" id="3_u2tjw"]
-[ext_resource type="Texture2D" uid="uid://xsj0rym7immj" path="res://assets/角色立绘/魔王/抱胸1.png" id="4_ypk35"]
-[ext_resource type="Texture2D" uid="uid://cdkp8yibrc7mm" path="res://assets/角色立绘/女巫/抱着书意味深长1.png" id="5_avx40"]
-[ext_resource type="Texture2D" uid="uid://4c2qqtjoln4l" path="res://assets/UI相关/对话框.png" id="6_lk7ga"]
+[ext_resource type="Script" uid="uid://lsy7e6goc3ej" path="res://ui/dialogue_typewriter.gd" id="3_typewriter"]
+[ext_resource type="Texture2D" uid="uid://bcwfjvj5u3m3y" path="res://assets/UI相关/对话框/布局参考.png" id="3_u2tjw"]
+[ext_resource type="Texture2D" path="res://ui/textures/dialogue_panel.tres" id="6_lk7ga"]
+[ext_resource type="Texture2D" path="res://ui/textures/dialogue_continue.tres" id="7_hint"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_avx40"]
 texture = ExtResource("6_lk7ga")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hint"]
+content_margin_left = 12.0
+content_margin_top = 5.0
+content_margin_right = 48.0
+content_margin_bottom = 5.0
+texture = ExtResource("7_hint")
 
 [node name="DialogueUI" type="CanvasLayer" unique_id=60733078]
 layer = 90
@@ -32,6 +38,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 focus_behavior_recursive = 1
+mouse_filter = 2
 theme = ExtResource("2_theme")
 
 [node name="Backdrop" type="ColorRect" parent="Overlay" unique_id=1557830174]
@@ -46,7 +53,6 @@ color = Color(0.0352, 0.05013334, 0.08, 0.32941177)
 
 [node name="PortraitLeft" type="TextureRect" parent="Overlay" unique_id=2132320218]
 unique_name_in_owner = true
-visible = false
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
@@ -56,7 +62,6 @@ anchor_right = 0.49166667
 anchor_bottom = 1.6654571
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("4_ypk35")
 expand_mode = 1
 stretch_mode = 5
 flip_h = true
@@ -64,7 +69,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="PortraitRight" type="TextureRect" parent="Overlay" unique_id=660612380]
 unique_name_in_owner = true
-visible = false
 texture_filter = 1
 layout_mode = 1
 anchors_preset = -1
@@ -74,7 +78,6 @@ anchor_right = 1.175
 anchor_bottom = 1.7691609
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("5_avx40")
 expand_mode = 1
 stretch_mode = 5
 metadata/_edit_use_anchors_ = true
@@ -107,7 +110,7 @@ theme_override_constants/separation = 17
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"DialogueSpeaker"
-theme_override_colors/font_color = Color(0.65, 0.3055, 0.3055, 1)
+theme_override_colors/font_color = Color(0.5529412, 0.03137255, 0.03137255, 1)
 theme_override_font_sizes/font_size = 39
 text = "魔王"
 
@@ -116,14 +119,19 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"DialogueText"
-theme_override_colors/default_color = Color(0.25, 0.223875, 0.16749999, 1)
-script = ExtResource("3_typewriter")
+theme_override_colors/default_color = Color(0.3529412, 0.28627452, 0.28627452, 1)
 text = "测试文本测试文本测试文本测试文本，测试文本测试文本测试文本；测试文本测试文本测试文本测试文本
 测试文本测试文本测试文本测试文本测试文本"
+script = ExtResource("3_typewriter")
 
 [node name="Hint" type="Label" parent="Overlay/Panel/MarginContainer/Content" unique_id=2056272180]
+custom_minimum_size = Vector2(128, 62)
 layout_mode = 2
+size_flags_horizontal = 8
+tooltip_text = "E 显示全文 / 继续"
 theme_type_variation = &"DialogueHint"
-theme_override_colors/font_color = Color(0.42, 0.2898, 0.29196995, 1)
-text = "E 显示全文 / 继续"
-horizontal_alignment = 2
+theme_override_colors/font_color = Color(0.3529412, 0.28627452, 0.28627452, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_hint")
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://events/event_trigger.gd" id="1_trigger"]
+
+[sub_resource type="RectangleShape2D" id="Shape"]
+size = Vector2(192, 320)
+
+[node name="EventTrigger" type="Area2D"]
+collision_layer = 0
+collision_mask = 8
+monitorable = true
+script = ExtResource("1_trigger")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -160)
+shape = SubResource("Shape")

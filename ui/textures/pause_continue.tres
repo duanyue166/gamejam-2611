@@ -1,0 +1,8 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/UI相关/暂停界面/暂停界面-继续游戏.png" id="1"]
+
+[resource]
+atlas = ExtResource("1")
+region = Rect2(844, 583, 667, 173)
+filter_clip = true

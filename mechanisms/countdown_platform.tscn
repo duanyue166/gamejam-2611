@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://7xnahdxwhqms" path="res://mechanisms/countdown_platform.gd" id="1_platform"]
 [ext_resource type="Script" path="res://effects/visibility_transition_2d.gd" id="2_transition"]
 [ext_resource type="Script" path="res://effects/paper_flip_effect.gd" id="3_flip"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/倒计时.wav" id="4_countdown"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/铃铛.wav" id="5_bell"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_platform"]
 size = Vector2(192, 24)
@@ -35,6 +37,16 @@ polygon = PackedVector2Array(-96, -12, 96, -12, 96, -8, -96, -8)
 [node name="Timer" type="Timer" parent="."]
 process_callback = 0
 one_shot = true
+
+[node name="CountdownSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_countdown")
+max_distance = 1800.0
+bus = &"SFX"
+
+[node name="BellSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("5_bell")
+max_distance = 1800.0
+bus = &"SFX"
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="transition_finished" from="Visual" to="." method="_on_transition_finished"]

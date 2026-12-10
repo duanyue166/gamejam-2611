@@ -23,8 +23,6 @@ const PLAYER_COLLISION_MASK := 1 << 3
 
 @onready var _collision_shape: CollisionShape2D = $CollisionShape2D
 @onready var _visual: Node2D = $Visual
-@onready var _left_wing: Polygon2D = $Visual/LeftWing
-@onready var _right_wing: Polygon2D = $Visual/RightWing
 
 var _state := State.IDLE
 var _target: Player
@@ -33,7 +31,6 @@ var _dive_direction := Vector2.ZERO
 var _retreat_direction := Vector2.ZERO
 var _distance_left := 0.0
 var _facing := 1.0
-var _wing_phase := 0.0
 var _world_query := PhysicsShapeQueryParameters2D.new()
 var _player_query := PhysicsShapeQueryParameters2D.new()
 
@@ -45,14 +42,18 @@ func _ready() -> void:
 	_player_query.collision_mask = PLAYER_COLLISION_MASK
 
 
-func _process(delta: float) -> void:
-	_wing_phase = fposmod(_wing_phase + delta * TAU * 7.0, TAU)
-	var flap := sin(_wing_phase) * 0.38
-	_left_wing.rotation = flap
-	_right_wing.rotation = -flap
+func take_damage(amount: int, attacker: Node = null) -> void:
+	var was_alive := health > 0
+	super.take_damage(amount, attacker)
+	if was_alive and health == 0:
+		SFXController.play_event_at(&"bat_death", self)
+
+
+func _process(_delta: float) -> void:
 	_visual.modulate = Color(1.35, 0.85, 0.75) if _state == State.AIM else Color.WHITE
 	var tilt := -0.35 * _facing if _state == State.DIVE else 0.0
-	_visual.transform = Transform2D(tilt, Vector2(_facing, 1.0), 0.0, _visual.position)
+	# The source frames face left.
+	_visual.transform = Transform2D(tilt, Vector2(-_facing, 1.0), 0.0, _visual.position)
 
 
 func _physics_process(delta: float) -> void:
