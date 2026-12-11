@@ -26,6 +26,9 @@ var controlling_player: Player:
 		controlling_player = value
 		set_collision_layer_value(CONTROLLED_COLLISION_LAYER, value != null)
 		set_collision_mask_value(PLAYER_AIR_WALL_LAYER, value != null)
+		var stone_sprite := $PlayerStone as Sprite2D
+		stone_sprite.material = value.sprite.material if value != null else null
+		stone_sprite.light_mask = value.sprite.light_mask if value != null else 1
 
 
 func _ready() -> void:
@@ -134,7 +137,7 @@ func _break_through_planks(surface_normal: Vector2, impact_speed: float) -> bool
 		var plank := collision.get_collider() as BreakablePlank
 		if plank == null:
 			has_solid_surface = true
-		elif not plank.is_queued_for_deletion():
+		elif not plank.is_shattered() and not plank.is_queued_for_deletion():
 			speed_retention *= plank.stone_speed_retention
 			broke_plank = true
 			plank.shatter()
@@ -149,11 +152,6 @@ func _break_through_planks(surface_normal: Vector2, impact_speed: float) -> bool
 func launch(launch_velocity: Vector2) -> void:
 	velocity = launch_velocity
 	just_launched = true
-
-
-func is_sinking_on_raft() -> bool:
-	var raft := _rigid_body_support.supporting_raft
-	return is_instance_valid(raft) and raft.is_sinking()
 
 
 func _spawn_dirt_attack() -> void:

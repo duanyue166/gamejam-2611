@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
-text = "花朵长得像一张脸，认起来应该不难。"
+text = "鬼面花长在森林深处的低处。花朵像一张脸，认起来应该不难。"
 portrait_id = &"普通1"
 portrait_side = 1
 

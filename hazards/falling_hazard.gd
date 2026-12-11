@@ -38,10 +38,14 @@ func _ready() -> void:
 	set_physics_process(false)
 
 
+func is_armed() -> bool:
+	return not _triggered
+
+
 func fall(_trigger: Variant = null) -> void:
 	if _reset_timer != null:
 		reset()
-	if _triggered:
+	if not is_armed():
 		return
 	_triggered = true
 	set_physics_process(true)

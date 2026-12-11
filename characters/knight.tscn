@@ -85,7 +85,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("4_6ryti")
 }, {
-"duration": 3.0,
+"duration": 1.0,
 "texture": ExtResource("5_yqy1e")
 }],
 "loop": 0,
@@ -101,14 +101,6 @@ animations = [{
 }],
 "loop": 1,
 "name": &"attack_start_loop",
-"speed": 10.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("3_bik36")
-}],
-"loop": 0,
-"name": &"defense",
 "speed": 10.0
 }, {
 "frames": [{
@@ -323,23 +315,26 @@ _data = {
 
 [node name="Knight" type="CharacterBody2D" unique_id=747069720]
 process_physics_priority = 1
-position = Vector2(0, -88)
 collision_layer = 4096
 collision_mask = 1041
 script = ExtResource("34_knight")
+move_speed = 1100.0
+jump_velocity = -1900.0
+gravity_scale = 4.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=371837992]
 texture_filter = 1
 material = SubResource("HitFlash")
-position = Vector2(6, -96)
+position = Vector2(6, -184)
 sprite_frames = SubResource("SpriteFrames_ytk75")
 animation = &"attack"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1215343131]
-position = Vector2(0, -80)
+position = Vector2(0, -168)
 shape = ExtResource("31_43oi3")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=1354481929]
+position = Vector2(0, -88)
 collision_layer = 0
 collision_mask = 552
 monitorable = false
@@ -359,6 +354,7 @@ libraries/ = SubResource("AnimationLibrary_7jkxn")
 script = ExtResource("brain")
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=28552073]
+position = Vector2(0, -88)
 collision_layer = 32
 collision_mask = 0
 monitoring = false
@@ -369,7 +365,7 @@ position = Vector2(0, -80)
 shape = ExtResource("31_43oi3")
 
 [node name="Launcher" type="Node2D" parent="." unique_id=811032921 node_paths=PackedStringArray("projectile_template")]
-position = Vector2(0, -114)
+position = Vector2(0, -202)
 script = ExtResource("launcher")
 projectile_template = NodePath("Arrow")
 projectile_speed = 490.0
@@ -377,5 +373,4 @@ projectile_lifetime = 4.5
 
 [node name="Arrow" parent="Launcher" unique_id=1597440344 instance=ExtResource("arrow")]
 collision_mask = 537
-breaks_stone = true
 explosive = true

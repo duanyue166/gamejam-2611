@@ -4,6 +4,7 @@ extends Node2D
 signal expired(shadow: RewindShadow)
 
 @onready var sprite: Sprite2D = $Shadow
+@onready var _particles: CPUParticles2D = $BlueParticles
 @onready var timer: Timer = $Timer
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var _hold_sound: AudioStreamPlayer = $HoldSound
@@ -32,6 +33,7 @@ func capture_frame(source: AnimatedSprite2D) -> void:
 	sprite.texture_filter = source.texture_filter
 	sprite.modulate = source.modulate
 	sprite.self_modulate = source.self_modulate
+	_particles.position = to_local(sprite.to_global(sprite.get_rect().get_center()))
 
 
 func consume() -> void:

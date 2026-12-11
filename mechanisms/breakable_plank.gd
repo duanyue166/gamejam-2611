@@ -12,26 +12,57 @@ const SHATTER_DURATION := 0.32
 @export_range(0.0, 1.0, 0.01) var stone_speed_retention := 0.55
 
 
+var _shattered := false
+var _intact_collision_layer: int
+var _intact_collision_mask: int
+var _intact_visible: bool
+var _debris: Node2D
+
+
 func _init() -> void:
 	child_entered_tree.connect(_on_child_entered_tree)
 	child_exiting_tree.connect(_on_child_exiting_tree)
 
 
+func is_shattered() -> bool:
+	return _shattered
+
+
 func shatter() -> void:
-	if is_queued_for_deletion():
+	if is_shattered() or is_queued_for_deletion():
 		return
+	_shattered = true
+	_intact_collision_layer = collision_layer
+	_intact_collision_mask = collision_mask
+	_intact_visible = visible
 	if not Engine.is_editor_hint():
 		SFXController.play_event_at(&"plank_break", self)
 	collision_layer = 0
 	collision_mask = 0
 	if is_visible_in_tree():
-		_spawn_fragments()
+		_debris = _spawn_fragments()
 	hide()
-	queue_free()
+
+
+## Restores the plank to its state before it shattered.
+func reset() -> void:
+	if not is_shattered():
+		return
+	_shattered = false
+	collision_layer = _intact_collision_layer
+	collision_mask = _intact_collision_mask
+	if is_instance_valid(_debris):
+		_debris.hide()
+		_debris.queue_free()
+	_debris = null
+	visible = _intact_visible
 
 
 func _on_child_entered_tree(child: Node) -> void:
 	if child is CollisionShape2D or child is CollisionPolygon2D:
+		if not Engine.is_editor_hint():
+			# A stone carried by a rising platform needs a collision with the underside.
+			child.one_way_collision = false
 		child.draw.connect(_draw_plank.bind(child))
 		child.queue_redraw()
 
@@ -48,7 +79,7 @@ func _draw_plank(collider: Node2D) -> void:
 		collider.draw_texture_rect(INTACT_TEXTURE, bounds, false)
 
 
-func _spawn_fragments() -> void:
+func _spawn_fragments() -> Node2D:
 	# The stone can pass through as soon as the plank breaks. Only the debris stays in the scene.
 	var debris := Node2D.new()
 	debris.transform = transform
@@ -69,6 +100,7 @@ func _spawn_fragments() -> void:
 		_animate_fragment(fragment_pair, tween, RIGHT_FRAGMENT, Vector2(-RIGHT_FRAGMENT.get_width(), -40), Vector2(bounds.end.x, center_y), fragment_scale, 1.0)
 	tween.tween_property(debris, ^"modulate:a", 0.0, SHATTER_DURATION * 0.65).set_delay(SHATTER_DURATION * 0.35)
 	tween.chain().tween_callback(debris.queue_free)
+	return debris
 
 
 func _animate_fragment(pair: Node2D, tween: Tween, texture: Texture2D, offset: Vector2, anchor: Vector2, fragment_scale: Vector2, side: float) -> void:

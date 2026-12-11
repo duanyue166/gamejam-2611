@@ -4,7 +4,6 @@ extends CanvasLayer
 signal start_requested
 signal pause_toggled
 signal restart_requested
-signal checkpoint_return_requested
 signal revive_requested
 signal quick_respawn_requested
 signal main_menu_requested
@@ -16,6 +15,9 @@ const RESOLUTIONS: Array[Vector2i] = [Vector2i(1920, 1080), Vector2i(1280, 720)]
 const WINDOW_MODES: Array[Window.Mode] = [
 	Window.MODE_EXCLUSIVE_FULLSCREEN, Window.MODE_FULLSCREEN, Window.MODE_WINDOWED,
 ]
+const HOVER_SCALE := Vector2(1.07, 1.07)
+const PARALLAX_FRACTION := Vector2(0.002, 0.0025)
+const MOTION_RESPONSE := 16.0
 
 @onready var _overlay: Control = $Overlay
 @onready var _title_background: Control = %TitleBackground
@@ -24,9 +26,10 @@ const WINDOW_MODES: Array[Window.Mode] = [
 @onready var _modal: CenterContainer = %Modal
 @onready var _pause_menu: PanelContainer = %PauseMenu
 @onready var _death_menu: FailureUI = %DeathMenu
-@onready var _settings_menu: PanelContainer = %SettingsMenu
+@onready var _settings_menu: Control = %SettingsMenu
 @onready var _start: TextureButton = %Start
 @onready var _settings_button: TextureButton = %Settings
+@onready var _main_menu_buttons: Array[TextureButton] = [_start, _settings_button, %Quit]
 @onready var _continue: Button = %Continue
 @onready var _resolution_buttons: Array[CheckBox] = [%Resolution1080p, %Resolution720p]
 @onready var _window_mode_buttons: Array[CheckBox] = [%Fullscreen, %Borderless, %Windowed]
@@ -38,11 +41,15 @@ var _screen: Control
 var _settings_return_screen: Control
 var _resolution := 0
 var _window_mode := Window.MODE_WINDOWED
+var _button_art: Array[TextureRect] = []
+var _parallax := Vector2.ZERO
+var _pointer_position := Vector2.ZERO
+var _pointer_in_window := false
 
 
 func _ready() -> void:
 	for button: BaseButton in [_start, _settings_button, _continue,
-			%ReturnToCheckpoint, %Restart, %MainMenuButton, %PauseSettings]:
+			%Restart, %MainMenuButton, %PauseSettings]:
 		button.pressed.connect(AudioManager.sfx.play_event.bind(&"ui_confirm"))
 	%SettingsBack.pressed.connect(AudioManager.sfx.play_event.bind(&"ui_cancel"))
 	_start.pressed.connect(start_requested.emit)
@@ -50,7 +57,6 @@ func _ready() -> void:
 	%PauseSettings.pressed.connect(_show_settings)
 	%Quit.pressed.connect(get_tree().quit)
 	_continue.pressed.connect(pause_toggled.emit)
-	%ReturnToCheckpoint.pressed.connect(checkpoint_return_requested.emit)
 	%Restart.pressed.connect(restart_requested.emit)
 	%MainMenuButton.pressed.connect(main_menu_requested.emit)
 	_death_menu.restart_requested.connect(restart_requested.emit)
@@ -67,9 +73,55 @@ func _ready() -> void:
 	_setup_volume(%EffectsVolume, %EffectsVolumeValue, &"SFX", "sfx_volume")
 	_setup_volume(%UIVolume, %UIVolumeValue, &"UI", "ui_volume")
 	_setup_display_settings()
+	_setup_main_menu_motion()
+
+
+func _setup_main_menu_motion() -> void:
+	for button in _main_menu_buttons:
+		var art := button.get_node("Lettering") as TextureRect
+		art.pivot_offset_ratio = Vector2(0.5, 0.5)
+		_button_art.append(art)
+	get_window().mouse_exited.connect(_clear_main_menu_pointer)
+	get_window().focus_exited.connect(_clear_main_menu_pointer)
+	_main_menu.visibility_changed.connect(_reset_main_menu_motion)
+	_reset_main_menu_motion()
+
+
+func _clear_main_menu_pointer() -> void:
+	_pointer_in_window = false
+
+
+func _reset_main_menu_motion() -> void:
+	set_process(_main_menu.is_visible_in_tree())
+	_parallax = Vector2.ZERO
+	for art in _button_art:
+		art.set_begin(Vector2.ZERO)
+		art.set_end(Vector2.ZERO)
+		art.scale = Vector2.ONE
+
+
+func _process(delta: float) -> void:
+	var menu_pointer := _main_menu.make_canvas_position_local(_pointer_position)
+	var pointer_in_menu := _pointer_in_window and Rect2(Vector2.ZERO, _main_menu.size).has_point(menu_pointer)
+	var parallax_target := Vector2.ZERO
+	if pointer_in_menu:
+		parallax_target = (menu_pointer * 2.0 - _main_menu.size) * PARALLAX_FRACTION
+	var weight := 1.0 - exp(-MOTION_RESPONSE * delta)
+	_parallax = _parallax.lerp(parallax_target, weight)
+	for index in _main_menu_buttons.size():
+		var button := _main_menu_buttons[index]
+		var art := _button_art[index]
+		var hovered := pointer_in_menu and button.is_hovered() and not button.disabled
+		var target_scale := HOVER_SCALE if hovered else Vector2.ONE
+		art.set_begin(_parallax)
+		art.set_end(_parallax)
+		art.scale = art.scale.lerp(target_scale, weight)
 
 
 func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		_pointer_position = event.position
+		_pointer_in_window = true
 	if not (event is InputEventKey and event.is_action_pressed(&"ui_cancel")):
 		return
 	get_viewport().set_input_as_handled()
@@ -128,9 +180,9 @@ func _show_screen(screen: Control) -> void:
 	_screen = screen
 	var title_background := screen == _main_menu or (screen == _settings_menu and _settings_return_screen == _main_menu)
 	_title_background.visible = title_background
-	_dimmer.visible = not title_background and screen != _death_menu
+	_dimmer.visible = screen == _settings_menu or screen == _pause_menu
 	_main_menu.visible = screen == _main_menu
-	_modal.visible = screen != _main_menu and screen != _death_menu
+	_modal.visible = screen == _pause_menu
 	_settings_menu.visible = screen == _settings_menu
 	_pause_menu.visible = screen == _pause_menu
 	_death_menu.visible = screen == _death_menu
@@ -168,7 +220,7 @@ func _on_volume_changed(value: float, label: Label, bus: StringName, setting: St
 
 
 func _apply_volume(value: float, label: Label, bus: StringName) -> void:
-	label.text = "%d%%" % roundi(value * 100.0)
+	label.text = str(roundi(value * 100.0))
 	AudioManager.set_bus_volume(bus, value)
 
 
@@ -190,6 +242,7 @@ func _setup_display_settings() -> void:
 		var button := _window_mode_buttons[index]
 		button.disabled = Engine.is_embedded_in_editor()
 		if button.disabled:
+			button.self_modulate.a = 0.55
 			button.tooltip_text = "可在独立游戏窗口中切换窗口大小"
 		button.pressed.connect(_on_window_mode_selected.bind(WINDOW_MODES[index]))
 

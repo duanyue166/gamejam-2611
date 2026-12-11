@@ -16,12 +16,10 @@ const DEFAULT_SPAWN := &"default"
 ## Music for this stage. An empty stream fades out the previous stage's music.
 @export var bgm: AudioStream
 
-
 func _ready() -> void:
 	for node in find_children("*", "Node", true, false):
 		if node is AutoResetSupport:
 			node.connect_checkpoint_return(checkpoint_returned)
-
 
 func notify_checkpoint_returned(checkpoint: CheckpointTrigger) -> void:
 	if is_instance_valid(checkpoint) and is_ancestor_of(checkpoint):

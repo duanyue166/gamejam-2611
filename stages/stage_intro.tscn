@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://dgy6mg27pegfx"]
+
+[ext_resource type="Script" uid="uid://bg4r8kkmtwnjn" path="res://resources/cutscene_data.gd" id="clip"]
+[ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="AudioStream" uid="uid://bp2cjqve1rex" path="res://assets/音效素材/系统音/谢幕.mp3" id="music"]
+[ext_resource type="Resource" uid="uid://ckfuwawk70xws" path="res://resources/dialogue/story/dialogues/p02.tres" id="p02"]
+[ext_resource type="Resource" uid="uid://bcjaulka03i1k" path="res://resources/dialogue/story/dialogues/p04.tres" id="p04"]
+[ext_resource type="PackedScene" uid="uid://8b3y5tgoleg4" path="res://ui/cutscene_player.tscn" id="player"]
+[ext_resource type="Resource" uid="uid://bgtq5tnn4v3su" path="res://resources/dialogue/story/characters/骑士.tres" id="speaker_1"]
+[ext_resource type="Resource" uid="uid://quusx6mnumrp" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_2"]
+[ext_resource type="PackedScene" uid="uid://b1dl4g11scpn3" path="res://ui/dialogue_ui.tscn" id="ui"]
+[ext_resource type="VideoStream" uid="uid://bgl5efdkcjbk1" path="res://assets/播片/1人族灵族打仗.ogv" id="video_1"]
+[ext_resource type="VideoStream" uid="uid://cwcenytbg0fdy" path="res://assets/播片/2修建城镇.ogv" id="video_2"]
+[ext_resource type="VideoStream" uid="uid://bw5kyjycuggm2" path="res://assets/播片/3一部分人进入森林.ogv" id="video_3"]
+[ext_resource type="VideoStream" uid="uid://4col0062jmki" path="res://assets/播片/4魔王王宫.ogv" id="video_4"]
+[ext_resource type="VideoStream" uid="uid://yp2tjhg1nn5a" path="res://assets/播片/5骑士去找魔王.ogv" id="video_5"]
+[ext_resource type="VideoStream" uid="uid://ct60s03wp73ah" path="res://assets/播片/5-1手下通报.ogv" id="video_5-1"]
+[ext_resource type="VideoStream" uid="uid://opie88nvxuyw" path="res://assets/播片/5-2对战.ogv" id="video_5-2"]
+[ext_resource type="VideoStream" uid="uid://deuyjankgce4p" path="res://assets/播片/6交锋（？）8.ogv" id="video_6"]
+[ext_resource type="VideoStream" uid="uid://bcy65mhese34t" path="res://assets/播片/7怎么可能9.ogv" id="video_7"]
+[ext_resource type="VideoStream" uid="uid://cm11qlg3ve4c5" path="res://assets/播片/8扭转时空10.ogv" id="video_8"]
+
+[sub_resource type="Resource" id="Clip_1"]
+script = ExtResource("clip")
+stream = ExtResource("video_1")
+subtitles = PackedStringArray("很久很久以前，在这片广阔的土地上，生活着人类与灵族。", "两个族群曾因为彼此的不同而产生争端，最后爆发了战争。")
+
+[sub_resource type="Resource" id="Clip_2"]
+script = ExtResource("clip")
+stream = ExtResource("video_2")
+subtitles = PackedStringArray("后来，漫长的纷争终于结束。", "人类与灵族逐渐放下隔阂，共同建立了一个繁荣的王国。")
+
+[sub_resource type="Resource" id="Clip_3"]
+script = ExtResource("clip")
+stream = ExtResource("video_3")
+subtitles = PackedStringArray("然而，并不是所有灵族都愿意接受这样的生活。", "一部分灵族选择离开王国，隐居在古老的森林深处。", "随着时间流逝，人们渐渐将他们称为——魔族。")
+
+[sub_resource type="Resource" id="Clip_4"]
+script = ExtResource("clip")
+stream = ExtResource("video_4")
+subtitles = PackedStringArray("而在森林的最深处，矗立着一座古老的城堡。", "城堡里住着一位拥有奇妙魔法的魔王。", "据说，拥有不可思议的力量……")
+
+[sub_resource type="Resource" id="Clip_5"]
+script = ExtResource("clip")
+stream = ExtResource("video_5")
+subtitles = PackedStringArray("于是，一位来自王国的骑士，来到了森林深处的魔王城。")
+
+[sub_resource type="Resource" id="Clip_5_1"]
+script = ExtResource("clip")
+stream = ExtResource("video_5-1")
+dialogue = ExtResource("p02")
+dialogue_time = 2.0
+
+[sub_resource type="Resource" id="DialogueLine_1"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "你会后悔的。"
+portrait_id = &"拔剑1"
+portrait_side = 1
+
+[sub_resource type="Resource" id="DialogueChallenge"]
+script = ExtResource("dialogue")
+lines = Array[ExtResource("line")]([SubResource("DialogueLine_1")])
+
+[sub_resource type="Resource" id="Clip_5_2"]
+script = ExtResource("clip")
+stream = ExtResource("video_5-2")
+dialogue = SubResource("DialogueChallenge")
+dialogue_time = 3.0
+
+[sub_resource type="Resource" id="Clip_6"]
+script = ExtResource("clip")
+stream = ExtResource("video_6")
+
+[sub_resource type="Resource" id="DialogueLine_2"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "怎、怎么可能……！"
+portrait_id = &"默认1"
+
+[sub_resource type="Resource" id="DialogueLine_3"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_1")
+text = "就这点本事？"
+portrait_id = &"持剑1"
+portrait_side = 1
+
+[sub_resource type="Resource" id="DialogueLine_4"]
+script = ExtResource("line")
+speaker = ExtResource("speaker_2")
+text = "你……你别得意！"
+portrait_id = &"指人3"
+
+[sub_resource type="Resource" id="DialogueDefeat"]
+script = ExtResource("dialogue")
+lines = Array[ExtResource("line")]([SubResource("DialogueLine_2"), SubResource("DialogueLine_3"), SubResource("DialogueLine_4")])
+
+[sub_resource type="Resource" id="Clip_7"]
+script = ExtResource("clip")
+stream = ExtResource("video_7")
+dialogue = SubResource("DialogueDefeat")
+dialogue_time = 2.0
+
+[sub_resource type="Resource" id="Clip_8"]
+script = ExtResource("clip")
+stream = ExtResource("video_8")
+dialogue = ExtResource("p04")
+dialogue_time = 3.0
+
+[node name="Stage_Intro" unique_id=1620360396 instance=ExtResource("player")]
+clips = Array[ExtResource("clip")]([SubResource("Clip_1"), SubResource("Clip_2"), SubResource("Clip_3"), SubResource("Clip_4"), SubResource("Clip_5"), SubResource("Clip_5_1"), SubResource("Clip_5_2"), SubResource("Clip_6"), SubResource("Clip_7"), SubResource("Clip_8")])
+
+[node name="VideoStreamPlayer" parent="Screen/Frame" parent_id_path=PackedInt32Array(934200023) index="0" unique_id=303638665]
+volume_db = -80.0
+
+[node name="ContinuePrompt" parent="Screen" parent_id_path=PackedInt32Array(1034017551) index="3" unique_id=1531430448]
+visible = true
+offset_left = 74.0
+offset_top = -71.0
+offset_right = -74.0
+offset_bottom = -7.0
+theme_override_colors/font_color = Color(0.6, 0.6, 0.6, 1)
+theme_override_font_sizes/font_size = 32
+
+[node name="Fade" parent="Screen" parent_id_path=PackedInt32Array(1034017551) index="4" unique_id=639372961]
+color = Color(0, 0, 0, 1)
+
+[node name="DialogueUI" parent="." index="2" unique_id=1491509854 instance=ExtResource("ui")]
+layer = 105
+visible = false
+
+[node name="Music" type="AudioStreamPlayer" parent="." index="4" unique_id=123771177]
+stream = ExtResource("music")
+volume_db = 7.835
+bus = &"BGM"

@@ -37,7 +37,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 func _reset_demo() -> void:
 	_trigger.reset()
 	if is_instance_valid(_player):
-		_player.respawn($SpawnPoint.global_position)
+		_player.respawn($SpawnPoint.global_position, true)
 	$Actors/Knight.position = Vector2(1120, -2)
 	$Actors/Knight.velocity = Vector2.ZERO
 	$Actors/Knight.wait_and_watch(60.0)

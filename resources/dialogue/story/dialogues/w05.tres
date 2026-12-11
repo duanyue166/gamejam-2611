@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
-text = "听说洞穴里有古龙遗骸。去那里找找吧。"
+text = "龙牙在洞穴深处。听说那里有古龙遗骸，去那儿找找吧。"
 portrait_id = &"翻书2"
 portrait_side = 1
 

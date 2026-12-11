@@ -2,7 +2,7 @@
 class_name RollingRock
 extends RigidBody2D
 
-const MIN_HIT_SPEED := 40.0
+const MIN_HIT_SPEED := 100.0
 const BASE_BODY_RADIUS := 136.0
 const BASE_HITBOX_RADIUS := 144.0
 const BASE_DEAD_ZONE_RADIUS := 152.0
@@ -18,6 +18,8 @@ const ROLL_SOUND_FADE_TIME := 0.16
 			_apply_size()
 ## Signed horizontal speed at release. Set to zero to let the slope start the roll.
 @export_range(-2000.0, 2000.0, 1.0, "suffix:px/s") var initial_speed := 280.0
+## Unique across stages. Leave empty for rocks that reset when their stage is rebuilt.
+@export var world_state_id: String
 
 @onready var _visual: Sprite2D = $RockVisual
 @onready var _hitbox_shape: CollisionShape2D = $Hitbox/CollisionShape2D
@@ -36,6 +38,8 @@ func _ready() -> void:
 	_apply_size()
 	_spawn_transform = transform
 	set_physics_process(false)
+	if not Engine.is_editor_hint() and not world_state_id.is_empty():
+		_restore_world_state()
 
 
 func _apply_size() -> void:
@@ -54,13 +58,15 @@ func roll(_trigger: Variant = null) -> void:
 
 
 func _start_rolling() -> void:
-	if not _released or is_physics_processing():
+	if not is_inside_tree() or not _released or is_physics_processing():
 		return
 	freeze = false
 	sleeping = false
 	linear_velocity = Vector2(initial_speed, 0.0)
 	angular_velocity = initial_speed / _shape.radius
 	set_physics_process(true)
+	if not Engine.is_editor_hint() and not world_state_id.is_empty():
+		_record_world_state()
 
 
 func reset() -> void:
@@ -74,6 +80,36 @@ func reset() -> void:
 	transform = _spawn_transform
 	reset_physics_interpolation()
 	_set_hazard_shapes_disabled(true)
+	if not Engine.is_editor_hint():
+		WorldState.set_object_state(world_state_id, {})
+
+
+func _restore_world_state() -> void:
+	var state := WorldState.get_object_state(world_state_id)
+	if state.is_empty():
+		return
+	_released = true
+	position = Vector2(state["x"], state["y"])
+	rotation = state["rotation"]
+	force_update_transform()
+	reset_physics_interpolation()
+	freeze = false
+	linear_velocity = Vector2(state["velocity_x"], state["velocity_y"])
+	angular_velocity = state["angular_velocity"]
+	sleeping = state["sleeping"]
+	set_physics_process(true)
+
+
+func _record_world_state() -> void:
+	WorldState.set_object_state(world_state_id, {
+		"x": position.x,
+		"y": position.y,
+		"rotation": rotation,
+		"velocity_x": linear_velocity.x,
+		"velocity_y": linear_velocity.y,
+		"angular_velocity": angular_velocity,
+		"sleeping": sleeping,
+	})
 
 
 func _physics_process(delta: float) -> void:
@@ -81,6 +117,8 @@ func _physics_process(delta: float) -> void:
 	_set_hazard_shapes_disabled(stopped)
 	if not Engine.is_editor_hint():
 		_update_roll_sound(stopped, delta)
+		if not world_state_id.is_empty():
+			_record_world_state()
 
 
 func _update_roll_sound(stopped: bool, delta: float) -> void:

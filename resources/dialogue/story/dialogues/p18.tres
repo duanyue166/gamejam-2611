@@ -1,17 +1,16 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://co11363gmjsfh"]
 
-[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
-[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_1"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/骑士.tres" id="speaker_2"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/手下.tres" id="speaker_11"]
+[ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" uid="uid://quusx6mnumrp" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_1"]
+[ext_resource type="Resource" uid="uid://bgtq5tnn4v3su" path="res://resources/dialogue/story/characters/骑士.tres" id="speaker_2"]
+[ext_resource type="Resource" uid="uid://dmt6px70a2ehg" path="res://resources/dialogue/story/characters/手下.tres" id="speaker_11"]
 
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "哈哈哈哈！怎么样！这下知道本王的厉害了吧！"
 portrait_id = &"默认2"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_2"]
 script = ExtResource("line")
@@ -25,7 +24,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "哼！本王可是特意为你准备了诅咒。你现在连一半的实力都使不出来吧！"
 portrait_id = &"抱胸6"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_4"]
 script = ExtResource("line")
@@ -39,7 +37,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "回去告诉你们的国王，想取本王的首级，没那么容易！"
 portrait_id = &"指人2"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_6"]
 script = ExtResource("line")
@@ -53,7 +50,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "怎么，输了就不认账了？"
 portrait_id = &"指人5"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_8"]
 script = ExtResource("line")
@@ -67,7 +63,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……啊？"
 portrait_id = &"默认1"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_10"]
 script = ExtResource("line")
@@ -88,7 +83,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……"
 portrait_id = &"抱胸5"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_13"]
 script = ExtResource("line")
@@ -102,7 +96,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "什么意思？你以前认识本王？"
 portrait_id = &"默认1"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_15"]
 script = ExtResource("line")
@@ -116,14 +109,12 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "哦……等等！"
 portrait_id = &"默认1"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_17"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "谁是你妹妹？！"
 portrait_id = &"指人3"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_18"]
 script = ExtResource("line")
@@ -137,7 +128,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "胡说八道！本王怎么可能有个王国的骑士当姐姐！"
 portrait_id = &"指人3"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_20"]
 script = ExtResource("line")
@@ -151,7 +141,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "所以……你早就知道本王是谁？"
 portrait_id = &"抱胸1"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_22"]
 script = ExtResource("line")
@@ -165,7 +154,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……"
 portrait_id = &"抱胸5"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_24"]
 script = ExtResource("line")
@@ -179,7 +167,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "那、那是因为你自己没把话说清楚！"
 portrait_id = &"指人3"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_26"]
 script = ExtResource("line")
@@ -193,7 +180,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……"
 portrait_id = &"抱胸5"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_28"]
 script = ExtResource("line")
@@ -207,7 +193,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "那是当然！本王可是这片森林的魔王！"
 portrait_id = &"抱胸2"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_30"]
 script = ExtResource("line")
@@ -221,7 +206,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "……本王会考虑的。"
 portrait_id = &"抱胸4"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_32"]
 script = ExtResource("line")
@@ -235,7 +219,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "谁允许你来了！"
 portrait_id = &"指人3"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_34"]
 script = ExtResource("line")
@@ -256,7 +239,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_1")
 text = "拆！全部拆开！"
 portrait_id = &"指人3"
-portrait_side = 0
 
 [resource]
 script = ExtResource("dialogue")

@@ -5,9 +5,11 @@
 [ext_resource type="Texture2D" uid="uid://d2tbyiuq2oem5" path="res://assets/地图/森林/背景/中景树1.png" id="3_3f35t"]
 [ext_resource type="Texture2D" uid="uid://bmy0m0hf0accx" path="res://assets/地图/森林/背景/中景树2.png" id="4_orn7x"]
 [ext_resource type="Texture2D" uid="uid://bx5q8qmnufp0i" path="res://assets/地图/森林/背景/中景灌木.png" id="5_naga6"]
+[ext_resource type="Script" uid="uid://dg6khic80er54" path="res://camera/parallax_background.gd" id="98_parallax_background"]
 
 [node name="StageBackground2" type="CanvasLayer" unique_id=504545419]
 layer = -10
+script = ExtResource("98_parallax_background")
 
 [node name="Static" type="TextureRect" parent="." unique_id=1534342485]
 self_modulate = Color(0.82, 0.87, 0.9, 1)

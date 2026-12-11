@@ -65,6 +65,7 @@ effect = SubResource("Resource_witch_flip")
 starts_revealed = false
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Visual" unique_id=1891454592]
+light_mask = 2
 texture_filter = 1
 position = Vector2(0, -173)
 sprite_frames = SubResource("SpriteFrames_witch")
@@ -78,5 +79,6 @@ flip_h = true
 one_shot = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1358415636]
+light_mask = 0
 position = Vector2(0, -177)
 shape = SubResource("RectangleShape2D_witch")

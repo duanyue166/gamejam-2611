@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bgho0dsbu38mv"]
 
+[ext_resource type="Script" path="res://camera/parallax_background.gd" id="98_parallax_background"]
 [ext_resource type="Texture2D" uid="uid://do6cvtt3tv2wr" path="res://assets/地图/祭坛/背景/背景.png" id="1_w1oml"]
 [ext_resource type="Texture2D" uid="uid://crio0xlxa1g2d" path="res://assets/地图/祭坛/背景/远景.png" id="2_71ohx"]
 [ext_resource type="Texture2D" uid="uid://1f42g21nwhde" path="res://assets/地图/祭坛/背景/中景.png" id="3_1kmbu"]
@@ -15,6 +16,7 @@ filter_clip = true
 
 [node name="StageBackgroundAltar" type="CanvasLayer" unique_id=738152062]
 layer = -10
+script = ExtResource("98_parallax_background")
 
 [node name="Static" type="TextureRect" parent="." unique_id=1019543137]
 anchors_preset = 15

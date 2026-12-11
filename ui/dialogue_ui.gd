@@ -103,6 +103,7 @@ func _show_portraits(line: DialogueLine) -> void:
 
 	_portrait_speakers[active] = speaker
 	active.texture = speaker.get_portrait(line.portrait_id)
+	active.scale = Vector2.ONE * speaker.portrait_scale
 	active.self_modulate = Color.WHITE
 	active.visible = active.texture != null
 	inactive.self_modulate = INACTIVE_PORTRAIT_COLOR

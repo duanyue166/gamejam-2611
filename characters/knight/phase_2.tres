@@ -5,6 +5,8 @@
 [resource]
 script = ExtResource("1")
 phase = 2
+max_safe_drop = 500.0
+ledge_search_distance = 960.0
 initiative = 0.8
 idle_aggression = 0.94
 wander_chance = 0.04
@@ -12,14 +14,6 @@ miss_recovery = 0.6
 recovery_speed = 1.0
 cancel_windup = 0.32
 lunge_distance = 220.0
-frontal_guard = 0.86
-anticipate_guard = 0.65
-guard_range = 170.0
-guard_cooldown = 0.9
-parry_counter_chance = 0.84
-parry_hold = 0.14
-riposte_windup_speed = 1.55
-guard_recovery = 0.24
 slam_retreat = 0.62
 approach_retreat = 0.72
 notice_projectile = 0.55

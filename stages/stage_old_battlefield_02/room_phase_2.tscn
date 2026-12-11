@@ -18,6 +18,8 @@
 [ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="18_lakeu"]
 [ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="19_4erxm"]
 [ext_resource type="Resource" uid="uid://quusx6mnumrp" path="res://resources/dialogue/story/characters/魔王.tres" id="19_yek6e"]
+[ext_resource type="Script" uid="uid://qgo5sdckw7uw" path="res://mechanisms/rhythm_controller.gd" id="21_luuy1"]
+[ext_resource type="Script" uid="uid://cgtd3elevn4iv" path="res://mechanisms/rhythm_emitter.gd" id="22_wffju"]
 [ext_resource type="TileSet" uid="uid://h45sbh2sj6bt" path="res://resources/tileset/floating_platforms.tres" id="platform_art"]
 [ext_resource type="TileSet" uid="uid://cqldgglw3jv8d" path="res://resources/tileset/terrain.tres" id="terrain_art"]
 
@@ -32,6 +34,13 @@ size = Vector2(384, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_smoke"]
 size = Vector2(3312, 2688)
+
+[sub_resource type="Resource" id="Resource_ulg6h"]
+script = ExtResource("17_huhiy")
+type = 7
+method_target = NodePath("../Volley")
+method_name = &"disable_launchers"
+metadata/_custom_type_script = "uid://bl6bltft4ewo"
 
 [sub_resource type="Resource" id="Resource_5iif8"]
 script = ExtResource("17_huhiy")
@@ -52,7 +61,7 @@ metadata/_custom_type_script = "uid://bl6bltft4ewo"
 [sub_resource type="Resource" id="Resource_lakeu"]
 script = ExtResource("18_lakeu")
 speaker = ExtResource("19_yek6e")
-text = "刚才是什么情况？我们中幻术了吗？"
+text = "刚才是什么情况？我中幻术了吗？"
 metadata/_custom_type_script = "uid://dd4w2voxc2tm4"
 
 [sub_resource type="Resource" id="Resource_4erxm"]
@@ -64,7 +73,7 @@ metadata/_custom_type_script = "uid://dd4w2voxc2tm4"
 [sub_resource type="Resource" id="Resource_yek6e"]
 script = ExtResource("18_lakeu")
 speaker = ExtResource("19_yek6e")
-text = "看来要小心啦"
+text = "看来要小心啦！"
 metadata/_custom_type_script = "uid://dd4w2voxc2tm4"
 
 [sub_resource type="Resource" id="Resource_8qckc"]
@@ -79,6 +88,13 @@ dialogue = SubResource("Resource_8qckc")
 metadata/_custom_type_script = "uid://bl6bltft4ewo"
 
 [sub_resource type="Resource" id="Resource_wffju"]
+script = ExtResource("17_huhiy")
+type = 7
+method_target = NodePath("../Volley")
+method_name = &"enable_launchers"
+metadata/_custom_type_script = "uid://bl6bltft4ewo"
+
+[sub_resource type="Resource" id="Resource_hbnb6"]
 script = ExtResource("17_huhiy")
 type = 7
 method_target = NodePath("../Volley")
@@ -126,10 +142,6 @@ tile_map_data = PackedByteArray("AAABAP//AAACAAEAAFAAAP//AAACAAAAAAAJAP//AAACAAE
 enabled = false
 tile_set = ExtResource("3_0yiby")
 
-[node name="Timer" type="Timer" parent="." unique_id=2135274208]
-wait_time = 5.0
-autostart = true
-
 [node name="Volley" type="Node2D" parent="." unique_id=2053909669]
 position = Vector2(1536, -1536)
 script = ExtResource("6_volley")
@@ -138,6 +150,7 @@ script = ExtResource("6_volley")
 position = Vector2(256, -838)
 launch_anchor = NodePath(".")
 projectile_template = NodePath("ArrowProjectile")
+allow_no_target = true
 sight_range = 2000.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher" unique_id=1695144124 instance=ExtResource("4_0yiby")]
@@ -149,6 +162,7 @@ collision_mask = 537
 position = Vector2(-768, -838)
 launch_anchor = NodePath(".")
 projectile_template = NodePath("ArrowProjectile")
+allow_no_target = true
 sight_range = 2000.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher2" unique_id=999369489 instance=ExtResource("4_0yiby")]
@@ -160,6 +174,7 @@ collision_mask = 537
 position = Vector2(-1504, -128)
 launch_anchor = NodePath(".")
 projectile_template = NodePath("ArrowProjectile")
+allow_no_target = true
 sight_range = 2000.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher3" unique_id=1478723991 instance=ExtResource("4_0yiby")]
@@ -171,6 +186,7 @@ collision_mask = 537
 position = Vector2(-720, 1074)
 launch_anchor = NodePath(".")
 projectile_template = NodePath("ArrowProjectile")
+allow_no_target = true
 sight_range = 2000.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher4" unique_id=2030262507 instance=ExtResource("4_0yiby")]
@@ -182,6 +198,7 @@ collision_mask = 537
 position = Vector2(256, 1077)
 launch_anchor = NodePath(".")
 projectile_template = NodePath("ArrowProjectile")
+allow_no_target = true
 sight_range = 2000.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher5" unique_id=1234805640 instance=ExtResource("4_0yiby")]
@@ -193,6 +210,7 @@ collision_mask = 537
 position = Vector2(272, 32)
 launch_anchor = NodePath(".")
 projectile_template = NodePath("ArrowProjectile")
+allow_no_target = true
 sight_range = 2000.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher6" unique_id=1739188003 instance=ExtResource("4_0yiby")]
@@ -204,6 +222,7 @@ collision_mask = 537
 position = Vector2(-544, 32)
 launch_anchor = NodePath(".")
 projectile_template = NodePath("ArrowProjectile")
+allow_no_target = true
 sight_range = 2000.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher7" unique_id=366469569 instance=ExtResource("4_0yiby")]
@@ -325,15 +344,16 @@ shape = SubResource("RectangleShape2D_g81ma")
 position = Vector2(-27, -347)
 interaction_text = "拾起龙牙？"
 
-[node name="Handle" parent="LowerLanding/InteractButton" index="1" unique_id=138251763]
+[node name="Handle" parent="LowerLanding/InteractButton/Visual" parent_id_path=PackedInt32Array(1313954042, 1846264921) index="0" unique_id=138251763]
 visible = false
 
-[node name="Base" parent="LowerLanding/InteractButton" index="2" unique_id=744980206]
+[node name="Base" parent="LowerLanding/InteractButton/Visual" parent_id_path=PackedInt32Array(1313954042, 1846264921) index="1" unique_id=744980206]
 visible = false
 
 [node name="龙牙" type="Sprite2D" parent="LowerLanding/InteractButton" unique_id=917782359]
 position = Vector2(1, -26.000025)
-scale = Vector2(0.5454551, 0.5454551)
+rotation = 0.5235988
+scale = Vector2(0.7126197, 0.7126197)
 texture = ExtResource("10_7pabn")
 
 [node name="SmokeArea" type="Area2D" parent="." unique_id=2050634444]
@@ -408,16 +428,29 @@ platform_piece = 2
 [node name="EventTrigger" type="Area2D" parent="." unique_id=1135583049]
 position = Vector2(2605, -1939)
 script = ExtResource("16_35mv5")
-requires_interaction = true
-actions = Array[ExtResource("17_huhiy")]([SubResource("Resource_5iif8"), SubResource("Resource_j3pel"), SubResource("Resource_huhiy"), SubResource("Resource_luuy1"), SubResource("Resource_wffju")])
+actions = Array[ExtResource("17_huhiy")]([SubResource("Resource_ulg6h"), SubResource("Resource_5iif8"), SubResource("Resource_j3pel"), SubResource("Resource_huhiy"), SubResource("Resource_luuy1"), SubResource("Resource_wffju"), SubResource("Resource_hbnb6")])
 interaction_text = "查看飞箭陷阱"
 metadata/_custom_type_script = "uid://c3d2as4psdk0x"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="EventTrigger" unique_id=1755626657]
 shape = SubResource("RectangleShape2D_xsxfr")
 
-[connection signal="timeout" from="Timer" to="Volley" method="blast"]
+[node name="RhythmController" type="Node" parent="." unique_id=856917884 node_paths=PackedStringArray("beat_0/emitter")]
+script = ExtResource("21_luuy1")
+period = 4.0
+entry_count = 1
+beat_0/emitter = NodePath("RhythmEmitter")
+beat_0/time_offset = 1.0
+beat_0/one_shot = false
+metadata/_custom_type_script = "uid://qgo5sdckw7uw"
+
+[node name="RhythmEmitter" type="Node" parent="RhythmController" unique_id=108603927]
+script = ExtResource("22_wffju")
+metadata/_custom_type_script = "uid://cgtd3elevn4iv"
+
 [connection signal="finished" from="LowerLanding/InteractButton" to="." method="finished"]
+[connection signal="finished" from="LowerLanding/InteractButton" to="Volley" method="stop_and_clear_projectiles"]
+[connection signal="triggered" from="RhythmController/RhythmEmitter" to="Volley" method="blast"]
 
 [editable path="Volley/HomingProjectileLauncher/ArrowProjectile"]
 [editable path="Volley/HomingProjectileLauncher2/ArrowProjectile"]

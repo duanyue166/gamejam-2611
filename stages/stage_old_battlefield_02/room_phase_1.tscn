@@ -110,7 +110,7 @@ shape = SubResource("RectangleShape2D_g81ma")
 one_way_collision = true
 
 [node name="SurfaceArt" type="Sprite2D" parent="ArrowClimb/StaticPlatform2" unique_id=820732921]
-position = Vector2(0, -32)
+position = Vector2(0, 25)
 scale = Vector2(1.454546, 0.63927)
 texture = ExtResource("ledge_art")
 centered = false
@@ -168,13 +168,13 @@ offset = Vector2(-187, 0)
 position = Vector2(-1664, 1024)
 
 [node name="PressurePlate2" parent="ArrowClimb/ArrowTrap" unique_id=1691666480 instance=ExtResource("3_v1kvg")]
-position = Vector2(2360, -1000)
+position = Vector2(2389, -935)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ArrowClimb/ArrowTrap/PressurePlate2" unique_id=1860968306]
 shape = SubResource("RectangleShape2D_xsxfr")
 
 [node name="ArrowTrap" parent="ArrowClimb/ArrowTrap" unique_id=1627885223 node_paths=PackedStringArray("source_area", "target_area") instance=ExtResource("4_an054")]
-position = Vector2(2920, -1096)
+position = Vector2(2920, -1031)
 source_area = NodePath("S")
 target_area = NodePath("T")
 arrow_speed = 1800.0
@@ -273,16 +273,18 @@ scale = Vector2(3.329158, 3.329158)
 interaction_text = "拾起龙牙？"
 
 [node name="CollisionShape2D" parent="UpperLanding/InteractButton" index="0" unique_id=2126888867]
+rotation = -0.006573554
 shape = SubResource("RectangleShape2D_slrse")
 
-[node name="Handle" parent="UpperLanding/InteractButton" index="1" unique_id=138251763]
+[node name="Handle" parent="UpperLanding/InteractButton/Visual" parent_id_path=PackedInt32Array(1313954042, 1846264921) index="0" unique_id=138251763]
 visible = false
 
-[node name="Base" parent="UpperLanding/InteractButton" index="2" unique_id=744980206]
+[node name="Base" parent="UpperLanding/InteractButton/Visual" parent_id_path=PackedInt32Array(1313954042, 1846264921) index="1" unique_id=744980206]
 visible = false
 
 [node name="龙牙" type="Sprite2D" parent="UpperLanding/InteractButton" unique_id=2004993287]
-position = Vector2(-1.04904175e-05, -26.433111)
+position = Vector2(-1.04904175e-05, -14.418062)
+rotation = 0.5235988
 scale = Vector2(0.26933655, 0.26933655)
 texture = ExtResource("8_slrse")
 

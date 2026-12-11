@@ -3,7 +3,7 @@ class_name EventAction
 extends Resource
 ## Node paths are relative to the EventTrigger that owns this action.
 
-enum Type { GAME_PAUSE, PLAYER_INPUT, MOVE, CAMERA, DIALOGUE, CUSTOM, WAIT, CALL_METHOD, CUTSCENE }
+enum Type { GAME_PAUSE, PLAYER_INPUT, MOVE, CAMERA, DIALOGUE, CUSTOM, WAIT, CALL_METHOD, CUTSCENE, BACKGROUND_PAUSE }
 enum CameraOperation { APPLY, RESTORE }
 
 @export var type := Type.WAIT:
@@ -11,7 +11,7 @@ enum CameraOperation { APPLY, RESTORE }
 		type = value
 		notify_property_list_changed()
 
-## Acquire or release this sequence's pause/input lock.
+## Acquire or release this sequence's game, input, or background pause.
 @export var paused := true
 
 ## Empty targets use the trigger's player, or the body that entered it.
@@ -49,7 +49,7 @@ enum CameraOperation { APPLY, RESTORE }
 
 func _validate_property(property: Dictionary) -> void:
 	var fields: Dictionary = {
-		"paused": [Type.GAME_PAUSE, Type.PLAYER_INPUT],
+		"paused": [Type.GAME_PAUSE, Type.PLAYER_INPUT, Type.BACKGROUND_PAUSE],
 		"target": [Type.MOVE], "destination": [Type.MOVE], "waypoints": [Type.MOVE],
 		"move_speed": [Type.MOVE], "move_curve": [Type.MOVE], "allow_jump": [Type.MOVE],
 		"arrival_tolerance": [Type.MOVE], "wait_for_completion": [Type.MOVE],

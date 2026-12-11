@@ -1,43 +1,222 @@
 [gd_scene format=3 uid="uid://ib7k0tggr5e2"]
 
+[ext_resource type="Script" uid="uid://40tfnwc3s0" path="res://effects/curved_rope_2d.gd" id="6_ycffd"]
+[ext_resource type="Texture2D" uid="uid://b70xelxua26ss" path="res://assets/场景物件/飞箭.png" id="7_8c68y"]
 [ext_resource type="PackedScene" path="res://stages/stage_altar/arena_arrow.tscn" id="arrow"]
 [ext_resource type="PackedScene" uid="uid://bwuddgd461qob" path="res://stages/stage_altar/phase_1.tscn" id="base"]
+[ext_resource type="Resource" uid="uid://c544se7jtmx0u" path="res://resources/dialogue/story/dialogues/knight_phase_2.tres" id="defeat_dialogue"]
+[ext_resource type="PackedScene" uid="uid://c2dl65w8bandi" path="res://interaction/pressure_plate.tscn" id="plate"]
 [ext_resource type="Resource" uid="uid://bsd3c62a2vgu6" path="res://characters/knight/phase_2.tres" id="profile"]
 [ext_resource type="PackedScene" path="res://hazards/arrow_trap.tscn" id="trap"]
 
-[sub_resource type="Curve2D" id="Curve2D_yd4iw"]
-resource_local_to_scene = true
-_data = {
-"points": PackedVector2Array(125.248825, -11.130798, -125.248825, 11.130798, -256, 200, -47.62804, 39.463234, 78.99552, -65.45343, -344, 48, -102.41677, 5.937204, 82.699684, -4.7941847, -40, 0, -76.050934, -32.840176, 52.393047, 22.62427, 208, 16, 4.3770046, -56.901062, -3.5777085, 46.510212, 312, 152, 46.583134, -2.451744, -64.02239, 3.3696, 192, 224, 61.58275, 17.826586, -39.765247, -11.510993, 8, 168, 41.096996, -4.981454, -52.14557, 6.320675, -112, 136, 91.229675, 6.3461, -91.229675, -6.3461, -256, 200)
-}
-point_count = 9
+[sub_resource type="RectangleShape2D" id="ArrowLaneEnd"]
+size = Vector2(16, 96)
 
-[sub_resource type="Curve2D" id="Curve2D_hcbmf"]
-resource_local_to_scene = true
+[sub_resource type="Curve2D" id="Curve2D_37ojn"]
 _data = {
-"points": PackedVector2Array(-65.4079, 57.39475, 65.4079, -57.39475, -328, 136, -58.11189, 3.8741262, 64.35522, -4.2903476, -144, 64, -62.18938, -17.10208, 45.995285, 12.648702, 48, 88, -47.466045, -4.7466044, 19.134174, 1.9134175, 176, 152, -0.600632, 19.220224, 2.179978, -69.75929, 208, 104, -20.525234, 66.70701, 8.626517, -28.036184, 184, -104, -24.171896, -16.618177, 26.551828, 18.254383, 272, -104, -38.860985, -21.166641, 38.860985, 21.166641, 360, 32, -13.333333, -5.3333335, 0, 0, 392, 0)
+"points": PackedVector2Array(-16.101347, -21.82267, 16.101347, 21.82267, 130, -858, -0.9350159, -29.92051, 0.6351066, 20.323412, 192, -796, 0, 0, 0, 0, 157, -811, 3.4355974, 20.040985, -4.8124213, -28.072456, 124, -804, 1.6020771, 28.436872, -0.99390626, -17.641836, 181, -861, 7.825344, 0.6791258, -7.825344, -0.6791258, 154, -872, -15.290688, -14.927274, 15.290688, 14.927274, 135, -853)
 }
-point_count = 9
+point_count = 7
+
+[sub_resource type="RectangleShape2D" id="PlateTrigger"]
+size = Vector2(128, 42)
 
 [node name="SpikeDuel" unique_id=1898525880 instance=ExtResource("base")]
-hint = "把地刺留在你与骑士之间。等他锁定冲锋，再回溯撤离。"
+hint = "骑士会闪避玩家的所有攻击。引她进入飞箭的路径，再踩下压力板。"
+defeat_dialogue = ExtResource("defeat_dialogue")
 
 [node name="Knight" parent="." index="1" unique_id=879828447]
+position = Vector2(1400, 0)
 profile = ExtResource("profile")
 
-[node name="Volley" parent="Mechanisms" parent_id_path=PackedInt32Array(807001103) index="0" unique_id=66321131 instance=ExtResource("trap")]
+[node name="Volley1" parent="Mechanisms" parent_id_path=PackedInt32Array(807001103) index="0" unique_id=66321131 node_paths=PackedStringArray("source_area", "target_area") instance=ExtResource("trap")]
+position = Vector2(0, 1720)
+source_area = NodePath("Source")
+target_area = NodePath("Target")
 arrow_speed = 1300.0
-arrows_per_blast = 2
 arrow_scene = ExtResource("arrow")
 
-[node name="CurvedThorns2D" parent="." index="5" unique_id=2025230291]
-curve = SubResource("Curve2D_yd4iw")
+[node name="Source" type="Area2D" parent="Mechanisms/Volley1" index="0" unique_id=637069885]
+position = Vector2(2728, 568)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
 
-[node name="CurvedThorns2D2" parent="." index="6" unique_id=2108696639]
-curve = SubResource("Curve2D_hcbmf")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanisms/Volley1/Source" index="0" unique_id=1946613694]
+shape = SubResource("ArrowLaneEnd")
 
-[node name="ArrowTrap" parent="." index="7" unique_id=1496401263 instance=ExtResource("trap")]
-position = Vector2(352, -56)
+[node name="Target" type="Area2D" parent="Mechanisms/Volley1" index="1" unique_id=1069690683]
+position = Vector2(-40, -120)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
 
-[node name="Area2D" type="Area2D" parent="." index="8" unique_id=167926132]
-position = Vector2(352, -56)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanisms/Volley1/Target" index="0" unique_id=128636674]
+shape = SubResource("ArrowLaneEnd")
+
+[node name="Vis2" type="Node2D" parent="Mechanisms/Volley1" index="2" unique_id=1643567206]
+position = Vector2(2728, 568)
+rotation = 7.853982
+
+[node name="CurvedRope2D" type="Path2D" parent="Mechanisms/Volley1/Vis2" index="0" unique_id=608187773]
+position = Vector2(-157, 833)
+curve = SubResource("Curve2D_37ojn")
+script = ExtResource("6_ycffd")
+metadata/_custom_type_script = "uid://40tfnwc3s0"
+
+[node name="飞箭" type="Sprite2D" parent="Mechanisms/Volley1/Vis2" index="1" unique_id=1440889877]
+position = Vector2(1, -10)
+rotation = 1.5707964
+texture = ExtResource("7_8c68y")
+
+[node name="Volley2" parent="Mechanisms" parent_id_path=PackedInt32Array(807001103) index="1" unique_id=1256229449 node_paths=PackedStringArray("source_area", "target_area") instance=ExtResource("trap")]
+position = Vector2(0, 32)
+source_area = NodePath("Source")
+target_area = NodePath("Target")
+arrow_speed = 700.0
+arrow_scene = ExtResource("arrow")
+
+[node name="Source" type="Area2D" parent="Mechanisms/Volley2" index="0" unique_id=1576300232]
+position = Vector2(2728, -88)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanisms/Volley2/Source" index="0" unique_id=1195697866]
+shape = SubResource("ArrowLaneEnd")
+
+[node name="Target" type="Area2D" parent="Mechanisms/Volley2" index="1" unique_id=98572664]
+position = Vector2(-40, -120)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanisms/Volley2/Target" index="0" unique_id=1008782045]
+shape = SubResource("ArrowLaneEnd")
+
+[node name="Vis2" type="Node2D" parent="Mechanisms/Volley2" index="2" unique_id=1473992337]
+position = Vector2(2728, -88)
+rotation = 7.853982
+
+[node name="CurvedRope2D" type="Path2D" parent="Mechanisms/Volley2/Vis2" index="0" unique_id=925266612]
+position = Vector2(-157, 833)
+curve = SubResource("Curve2D_37ojn")
+script = ExtResource("6_ycffd")
+metadata/_custom_type_script = "uid://40tfnwc3s0"
+
+[node name="飞箭" type="Sprite2D" parent="Mechanisms/Volley2/Vis2" index="1" unique_id=1236781244]
+position = Vector2(1, -10)
+rotation = 1.5707964
+texture = ExtResource("7_8c68y")
+
+[node name="PlateA" parent="Mechanisms" parent_id_path=PackedInt32Array(807001103) index="2" unique_id=1922908785 instance=ExtResource("plate")]
+position = Vector2(1824, 0)
+scale = Vector2(1.5428176, 1.5428176)
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanisms/PlateA" index="0" unique_id=334649060]
+position = Vector2(0, -20)
+shape = SubResource("PlateTrigger")
+
+[node name="Volley3" parent="Mechanisms" parent_id_path=PackedInt32Array(807001103) index="3" unique_id=503628738 node_paths=PackedStringArray("source_area", "target_area") instance=ExtResource("trap")]
+position = Vector2(0, -448)
+source_area = NodePath("Source")
+target_area = NodePath("Target")
+arrow_speed = 1300.0
+arrow_scene = ExtResource("arrow")
+
+[node name="Source" type="Area2D" parent="Mechanisms/Volley3" index="0" unique_id=1641928984]
+position = Vector2(2728, 2488)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanisms/Volley3/Source" index="0" unique_id=159789778]
+shape = SubResource("ArrowLaneEnd")
+
+[node name="Target" type="Area2D" parent="Mechanisms/Volley3" index="1" unique_id=446781534]
+position = Vector2(-40, -120)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanisms/Volley3/Target" index="0" unique_id=80603846]
+shape = SubResource("ArrowLaneEnd")
+
+[node name="Vis2" type="Node2D" parent="Mechanisms/Volley3" index="2" unique_id=50255720]
+position = Vector2(2728, 2488)
+rotation = 7.853982
+
+[node name="CurvedRope2D" type="Path2D" parent="Mechanisms/Volley3/Vis2" index="0" unique_id=1033430787]
+position = Vector2(-157, 833)
+curve = SubResource("Curve2D_37ojn")
+script = ExtResource("6_ycffd")
+metadata/_custom_type_script = "uid://40tfnwc3s0"
+
+[node name="飞箭" type="Sprite2D" parent="Mechanisms/Volley3/Vis2" index="1" unique_id=901411310]
+position = Vector2(1, -10)
+rotation = 1.5707964
+texture = ExtResource("7_8c68y")
+
+[node name="Volley4" parent="Mechanisms" parent_id_path=PackedInt32Array(807001103) index="4" unique_id=244673682 node_paths=PackedStringArray("source_area", "target_area") instance=ExtResource("trap")]
+position = Vector2(0, -216)
+source_area = NodePath("Source")
+target_area = NodePath("Target")
+arrow_speed = 700.0
+arrow_scene = ExtResource("arrow")
+
+[node name="Source" type="Area2D" parent="Mechanisms/Volley4" index="0" unique_id=209169674]
+position = Vector2(2728, -232)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanisms/Volley4/Source" index="0" unique_id=1078093826]
+shape = SubResource("ArrowLaneEnd")
+
+[node name="Target" type="Area2D" parent="Mechanisms/Volley4" index="1" unique_id=624655430]
+position = Vector2(-40, -232)
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanisms/Volley4/Target" index="0" unique_id=1749675186]
+shape = SubResource("ArrowLaneEnd")
+
+[node name="Vis2" type="Node2D" parent="Mechanisms/Volley4" index="2" unique_id=689461346]
+position = Vector2(2728, -232)
+rotation = 7.853982
+
+[node name="CurvedRope2D" type="Path2D" parent="Mechanisms/Volley4/Vis2" index="0" unique_id=528268278]
+position = Vector2(-157, 833)
+curve = SubResource("Curve2D_37ojn")
+script = ExtResource("6_ycffd")
+metadata/_custom_type_script = "uid://40tfnwc3s0"
+
+[node name="飞箭" type="Sprite2D" parent="Mechanisms/Volley4/Vis2" index="1" unique_id=1972938716]
+position = Vector2(1, -10)
+rotation = 1.5707964
+texture = ExtResource("7_8c68y")
+
+[node name="PlateB" parent="Mechanisms" parent_id_path=PackedInt32Array(807001103) index="5" unique_id=1382340038 instance=ExtResource("plate")]
+position = Vector2(1032, 0)
+scale = Vector2(1.5428176, 1.5428176)
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mechanisms/PlateB" index="0" unique_id=770627280]
+position = Vector2(0, -20)
+shape = SubResource("PlateTrigger")
+
+[node name="StaticPlatform" parent="." index="3" unique_id=442461930]
+position = Vector2(1160, 2576)
+
+[connection signal="pressed" from="Mechanisms/PlateA" to="." method="plate_pressed" binds= [NodePath("Mechanisms/PlateA"), PackedStringArray("Mechanisms/Volley1", "Mechanisms/Volley2")]]
+[connection signal="pressed" from="Mechanisms/PlateB" to="." method="plate_pressed" binds= [NodePath("Mechanisms/PlateB"), PackedStringArray("Mechanisms/Volley3", "Mechanisms/Volley4")]]

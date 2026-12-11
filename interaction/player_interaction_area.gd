@@ -2,41 +2,85 @@ extends Area2D
 
 const INTERACT_ACTION := &"interact"
 const PROMPT_HEAD_OFFSET := 64.0
+const FEEDBACK_DURATION := 2.0
 
-@onready var _player: CharacterBody2D = get_parent() as CharacterBody2D
+@onready var _player: Player = get_parent() as Player
 @onready var _prompt: Label = $InteractionPrompt
+@onready var _prompt_color := _prompt.get_theme_color(&"font_color")
 
 var _target: Interactable
+var _interaction_enabled := true
+var _tutorial_areas: Array[Area2D] = []
 var _pressed_target: Interactable
 var _hold_elapsed := 0.0
 var _press_finished := false
+var _feedback_tween: Tween
 
 
 func set_interaction_enabled(enabled: bool) -> void:
+	_interaction_enabled = enabled
 	set_process_unhandled_input(enabled)
-	set_physics_process(enabled)
 	_target = null
-	_prompt.hide()
+	if _feedback_tween == null:
+		_prompt.hide()
 	_release_press()
 
 
-func _physics_process(delta: float) -> void:
-	_update_press(delta)
-	if not is_physics_processing() or not can_process():
-		return
+func track_tutorial_area(area: Area2D) -> void:
+	if not _tutorial_areas.has(area):
+		_tutorial_areas.append(area)
 
-	if is_instance_valid(_pressed_target) and not _press_finished:
-		_target = _pressed_target
-	else:
-		_target = _find_nearest_interactable()
-	if _target == null:
-		_prompt.hide()
+
+func show_feedback(message: String, color: Color) -> void:
+	if _feedback_tween != null:
+		_feedback_tween.kill()
+	_prompt.add_theme_color_override(&"font_color", color)
+	_show_prompt(message)
+	_feedback_tween = create_tween()
+	_feedback_tween.tween_interval(FEEDBACK_DURATION)
+	_feedback_tween.tween_callback(clear_feedback)
+
+
+func clear_feedback() -> void:
+	if _feedback_tween == null:
 		return
+	_feedback_tween.kill()
+	_feedback_tween = null
+	_prompt.add_theme_color_override(&"font_color", _prompt_color)
+	_prompt.hide()
+
+
+func _physics_process(delta: float) -> void:
+	if _interaction_enabled:
+		_update_press(delta)
+	if not can_process():
+		return
+	if _interaction_enabled:
+		if is_instance_valid(_pressed_target) and not _press_finished:
+			_target = _pressed_target
+		else:
+			_target = _find_nearest_interactable()
+
+	var tutorial_text := _get_tutorial_prompt()
+	if _feedback_tween != null:
+		_position_prompt()
+		return
+	var prompt_text := _get_interaction_prompt()
+	if prompt_text.is_empty():
+		prompt_text = tutorial_text
+	if prompt_text.is_empty():
+		_prompt.hide()
+	else:
+		_show_prompt(prompt_text)
+
+
+func _get_interaction_prompt() -> String:
+	if _target == null:
+		return ""
 
 	var key_text := _get_interact_binding_text()
 	if key_text.is_empty():
-		_prompt.hide()
-		return
+		return ""
 
 	var prompt_text := "%s : %s" % [key_text, _target.get_interaction_text(_player)]
 	var hold_duration := _target.get_hold_duration()
@@ -44,15 +88,40 @@ func _physics_process(delta: float) -> void:
 		prompt_text = "长按 " + prompt_text
 		if _target == _pressed_target and not _press_finished:
 			prompt_text += " (%d%%)" % floori(_hold_elapsed / hold_duration * 100.0)
-	if _prompt.text != prompt_text:
-		_prompt.text = prompt_text
-		_prompt.reset_size()
+	return prompt_text
 
+
+func _get_tutorial_prompt() -> String:
+	if _tutorial_areas.is_empty():
+		return ""
+	var active_body := _player.get_active_collision_body()
+	var prompt_text := ""
+	for index in range(_tutorial_areas.size() - 1, -1, -1):
+		var area := _tutorial_areas[index]
+		if not is_instance_valid(area) or not area.is_inside_tree():
+			_tutorial_areas.remove_at(index)
+		elif area.overlaps_body(active_body) or area.overlaps_body(_player):
+			# Physics updates the two colliders separately when the player transforms.
+			if prompt_text.is_empty():
+				prompt_text = area.get_tutorial_text(_player)
+		else:
+			_tutorial_areas.remove_at(index)
+	return prompt_text if _player.health > 0 and not _player.is_input_locked() else ""
+
+
+func _show_prompt(message: String) -> void:
+	if _prompt.text != message:
+		_prompt.text = message
+		_prompt.reset_size()
+	_position_prompt()
+	_prompt.show()
+
+
+func _position_prompt() -> void:
 	var prompt_y := -PROMPT_HEAD_OFFSET - _prompt.size.y
 	if _player.up_direction == Vector2.DOWN:
 		prompt_y = PROMPT_HEAD_OFFSET
 	_prompt.position = Vector2(-_prompt.size.x / 2.0, prompt_y)
-	_prompt.show()
 
 
 func _input(event: InputEvent) -> void:

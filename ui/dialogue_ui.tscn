@@ -4,11 +4,16 @@
 [ext_resource type="Theme" uid="uid://dpkanx7fjjvt6" path="res://ui/dialogue_theme.tres" id="2_theme"]
 [ext_resource type="Script" uid="uid://lsy7e6goc3ej" path="res://ui/dialogue_typewriter.gd" id="3_typewriter"]
 [ext_resource type="Texture2D" uid="uid://bcwfjvj5u3m3y" path="res://assets/UI相关/对话框/布局参考.png" id="3_u2tjw"]
+[ext_resource type="FontFile" uid="uid://cfu0kgh6sug0p" path="res://assets/UI相关/其他/字体包/HYPixel11pxU-2.ttf" id="5_buuna"]
 [ext_resource type="Texture2D" path="res://ui/textures/dialogue_panel.tres" id="6_lk7ga"]
 [ext_resource type="Texture2D" path="res://ui/textures/dialogue_continue.tres" id="7_hint"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_avx40"]
 texture = ExtResource("6_lk7ga")
+
+[sub_resource type="FontVariation" id="FontVariation_a0ww6"]
+base_font = ExtResource("5_buuna")
+spacing_glyph = 58
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hint"]
 content_margin_left = 12.0
@@ -61,6 +66,7 @@ anchor_top = -0.05185185
 anchor_right = 0.49166667
 anchor_bottom = 1.6654571
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
@@ -77,6 +83,7 @@ anchor_top = 0.051851854
 anchor_right = 1.175
 anchor_bottom = 1.7691609
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
@@ -98,7 +105,7 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_avx40")
 [node name="MarginContainer" type="MarginContainer" parent="Overlay/Panel" unique_id=1008852825]
 layout_mode = 2
 theme_override_constants/margin_left = 53
-theme_override_constants/margin_top = 39
+theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 123
 theme_override_constants/margin_bottom = 42
 
@@ -109,9 +116,12 @@ theme_override_constants/separation = 17
 [node name="Speaker" type="Label" parent="Overlay/Panel/MarginContainer/Content" unique_id=509237464]
 unique_name_in_owner = true
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -4.12)
 theme_type_variation = &"DialogueSpeaker"
 theme_override_colors/font_color = Color(0.5529412, 0.03137255, 0.03137255, 1)
-theme_override_font_sizes/font_size = 39
+theme_override_fonts/font = SubResource("FontVariation_a0ww6")
+theme_override_font_sizes/font_size = 50
 text = "魔王"
 
 [node name="Body" type="RichTextLabel" parent="Overlay/Panel/MarginContainer/Content" unique_id=1176674670]
@@ -120,18 +130,18 @@ layout_mode = 2
 size_flags_vertical = 3
 theme_type_variation = &"DialogueText"
 theme_override_colors/default_color = Color(0.3529412, 0.28627452, 0.28627452, 1)
-text = "测试文本测试文本测试文本测试文本，测试文本测试文本测试文本；测试文本测试文本测试文本测试文本
-测试文本测试文本测试文本测试文本测试文本"
+theme_override_font_sizes/normal_font_size = 42
+text = "测试文本！测试文本测试文本测试文本，测试文本测试文本测试文本；测试文本测试文本测试文本测试文本？"
 script = ExtResource("3_typewriter")
 
 [node name="Hint" type="Label" parent="Overlay/Panel/MarginContainer/Content" unique_id=2056272180]
 custom_minimum_size = Vector2(128, 62)
 layout_mode = 2
 size_flags_horizontal = 8
+offset_transform_enabled = true
 tooltip_text = "E 显示全文 / 继续"
 theme_type_variation = &"DialogueHint"
 theme_override_colors/font_color = Color(0.3529412, 0.28627452, 0.28627452, 1)
 theme_override_styles/normal = SubResource("StyleBoxTexture_hint")
-text = "E"
-horizontal_alignment = 1
+text = "E 继续"
 vertical_alignment = 1

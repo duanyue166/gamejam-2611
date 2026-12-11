@@ -7,7 +7,7 @@
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
-text = "先找齐材料吧。祭坛就在这附近，不过入口得你自己想办法。"
+text = "材料都齐了。带上它们，去森林深处的诅咒祭坛吧。"
 portrait_id = &"普通2"
 portrait_side = 1
 

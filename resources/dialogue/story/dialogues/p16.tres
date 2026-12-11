@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bupfae0vtk6xo"]
 
-[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
-[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/手下.tres" id="speaker_1"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_2"]
+[ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" uid="uid://dmt6px70a2ehg" path="res://resources/dialogue/story/characters/手下.tres" id="speaker_1"]
+[ext_resource type="Resource" uid="uid://quusx6mnumrp" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_2"]
 
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
@@ -17,7 +17,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "……怪不得本王敲了半天。"
 portrait_id = &"抱胸5"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_3"]
 script = ExtResource("line")
@@ -31,7 +30,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "嗯。上次她一剑就把本王打得站不稳。这回，本王想看看她还能不能挥出那一剑。"
 portrait_id = &"抱胸6"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_5"]
 script = ExtResource("line")
@@ -45,7 +43,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "等等。把门打开。"
 portrait_id = &"指人5"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_7"]
 script = ExtResource("line")
@@ -59,7 +56,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "她找的是本王。总不能让她把刚修好的门再劈坏了。"
 portrait_id = &"抱胸6"
-portrait_side = 0
 
 [resource]
 script = ExtResource("dialogue")

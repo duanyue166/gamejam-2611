@@ -2,18 +2,22 @@
 
 [ext_resource type="Script" uid="uid://dlbhib4alqfg8" path="res://ui/menu_ui.gd" id="1_ui"]
 [ext_resource type="Theme" uid="uid://bs53cdrntin3p" path="res://ui/menu_theme.tres" id="2_theme"]
-[ext_resource type="Texture2D" uid="uid://d215nv8ss3uan" path="res://assets/封面/封面-底.png" id="4_jlhdk"]
+[ext_resource type="Texture2D" uid="uid://dl3hmkqiqlk84" path="res://assets/封面/封面-底（有标题）.png" id="4_eno3y"]
 [ext_resource type="Texture2D" path="res://ui/textures/pause_panel.tres" id="6_vq5kd"]
 [ext_resource type="Texture2D" path="res://ui/textures/pause_continue.tres" id="7_ceemc"]
-[ext_resource type="Texture2D" path="res://assets/UI相关/暂停界面/暂停界面布局参考.PNG" id="7_ck7k3"]
+[ext_resource type="Texture2D" uid="uid://b1eeapgfx2pfk" path="res://assets/UI相关/暂停界面/暂停界面布局参考.PNG" id="7_ck7k3"]
 [ext_resource type="Texture2D" path="res://ui/textures/pause_restart.tres" id="8_ceemc"]
 [ext_resource type="Texture2D" path="res://ui/textures/pause_main_menu.tres" id="9_jlhdk"]
 [ext_resource type="Script" uid="uid://lsy7e6goc3ej" path="res://ui/dialogue_typewriter.gd" id="10_typewriter"]
 [ext_resource type="Texture2D" uid="uid://c32fbafp0r1we" path="res://assets/封面/开始游戏.png" id="11_start"]
+[ext_resource type="Texture2D" uid="uid://s2js7gs58cmq" path="res://assets/UI相关/暂停界面/暂停界面-设置.png" id="12_eno3y"]
 [ext_resource type="Texture2D" uid="uid://26eoax8obred" path="res://assets/封面/设置.png" id="12_settings"]
 [ext_resource type="Texture2D" uid="uid://dg70c8b16jp5q" path="res://assets/封面/退出游戏.png" id="13_quit"]
-
-[ext_resource type="PackedScene" path="res://ui/failure_ui.tscn" id="14_failure"]
+[ext_resource type="PackedScene" uid="uid://c0bxekldhe5hd" path="res://ui/failure_ui.tscn" id="14_failure"]
+[ext_resource type="Texture2D" uid="uid://6o2iq2pi2yxd" path="res://ui/textures/settings_paper.png" id="15_settings_paper"]
+[ext_resource type="Texture2D" uid="uid://ds4degbwhdcaq" path="res://ui/textures/settings_close.png" id="16_settings_close"]
+[ext_resource type="Script" uid="uid://1tsny8bx3qt8" path="res://ui/ui_texture_button.gd" id="17_texture_button"]
+[ext_resource type="Theme" uid="uid://i44sebmc55no" path="res://ui/settings_theme.tres" id="18_settings_theme"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_Start"]
 atlas = ExtResource("11_start")
@@ -39,28 +43,20 @@ texture = ExtResource("7_ceemc")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ck7k3"]
 texture = ExtResource("8_ceemc")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_6eson"]
+atlas = ExtResource("12_eno3y")
+region = Rect2(845, 1160.79, 667, 173)
+filter_clip = true
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uyi76"]
+texture = SubResource("AtlasTexture_6eson")
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jlhdk"]
 texture = ExtResource("9_jlhdk")
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_resolution"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_window_mode"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_settings"]
-content_margin_left = 48.0
-content_margin_top = 30.0
-content_margin_right = 48.0
-content_margin_bottom = 30.0
-bg_color = Color(0.09, 0.055, 0.11, 0.98)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.39, 0.33, 0.52, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_left = 12
-corner_radius_bottom_right = 12
 
 [node name="MenuUI" type="CanvasLayer" unique_id=1514970471]
 process_mode = 3
@@ -99,7 +95,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.045, 0.012, 0.015, 1)
 
-[node name="TitleLayout" type="AspectRatioContainer" parent="Overlay/TitleBackground"]
+[node name="TitleLayout" type="AspectRatioContainer" parent="Overlay/TitleBackground" unique_id=443691618]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -109,7 +105,7 @@ grow_vertical = 2
 mouse_filter = 2
 ratio = 1.7777778
 
-[node name="TitleFrame" type="Control" parent="Overlay/TitleBackground/TitleLayout"]
+[node name="TitleFrame" type="Control" parent="Overlay/TitleBackground/TitleLayout" unique_id=1127996703]
 layout_mode = 2
 mouse_filter = 2
 
@@ -121,7 +117,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("4_jlhdk")
+texture = ExtResource("4_eno3y")
 expand_mode = 1
 
 [node name="MainMenu" type="Control" parent="Overlay/TitleBackground/TitleLayout/TitleFrame" unique_id=371913152]
@@ -137,20 +133,22 @@ mouse_filter = 2
 [node name="Start" type="TextureButton" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu" unique_id=1510045895]
 unique_name_in_owner = true
 layout_mode = 1
-anchor_left = 0.12187500
-anchor_top = 0.63333333
+anchors_preset = -1
+anchor_left = 0.121875
+anchor_top = 0.6333333
 anchor_right = 0.34322917
 anchor_bottom = 0.76203704
 focus_mode = 0
 mouse_default_cursor_shape = 2
 accessibility_name = "开始游戏"
 
-[node name="Lettering" type="TextureRect" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu/Start"]
+[node name="Lettering" type="TextureRect" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu/Start" unique_id=932598959]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.04235294
 anchor_top = 0.10791367
-anchor_right = 0.96705882
-anchor_bottom = 0.99280576
+anchor_right = 0.96705884
+anchor_bottom = 0.9928058
 mouse_filter = 2
 texture = SubResource("AtlasTexture_Start")
 expand_mode = 1
@@ -158,20 +156,22 @@ expand_mode = 1
 [node name="Settings" type="TextureButton" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu" unique_id=484415074]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.01979167
-anchor_top = 0.76296296
+anchor_top = 0.76296294
 anchor_right = 0.15885417
-anchor_bottom = 0.87962963
+anchor_bottom = 0.8796296
 focus_mode = 0
 mouse_default_cursor_shape = 2
 accessibility_name = "设置"
 
-[node name="Lettering" type="TextureRect" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu/Settings"]
+[node name="Lettering" type="TextureRect" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu/Settings" unique_id=204893828]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.05617978
 anchor_top = -0.12698413
-anchor_right = 0.94382022
-anchor_bottom = 0.89682540
+anchor_right = 0.94382024
+anchor_bottom = 0.8968254
 mouse_filter = 2
 texture = SubResource("AtlasTexture_Settings")
 expand_mode = 1
@@ -179,20 +179,22 @@ expand_mode = 1
 [node name="Quit" type="TextureButton" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu" unique_id=286491228]
 unique_name_in_owner = true
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.16927083
-anchor_top = 0.80740741
-anchor_right = 0.37083333
-anchor_bottom = 0.94907407
+anchor_top = 0.80740744
+anchor_right = 0.37083334
+anchor_bottom = 0.9490741
 focus_mode = 0
 mouse_default_cursor_shape = 2
 accessibility_name = "退出游戏"
 
-[node name="Lettering" type="TextureRect" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu/Quit"]
+[node name="Lettering" type="TextureRect" parent="Overlay/TitleBackground/TitleLayout/TitleFrame/MainMenu/Quit" unique_id=2037668569]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.04134367
 anchor_top = 0.07189542
-anchor_right = 0.96640827
-anchor_bottom = 0.92810458
+anchor_right = 0.96640825
+anchor_bottom = 0.9281046
 mouse_filter = 2
 texture = SubResource("AtlasTexture_Quit")
 expand_mode = 1
@@ -236,7 +238,7 @@ theme_override_constants/margin_bottom = 174
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Overlay/Modal/PauseMenu/MarginContainer" unique_id=1883658021]
 layout_mode = 2
-theme_override_constants/separation = 55
+theme_override_constants/separation = 21
 
 [node name="Continue" type="Button" parent="Overlay/Modal/PauseMenu/MarginContainer/VBoxContainer" unique_id=2032534324]
 unique_name_in_owner = true
@@ -248,14 +250,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_vq5kd")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_vq5kd")
 theme_override_styles/hover = SubResource("StyleBoxTexture_vq5kd")
 
-[node name="ReturnToCheckpoint" type="Button" parent="Overlay/Modal/PauseMenu/MarginContainer/VBoxContainer" unique_id=195360247]
-unique_name_in_owner = true
-visible = false
-custom_minimum_size = Vector2(0, 66)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "返回重生点"
-
 [node name="Restart" type="Button" parent="Overlay/Modal/PauseMenu/MarginContainer/VBoxContainer" unique_id=1804168435]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 66)
@@ -265,6 +259,18 @@ mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxTexture_ck7k3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ck7k3")
 theme_override_styles/hover = SubResource("StyleBoxTexture_ck7k3")
+
+[node name="PauseSettings" type="Button" parent="Overlay/Modal/PauseMenu/MarginContainer/VBoxContainer" unique_id=96807625]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 54)
+layout_mode = 2
+size_flags_vertical = 3
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxTexture_uyi76")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uyi76")
+theme_override_styles/hover = SubResource("StyleBoxTexture_uyi76")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_uyi76")
+theme_override_styles/focus = SubResource("StyleBoxTexture_uyi76")
 
 [node name="MainMenuButton" type="Button" parent="Overlay/Modal/PauseMenu/MarginContainer/VBoxContainer" unique_id=1296299091]
 unique_name_in_owner = true
@@ -284,235 +290,231 @@ mouse_filter = 2
 theme_override_constants/margin_right = 100
 theme_override_constants/margin_bottom = 70
 
-[node name="PauseSettings" type="Button" parent="Overlay/Modal/PauseMenu/SettingsMargin" unique_id=96807625]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(160, 54)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "设置"
-
-[node name="SettingsMenu" type="PanelContainer" parent="Overlay/Modal" unique_id=1186286479]
+[node name="SettingsMenu" type="AspectRatioContainer" parent="Overlay" unique_id=1186286479]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(780, 0)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 focus_behavior_recursive = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_settings")
+mouse_filter = 0
+theme = ExtResource("18_settings_theme")
+ratio = 1.7777778
 
-[node name="Content" type="VBoxContainer" parent="Overlay/Modal/SettingsMenu"]
+[node name="Frame" type="Control" parent="Overlay/SettingsMenu" unique_id=1263069929]
 layout_mode = 2
-theme_override_constants/separation = 16
+mouse_filter = 2
 
-[node name="Title" type="Label" parent="Overlay/Modal/SettingsMenu/Content"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 50
-text = "设置"
-horizontal_alignment = 1
+[node name="Paper" type="TextureRect" parent="Overlay/SettingsMenu/Frame" unique_id=38762912]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.16145833
+anchor_top = 0.09351852
+anchor_right = 0.8385417
+anchor_bottom = 0.9064815
+mouse_filter = 2
+texture = ExtResource("15_settings_paper")
+expand_mode = 1
 
-[node name="Display" type="VBoxContainer" parent="Overlay/Modal/SettingsMenu/Content"]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="Heading" type="Label" parent="Overlay/Modal/SettingsMenu/Content/Display"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.68, 0.86, 0.82, 1)
-theme_override_font_sizes/font_size = 34
-text = "画面"
-
-[node name="Resolution" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/Content/Display"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/Content/Display/Resolution"]
-layout_mode = 2
-custom_minimum_size = Vector2(132, 0)
-text = "分辨率"
-
-[node name="Resolution1080p" type="CheckBox" parent="Overlay/Modal/SettingsMenu/Content/Display/Resolution"]
+[node name="Resolution1080p" type="CheckBox" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=845832475]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36419463
+anchor_top = 0.32517484
+anchor_right = 0.521965
+anchor_bottom = 0.3923077
 mouse_default_cursor_shape = 2
+accessibility_name = "1080P"
 button_group = SubResource("ButtonGroup_resolution")
-text = "1080p"
 
-[node name="Resolution720p" type="CheckBox" parent="Overlay/Modal/SettingsMenu/Content/Display/Resolution"]
+[node name="Resolution720p" type="CheckBox" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=1452067345]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5890411
+anchor_top = 0.32517484
+anchor_right = 0.73075104
+anchor_bottom = 0.3923077
 mouse_default_cursor_shape = 2
+accessibility_name = "720P"
 button_group = SubResource("ButtonGroup_resolution")
-text = "720p"
 
-[node name="WindowMode" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/Content/Display"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/Content/Display/WindowMode"]
-layout_mode = 2
-custom_minimum_size = Vector2(132, 0)
-text = "窗口大小"
-
-[node name="Fullscreen" type="CheckBox" parent="Overlay/Modal/SettingsMenu/Content/Display/WindowMode"]
+[node name="Fullscreen" type="CheckBox" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=740002147]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.36419463
+anchor_top = 0.3944056
+anchor_right = 0.50873876
+anchor_bottom = 0.46153846
 mouse_default_cursor_shape = 2
+accessibility_name = "全屏"
 button_group = SubResource("ButtonGroup_window_mode")
-text = "全屏"
 
-[node name="Borderless" type="CheckBox" parent="Overlay/Modal/SettingsMenu/Content/Display/WindowMode"]
+[node name="Borderless" type="CheckBox" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=2128133904]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.53613603
+anchor_top = 0.3944056
+anchor_right = 0.7694851
+anchor_bottom = 0.46153846
 mouse_default_cursor_shape = 2
+accessibility_name = "无边框窗口"
 button_group = SubResource("ButtonGroup_window_mode")
-text = "无边框窗口"
 
-[node name="Windowed" type="CheckBox" parent="Overlay/Modal/SettingsMenu/Content/Display/WindowMode"]
+[node name="Windowed" type="CheckBox" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=1750698244]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 48)
-layout_mode = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7742088
+anchor_top = 0.3944056
+anchor_right = 0.8951346
+anchor_bottom = 0.46153846
 mouse_default_cursor_shape = 2
+accessibility_name = "窗口"
 button_group = SubResource("ButtonGroup_window_mode")
-text = "窗口"
 
-[node name="Sound" type="VBoxContainer" parent="Overlay/Modal/SettingsMenu/Content"]
-layout_mode = 2
-theme_override_constants/separation = 4
-
-[node name="Heading" type="Label" parent="Overlay/Modal/SettingsMenu/Content/Sound"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.68, 0.86, 0.82, 1)
-theme_override_font_sizes/font_size = 34
-text = "声音"
-
-[node name="Master" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/Content/Sound"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/Content/Sound/Master"]
-layout_mode = 2
-custom_minimum_size = Vector2(132, 0)
-text = "总音量"
-
-[node name="Volume" type="HSlider" parent="Overlay/Modal/SettingsMenu/Content/Sound/Master"]
+[node name="Volume" type="HSlider" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=1859164955]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-tooltip_text = "总音量"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.34860653
+anchor_top = 0.56013983
+anchor_right = 0.720359
+anchor_bottom = 0.6146853
 mouse_default_cursor_shape = 2
+accessibility_name = "总音量"
 max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="VolumeValue" type="Label" parent="Overlay/Modal/SettingsMenu/Content/Sound/Master"]
+[node name="VolumeValue" type="Label" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=323123585]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.68, 0.86, 0.82, 1)
-text = "100%"
-horizontal_alignment = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7387813
+anchor_top = 0.56013983
+anchor_right = 0.8167218
+anchor_bottom = 0.6146853
+offset_top = -9.0
+offset_bottom = -9.0
+text = "100"
+vertical_alignment = 1
 
-[node name="Effects" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/Content/Sound"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/Content/Sound/Effects"]
-layout_mode = 2
-custom_minimum_size = Vector2(132, 0)
-text = "游戏音效"
-
-[node name="EffectsVolume" type="HSlider" parent="Overlay/Modal/SettingsMenu/Content/Sound/Effects"]
+[node name="EffectsVolume" type="HSlider" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=830550376]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-tooltip_text = "游戏音效"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.34860653
+anchor_top = 0.6433566
+anchor_right = 0.720359
+anchor_bottom = 0.6979021
 mouse_default_cursor_shape = 2
+accessibility_name = "游戏音效"
 max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="EffectsVolumeValue" type="Label" parent="Overlay/Modal/SettingsMenu/Content/Sound/Effects"]
+[node name="EffectsVolumeValue" type="Label" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=750663130]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.68, 0.86, 0.82, 1)
-text = "100%"
-horizontal_alignment = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7387813
+anchor_top = 0.6433566
+anchor_right = 0.8167218
+anchor_bottom = 0.6979021
+offset_top = -9.0
+offset_bottom = -9.0
+text = "100"
+vertical_alignment = 1
 
-[node name="Interface" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/Content/Sound"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/Content/Sound/Interface"]
-layout_mode = 2
-custom_minimum_size = Vector2(132, 0)
-text = "UI音效"
-
-[node name="UIVolume" type="HSlider" parent="Overlay/Modal/SettingsMenu/Content/Sound/Interface"]
+[node name="UIVolume" type="HSlider" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=20246570]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-tooltip_text = "UI音效"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.34860653
+anchor_top = 0.7104895
+anchor_right = 0.720359
+anchor_bottom = 0.765035
 mouse_default_cursor_shape = 2
+accessibility_name = "UI音效"
 max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="UIVolumeValue" type="Label" parent="Overlay/Modal/SettingsMenu/Content/Sound/Interface"]
+[node name="UIVolumeValue" type="Label" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=378970676]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.68, 0.86, 0.82, 1)
-text = "100%"
-horizontal_alignment = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7387813
+anchor_top = 0.7104895
+anchor_right = 0.8167218
+anchor_bottom = 0.765035
+offset_top = -9.0
+offset_bottom = -9.0
+text = "100"
+vertical_alignment = 1
 
-[node name="Music" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/Content/Sound"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/Content/Sound/Music"]
-layout_mode = 2
-custom_minimum_size = Vector2(132, 0)
-text = "背景音乐"
-
-[node name="MusicVolume" type="HSlider" parent="Overlay/Modal/SettingsMenu/Content/Sound/Music"]
+[node name="MusicVolume" type="HSlider" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=1157402809]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 44)
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 4
-tooltip_text = "背景音乐"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.34860653
+anchor_top = 0.78181815
+anchor_right = 0.720359
+anchor_bottom = 0.8363636
 mouse_default_cursor_shape = 2
+accessibility_name = "背景音乐"
 max_value = 1.0
 step = 0.01
 value = 1.0
 
-[node name="MusicVolumeValue" type="Label" parent="Overlay/Modal/SettingsMenu/Content/Sound/Music"]
+[node name="MusicVolumeValue" type="Label" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=1246981208]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(80, 0)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.68, 0.86, 0.82, 1)
-text = "100%"
-horizontal_alignment = 2
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7387813
+anchor_top = 0.78181815
+anchor_right = 0.8167218
+anchor_bottom = 0.8363636
+offset_top = -9.0
+offset_bottom = -9.0
+text = "100"
+vertical_alignment = 1
 
-[node name="TextSpeedControls" type="HBoxContainer" parent="Overlay/Modal/SettingsMenu/Content" unique_id=792366859]
-layout_mode = 2
-theme_override_constants/separation = 16
+[node name="SettingsBack" type="TextureButton" parent="Overlay/SettingsMenu/Frame/Paper" unique_id=699417276]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.83467174
+anchor_top = 0.06643357
+anchor_right = 0.88757676
+anchor_bottom = 0.14265734
+tooltip_text = "关闭设置（Esc）"
+mouse_default_cursor_shape = 2
+accessibility_name = "关闭设置"
+texture_normal = ExtResource("16_settings_close")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("17_texture_button")
+hover_color = Color(0.79, 0.66, 0.62, 1)
+alpha_hit_test = false
 
-[node name="Label" type="Label" parent="Overlay/Modal/SettingsMenu/Content/TextSpeedControls" unique_id=4837041]
+[node name="TextSpeedControls" type="HBoxContainer" parent="Overlay/SettingsMenu/Frame" unique_id=792366859]
+visible = false
+layout_mode = 0
+
+[node name="Label" type="Label" parent="Overlay/SettingsMenu/Frame/TextSpeedControls" unique_id=4837041]
 layout_mode = 2
 size_flags_horizontal = 3
 text = "文字速度"
 
-[node name="TextSpeed" type="OptionButton" parent="Overlay/Modal/SettingsMenu/Content/TextSpeedControls" unique_id=744326634]
+[node name="TextSpeed" type="OptionButton" parent="Overlay/SettingsMenu/Frame/TextSpeedControls" unique_id=744326634]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(100, 48)
 layout_mode = 2
@@ -526,31 +528,24 @@ popup/item_1/id = 1
 popup/item_2/text = "快"
 popup/item_2/id = 2
 
-[node name="ReplayTextSpeed" type="Button" parent="Overlay/Modal/SettingsMenu/Content/TextSpeedControls" unique_id=1621475376]
+[node name="ReplayTextSpeed" type="Button" parent="Overlay/SettingsMenu/Frame/TextSpeedControls" unique_id=1621475376]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(112, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
 text = "演示"
 
-[node name="TextSpeedPreview" type="RichTextLabel" parent="Overlay/Modal/SettingsMenu/Content" unique_id=802279507]
+[node name="TextSpeedPreview" type="RichTextLabel" parent="Overlay/SettingsMenu/Frame" unique_id=802279507]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 79)
-layout_mode = 2
+visible = false
+layout_mode = 0
 mouse_filter = 2
 theme_override_colors/default_color = Color(0.96, 0.94, 0.99, 1)
 theme_override_font_sizes/normal_font_size = 25
 scroll_active = false
 script = ExtResource("10_typewriter")
 
-[node name="SettingsBack" type="Button" parent="Overlay/Modal/SettingsMenu/Content" unique_id=699417276]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 68)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "返回"
-
-[node name="DeathMenu" parent="Overlay" instance=ExtResource("14_failure")]
+[node name="DeathMenu" parent="Overlay" unique_id=545063335 instance=ExtResource("14_failure")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1

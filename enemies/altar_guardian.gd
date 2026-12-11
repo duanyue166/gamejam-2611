@@ -22,6 +22,8 @@ const HURT := &"hurt"
 @export var rewind_opening_duration := 0.85
 @export var starts_facing_right := false
 
+var battle_active := true
+
 @onready var hurtbox: Enemy = $Facing/Hurtbox
 @onready var _facing_root: Node2D = $Facing
 @onready var _sprite: AnimatedSprite2D = $Facing/Visuals/Sprite
@@ -47,24 +49,29 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_attack_cooldown_left = maxf(_attack_cooldown_left - delta, 0.0)
-	_rewind_opening_left = maxf(_rewind_opening_left - delta, 0.0)
-	if _rewind_opening_left > 0.0 and not _target_is_behind():
-		_rewind_opening_left = 0.0
-
 	velocity.x = 0.0
-	if _state == State.READY and _rewind_opening_left == 0.0:
-		_update_chase()
-	elif _state == State.WINDUP:
-		_update_attack_windup(delta)
-	elif _state == State.ATTACKING and not _can_see(_target):
-		_cancel_attack()
+	if battle_active:
+		_update_battle(delta)
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()
 	if _state == State.READY:
 		var walking := is_on_floor() and absf(get_real_velocity().x) > 1.0
 		_sprite.play(WALK if walking else IDLE)
+
+
+func _update_battle(delta: float) -> void:
+	_attack_cooldown_left = maxf(_attack_cooldown_left - delta, 0.0)
+	_rewind_opening_left = maxf(_rewind_opening_left - delta, 0.0)
+	if _rewind_opening_left > 0.0 and not _target_is_behind():
+		_rewind_opening_left = 0.0
+
+	if _state == State.READY and _rewind_opening_left == 0.0:
+		_update_chase()
+	elif _state == State.WINDUP:
+		_update_attack_windup(delta)
+	elif _state == State.ATTACKING and not _can_see(_target):
+		_cancel_attack()
 
 
 func begin_event_control() -> bool:
@@ -163,7 +170,7 @@ func _find_visible_target() -> bool:
 
 
 func _can_see(player: Player) -> bool:
-	if not is_instance_valid(player) or not player.is_inside_tree() or player.health <= 0 or player.is_petrified():
+	if not is_instance_valid(player) or not player.is_inside_tree() or player.health <= 0:
 		return false
 	var origin := _sight_origin.global_position
 	var destination := player.sprite.global_position

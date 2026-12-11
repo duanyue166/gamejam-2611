@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://nae8csmiii3e"]
+
+[ext_resource type="Script" uid="uid://bg4r8kkmtwnjn" path="res://resources/cutscene_data.gd" id="clip"]
+[ext_resource type="PackedScene" uid="uid://8b3y5tgoleg4" path="res://ui/cutscene_player.tscn" id="player"]
+[ext_resource type="AudioStream" uid="uid://boxkrdn67hw2a" path="res://assets/音效素材/故事音效/9结局·来信.wav" id="sound_9"]
+[ext_resource type="VideoStream" uid="uid://deokcfhlb4s36" path="res://assets/播片/9结局魔王骑士小情侣99.ogv" id="video_9"]
+
+[sub_resource type="Resource" id="Clip_9"]
+script = ExtResource("clip")
+stream = ExtResource("video_9")
+sound = ExtResource("sound_9")
+subtitles = PackedStringArray("就这样，魔王大人成功击败了骑士，阻止了一场原本就不存在的讨伐。", "至于两族之间的往来，魔王大人表示，她还需要慎重考虑。", "不过从那以后，魔王城多了一位常客。", "那些堆积如山的信件，也终于有人拆了。")
+
+[node name="Stage_End" unique_id=71721511 instance=ExtResource("player")]
+clips = Array[ExtResource("clip")]([SubResource("Clip_9")])
+subtitle_seconds = 2.0
+
+[node name="VideoStreamPlayer" parent="Screen/Frame" parent_id_path=PackedInt32Array(934200023) index="0" unique_id=303638665]
+volume_db = -80.0
+
+[node name="Fade" parent="Screen" parent_id_path=PackedInt32Array(1034017551) index="4" unique_id=639372961]
+color = Color(0, 0, 0, 1)

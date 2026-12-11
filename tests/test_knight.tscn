@@ -30,4 +30,4 @@ debug_control_enabled = true
 offset_left = 160.0
 offset_top = 160.0
 theme_override_font_sizes/font_size = 28
-text = "骑士：F / G 移动，T 跳跃，R 攻击，Y 格挡\n玩家：A / D 移动，空格跳跃，C 攻击"
+text = "骑士：F / G 移动，T 跳跃，R 攻击，Y 闪避\n玩家：A / D 移动，空格跳跃，C 攻击"

@@ -1,27 +1,17 @@
 [gd_scene format=3 uid="uid://bwuddgd461qob"]
 
-[ext_resource type="PackedScene" path="res://hazards/curved_thorns_2d.tscn" id="4_imcex"]
+[ext_resource type="Resource" uid="uid://hpxmngnknxka" path="res://resources/dialogue/story/dialogues/knight_phase_1.tres" id="defeat_dialogue"]
 [ext_resource type="PackedScene" uid="uid://b5prpaqk41h0o" path="res://characters/knight.tscn" id="knight"]
 [ext_resource type="Script" uid="uid://dygduet6q4bim" path="res://stages/stage_altar/phase.gd" id="phase"]
 [ext_resource type="PackedScene" uid="uid://dac3pdy8lmfa6" path="res://mechanisms/static_platform.tscn" id="platform"]
 
-[sub_resource type="Curve2D" id="Curve2D_imcex"]
-resource_local_to_scene = true
-_data = {
-"points": PackedVector2Array(125.248825, -11.130798, -125.248825, 11.130798, -256, 200, -47.62804, 39.463234, 78.99552, -65.45343, -344, 48, -102.41677, 5.937204, 82.699684, -4.7941847, -40, 0, -76.050934, -32.840176, 52.393047, 22.62427, 208, 16, 4.3770046, -56.901062, -3.5777085, 46.510212, 312, 152, 46.583134, -2.451744, -64.02239, 3.3696, 192, 224, 61.58275, 17.826586, -39.765247, -11.510993, 8, 168, 41.096996, -4.981454, -52.14557, 6.320675, -112, 136, 91.229675, 6.3461, -91.229675, -6.3461, -256, 200)
-}
-point_count = 9
-
-[sub_resource type="Curve2D" id="Curve2D_dwhu2"]
-resource_local_to_scene = true
-_data = {
-"points": PackedVector2Array(-65.4079, 57.39475, 65.4079, -57.39475, -328, 136, -58.11189, 3.8741262, 64.35522, -4.2903476, -144, 64, -62.18938, -17.10208, 45.995285, 12.648702, 48, 88, -47.466045, -4.7466044, 19.134174, 1.9134175, 176, 152, -0.600632, 19.220224, 2.179978, -69.75929, 208, 104, -20.525234, 66.70701, 8.626517, -28.036184, 184, -104, -24.171896, -16.618177, 26.551828, 18.254383, 272, -104, -38.860985, -21.166641, 38.860985, 21.166641, 360, 32, -13.333333, -5.3333335, 0, 0, 392, 0)
-}
-point_count = 9
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g81ma"]
+size = Vector2(6296, 490)
 
 [node name="FirstDuel" type="Node2D" unique_id=1108141271]
 script = ExtResource("phase")
-hint = "从侧台绕后。骑士挥空后，可以出剑再回溯。"
+hint = "骑士会闪避所有正面攻击。等她出剑，再绕到背后攻击。"
+defeat_dialogue = ExtResource("defeat_dialogue")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=122183136]
 visible = false
@@ -32,7 +22,7 @@ offset_bottom = -16.0
 color = Color(1, 1, 1, 0.12156863)
 
 [node name="Knight" parent="." unique_id=879828447 instance=ExtResource("knight")]
-position = Vector2(2300, -128)
+position = Vector2(2720, 0)
 starts_facing_right = false
 
 [node name="Mechanisms" type="Node2D" parent="." unique_id=807001103]
@@ -40,21 +30,11 @@ starts_facing_right = false
 [node name="StaticPlatform" parent="." unique_id=442461930 instance=ExtResource("platform")]
 position = Vector2(1160, -408.00003)
 scale = Vector2(2.250431, 2.250431)
-platform_material = 3
+jump_through_from_below = true
+platform_material = 4
 
-[node name="StaticPlatform2" parent="." unique_id=632453477 instance=ExtResource("platform")]
-position = Vector2(2392, -720)
-scale = Vector2(2.250431, 2.250431)
-platform_material = 3
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1806745308]
 
-[node name="CurvedThorns2D" parent="." unique_id=2025230291 instance=ExtResource("4_imcex")]
-z_index = -2
-position = Vector2(3264, -160)
-curve = SubResource("Curve2D_imcex")
-thorn_width = 105.0
-
-[node name="CurvedThorns2D2" parent="." unique_id=2108696639 instance=ExtResource("4_imcex")]
-z_index = -2
-position = Vector2(3264, -160)
-curve = SubResource("Curve2D_dwhu2")
-thorn_width = 105.0
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=235688494]
+position = Vector2(1492, 248)
+shape = SubResource("RectangleShape2D_g81ma")

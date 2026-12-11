@@ -3,13 +3,15 @@ extends RichTextLabel
 
 enum Speed { SLOW, NORMAL, FAST }
 
-const CHARACTERS_PER_SECOND := [12.0, 24.0, 42.0]
-const SOUND_INTERVAL := 0.11
+const CHARACTER_INTERVALS := [1.0 / 12.0, 0.045, 1.0 / 42.0]
+const SHORT_PUNCTUATION_PAUSE := 0.12
+const LONG_PUNCTUATION_PAUSE := 0.22
+
+static var _voiced_character := RegEx.create_from_string(r"[\p{L}\p{N}]")
 
 var speed: Speed = Speed.NORMAL
 var _parsed_text := ""
-var _reveal_progress := 0.0
-var _sound_cooldown := 0.0
+var _time_until_next_character := 0.0
 
 
 func _ready() -> void:
@@ -20,8 +22,7 @@ func _ready() -> void:
 func reveal(message: String) -> void:
 	text = message
 	_parsed_text = get_parsed_text()
-	_reveal_progress = 0.0
-	_sound_cooldown = 0.0
+	_time_until_next_character = 0.0
 	visible_characters = 0
 	set_process(is_revealing())
 
@@ -40,13 +41,33 @@ func set_reveal_paused(paused: bool) -> void:
 
 
 func _process(delta: float) -> void:
-	_sound_cooldown -= delta
-	_reveal_progress += delta * CHARACTERS_PER_SECOND[speed]
-	var count := mini(floori(_reveal_progress), _parsed_text.length())
-	var newly_visible := _parsed_text.substr(visible_characters, count - visible_characters)
+	_time_until_next_character -= delta
+	var count := visible_characters
+	var should_play_sound := false
+	while count < _parsed_text.length() and _time_until_next_character <= 0.0:
+		var character := _parsed_text[count]
+		count += 1
+		_time_until_next_character += _character_interval(character)
+		if not should_play_sound and _voiced_character.search(character) != null:
+			should_play_sound = true
+	if count == visible_characters:
+		return
+
 	visible_characters = count
-	if _sound_cooldown <= 0.0 and not newly_visible.strip_edges().is_empty():
+	# A slow frame can reveal several characters at once. Play one tick for that frame.
+	if should_play_sound:
 		AudioManager.sfx.play_event(&"dialogue_type")
-		_sound_cooldown = SOUND_INTERVAL
 	if not is_revealing():
 		finish_reveal()
+
+
+func _character_interval(character: String) -> float:
+	var interval: float = CHARACTER_INTERVALS[speed]
+	match character:
+		",", "，", "、", ";", "；", ":", "：":
+			return interval + SHORT_PUNCTUATION_PAUSE
+		".", "。", "!", "！", "?", "？", "…":
+			return interval + LONG_PUNCTUATION_PAUSE
+	if character.strip_edges().is_empty() or character == "　":
+		return interval * 0.5
+	return interval

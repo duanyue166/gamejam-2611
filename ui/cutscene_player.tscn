@@ -1,22 +1,46 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://8b3y5tgoleg4"]
 
-[ext_resource type="Script" path="res://ui/cutscene_player.gd" id="1_player"]
-[ext_resource type="Theme" path="res://ui/dialogue_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://ck5fjvaqhwqyg" path="res://ui/cutscene_player.gd" id="1_player"]
+[ext_resource type="Theme" uid="uid://dpkanx7fjjvt6" path="res://ui/dialogue_theme.tres" id="2_theme"]
 
 [sub_resource type="Animation" id="Animation_reveal"]
 resource_name = "reveal"
-length = 0.25
+length = 0.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Screen:modulate")
+tracks/0/path = NodePath("Screen/Fade:color:a")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.25),
+"times": PackedFloat32Array(0, 0.5),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+"values": [1.0, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Screen/Frame/VideoStreamPlayer:volume")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StorySound:volume_linear")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_fades"]
@@ -24,12 +48,12 @@ _data = {
 &"reveal": SubResource("Animation_reveal")
 }
 
-[node name="CutscenePlayer" type="CanvasLayer" groups=["cutscene_player"]]
+[node name="CutscenePlayer" type="CanvasLayer" unique_id=2125469659 groups=["cutscene_player"]]
 process_mode = 3
 layer = 104
 script = ExtResource("1_player")
 
-[node name="Screen" type="Control" parent="."]
+[node name="Screen" type="Control" parent="." unique_id=1034017551]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -39,7 +63,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="Backdrop" type="ColorRect" parent="Screen"]
+[node name="Backdrop" type="ColorRect" parent="Screen" unique_id=817551257]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -49,7 +73,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Frame" type="AspectRatioContainer" parent="Screen"]
+[node name="Frame" type="AspectRatioContainer" parent="Screen" unique_id=934200023]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -59,30 +83,61 @@ grow_vertical = 2
 mouse_filter = 2
 ratio = 1.77778
 
-[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Screen/Frame"]
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Screen/Frame" unique_id=303638665]
 layout_mode = 2
 mouse_filter = 2
 expand = true
 
-[node name="ContinuePrompt" type="Label" parent="Screen"]
+[node name="Subtitle" type="Label" parent="Screen" unique_id=992821296]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 1.0
+anchor_right = 0.92
+anchor_bottom = 1.0
+offset_top = -96.0
+offset_bottom = -25.0
+theme = ExtResource("2_theme")
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ContinuePrompt" type="Label" parent="Screen" unique_id=1531430448]
 visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -112.0
-offset_bottom = -48.0
+offset_top = -82.0
+offset_right = -48.0
+offset_bottom = -26.0
 grow_horizontal = 2
 grow_vertical = 0
-mouse_filter = 2
 theme = ExtResource("2_theme")
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 36
 text = "按 E 继续"
-horizontal_alignment = 1
+horizontal_alignment = 2
 vertical_alignment = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="Fade" type="ColorRect" parent="Screen" unique_id=639372961]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=266664840]
 libraries/ = SubResource("AnimationLibrary_fades")
+
+[node name="StorySound" type="AudioStreamPlayer" parent="." unique_id=2138553144]
+volume_db = inf_neg
+bus = &"SFX"

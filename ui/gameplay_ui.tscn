@@ -6,10 +6,32 @@
 [ext_resource type="Texture2D" path="res://ui/textures/pause_playing.tres" id="4"]
 [ext_resource type="Texture2D" path="res://ui/textures/pause_paused.tres" id="5"]
 [ext_resource type="Script" uid="uid://1tsny8bx3qt8" path="res://ui/ui_texture_button.gd" id="6"]
-[ext_resource type="Texture2D" path="res://assets/UI相关/其他/背包.png" id="7"]
-[ext_resource type="Texture2D" path="res://assets/UI相关/其他/背包库.png" id="8"]
-[ext_resource type="Texture2D" path="res://assets/UI相关/其他/提示.png" id="9"]
-[ext_resource type="FontFile" path="res://assets/UI相关/其他/字体包/HYPixel11pxU-2.ttf" id="10"]
+[ext_resource type="Texture2D" uid="uid://dj3i72qu0bkt5" path="res://assets/UI相关/其他/背包.png" id="7"]
+[ext_resource type="Texture2D" uid="uid://biaaqjmnlk7mo" path="res://assets/UI相关/其他/背包库.png" id="8"]
+[ext_resource type="Texture2D" uid="uid://x8qvel8l7l61" path="res://assets/UI相关/其他/提示.png" id="9"]
+[ext_resource type="FontFile" uid="uid://cfu0kgh6sug0p" path="res://assets/UI相关/其他/字体包/HYPixel11pxU-2.ttf" id="10"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_inventory"]
+atlas = ExtResource("8")
+region = Rect2(199, 160, 355, 127)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_backpack"]
+atlas = ExtResource("7")
+region = Rect2(47, 187, 117, 85)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_objective"]
+atlas = ExtResource("9")
+region = Rect2(66, 294, 76, 114)
+filter_clip = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_objective"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0, 0, 0, 0)
 
 [sub_resource type="Animation" id="Animation_RESET"]
 resource_name = "RESET"
@@ -104,28 +126,6 @@ _data = {
 &"damage_swing": SubResource("Animation_damage_swing")
 }
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_objective"]
-bg_color = Color(0, 0, 0, 0)
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_backpack"]
-atlas = ExtResource("7")
-region = Rect2(47, 187, 117, 85)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_inventory"]
-atlas = ExtResource("8")
-region = Rect2(199, 160, 355, 127)
-filter_clip = true
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_objective"]
-atlas = ExtResource("9")
-region = Rect2(66, 294, 76, 114)
-filter_clip = true
-
 [node name="GameplayUI" type="CanvasLayer" unique_id=964555944]
 process_mode = 3
 layer = 10
@@ -134,16 +134,14 @@ health_unit_scene = ExtResource("2")
 
 [node name="Inventory" type="HBoxContainer" parent="." unique_id=1416793170]
 visible = false
+z_index = 1
 texture_filter = 1
-anchors_preset = 0
 offset_left = 218.0
 offset_top = 179.0
 offset_right = 536.0
 offset_bottom = 269.0
 mouse_filter = 2
-z_index = 1
 theme_override_constants/separation = 24
-alignment = 0
 
 [node name="Control" type="Control" parent="." unique_id=1957992182]
 layout_mode = 3
@@ -168,72 +166,6 @@ theme_override_constants/margin_right = 19
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
-
-[node name="InventoryFrame" type="TextureRect" parent="Control" unique_id=850000001]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 199.0
-offset_top = 160.0
-offset_right = 554.0
-offset_bottom = 287.0
-mouse_filter = 2
-texture = SubResource("AtlasTexture_inventory")
-expand_mode = 1
-stretch_mode = 0
-
-[node name="BackpackButton" type="TextureButton" parent="Control" unique_id=850000002]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 47.0
-offset_top = 187.0
-offset_right = 164.0
-offset_bottom = 272.0
-focus_mode = 0
-mouse_default_cursor_shape = 2
-tooltip_text = "打开或关闭背包"
-texture_normal = SubResource("AtlasTexture_backpack")
-stretch_mode = 0
-script = ExtResource("6")
-alpha_hit_test = true
-
-[node name="ObjectiveButton" type="TextureButton" parent="Control" unique_id=850000003]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 66.0
-offset_top = 294.0
-offset_right = 142.0
-offset_bottom = 408.0
-focus_mode = 0
-mouse_default_cursor_shape = 2
-tooltip_text = "查看当前任务"
-texture_normal = SubResource("AtlasTexture_objective")
-stretch_mode = 0
-script = ExtResource("6")
-alpha_hit_test = true
-
-[node name="ObjectivePanel" type="PanelContainer" parent="Control" unique_id=850000004]
-unique_name_in_owner = true
-visible = false
-layout_mode = 0
-offset_left = 158.0
-offset_top = 316.0
-offset_right = 520.0
-offset_bottom = 386.0
-mouse_filter = 2
-z_index = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_objective")
-
-[node name="ObjectiveLabel" type="Label" parent="Control/ObjectivePanel" unique_id=850000005]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 54)
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("10")
-theme_override_font_sizes/font_size = 32
-text = "前往对话"
-vertical_alignment = 1
-clip_text = true
 
 [node name="HealthLogoSlot" type="Control" parent="Control/MarginContainer/TopBar" unique_id=1477517099]
 custom_minimum_size = Vector2(158, 123)
@@ -283,6 +215,83 @@ ignore_texture_size = true
 stretch_mode = 5
 script = ExtResource("6")
 alpha_hit_test = false
+
+[node name="InventoryFrame" type="TextureRect" parent="Control" unique_id=850000001]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 199.0
+offset_top = 160.0
+offset_right = 554.0
+offset_bottom = 287.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_inventory")
+expand_mode = 1
+
+[node name="BackpackButton" type="TextureButton" parent="Control" unique_id=850000002]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 47.0
+offset_top = 187.0
+offset_right = 164.0
+offset_bottom = 272.0
+tooltip_text = "打开或关闭背包"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_backpack")
+stretch_mode = 0
+script = ExtResource("6")
+
+[node name="ObjectiveButton" type="TextureButton" parent="Control" unique_id=850000003]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 66.0
+offset_top = 294.0
+offset_right = 142.0
+offset_bottom = 408.0
+tooltip_text = "查看当前任务"
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("AtlasTexture_objective")
+stretch_mode = 0
+script = ExtResource("6")
+
+[node name="ObjectiveUpdated" type="ColorRect" parent="Control/ObjectiveButton" unique_id=1299602209]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 62.0
+offset_top = 4.0
+offset_right = 76.0
+offset_bottom = 18.0
+mouse_filter = 2
+color = Color(1, 0.73, 0.28, 1)
+
+[node name="ObjectivePanel" type="PanelContainer" parent="Control" unique_id=850000004]
+unique_name_in_owner = true
+visible = false
+z_index = 2
+layout_mode = 0
+offset_left = 158.0
+offset_top = 316.0
+offset_right = 670.0
+offset_bottom = 386.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_objective")
+
+[node name="ObjectiveLabel" type="Label" parent="Control/ObjectivePanel" unique_id=850000005]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.06, 0.9)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("10")
+theme_override_font_sizes/font_size = 32
+text = "前往对话"
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1291828075]
 libraries/ = SubResource("Library")

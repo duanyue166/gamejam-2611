@@ -1,15 +1,14 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cpcnaapf8bh2l"]
 
-[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
-[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_1"]
+[ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" uid="uid://quusx6mnumrp" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_1"]
 
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
-text = "看来这就是祭坛了，不过最要紧的是找全材料。"
+text = "前面就是祭坛了，不过最要紧的是找全材料。"
 portrait_id = &"抱胸5"
-portrait_side = 0
 
 [resource]
 script = ExtResource("dialogue")

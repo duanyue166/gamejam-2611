@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bsjp08urb748j"]
+[gd_scene format=4 uid="uid://bsjp08urb748j"]
 
 [ext_resource type="Script" uid="uid://bkwocpv4fhb4t" path="res://audio/audio_manager.gd" id="1_manager"]
 [ext_resource type="Script" uid="uid://c3uqcu7aekran" path="res://audio/bgm_controller.gd" id="2_bgm"]
@@ -12,7 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://bm1l6rrkkcygl" path="res://assets/音效素材/UI点击音/肯定.mp3" id="10_confirm"]
 [ext_resource type="AudioStream" uid="uid://cxcmb7kuf30f2" path="res://assets/音效素材/UI点击音/否定.mp3" id="11_cancel"]
 [ext_resource type="AudioStream" uid="uid://ctgfxy0aviiiw" path="res://assets/音效素材/效果音/开关.mp3" id="12_switch"]
-[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/怪物叫（蝙蝠）.wav" id="13_bat"]
+[ext_resource type="AudioStream" uid="uid://djq7rycgle5xl" path="res://assets/音效素材/效果音/怪物叫（蝙蝠）.wav" id="13_bat"]
 [ext_resource type="AudioStream" uid="uid://g34fonpoid6g" path="res://audio/clips/stone_transform.wav" id="14_stone_transform"]
 [ext_resource type="AudioStream" uid="uid://du20oqdom3ogs" path="res://audio/clips/stone_land.wav" id="15_stone_land"]
 [ext_resource type="AudioStream" uid="uid://cynukkaasgprq" path="res://audio/clips/footstep_normal_1.wav" id="16_normal_1"]
@@ -28,18 +28,31 @@
 [ext_resource type="AudioStream" uid="uid://nrj12r4btdfu" path="res://assets/音效素材/效果音/踩蘑菇.wav" id="26_trampoline"]
 [ext_resource type="AudioStream" uid="uid://cd1j12hul6enf" path="res://assets/音效素材/效果音/落水音效.mp3" id="27_water_enter"]
 [ext_resource type="AudioStream" uid="uid://bvpe41igtof11" path="res://assets/音效素材/效果音/受伤扣血音效.mp3" id="28_player_hurt"]
-[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/蝙蝠死亡.wav" id="29_bat_death"]
-[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/飞箭1.wav" id="30_arrow_1"]
-[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/飞箭2.wav" id="31_arrow_2"]
-[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/平台崩塌1.wav" id="32_collapse_1"]
-[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/平台崩塌2.wav" id="33_collapse_2"]
-[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/守卫死亡.wav" id="34_guardian_death"]
-[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/树枝折断.wav" id="35_plank_break"]
+[ext_resource type="AudioStream" uid="uid://dlmh1u4w70xgg" path="res://assets/音效素材/效果音/蝙蝠死亡.wav" id="29_bat_death"]
+[ext_resource type="AudioStream" uid="uid://bqpypen4vywqo" path="res://assets/音效素材/效果音/飞箭2.wav" id="31_arrow_2"]
+[ext_resource type="AudioStream" uid="uid://bqf26l0ygiheg" path="res://assets/音效素材/效果音/平台崩塌1.wav" id="32_collapse_1"]
+[ext_resource type="AudioStream" uid="uid://dquy17ss0stwn" path="res://assets/音效素材/效果音/平台崩塌2.wav" id="33_collapse_2"]
+[ext_resource type="AudioStream" uid="uid://cv6itbxj2hl86" path="res://assets/音效素材/效果音/守卫死亡.wav" id="34_guardian_death"]
+[ext_resource type="AudioStream" uid="uid://w8uychhrfpq0" path="res://assets/音效素材/效果音/树枝折断.wav" id="35_plank_break"]
+[ext_resource type="AudioStream" path="res://assets/音效素材/效果音/植物生长.mp3" id="36_checkpoint"]
+
+[sub_resource type="AudioStreamWAV" id="AudioStreamWAV_e8t5l"]
+data = PackedByteArray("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")
+format = 3
+mix_rate = 48000
+stereo = true
+tags = {
+"encoder": "Lavf62.3.100"
+}
 
 [sub_resource type="Resource" id="Cue_arrow_launch"]
 script = ExtResource("4_cue")
-streams = Array[AudioStream]([ExtResource("30_arrow_1"), ExtResource("31_arrow_2")])
-volume_db = -4.0
+streams = Array[AudioStream]([SubResource("AudioStreamWAV_e8t5l"), ExtResource("31_arrow_2")])
+volume_db = -1.155
+
+[sub_resource type="Resource" id="Cue_bat_death"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("29_bat_death")])
 
 [sub_resource type="Resource" id="Cue_bat"]
 script = ExtResource("4_cue")
@@ -47,21 +60,9 @@ streams = Array[AudioStream]([ExtResource("13_bat")])
 pitch_min = 0.95
 pitch_max = 1.05
 
-[sub_resource type="Resource" id="Cue_bat_death"]
+[sub_resource type="Resource" id="Cue_checkpoint"]
 script = ExtResource("4_cue")
-streams = Array[AudioStream]([ExtResource("29_bat_death")])
-
-[sub_resource type="Resource" id="Cue_guardian_death"]
-script = ExtResource("4_cue")
-streams = Array[AudioStream]([ExtResource("34_guardian_death")])
-
-[sub_resource type="Resource" id="Cue_plank_break"]
-script = ExtResource("4_cue")
-streams = Array[AudioStream]([ExtResource("35_plank_break")])
-
-[sub_resource type="Resource" id="Cue_platform_collapse"]
-script = ExtResource("4_cue")
-streams = Array[AudioStream]([ExtResource("32_collapse_1"), ExtResource("33_collapse_2")])
+streams = Array[AudioStream]([ExtResource("36_checkpoint")])
 
 [sub_resource type="Resource" id="Cue_dialogue_type"]
 script = ExtResource("4_cue")
@@ -76,16 +77,20 @@ script = ExtResource("4_cue")
 streams = Array[AudioStream]([ExtResource("19_forest_1"), ExtResource("20_forest_2"), ExtResource("21_forest_3")])
 avoid_immediate_repeat = true
 volume_db = -3.0
-pitch_min = 0.96
-pitch_max = 1.04
+pitch_min = 0.8
+pitch_max = 0.9
 
 [sub_resource type="Resource" id="Cue_footstep_normal"]
 script = ExtResource("4_cue")
 streams = Array[AudioStream]([ExtResource("16_normal_1"), ExtResource("17_normal_2"), ExtResource("18_normal_3")])
 avoid_immediate_repeat = true
 volume_db = -3.0
-pitch_min = 0.96
-pitch_max = 1.04
+pitch_min = 0.8
+pitch_max = 0.9
+
+[sub_resource type="Resource" id="Cue_guardian_death"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("34_guardian_death")])
 
 [sub_resource type="Resource" id="Cue_item"]
 script = ExtResource("4_cue")
@@ -94,6 +99,14 @@ streams = Array[AudioStream]([ExtResource("9_item")])
 [sub_resource type="Resource" id="Cue_jump_land"]
 script = ExtResource("4_cue")
 streams = Array[AudioStream]([ExtResource("24_jump_land")])
+
+[sub_resource type="Resource" id="Cue_plank_break"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("35_plank_break")])
+
+[sub_resource type="Resource" id="Cue_platform_collapse"]
+script = ExtResource("4_cue")
+streams = Array[AudioStream]([ExtResource("32_collapse_1"), ExtResource("33_collapse_2")])
 
 [sub_resource type="Resource" id="Cue_player_hurt"]
 script = ExtResource("4_cue")
@@ -139,6 +152,7 @@ bus = "UI"
 [sub_resource type="Resource" id="Cue_water_enter"]
 script = ExtResource("4_cue")
 streams = Array[AudioStream]([ExtResource("27_water_enter")])
+volume_db = 9.0
 
 [node name="AudioManager" type="Node" unique_id=650160282]
 process_mode = 3
@@ -163,6 +177,7 @@ cues = Dictionary[StringName, ExtResource("4_cue")]({
 &"arrow_launch": SubResource("Cue_arrow_launch"),
 &"bat_death": SubResource("Cue_bat_death"),
 &"bat_dive": SubResource("Cue_bat"),
+&"checkpoint_reached": SubResource("Cue_checkpoint"),
 &"dialogue_type": SubResource("Cue_dialogue_type"),
 &"footstep_forest": SubResource("Cue_footstep_forest"),
 &"footstep_normal": SubResource("Cue_footstep_normal"),

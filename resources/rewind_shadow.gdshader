@@ -11,6 +11,7 @@ uniform vec4 ghost_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 uniform float flicker_speed : hint_range(0.0, 5.0) = 1.2;
 uniform float phase_frequency : hint_range(0.0, 1.0) = 0.4;
 
+uniform int outline_width : hint_range(0, 8, 1) = 1;
 uniform float fresnel_strength : hint_range(0.0, 1.5) = 0.8;
 uniform vec3 fresnel_color : source_color = vec3(1.0, 1.0, 1.0);
 
@@ -28,6 +29,8 @@ uniform float point_intensity : hint_range(0.0, 1.0) = 1.0;
 uniform float point_axis_speed : hint_range(0.0, 0.5) = 0.051;
 uniform int point_move_mode : hint_range(0, 3) = 1;
 uniform vec3 point_color : source_color = vec3(1.0, 1.0, 1.0);
+
+#include "res://effects/eye_glow.gdshaderinc"
 
 varying vec4 sprite_modulate;
 
@@ -55,12 +58,17 @@ void fragment() {
 	float flicker = sin(TIME * flicker_speed) * 0.5 + 0.5;
 	float phase = 1.0 - abs(sin(TIME * phase_frequency * 6.2831)) * 0.5;
 
-	// Use the sprite's alpha edge for the rim light.
-	vec2 pixel_x = vec2(TEXTURE_PIXEL_SIZE.x, 0.0);
-	vec2 pixel_y = vec2(0.0, TEXTURE_PIXEL_SIZE.y);
-	float neighbor_alpha_x = min(texture(TEXTURE, UV - pixel_x).a, texture(TEXTURE, UV + pixel_x).a);
-	float neighbor_alpha_y = min(texture(TEXTURE, UV - pixel_y).a, texture(TEXTURE, UV + pixel_y).a);
-	float edge = max(base_texture.a - min(neighbor_alpha_x, neighbor_alpha_y), 0.0);
+	// Sample every texel up to the requested width so wider rims retain the inner samples.
+	float neighbor_alpha = base_texture.a;
+	for (int distance = 1; distance <= clamp(outline_width, 0, 8); distance++) {
+		vec2 offset = TEXTURE_PIXEL_SIZE * float(distance);
+		vec2 pixel_x = vec2(offset.x, 0.0);
+		vec2 pixel_y = vec2(0.0, offset.y);
+		float neighbor_alpha_x = min(texture(TEXTURE, UV - pixel_x).a, texture(TEXTURE, UV + pixel_x).a);
+		float neighbor_alpha_y = min(texture(TEXTURE, UV - pixel_y).a, texture(TEXTURE, UV + pixel_y).a);
+		neighbor_alpha = min(neighbor_alpha, min(neighbor_alpha_x, neighbor_alpha_y));
+	}
+	float edge = base_texture.a - neighbor_alpha;
 	vec3 rim_light = fresnel_color * edge * edge * fresnel_strength;
 
 	float point_accum = 0.0;
@@ -92,6 +100,9 @@ void fragment() {
 
 	vec3 final_rgb = mix(base_texture.rgb * ghost_color.rgb, screen_color, 0.6) + rim_light;
 	final_rgb = mix(final_rgb, point_color, point_intensity * point_accum);
+	if (eye_glow_enabled) {
+		final_rgb = APPLY_EYE_GLOW(UV, base_texture, final_rgb);
+	}
 	float final_alpha = clamp(ghost_color.a * opacity * flicker * phase, 0.0, 1.0);
 	COLOR = vec4(final_rgb * sprite_modulate.rgb, final_alpha * base_texture.a * sprite_modulate.a);
 }

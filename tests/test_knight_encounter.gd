@@ -152,24 +152,19 @@ func phase_one() -> void:
 	player.sprite.flip_h = false
 	await press(&"attack")
 	await frames(6)
-	check(knight.health == hp - 1 and knight.state == Knight.State.STUNNED, "real rear sword damages and stuns")
+	check(knight.health == hp and knight.state == Knight.State.DODGE, "real rear sword triggers a dodge")
 	await frames(20)
-	check(knight.state == Knight.State.RETREAT and knight.direction == 1.0, "player hit forces retreat away from attacker")
+	check(knight.health == hp, "rear sword leaves HP unchanged through recovery")
 
-	await place(1100, 970)
-	player.global_position = knight.global_position + Vector2.UP * 290
+	await place(700, 815)
+	player.global_position.y = knight.global_position.y - 290
 	player.velocity.y = 450
 	var before_slam := knight.health
 	await press(&"ability_2")
 	await frames(36)
-	check(knight.health < before_slam, "first phase takes the player's real stone slam")
+	check(knight.health == before_slam - 1, "first phase takes the indirect landing wave")
 
-	for _hit in Knight.MAX_HEALTH:
-		if knight.health <= 0:
-			break
-		await place(730, 641)
-		await press(&"attack")
-		await frames(8)
+	knight.take_environment_damage(knight.health, room)
 	await frames(65)
 	bind_room()
 	check(knight.profile.phase == 2, "phase one advances and replaces the room")
@@ -178,7 +173,7 @@ func phase_one() -> void:
 func phase_two() -> void:
 	await check_spawn_pursuit()
 	await check_platform_exits()
-	await check_anticipation_and_riposte()
+	await check_sword_during_windup()
 	# Start the approach on safe ground so spikes do not knock the player back.
 	await place(1250, 1030)
 	knight.profile.approach_retreat = 1
@@ -259,8 +254,8 @@ func phase_two() -> void:
 func phase_three() -> void:
 	await check_spawn_pursuit()
 	await check_platform_exits()
-	await check_anticipation_and_riposte()
-	await check_final_recovery_guard()
+	await check_sword_during_windup()
+	await check_sword_during_recovery()
 	await place(320, 210)
 	knight.profile.dodge_chance = 1
 	player.sprite.flip_h = false
@@ -291,12 +286,11 @@ func phase_three() -> void:
 
 	await place(1100, 1240)
 	knight.dodge_cooldown = 0
-	knight.guard_cooldown = 1.0
 	knight.profile.counter_chance = 1
 	player.sprite.flip_h = true
 	await press(&"attack")
 	await frames(17)
-	check(knight.position.x > player.global_position.x - origin.x and knight.facing < 0 and knight.state == Knight.State.WINDUP, "dodge behind the attacker can start a telegraphed counter")
+	check(knight.health == Knight.MAX_HEALTH and knight.position.x < 1100, "dodge prefers retreating from the incoming swing")
 
 	await place(340, 790)
 	knight.profile.ranged_chance = 1.0
@@ -310,7 +304,7 @@ func phase_three() -> void:
 	player.sprite.flip_h = true
 	await press(&"attack")
 	await frames(45)
-	check(launcher.get_child_count() == count and not knight._shot_fired and knight.health < before_interrupt, "real sword interrupts ranged windup before release")
+	check(launcher.get_child_count() == count and not knight._shot_fired and knight.health == before_interrupt, "real sword interrupts ranged windup before release")
 
 	await place(300, 750)
 	await press(&"ability_2")
@@ -352,9 +346,12 @@ func phase_three() -> void:
 	check(player.health == player.max_health - 1, "falling boulder damages a player in its footprint once")
 	await frames(165)
 
-	# Direct attacks can interrupt at the last HP. A trap must deliver the finish.
+	# The indirect landing wave leaves the final point for a trap.
 	knight.wait_and_watch(2.0, true)
-	knight.receive_hit(20, player)
+	var wave := Area2D.new()
+	wave.add_to_group(&"stone_impact")
+	knight.receive_hit(20, wave)
+	wave.free()
 	check(knight.health == 1, "final HP reserved for an environmental hit")
 	await place(990, 1410)
 	await press(&"ability_1")
@@ -429,52 +426,18 @@ func check_platform_exits() -> void:
 	bind_room()
 
 
-func check_anticipation_and_riposte() -> void:
-	await place(1100, 1220)
-	knight.profile.anticipate_guard = 1.0
-	knight.profile.parry_counter_chance = 1.0
-	Input.action_press(&"move_left")
-	await frames(8)
-	Input.action_release(&"move_left")
-	check(knight.state == Knight.State.GUARD and not player.is_attacking(), "reads the approach and guards before the sword starts")
+func check_sword_during_windup() -> void:
+	await place(1100, 1190)
+	knight.begin_attack(false)
+	knight.dodge_cooldown = 10.0
 	var hp := knight.health
-	await press(&"attack")
-	await frames(2)
-	check(knight.health == hp and knight._parried and player._sword_recovery_left > 0.0,
-		"a confirmed frontal parry deflects the real sword into recovery")
-	await press(&"attack")
-	check(not player.is_attacking(), "an immediate second swing cannot cancel sword recoil")
-	var countered := false
-	for tick in 50:
-		await process_frame
-		countered = countered or (knight.state == Knight.State.WINDUP and knight._riposte)
-	check(countered and player.health < player.max_health, "telegraphed riposte lands on an attacker who stays put")
-
-	# Recall behind the guard during the short blade recoil.
-	await place(1100, 990)
-	await press(&"ability_1")
-	player.global_position = origin + Vector2(1190, -2)
 	player.sprite.flip_h = true
-	knight.begin_guard()
 	await press(&"attack")
-	await press(&"ability_1")
-	var opening := false
-	for tick in 15:
-		await process_frame
-		opening = opening or knight.state == Knight.State.THINK
-	check(player.global_position.x < knight.global_position.x and opening and player.health == player.max_health,
-		"rewind during sword recoil evades the riposte and leaves a punish window")
-
-	await place(1100, 1010)
-	knight.begin_guard()
-	player.sprite.flip_h = false
-	hp = knight.health
-	await press(&"attack")
-	await frames(3)
-	check(knight.health == hp - 1 and knight.sprite.animation == &"hurt", "sword behind the defense pose breaks guard")
-	knight.begin_guard()
+	check(knight.state == Knight.State.DODGE and knight.sprite.animation == &"dodge",
+		"an incoming sword interrupts windup even during dodge cooldown")
+	check(knight.health == hp and player.is_attacking(), "dodging takes no damage and does not recoil the player")
 	knight.take_environment_damage(1, room)
-	check(knight.health == hp - 2 and knight.state == Knight.State.STUNNED, "arena damage bypasses an active guard")
+	check(knight.health == hp - 1 and knight.state == Knight.State.STUNNED, "arena damage interrupts a dodge")
 	phases.restart_current_phase()
 	bind_room()
 
@@ -515,33 +478,21 @@ func check_stairs_and_deep_drop() -> void:
 	bind_room()
 
 
-func check_final_recovery_guard() -> void:
+func check_sword_during_recovery() -> void:
 	await place(1100, 1190)
-	knight.profile.frontal_guard = 1.0
 	knight.profile.cancel_windup = 0.0
 	knight.begin_attack(false)
-	for tick in 70:
-		await process_frame
-		if knight.state == Knight.State.RECOVERY and knight.sprite.frame == 2:
-			break
-	check(knight.hit_target, "third-phase sword connected before covering recovery")
-	player.respawn(knight.global_position + Vector2(90, 0))
-	player.sprite.flip_h = true
-	await press(&"attack")
-	await frames(2)
-	check(knight._parried and knight.sprite.animation == &"defense" and knight.health == Knight.MAX_HEALTH,
-		"final phase can cover the end of a successful attack")
-	await place(1100, 1190)
-	knight.begin_attack(false)
 	player.global_position.x += 340
-	await frames(66)
+	for _tick in 70:
+		await process_frame
+		if knight.state == Knight.State.RECOVERY:
+			break
+	check(knight.state == Knight.State.RECOVERY, "knight reaches recovery after a missed swing")
 	player.respawn(knight.global_position + Vector2(90, 0))
 	player.sprite.flip_h = true
-	knight.guard_cooldown = 0.0
 	await press(&"attack")
-	await frames(2)
-	check(knight.health == Knight.MAX_HEALTH - 1 and knight.state == Knight.State.STUNNED,
-		"third-phase whiff is punishable even with the guard ready")
+	check(knight.state == Knight.State.DODGE and knight.health == Knight.MAX_HEALTH,
+		"sword triggers a dodge during recovery")
 	phases.restart_current_phase()
 	bind_room()
 
@@ -559,54 +510,36 @@ func check_crossing_and_sword_feedback() -> void:
 	check(knight.global_position.x > player.global_position.x + 80 and is_equal_approx(player.global_position.x - origin.x, 770),
 		"knight walks through a stationary player")
 	await place(700, 700)
-	player.global_position = knight.global_position + Vector2.UP * 290
-	player.velocity.y = 450
-	await press(&"ability_2")
-	await frames(36)
-	check(knight.health == Knight.MAX_HEALTH - 2, "the direct crush and its landing wave count as a single slam")
-	phases.restart_current_phase()
-	bind_room()
-	await place(700, 800)
 	player.global_position.y = knight.global_position.y - 290
 	player.velocity.y = 450
+	await frames(2)
 	await press(&"ability_2")
 	await frames(36)
-	check(knight.health == Knight.MAX_HEALTH - 1, "the landing wave still damages a nearby knight missed by the falling statue")
+	check(knight.health == Knight.MAX_HEALTH, "direct stone crush is dodged")
+	await place(700, 815)
+	player.global_position.y = knight.global_position.y - 290
+	player.velocity.y = 450
+	await frames(2)
+	await press(&"ability_2")
+	await frames(36)
+	check(knight.health == Knight.MAX_HEALTH - 1, "the landing wave damages a knight missed by the falling statue")
 	phases.restart_current_phase()
 	bind_room()
 	await place(700, 790)
-	player.sprite.flip_h = true
-	knight.profile.frontal_guard = 1.0
-	var hp := knight.health
 	var material := knight.sprite.material as ShaderMaterial
+	var hp := knight.health
+	player.sprite.flip_h = true
 	knight.begin_attack(false)
 	await press(&"attack")
-	await frames(3)
-	check(knight.health == hp and knight.sprite.animation == &"defense" and material.get_shader_parameter(&"flash_color") == Knight.GUARD_COLOR,
-		"frontal parry replaces the windup with the defense pose and gives a distinct flash")
-
-	await place(700, 790)
-	player.sprite.flip_h = true
-	await press(&"attack")
-	await frames(3)
-	check(knight.health == hp - 1 and knight.sprite.animation == &"hurt" and material.get_shader_parameter(&"flash_color") == Knight.HURT_COLOR and material.get_shader_parameter(&"flash_amount") > 0,
-		"real frontal sword outside the guard window takes HP and starts the red hurt pose")
-	# Keep the knight in a real environmental stun long enough for two separate player swings.
-	phases.restart_current_phase()
-	bind_room()
-	await place(700, 790)
-	knight.take_environment_damage(Knight.MAX_HEALTH - 2, room)
-	player.sprite.flip_h = true
-	await press(&"attack")
+	check(knight.health == hp and knight.sprite.animation == &"dodge"
+		and material.get_shader_parameter(&"flash_color") == Knight.DODGE_COLOR,
+		"frontal dodge replaces windup and gives a distinct flash")
+	knight.take_environment_damage(1, room)
+	check(knight.health == hp - 1 and knight.sprite.animation == &"hurt"
+		and material.get_shader_parameter(&"flash_color") == Knight.HURT_COLOR,
+		"environmental hit takes HP and starts the red hurt pose")
 	await frames(25)
-	check(knight.health == 1 and knight.state == Knight.State.STUNNED and not knight._retreat_after_stun,
-		"one swing damages once during environmental stun without ending the opening")
-	material = knight.sprite.material
 	check(is_zero_approx(material.get_shader_parameter(&"flash_amount")), "hit flash returns to normal")
-	await press(&"attack")
-	await frames(3)
-	check(knight.health == 0 and knight.sprite.animation == &"hurt" and material.get_shader_parameter(&"flash_amount") > 0,
-		"second sword in the same opening restarts damage feedback on the finishing hit")
 	phases.restart_current_phase()
 	bind_room()
 

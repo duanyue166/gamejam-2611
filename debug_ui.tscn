@@ -9,7 +9,7 @@ scale = Vector2(1.5, 1.5)
 transform = Transform2D(1.5, 0, 0, 1.5, 0, 0)
 script = ExtResource("1_dbg")
 
-[node name="FreeCamera" type="Camera2D" parent="."]
+[node name="FreeCamera" type="Camera2D" parent="." unique_id=1923909286]
 enabled = false
 limit_enabled = false
 
@@ -73,6 +73,13 @@ tooltip_text = "Return to the stage entrance with full health"
 focus_mode = 0
 text = "Respawn"
 
+[node name="GrantItemsButton" type="MenuButton" parent="Panels/QuickActions/Margin/Actions" unique_id=1493672661]
+unique_name_in_owner = true
+layout_mode = 2
+focus_mode = 0
+disabled = true
+text = "获得物品 ▾"
+
 [node name="MoveButton" type="Button" parent="Panels/QuickActions/Margin/Actions" unique_id=903551529]
 unique_name_in_owner = true
 layout_mode = 2
@@ -81,13 +88,13 @@ focus_mode = 0
 toggle_mode = true
 text = "Move Player"
 
-[node name="CollisionShapes" type="CheckBox" parent="Panels/QuickActions/Margin/Actions"]
+[node name="CollisionShapes" type="CheckBox" parent="Panels/QuickActions/Margin/Actions" unique_id=303054184]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 text = "Show Collision Shapes"
 
-[node name="CameraButton" type="Button" parent="Panels/QuickActions/Margin/Actions"]
+[node name="CameraButton" type="Button" parent="Panels/QuickActions/Margin/Actions" unique_id=1992008724]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Drag with the middle mouse button. Scroll to zoom at the cursor."
@@ -96,7 +103,7 @@ disabled = true
 toggle_mode = true
 text = "Debug Camera"
 
-[node name="CameraTools" type="MenuButton" parent="Panels/QuickActions/Margin/Actions"]
+[node name="CameraTools" type="MenuButton" parent="Panels/QuickActions/Margin/Actions" unique_id=1711461192]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "编辑相机区域并自动保存到关卡文件。请从 Godot 编辑器运行项目。"
@@ -104,45 +111,45 @@ focus_mode = 0
 disabled = true
 text = "Camera Tools ▾"
 
-[node name="PlaceObjects" type="FoldableContainer" parent="Panels/QuickActions/Margin/Actions"]
+[node name="PlaceObjects" type="FoldableContainer" parent="Panels/QuickActions/Margin/Actions" unique_id=1069661583]
 unique_name_in_owner = true
 layout_mode = 2
 focus_mode = 0
 folded = true
 title = "Place Objects"
 
-[node name="BallOptions" type="VBoxContainer" parent="Panels/QuickActions/Margin/Actions/PlaceObjects"]
+[node name="BallOptions" type="VBoxContainer" parent="Panels/QuickActions/Margin/Actions/PlaceObjects" unique_id=1060945349]
 visible = false
 layout_mode = 2
 
-[node name="CollisionScroll" type="ScrollContainer" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions"]
+[node name="CollisionScroll" type="ScrollContainer" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions" unique_id=1934264966]
 custom_minimum_size = Vector2(0, 200)
 layout_mode = 2
 horizontal_scroll_mode = 0
 
-[node name="BallCollisionGrid" type="GridContainer" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions/CollisionScroll"]
+[node name="BallCollisionGrid" type="GridContainer" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions/CollisionScroll" unique_id=2143466967]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 columns = 3
 
-[node name="CollisionLabel" type="Label" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions/CollisionScroll/BallCollisionGrid"]
+[node name="CollisionLabel" type="Label" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions/CollisionScroll/BallCollisionGrid" unique_id=163693809]
 layout_mode = 2
 text = "Collision Layer"
 
-[node name="LayerLabel" type="Label" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions/CollisionScroll/BallCollisionGrid"]
+[node name="LayerLabel" type="Label" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions/CollisionScroll/BallCollisionGrid" unique_id=2035553158]
 layout_mode = 2
-mouse_filter = 1
 tooltip_text = "Layers the ball belongs to"
+mouse_filter = 1
 text = "Layer"
 
-[node name="MaskLabel" type="Label" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions/CollisionScroll/BallCollisionGrid"]
+[node name="MaskLabel" type="Label" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions/CollisionScroll/BallCollisionGrid" unique_id=822495122]
 layout_mode = 2
-mouse_filter = 1
 tooltip_text = "Layers the ball detects"
+mouse_filter = 1
 text = "Mask"
 
-[node name="PlaceBallButton" type="Button" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions"]
+[node name="PlaceBallButton" type="Button" parent="Panels/QuickActions/Margin/Actions/PlaceObjects/BallOptions" unique_id=1830830689]
 unique_name_in_owner = true
 layout_mode = 2
 tooltip_text = "Left-click the scene to place one ball. Right-click the scene to cancel."

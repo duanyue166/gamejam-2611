@@ -28,6 +28,7 @@ func _check_player_sounds() -> void:
 	player.set_physics_process(false)
 	var hurt := player.get_node(^"HurtSound") as AudioStreamPlayer2D
 	var splash := player.get_node(^"WaterEnterSound") as AudioStreamPlayer2D
+	var exit_splash := player.get_node(^"WaterExitSound") as AudioStreamPlayer2D
 	player.take_damage(0, Vector2.ZERO)
 	_check(not hurt.playing, "Zero damage has no hurt sound")
 	player.take_damage(1, Vector2.ZERO)
@@ -63,7 +64,15 @@ func _check_player_sounds() -> void:
 	_check(splash.stream.resource_path.ends_with("落水音效.mp3") and splash.bus == &"SFX", "Splash uses the supplied SFX clip")
 	splash.stop()
 	player.call("_update_water")
-	_check(not splash.playing, "Remaining in water does not repeat the splash")
+	_check(not splash.playing and not exit_splash.playing, "Remaining in water does not repeat the splash")
+	player.jump_impulse()
+	await physics_frame
+	player.call("_move_with_trampoline", 1.0 / 60.0)
+	_check(exit_splash.playing and not splash.playing, "Jumping clear of water plays one exit splash")
+	_check(exit_splash.stream == splash.stream and exit_splash.bus == &"SFX", "Both crossings use the supplied clip and effects bus")
+	exit_splash.stop()
+	player.call("_move_with_trampoline", 1.0 / 60.0)
+	_check(not exit_splash.playing, "Remaining above water does not repeat the exit splash")
 	player.global_position = Vector2(1000, -1000)
 	await _frames(3)
 	player.call("_update_water")
@@ -73,14 +82,19 @@ func _check_player_sounds() -> void:
 	_check(splash.playing, "Leaving and reentering water plays another splash")
 	splash.stop()
 	player.reset_for_spawn()
-	player.global_position = Vector2(0, 300)
+	var checkpoint_damage: Array[int] = []
+	player.checkpoint_return_requested.connect(func(damage: int) -> void: checkpoint_damage.append(damage))
+	player.global_position = Vector2(0, 400)
 	await _frames(3)
 	player.call("_update_water")
-	_check(player.health == 0 and splash.playing, "Immediate drowning still starts the splash")
-	paused = true
-	_check(splash.can_process() and splash.playing, "The drowning sound can finish through the death pause")
-	paused = false
+	_check(checkpoint_damage == [1] and splash.playing, "Full submersion requests a one-point checkpoint return and starts the splash")
+	player.global_position = Vector2(1000, -1000)
+	player.reset_for_spawn()
+	player.apply_dead_zone_damage(checkpoint_damage[0] if not checkpoint_damage.is_empty() else 0)
+	player.call("_update_water")
+	_check(splash.playing and not exit_splash.playing, "Returning to the checkpoint preserves the entry splash without playing an exit splash")
 	player.respawn(Vector2(1000, -1000))
+	hurt.stop()
 	player.take_damage(player.max_health, Vector2.ZERO)
 	paused = true
 	_check(hurt.can_process() and hurt.playing, "Fatal damage sound can finish through the death pause")

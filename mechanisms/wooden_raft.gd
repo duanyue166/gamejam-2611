@@ -27,7 +27,6 @@ const DECK_HEIGHT := 24.0
 @export_range(0.0, 1.0, 0.05) var landing_impulse_scale := 0.25
 
 var _water_query := PhysicsShapeQueryParameters2D.new()
-var _resting_on_floor := false
 var _horizontal_guide: MovingPlatform
 var _guide_offset_x := 0.0
 
@@ -64,10 +63,6 @@ func apply_rider_load(weight: Vector2, fall_speed: float, up: Vector2, is_stone:
 		apply_central_impulse(-up * fall_speed * landing_impulse_scale)
 
 
-func is_sinking() -> bool:
-	return not freeze and not _resting_on_floor and linear_velocity.y > 0.0
-
-
 func reset_to(world_position: Vector2) -> void:
 	global_position = world_position
 	linear_velocity = Vector2.ZERO
@@ -87,12 +82,6 @@ func _integrate_forces(state: PhysicsDirectBodyState2D) -> void:
 		if speed_retention > 0.0:
 			speed /= speed_retention
 		state.linear_velocity = Vector2(speed, state.linear_velocity.y)
-
-	_resting_on_floor = false
-	for index in state.get_contact_count():
-		if state.get_contact_local_normal(index).dot(Vector2.UP) > 0.5:
-			_resting_on_floor = true
-			break
 
 	_water_query.transform = state.transform * _collider.transform
 	var waters: Array[WaterVolume] = []

@@ -3,11 +3,7 @@
 [ext_resource type="Script" uid="uid://c1aytadkvodb4" path="res://enemies/altar_guardian.gd" id="1_guardian"]
 [ext_resource type="Script" uid="uid://bo04vhd4kwej5" path="res://enemies/altar_guardian_hurtbox.gd" id="2_hurtbox"]
 [ext_resource type="Shader" uid="uid://1lhnwhf1qlx0" path="res://enemies/altar_guardian_hit.gdshader" id="3_hit_shader"]
-[ext_resource type="Texture2D" uid="uid://bbv6wdjjihyvu" path="res://assets/怪物/boss（守卫）/待机/1.png" id="idle_1"]
-[ext_resource type="Texture2D" uid="uid://bh3okdf8p5ium" path="res://assets/怪物/boss（守卫）/待机/2.png" id="idle_2"]
-[ext_resource type="Texture2D" uid="uid://bt2y6607h0rgv" path="res://assets/怪物/boss（守卫）/待机/3.png" id="idle_3"]
-[ext_resource type="Texture2D" uid="uid://b4td4lasqrje5" path="res://assets/怪物/boss（守卫）/待机/4.png" id="idle_4"]
-[ext_resource type="Texture2D" uid="uid://bio3ryjdo5lat" path="res://assets/怪物/boss（守卫）/待机/5.png" id="idle_5"]
+[ext_resource type="AudioStream" uid="uid://dg32owlv8to51" path="res://assets/音效素材/效果音/守卫.mp3" id="4_attack_sfx"]
 [ext_resource type="Texture2D" uid="uid://bn4e8sbhirqdi" path="res://assets/怪物/boss（守卫）/攻击/1.png" id="attack_1"]
 [ext_resource type="Texture2D" uid="uid://ch4guag28nul3" path="res://assets/怪物/boss（守卫）/攻击/2.png" id="attack_2"]
 [ext_resource type="Texture2D" uid="uid://bxml2xxnvxt1b" path="res://assets/怪物/boss（守卫）/攻击/3.png" id="attack_3"]
@@ -17,12 +13,16 @@
 [ext_resource type="Texture2D" uid="uid://ctpl454qo5ju4" path="res://assets/怪物/boss（守卫）/抵挡/1.png" id="block_1"]
 [ext_resource type="Texture2D" uid="uid://ccr5qxy1743xr" path="res://assets/怪物/boss（守卫）/抵挡/2.png" id="block_2"]
 [ext_resource type="Texture2D" uid="uid://d4cy5tj5jm33u" path="res://assets/怪物/boss（守卫）/抵挡/3.png" id="block_3"]
+[ext_resource type="Texture2D" uid="uid://bbv6wdjjihyvu" path="res://assets/怪物/boss（守卫）/待机/1.png" id="idle_1"]
+[ext_resource type="Texture2D" uid="uid://bh3okdf8p5ium" path="res://assets/怪物/boss（守卫）/待机/2.png" id="idle_2"]
+[ext_resource type="Texture2D" uid="uid://bt2y6607h0rgv" path="res://assets/怪物/boss（守卫）/待机/3.png" id="idle_3"]
+[ext_resource type="Texture2D" uid="uid://b4td4lasqrje5" path="res://assets/怪物/boss（守卫）/待机/4.png" id="idle_4"]
+[ext_resource type="Texture2D" uid="uid://bio3ryjdo5lat" path="res://assets/怪物/boss（守卫）/待机/5.png" id="idle_5"]
 [ext_resource type="Texture2D" uid="uid://dfu4nlke4n3tj" path="res://assets/怪物/boss（守卫）/走路/1.png" id="walk_1"]
 [ext_resource type="Texture2D" uid="uid://c6dqw38tfvst" path="res://assets/怪物/boss（守卫）/走路/2.png" id="walk_2"]
 [ext_resource type="Texture2D" uid="uid://dcytqag48ou31" path="res://assets/怪物/boss（守卫）/走路/3.png" id="walk_3"]
 [ext_resource type="Texture2D" uid="uid://bcvm1mlcwxh0v" path="res://assets/怪物/boss（守卫）/走路/4.png" id="walk_4"]
 [ext_resource type="Texture2D" uid="uid://dhb45wgvunjpg" path="res://assets/怪物/boss（守卫）/走路/5.png" id="walk_5"]
-[ext_resource type="AudioStream" uid="uid://dg32owlv8to51" path="res://assets/音效素材/效果音/守卫.mp3" id="4_attack_sfx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_shield"]
 size = Vector2(108, 268)
@@ -39,26 +39,6 @@ shader_parameter/flash_color = Color(1, 0.1, 0.08, 1)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_guardian"]
 animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("idle_1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("idle_2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("idle_3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("idle_4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("idle_5")
-}],
-"loop": 1,
-"name": &"idle",
-"speed": 5.0
-}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("attack_1")
@@ -98,6 +78,26 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": ExtResource("idle_1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("idle_5")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": ExtResource("walk_1")
 }, {
 "duration": 1.0,
@@ -120,8 +120,11 @@ animations = [{
 [sub_resource type="Animation" id="Animation_reset"]
 length = 0.001
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Facing/Attack/CollisionPolygon2D:disabled")
 tracks/0/interp = 0
+tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
@@ -129,8 +132,11 @@ tracks/0/keys = {
 "values": [true]
 }
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("Facing/Visuals/Sprite:frame")
 tracks/1/interp = 0
+tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
@@ -138,7 +144,11 @@ tracks/1/keys = {
 "values": [0]
 }
 tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
 tracks/2/path = NodePath("Facing/Visuals:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
 tracks/2/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
@@ -146,7 +156,11 @@ tracks/2/keys = {
 "values": [Vector2(0, 0)]
 }
 tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
 tracks/3/path = NodePath("Facing/Visuals:material:shader_parameter/flash_amount")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
 tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
@@ -158,27 +172,37 @@ tracks/3/keys = {
 resource_name = "attack"
 length = 0.56
 tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
 tracks/0/path = NodePath("Facing/Visuals/Sprite:frame")
 tracks/0/interp = 0
+tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.10, 0.20, 0.35, 0.47),
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.35, 0.47),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
 "values": [1, 2, 3, 4, 5]
 }
 tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
 tracks/1/path = NodePath("Facing/Attack/CollisionPolygon2D:disabled")
 tracks/1/interp = 0
+tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.10, 0.35),
+"times": PackedFloat32Array(0, 0.1, 0.35),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
 "values": [true, false, true]
 }
 tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
 tracks/2/path = NodePath("Facing/Attack/StrikeSound")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0.10),
+"times": PackedFloat32Array(0.1),
 "transitions": PackedFloat32Array(1),
 "values": [{
 "args": [0.0],
@@ -231,14 +255,14 @@ script = ExtResource("1_guardian")
 
 [node name="Shield" type="CollisionShape2D" parent="." unique_id=2000085133]
 position = Vector2(170, -229)
-rotation = -0.60
+rotation = -0.6
 shape = SubResource("RectangleShape2D_shield")
 
 [node name="Body" type="CollisionShape2D" parent="." unique_id=1281864879]
 position = Vector2(0, -260)
 shape = SubResource("CapsuleShape2D_body")
 
-[node name="SightOrigin" type="Marker2D" parent="."]
+[node name="SightOrigin" type="Marker2D" parent="." unique_id=1441777776]
 position = Vector2(0, -300)
 
 [node name="Facing" type="Node2D" parent="." unique_id=1431537333]
@@ -246,16 +270,16 @@ position = Vector2(0, -300)
 [node name="Visuals" type="Node2D" parent="Facing" unique_id=152356119]
 material = SubResource("ShaderMaterial_hit")
 
-[node name="Sprite" type="AnimatedSprite2D" parent="Facing/Visuals"]
+[node name="Sprite" type="AnimatedSprite2D" parent="Facing/Visuals" unique_id=1258097108]
 use_parent_material = true
-centered = false
-offset = Vector2(-600, -710)
 sprite_frames = SubResource("SpriteFrames_guardian")
 animation = &"idle"
 autoplay = "idle"
+centered = false
+offset = Vector2(-600, -710)
 
 [node name="Attack" type="Area2D" parent="Facing" unique_id=1044241201]
-collision_layer = 4
+collision_layer = 260
 collision_mask = 0
 monitoring = false
 
@@ -264,9 +288,9 @@ position = Vector2(-355, -218)
 polygon = PackedVector2Array(-240, 0, -135, -47, 7, -20, 280, -20, 280, 4, -55, 25, -232, 17)
 disabled = true
 
-[node name="StrikeSound" type="AudioStreamPlayer2D" parent="Facing/Attack"]
-stream = ExtResource("4_attack_sfx")
+[node name="StrikeSound" type="AudioStreamPlayer2D" parent="Facing/Attack" unique_id=1354426938]
 position = Vector2(-215, -218)
+stream = ExtResource("4_attack_sfx")
 volume_db = -6.0
 max_distance = 1400.0
 bus = &"SFX"
@@ -282,9 +306,9 @@ max_health = 4
 position = Vector2(0, -260)
 shape = SubResource("CapsuleShape2D_body")
 
-[node name="Shield" type="CollisionShape2D" parent="Facing/Hurtbox"]
+[node name="Shield" type="CollisionShape2D" parent="Facing/Hurtbox" unique_id=1541229539]
 position = Vector2(170, -229)
-rotation = -0.60
+rotation = -0.6
 shape = SubResource("RectangleShape2D_shield")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=201292967]

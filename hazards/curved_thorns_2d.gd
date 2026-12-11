@@ -20,11 +20,18 @@ const PATH_BEZIER_HANDLES := preload("res://tools/path_bezier_handles.gd")
 		collision_width_ratio = clampf(value, 0.1, 1.0)
 		_queue_collision_rebuild()
 
+## Return the player to the active checkpoint when these thorns deal damage.
+@export var return_to_checkpoint_on_hit := false:
+	set(value):
+		return_to_checkpoint_on_hit = value
+		if _hazard != null:
+			_hazard.return_to_checkpoint_on_hit = value
+
 ## Give points created with the Path2D add-point tool editable Bezier handles.
 @export_tool_button("Generate Bezier Handles", "Curve2D") var generate_bezier_handles := _generate_bezier_handles
 
 var _line: Line2D
-var _hazard: Area2D
+var _hazard: ThornsHazard
 var _watched_curve: Curve2D
 var _collision_rebuild_pending := false
 
@@ -50,11 +57,12 @@ func _enter_tree() -> void:
 	# Keep the editor viewport clear for Path2D's Bezier handles. The generated
 	# collision shapes are only needed when running the scene.
 	if _hazard == null and not Engine.is_editor_hint():
-		_hazard = Area2D.new()
+		_hazard = ThornsHazard.new()
 		_hazard.name = &"ThornsHazard"
 		_hazard.collision_layer = 4
 		_hazard.collision_mask = 0
 		_hazard.monitoring = false
+		_hazard.return_to_checkpoint_on_hit = return_to_checkpoint_on_hit
 		add_child(_hazard, false, Node.INTERNAL_MODE_FRONT)
 	_watch_curve()
 

@@ -1,3 +1,4 @@
+@tool
 class_name Pickup
 extends Interactable
 
@@ -6,14 +7,30 @@ signal picked_up
 const IDLE_FLOAT_HEIGHT := 6.0
 const IDLE_FLOAT_HALF_DURATION := 1.2
 
-@export var item: InventoryItem
+@export var item: InventoryItem:
+	set(value):
+		item = value
+		if Engine.is_editor_hint() and is_node_ready():
+			_refresh_editor_preview()
 
-@onready var _sprite: Sprite2D = $Sprite2D
+var _preview_item: InventoryItem
+
+@onready var _sprite := get_node_or_null(^"Sprite2D") as Sprite2D
 
 
 func _ready() -> void:
+	if Engine.is_editor_hint():
+		if _sprite == null:
+			_sprite = Sprite2D.new()
+			_sprite.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+			add_child(_sprite, false, Node.INTERNAL_MODE_BACK)
+		_refresh_editor_preview()
+		return
+
 	if item == null or item.id.is_empty():
 		hide()
+		return
+	if _sprite == null:
 		return
 	_sprite.texture = item.icon
 	var player := get_tree().get_first_node_in_group(&"player") as Player
@@ -29,6 +46,26 @@ func _ready() -> void:
 	idle_float.tween_property(_sprite, ^"position:y", rest_y, IDLE_FLOAT_HALF_DURATION)
 
 
+func _get_preview_item() -> InventoryItem:
+	return item
+
+
+func _refresh_editor_preview() -> void:
+	var preview_item := _get_preview_item()
+	if preview_item != _preview_item:
+		if _preview_item != null:
+			_preview_item.changed.disconnect(_update_preview_texture)
+		_preview_item = preview_item
+		if _preview_item != null:
+			_preview_item.changed.connect(_update_preview_texture)
+	_update_preview_texture()
+
+
+func _update_preview_texture() -> void:
+	if is_instance_valid(_sprite):
+		_sprite.texture = _preview_item.icon if _preview_item != null else null
+
+
 func get_interaction_text(_player: Node2D = null) -> String:
 	if item == null:
 		return interaction_text
@@ -36,7 +73,7 @@ func get_interaction_text(_player: Node2D = null) -> String:
 
 
 func is_interactable() -> bool:
-	return super.is_interactable() and item != null and not item.id.is_empty()
+	return super.is_interactable() and is_visible_in_tree() and item != null and not item.id.is_empty()
 
 
 func interact(body: Node2D) -> void:

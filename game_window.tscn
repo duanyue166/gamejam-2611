@@ -1,10 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://main.tscn" id="1_main"]
+[ext_resource type="Script" path="res://game_window.gd" id="1_window"]
+[ext_resource type="Texture2D" uid="uid://bi5ol4cvkfuti" path="res://assets/加载-透明底.png" id="2_splash"]
 
 [node name="GameWindow" type="SubViewportContainer"]
 process_mode = 3
 mouse_filter = 1
+script = ExtResource("1_window")
 
 [node name="GameViewport" type="SubViewport" parent="."]
 process_mode = 1
@@ -12,5 +14,28 @@ audio_listener_enable_2d = true
 size = Vector2i(1920, 1080)
 size_2d_override = Vector2i(1920, 1080)
 size_2d_override_stretch = true
+gui_disable_input = true
 
-[node name="Main" parent="GameViewport" instance=ExtResource("1_main")]
+[node name="Startup" type="CanvasLayer" parent="."]
+layer = 1
+
+[node name="Composite" type="CanvasGroup" parent="Startup"]
+
+[node name="Background" type="ColorRect" parent="Startup/Composite"]
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Artwork" type="TextureRect" parent="Startup/Composite/Background"]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.94, 0.94)
+pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 2
+texture = ExtResource("2_splash")
+expand_mode = 1
+stretch_mode = 5

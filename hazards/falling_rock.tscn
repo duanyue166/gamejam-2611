@@ -1,27 +1,27 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cv5xptj31qc8d"]
 
-[ext_resource type="Script" path="res://hazards/falling_rock.gd" id="1_fall"]
-[ext_resource type="PackedScene" path="res://hazards/rock_visual.tscn" id="2_visual"]
+[ext_resource type="Script" uid="uid://j18e5a046abr" path="res://hazards/falling_rock.gd" id="1_fall"]
+[ext_resource type="Texture2D" uid="uid://0guwd13th3vc" path="res://assets/场景物件/滚石.png" id="2_visual"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_rock"]
 radius = 48.0
 
-[node name="FallingRock" type="CharacterBody2D"]
+[node name="FallingRock" type="CharacterBody2D" unique_id=1486284480]
 collision_layer = 0
-collision_mask = 1
 script = ExtResource("1_fall")
 
-[node name="RockVisual" parent="." instance=ExtResource("2_visual")]
-scale = Vector2(0.75, 0.75)
+[node name="RockVisual" type="Sprite2D" parent="." unique_id=1175182947]
+scale = Vector2(0.255, 0.255)
+texture = ExtResource("2_visual")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2074538596]
 shape = SubResource("CircleShape2D_rock")
 
-[node name="Hitbox" type="Area2D" parent="."]
+[node name="Hitbox" type="Area2D" parent="." unique_id=2012578983]
 collision_layer = 260
 collision_mask = 0
 monitoring = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox"]
-disabled = true
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1606853409]
 shape = SubResource("CircleShape2D_rock")
+disabled = true

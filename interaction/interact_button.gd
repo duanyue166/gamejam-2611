@@ -20,7 +20,7 @@ var _has_finished := false
 var _handle_tween: Tween
 var _hold_start_rotation := 0.0
 
-@onready var _handle: Sprite2D = $Handle
+@onready var _handle: Sprite2D = $Visual/Handle
 @onready var _rest_rotation: float = _handle.rotation_degrees
 
 

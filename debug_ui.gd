@@ -6,6 +6,8 @@ signal ball_placement_requested(viewport_position: Vector2, collision_layer: int
 signal reload_stage_requested
 signal respawn_requested
 
+enum ItemGrant { RELICS, SWORD, KEY }
+
 const CAMERA_ZOOM_STEP := 1.2
 const CAMERA_ZOOM_MIN := 0.05
 const CAMERA_ZOOM_MAX := 8.0
@@ -27,6 +29,7 @@ const CameraEventSceneEdits := preload("res://camera/camera_event_scene_edits.gd
 @onready var teleport_button: Button = %TeleportButton
 @onready var reload_button: Button = %ReloadButton
 @onready var respawn_button: Button = %RespawnButton
+@onready var grant_items_button: MenuButton = %GrantItemsButton
 @onready var move_button: Button = %MoveButton
 @onready var collision_shapes: CheckBox = %CollisionShapes
 @onready var camera_button: Button = %CameraButton
@@ -56,6 +59,11 @@ func _ready() -> void:
 	teleport_button.pressed.connect(_on_teleport_pressed)
 	reload_button.pressed.connect(reload_stage_requested.emit)
 	respawn_button.pressed.connect(respawn_requested.emit)
+	var item_menu := grant_items_button.get_popup()
+	item_menu.add_item("三件遗物", ItemGrant.RELICS)
+	item_menu.add_item(Player.INVENTORY_ITEMS[Player.SWORD_ITEM_ID].get_display_name(), ItemGrant.SWORD)
+	item_menu.add_item(Player.INVENTORY_ITEMS["key_forest_02a"].get_display_name(), ItemGrant.KEY)
+	item_menu.id_pressed.connect(_on_grant_items_pressed)
 	move_button.toggled.connect(_set_picking_position)
 	if OS.is_debug_build():
 		collision_shapes.set_pressed_no_signal(get_tree().debug_collisions_hint)
@@ -158,6 +166,7 @@ func set_stage_actions(can_control_scene: bool, can_restart: bool) -> void:
 	quick_actions.visible = can_restart
 	spawn_picker.disabled = not can_control_scene or spawn_picker.item_count == 0
 	teleport_button.disabled = spawn_picker.disabled
+	grant_items_button.disabled = not can_control_scene or not player is Player
 	move_button.disabled = not can_control_scene
 	camera_button.disabled = not can_control_scene
 	camera_tools.disabled = not can_control_scene or not CameraEventSceneEdits.can_save(_editing_stage)
@@ -168,6 +177,19 @@ func set_stage_actions(can_control_scene: bool, can_restart: bool) -> void:
 		_close_camera_event_editor()
 		_cancel_pending_scene_click()
 		camera_button.button_pressed = false
+
+func _on_grant_items_pressed(id: int) -> void:
+	var target := player as Player
+	if grant_items_button.disabled or not is_instance_valid(target):
+		return
+	match id:
+		ItemGrant.RELICS:
+			for item_id in CurseQuest.INGREDIENTS_BY_ID:
+				target.add_item(Player.INVENTORY_ITEMS[item_id])
+		ItemGrant.SWORD:
+			target.add_item(Player.INVENTORY_ITEMS[Player.SWORD_ITEM_ID])
+		ItemGrant.KEY:
+			target.add_item(Player.INVENTORY_ITEMS["key_forest_02a"])
 
 func set_camera_event_stage(stage: StageTemplate, camera: CameraController) -> void:
 	_close_camera_event_editor()

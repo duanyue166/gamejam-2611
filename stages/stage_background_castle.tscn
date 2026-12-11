@@ -3,9 +3,11 @@
 [ext_resource type="Texture2D" uid="uid://827gwitd4xnt" path="res://assets/地图/王宫/背景/背景.png" id="1_v6v7i"]
 [ext_resource type="Texture2D" uid="uid://iwe70h202st3" path="res://assets/地图/王宫/背景/远景1.png" id="2_g66ra"]
 [ext_resource type="Texture2D" uid="uid://b6mrjlnxlilvt" path="res://assets/地图/王宫/背景/远景2.png" id="3_qglcp"]
+[ext_resource type="Script" uid="uid://dg6khic80er54" path="res://camera/parallax_background.gd" id="98_parallax_background"]
 
 [node name="StageBackgroundCastle" type="CanvasLayer" unique_id=1776968528]
 layer = -10
+script = ExtResource("98_parallax_background")
 
 [node name="Static" type="TextureRect" parent="." unique_id=37092930]
 anchors_preset = 15

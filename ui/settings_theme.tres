@@ -1,0 +1,75 @@
+[gd_resource type="Theme" format=3 uid="uid://i44sebmc55no"]
+
+[ext_resource type="Texture2D" uid="uid://b8b4eoae7lsym" path="res://ui/textures/settings_option_off.png" id="1_off"]
+[ext_resource type="Texture2D" uid="uid://dyraq03am3e2y" path="res://ui/textures/settings_option_on.png" id="2_on"]
+[ext_resource type="Texture2D" uid="uid://bgfbxf06k2cfx" path="res://ui/textures/settings_slider_grabber.png" id="3_grabber"]
+[ext_resource type="Texture2D" uid="uid://dynetlts5rvpv" path="res://assets/UI相关/设置界面/滑条底图.png" id="4_track"]
+[ext_resource type="Texture2D" uid="uid://3d50wwnvg7ro" path="res://assets/UI相关/设置界面/滑条.png" id="5_fill"]
+[ext_resource type="FontFile" uid="uid://cfu0kgh6sug0p" path="res://assets/UI相关/其他/字体包/HYPixel11pxU-2.ttf" id="6_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_option"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_focus"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.53, 0.18, 0.13, 0.95)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+bg_color = Color(0.38, 0.19, 0.11, 0.08)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fill"]
+content_margin_left = 0.0
+content_margin_top = 11.0
+content_margin_right = 0.0
+content_margin_bottom = 11.0
+texture = ExtResource("5_fill")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fill_hover"]
+content_margin_left = 0.0
+content_margin_top = 11.0
+content_margin_right = 0.0
+content_margin_bottom = 11.0
+texture = ExtResource("5_fill")
+modulate_color = Color(1.11, 1.11, 1.11, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_track"]
+content_margin_left = 0.0
+content_margin_top = 11.0
+content_margin_right = 0.0
+content_margin_bottom = 11.0
+texture = ExtResource("4_track")
+
+[resource]
+CheckBox/icons/checked = ExtResource("2_on")
+CheckBox/icons/checked_disabled = ExtResource("2_on")
+CheckBox/icons/radio_checked = ExtResource("2_on")
+CheckBox/icons/radio_checked_disabled = ExtResource("2_on")
+CheckBox/icons/radio_unchecked = ExtResource("1_off")
+CheckBox/icons/radio_unchecked_disabled = ExtResource("1_off")
+CheckBox/icons/unchecked = ExtResource("1_off")
+CheckBox/icons/unchecked_disabled = ExtResource("1_off")
+CheckBox/styles/disabled = SubResource("StyleBoxEmpty_option")
+CheckBox/styles/focus = SubResource("StyleBoxFlat_focus")
+CheckBox/styles/hover = SubResource("StyleBoxFlat_hover")
+CheckBox/styles/hover_pressed = SubResource("StyleBoxFlat_hover")
+CheckBox/styles/normal = SubResource("StyleBoxEmpty_option")
+CheckBox/styles/pressed = SubResource("StyleBoxEmpty_option")
+HSlider/icons/grabber = ExtResource("3_grabber")
+HSlider/icons/grabber_highlight = ExtResource("3_grabber")
+HSlider/styles/grabber_area = SubResource("StyleBoxTexture_fill")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxTexture_fill_hover")
+HSlider/styles/slider = SubResource("StyleBoxTexture_track")
+Label/colors/font_color = Color(0.29, 0.25, 0.22, 1)
+Label/font_sizes/font_size = 44
+Label/fonts/font = ExtResource("6_font")

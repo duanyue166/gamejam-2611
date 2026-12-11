@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dt0acnut7n1w"]
 
+[ext_resource type="Script" path="res://camera/parallax_background.gd" id="98_parallax_background"]
 [ext_resource type="TileSet" uid="uid://dg2rt6g3a62v0" path="res://resources/tileset/debug_tileset_2x.tres" id="1_n7jfu"]
 [ext_resource type="Script" uid="uid://dwkvmgsayqeyg" path="res://stages/StageTemplate.gd" id="1_onjlo"]
 [ext_resource type="Resource" uid="uid://cdd27wf4t2465" path="res://camera/default_camera_profile.tres" id="2_4l5rm"]
@@ -64,5 +65,6 @@ tile_set = ExtResource("12_water")
 
 [node name="StageBackground" type="CanvasLayer" parent="." unique_id=1088717938]
 layer = -6
+script = ExtResource("98_parallax_background")
 
 [node name="Events" type="Node2D" parent="." unique_id=1730696156]

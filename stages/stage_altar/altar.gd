@@ -11,10 +11,12 @@ const GUARDIAN_HUD_RANGE := 1500.0
 @onready var arena: CameraEventTrigger = $CameraEvents/ArenaCamera
 @onready var _guardian_spawn: Marker2D = $GuardianSpawn
 @onready var _guardian_status: Label = $FightHUD/GuardianStatus
-@onready var _arena_entrance: StageExit = $StageExits/Enter
+@onready var _arena_exit: StageExit = $StageExits/Leave
+@onready var animation_player: AnimationPlayer = %AnimationPlayer
 
 var _player: Player
 var _guardian: AltarGuardian
+var _guardian_battle_started := false
 var _guardian_defeated := false
 var _won := false
 var _playing_boss_bgm := false
@@ -37,7 +39,8 @@ func on_enter(player: Player) -> void:
 
 func _process(_delta: float) -> void:
 	_guardian_status.visible = (
-		not _guardian_defeated and is_instance_valid(_player) and is_instance_valid(_guardian)
+		_guardian_battle_started and not _guardian_defeated
+		and is_instance_valid(_player) and is_instance_valid(_guardian)
 		and _player.global_position.distance_squared_to(_guardian.global_position) <= GUARDIAN_HUD_RANGE ** 2
 	)
 	_update_arena_state()
@@ -51,13 +54,21 @@ func _spawn_guardian() -> void:
 		_guardian.queue_free()
 	_guardian = GUARDIAN_SCENE.instantiate() as AltarGuardian
 	_guardian.position = get_actor_container().to_local(_guardian_spawn.global_position)
+	_guardian.battle_active = _guardian_battle_started
 	_guardian.starts_facing_right = true
 	_guardian.chase_speed_ratio = 0.58
 	_guardian.rewind_opening_duration = 1.5
 	_guardian.health_changed.connect(_show_guardian_health)
 	_guardian.defeated.connect(_on_guardian_defeated)
+	_guardian.z_index = -1
 	get_actor_container().add_child(_guardian)
 	_show_guardian_health(_guardian.hurtbox.health, _guardian.hurtbox.max_health)
+
+
+func start_guardian_battle() -> void:
+	_guardian_battle_started = true
+	if is_instance_valid(_guardian):
+		_guardian.battle_active = true
 
 
 func _show_guardian_health(hp: int, maximum: int) -> void:
@@ -68,8 +79,7 @@ func _on_guardian_defeated() -> void:
 	_guardian_defeated = true
 	CurseQuest.mark_altar_guardian_defeated()
 	_guardian_status.hide()
-	_arena_entrance.target_stage_path = scene_file_path
-	_arena_entrance.show()
+	$StoneGate2.start_opening()
 
 
 func _update_arena_state() -> void:
@@ -94,7 +104,7 @@ func _phase_changed(_index: int, phase: RoomPhase) -> void:
 	_show_health(knight.health, Knight.MAX_HEALTH, knight.profile.phase, phase.get("hint"))
 	if is_instance_valid(_player) and arena.contains_point(_player.global_position):
 		_player.global_position = $SpawnPoints/BossRoom.global_position
-		_player.reset_for_spawn()
+		_player.reset_for_spawn(true)
 
 
 func _show_health(hp: int, maximum: int, phase: int, hint: String) -> void:
@@ -115,5 +125,19 @@ func _complete() -> void:
 	_update_arena_state()
 	health_bar.hide()
 	status.text = "骑士已被击败　·　向右离开祭坛战场"
-	$StageExits/Leave.target_stage_path = scene_file_path
-	$StageExits/Leave.show()
+	_arena_exit.target_stage_path = scene_file_path
+	_arena_exit.show()
+
+func play_comp() -> void:
+	if is_instance_valid(_player):
+		for item_id in CurseQuest.INGREDIENTS_BY_ID:
+			_player.remove_item(StringName(item_id))
+	animation_player.play("comp")
+	
+func play_rock_out() -> void:
+	animation_player.play("rock_out")
+	_guardian.z_index = 0
+	
+func play_pick_up() -> void:
+	animation_player.play("pick_up")
+	

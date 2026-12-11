@@ -5,29 +5,16 @@ extends ProximityDialogueCharacter
 const BLINK_INSERT_FRAME := 2
 const FIRST_MEETING := preload("res://resources/dialogue/story/dialogues/p10.tres")
 const MATERIALS_COMPLETE := preload("res://resources/dialogue/story/dialogues/p12.tres")
-const ALTAR_HINTS: Array[DialogueData] = [
-	preload("res://resources/dialogue/story/dialogues/w07.tres"),
-	preload("res://resources/dialogue/story/dialogues/w08.tres"),
-]
-const MATERIAL_TOPICS := {
-	CurseQuest.Ingredient.NECROMANCY_STONE: [
-		preload("res://resources/dialogue/story/dialogues/w01.tres"),
-		preload("res://resources/dialogue/story/dialogues/w02.tres"),
-	],
-	CurseQuest.Ingredient.GHOST_FACE_FLOWER: [
-		preload("res://resources/dialogue/story/dialogues/w03.tres"),
-		preload("res://resources/dialogue/story/dialogues/w04.tres"),
-	],
-	CurseQuest.Ingredient.DRAGON_FANG: [
-		preload("res://resources/dialogue/story/dialogues/w05.tres"),
-		preload("res://resources/dialogue/story/dialogues/w06.tres"),
-	],
+const ALTAR_REMINDER := preload("res://resources/dialogue/story/dialogues/w08.tres")
+const WITCH_SPEAKER := preload("res://resources/dialogue/story/characters/女巫.tres")
+const MATERIAL_HINTS: Dictionary[CurseQuest.Ingredient, DialogueData] = {
+	CurseQuest.Ingredient.NECROMANCY_STONE: preload("res://resources/dialogue/story/dialogues/w01.tres"),
+	CurseQuest.Ingredient.GHOST_FACE_FLOWER: preload("res://resources/dialogue/story/dialogues/w03.tres"),
+	CurseQuest.Ingredient.DRAGON_FANG: preload("res://resources/dialogue/story/dialogues/w05.tres"),
 }
 
 @onready var _sprite: AnimatedSprite2D = $Visual/AnimatedSprite2D
 @onready var _blink_timer: Timer = $BlinkTimer
-
-var _topic_index := 0
 
 
 func _ready() -> void:
@@ -55,28 +42,27 @@ func _on_sprite_animation_finished() -> void:
 		_sprite.set_frame_and_progress(BLINK_INSERT_FRAME, 0.0)
 
 
-func mark_finished(played_dialogue: DialogueData) -> void:
-	if played_dialogue == FIRST_MEETING:
-		CurseQuest.met_witch = true
-		CurseQuest.objective_changed.emit(CurseQuest.get_objective_text())
-	elif played_dialogue == MATERIALS_COMPLETE:
-		CurseQuest.heard_altar_instructions = true
-		CurseQuest.objective_changed.emit(CurseQuest.get_objective_text())
-		_topic_index = 0
-	else:
-		var topic_count := MATERIAL_TOPICS.size()
-		if not CurseQuest.has_all_ingredients():
-			topic_count += ALTAR_HINTS.size()
-		_topic_index = (_topic_index + 1) % topic_count
-
-
 func _get_dialogue() -> DialogueData:
 	if not CurseQuest.met_witch:
 		return FIRST_MEETING
-	if CurseQuest.has_all_ingredients() and not CurseQuest.heard_altar_instructions:
-		return MATERIALS_COMPLETE
-	if _topic_index >= MATERIAL_TOPICS.size():
-		return ALTAR_HINTS[_topic_index - MATERIAL_TOPICS.size()]
-	var ingredient: CurseQuest.Ingredient = MATERIAL_TOPICS.keys()[_topic_index]
-	var topics: Array = MATERIAL_TOPICS[ingredient]
-	return topics[1] if CurseQuest.has_ingredient(ingredient) else topics[0]
+	var missing_ingredients := CurseQuest.get_missing_ingredients()
+	if missing_ingredients.is_empty():
+		return ALTAR_REMINDER if CurseQuest.heard_altar_instructions else MATERIALS_COMPLETE
+	return _make_material_hints(missing_ingredients)
+
+
+func _make_material_hints(missing_ingredients: Array[CurseQuest.Ingredient]) -> DialogueData:
+	var hints := DialogueData.new()
+	hints.id = &"witch_material_hints"
+	var summary := DialogueLine.new()
+	summary.speaker = WITCH_SPEAKER
+	summary.portrait_id = &"普通2"
+	summary.portrait_side = DialogueLine.PortraitSide.RIGHT
+	hints.lines.append(summary)
+
+	var missing_names: Array[String] = []
+	for ingredient in missing_ingredients:
+		missing_names.append(CurseQuest.get_ingredient_name(ingredient))
+		hints.lines.append_array(MATERIAL_HINTS[ingredient].lines)
+	summary.text = "你还缺少%s。" % "、".join(missing_names)
+	return hints

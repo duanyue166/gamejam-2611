@@ -1,24 +1,17 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://bx64v23pyjkkb"]
 
-[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
-[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_1"]
+[ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" uid="uid://quusx6mnumrp" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_1"]
 
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
 speaker = ExtResource("speaker_1")
-text = "……刚才这里有这么大一块石头吗？"
+text = "这条路被这么大的石头挡住了吗？"
 portrait_id = &"默认5"
-portrait_side = 0
-
-[sub_resource type="Resource" id="DialogueLine_2"]
-script = ExtResource("line")
-speaker = ExtResource("speaker_1")
-text = "啧，那女巫可没说还有这个！"
-portrait_id = &"指人3"
-portrait_side = 0
+portrait_side = 1
 
 [resource]
 script = ExtResource("dialogue")
 id = &"p14"
-lines = Array[ExtResource("line")]([SubResource("DialogueLine_1"), SubResource("DialogueLine_2")])
+lines = Array[ExtResource("line")]([SubResource("DialogueLine_1")])

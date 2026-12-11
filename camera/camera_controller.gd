@@ -1,6 +1,8 @@
 class_name CameraController
 extends Camera2D
 
+signal background_pause_changed(paused: bool)
+
 const DEFAULT_PROFILE := preload("res://camera/default_camera_profile.tres")
 const MIN_ZOOM := Vector2(0.001, 0.001)
 
@@ -19,6 +21,7 @@ var _subject: Node2D
 var _triggers: Array[CameraEventTrigger] = []
 var _active_triggers: Array[CameraEventTrigger] = []
 var _event_overrides: Dictionary[Node, CameraEventTrigger] = {}
+var _background_pause_owners: Dictionary[Node, bool] = {}
 var _base_profile: CameraProfile = DEFAULT_PROFILE
 var _base_bounds: Rect2
 var _base_fixed_point: Node2D
@@ -62,6 +65,9 @@ func clear_stage() -> void:
 	_triggers.clear()
 	_active_triggers.clear()
 	_event_overrides.clear()
+	if is_background_paused():
+		_background_pause_owners.clear()
+		_resume_background()
 	_view = null
 	_target = null
 	_fixed_point = null
@@ -87,6 +93,28 @@ func clear_event_override(source: Node) -> void:
 	if _event_overrides.erase(source):
 		_update_active_triggers()
 		_refresh_view()
+
+
+func is_background_paused() -> bool:
+	return not _background_pause_owners.is_empty()
+
+
+func set_background_paused(source: Node, paused: bool) -> void:
+	var was_paused := is_background_paused()
+	if paused:
+		_background_pause_owners[source] = true
+	elif not _background_pause_owners.erase(source):
+		return
+	if not was_paused:
+		background_pause_changed.emit(true)
+	elif not is_background_paused():
+		_resume_background()
+
+
+func _resume_background() -> void:
+	background_pause_changed.emit(false)
+	if is_inside_tree():
+		force_update_scroll()
 
 
 ## Set the base camera instruction for this stage. Active zones can override its fields.

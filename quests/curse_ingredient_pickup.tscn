@@ -1,23 +1,20 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c4idypgq2ef13"]
 
-[ext_resource type="Script" path="res://quests/curse_ingredient_pickup.gd" id="1_pickup"]
-[ext_resource type="Texture2D" path="res://assets/test/characters/curse_ingredients.png" id="2_ingredients"]
+[ext_resource type="Script" uid="uid://c1svye88ms6ga" path="res://quests/curse_ingredient_pickup.gd" id="1_pickup"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
 radius = 24.0
 
-[node name="CurseIngredientPickup" type="Area2D"]
+[node name="CurseIngredientPickup" type="Area2D" unique_id=99998509]
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("1_pickup")
 interaction_text = "拾取"
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1779375081]
 texture_filter = 1
 scale = Vector2(2, 2)
-texture = ExtResource("2_ingredients")
-hframes = 3
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1658374170]
 shape = SubResource("CircleShape2D_pickup")

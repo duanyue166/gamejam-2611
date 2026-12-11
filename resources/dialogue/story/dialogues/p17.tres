@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://cdc7gt10m311p"]
 
-[ext_resource type="Script" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
-[ext_resource type="Script" path="res://resources/dialogue/dialogue_line.gd" id="line"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/骑士.tres" id="speaker_1"]
-[ext_resource type="Resource" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_2"]
+[ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" uid="uid://bgtq5tnn4v3su" path="res://resources/dialogue/story/characters/骑士.tres" id="speaker_1"]
+[ext_resource type="Resource" uid="uid://quusx6mnumrp" path="res://resources/dialogue/story/characters/魔王.tres" id="speaker_2"]
 
 [sub_resource type="Resource" id="DialogueLine_1"]
 script = ExtResource("line")
@@ -17,7 +17,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "够了！本王已经等你很久了！"
 portrait_id = &"抱胸6"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_3"]
 script = ExtResource("line")
@@ -31,7 +30,6 @@ script = ExtResource("line")
 speaker = ExtResource("speaker_2")
 text = "拔剑吧！这次本王绝不会输！"
 portrait_id = &"指人2"
-portrait_side = 0
 
 [sub_resource type="Resource" id="DialogueLine_5"]
 script = ExtResource("line")

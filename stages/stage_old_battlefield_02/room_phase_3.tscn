@@ -11,7 +11,7 @@
 [ext_resource type="Script" uid="uid://qgo5sdckw7uw" path="res://mechanisms/rhythm_controller.gd" id="12_1lgql"]
 [ext_resource type="PackedScene" path="res://interaction/pickup.tscn" id="12_l7ss7"]
 [ext_resource type="Script" uid="uid://cgtd3elevn4iv" path="res://mechanisms/rhythm_emitter.gd" id="13_l7ss7"]
-[ext_resource type="Resource" uid="uid://cidukfh0m47ye" path="res://resources/items/dragon_fang.tres" id="13_p3fwf"]
+[ext_resource type="Resource" path="res://resources/items/necromancy_stone.tres" id="13_p3fwf"]
 [ext_resource type="TileSet" uid="uid://h45sbh2sj6bt" path="res://resources/tileset/floating_platforms.tres" id="platform_art"]
 [ext_resource type="TileSet" uid="uid://cqldgglw3jv8d" path="res://resources/tileset/terrain.tres" id="terrain_art"]
 
@@ -49,10 +49,6 @@ visible = false
 enabled = false
 tile_set = ExtResource("3_heynx")
 
-[node name="Timer" type="Timer" parent="."]
-wait_time = 5.0
-autostart = true
-
 [node name="Volley" type="Node2D" parent="." unique_id=113612031]
 position = Vector2(1536, -1536)
 script = ExtResource("6_l7ss7")
@@ -62,6 +58,8 @@ position = Vector2(-1440, 768)
 projectile_template = NodePath("ArrowProjectile")
 projectile_speed = 800.0
 projectile_lifetime = 4.0
+allow_no_target = true
+sight_range = 3000.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher" unique_id=1695144124 instance=ExtResource("5_tcm6r")]
 
@@ -70,6 +68,8 @@ position = Vector2(-1440, 0)
 projectile_template = NodePath("ArrowProjectile")
 projectile_speed = 800.0
 projectile_lifetime = 4.0
+allow_no_target = true
+sight_range = 3000.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher2" unique_id=1075933105 instance=ExtResource("5_tcm6r")]
 
@@ -78,6 +78,8 @@ position = Vector2(-704, -704)
 projectile_template = NodePath("ArrowProjectile")
 projectile_speed = 800.0
 projectile_lifetime = 4.0
+allow_no_target = true
+sight_range = 3000.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher3" unique_id=198950030 instance=ExtResource("5_tcm6r")]
 
@@ -86,6 +88,8 @@ position = Vector2(656, -704)
 projectile_template = NodePath("ArrowProjectile")
 projectile_speed = 800.0
 projectile_lifetime = 4.0
+allow_no_target = true
+sight_range = 3000.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher4" unique_id=921221234 instance=ExtResource("5_tcm6r")]
 position = Vector2(2192, -2232)
@@ -95,6 +99,8 @@ position = Vector2(1384, 16)
 projectile_template = NodePath("ArrowProjectile")
 projectile_speed = 800.0
 projectile_lifetime = 4.0
+allow_no_target = true
+sight_range = 3000.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher5" unique_id=699546482 instance=ExtResource("5_tcm6r")]
 
@@ -103,6 +109,8 @@ position = Vector2(1384, 784)
 projectile_template = NodePath("ArrowProjectile")
 projectile_speed = 800.0
 projectile_lifetime = 4.0
+allow_no_target = true
+sight_range = 3000.0
 
 [node name="ArrowProjectile" parent="Volley/HomingProjectileLauncher6" unique_id=1071212227 instance=ExtResource("5_tcm6r")]
 
@@ -238,9 +246,21 @@ platform_piece = 2
 position = Vector2(2344, -1856)
 item = ExtResource("13_p3fwf")
 
-[connection signal="timeout" from="Timer" to="Volley" method="blast"]
+[node name="RhythmController2" type="Node" parent="." unique_id=1594271862 node_paths=PackedStringArray("beat_0/emitter")]
+script = ExtResource("12_1lgql")
+period = 4.0
+entry_count = 1
+beat_0/emitter = NodePath("RhythmEmitter")
+beat_0/time_offset = 1.0
+beat_0/one_shot = false
+metadata/_custom_type_script = "uid://qgo5sdckw7uw"
+
+[node name="RhythmEmitter" type="Node" parent="RhythmController2" unique_id=314969194]
+script = ExtResource("13_l7ss7")
+metadata/_custom_type_script = "uid://cgtd3elevn4iv"
+
 [connection signal="triggered" from="RhythmController/PlatformMoveOn" to="ToBeVanished/Swing/MovingPlatform" method="move_on"]
 [connection signal="triggered" from="RhythmController/PlatformMoveBack" to="ToBeVanished/Swing/MovingPlatform" method="move_back"]
+[connection signal="picked_up" from="Pickup" to="Volley" method="stop_and_clear_projectiles"]
 [connection signal="picked_up" from="Pickup" to="." method="finished"]
-[connection signal="picked_up" from="Pickup" to="Timer" method="stop"]
-[connection signal="picked_up" from="Pickup" to="Volley" method="disable_launchers"]
+[connection signal="triggered" from="RhythmController2/RhythmEmitter" to="Volley" method="blast"]

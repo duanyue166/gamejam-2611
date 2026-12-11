@@ -4,11 +4,11 @@ extends CharacterBody2D
 signal health_changed(current: int, maximum: int)
 signal defeated
 
-enum State { IDLE, APPROACH, DESCEND, RETREAT, WANDER, GUARD, WINDUP, STRIKE, RECOVERY, THINK, DODGE, STUNNED, TRANSITION, DEAD }
+enum State { IDLE, APPROACH, DESCEND, RETREAT, WANDER, WINDUP, STRIKE, RECOVERY, THINK, DODGE, STUNNED, TRANSITION, DEAD }
 
 const MAX_HEALTH := 6
 const HURT_COLOR := Color(1.0, 0.10, 0.08)
-const GUARD_COLOR := Color(1.0, 0.82, 0.35)
+const DODGE_COLOR := Color(0.55, 0.84, 1.0)
 
 @export var debug_control_enabled := false
 @export var starts_facing_right := true
@@ -21,6 +21,7 @@ const GUARD_COLOR := Color(1.0, 0.82, 0.35)
 @onready var _hit_material := sprite.material as ShaderMaterial
 @onready var _sprite_offset := sprite.position
 @onready var _blade: Area2D = $AttackArea
+@onready var _blade_offset := _blade.position
 @onready var _polygon: CollisionPolygon2D = $AttackArea/CollisionPolygon2D
 @onready var _animation: AnimationPlayer = $AnimationPlayer
 @onready var _launcher: HomingProjectileLauncher = $Launcher
@@ -35,19 +36,19 @@ var attack_cooldown := 0.0
 var dodge_cooldown := 0.0
 var retreat_cooldown := 0.0
 var ranged_cooldown := 0.0
-var guard_cooldown := 0.0
 var hit_target := false
 var ranged := false
 var _shot_fired := false
 var _checked_cancel := false
 var _retreat_after_stun := false
+var _hurt_invulnerability_left := 0.0
 var _lunge_left := 0.0
 var _jump_target_x := INF
 var _active_swing := 0
 var _descent_landing := Vector2.ZERO
 var _descent_start_y := 0.0
-var _parried := false
-var _riposte := false
+var _dodge_needs_lane := false
+var _dodge_distance_left := 0.0
 var _flash_tween: Tween
 var _home: Vector2
 ## Set by the encounter. Standalone instances use the perception range alone.
@@ -69,18 +70,30 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if state in [State.DEAD, State.TRANSITION]:
 		return
-	time_left -= delta
+	if state != State.DODGE:
+		time_left -= delta
+	_hurt_invulnerability_left = maxf(0.0, _hurt_invulnerability_left - delta)
 	attack_cooldown = maxf(0, attack_cooldown - delta)
 	retreat_cooldown = maxf(0, retreat_cooldown - delta)
 	dodge_cooldown = maxf(0, dodge_cooldown - delta)
 	ranged_cooldown = maxf(0, ranged_cooldown - delta)
-	guard_cooldown = maxf(0, guard_cooldown - delta)
 	var grounded := is_on_floor()
 	velocity.x = 0.0
 	if not grounded:
 		velocity += get_gravity() * gravity_scale * delta
 	brain.observe(delta)
-	if debug_control_enabled:
+	if not brain.ai_enabled:
+		if state == State.STUNNED and _stun_finished():
+			wait_and_watch(0.0)
+	elif grounded and not debug_control_enabled and brain.should_evade_projectile():
+		_close_blade()
+		hit_target = false
+		_jump_target_x = INF
+		velocity.y = jump_velocity
+		wait_and_watch(profile.action_interval)
+	elif state == State.DODGE:
+		_step_dodge(delta)
+	elif debug_control_enabled:
 		_manual_step()
 	else:
 		_ai_step(delta)
@@ -96,6 +109,16 @@ func _physics_process(delta: float) -> void:
 		wait_and_watch(profile.action_interval)
 
 
+func stop_ai_action() -> void:
+	if state in [State.DEAD, State.TRANSITION, State.STUNNED]:
+		return
+	_close_blade()
+	hit_target = false
+	_jump_target_x = INF
+	velocity.x = 0.0
+	wait_and_watch(0.0)
+
+
 func begin_event_control() -> bool:
 	if state in [State.DEAD, State.TRANSITION]:
 		return false
@@ -103,6 +126,13 @@ func begin_event_control() -> bool:
 	_jump_target_x = INF
 	wait_and_watch(0.0)
 	return true
+
+
+func settle_after_defeat(delta: float) -> void:
+	if is_on_floor():
+		return
+	velocity.y = maxf(0.0, velocity.y) + get_gravity().y * gravity_scale * delta
+	move_and_slide()
 
 
 func step_event_movement(destination: Vector2, speed: float, allow_jump: bool, delta: float) -> bool:
@@ -123,9 +153,6 @@ func step_event_movement(destination: Vector2, speed: float, allow_jump: bool, d
 
 
 func _manual_step() -> void:
-	if state == State.GUARD:
-		_step_guard()
-		return
 	if state == State.STUNNED:
 		if _stun_finished():
 			wait_and_watch(0.0)
@@ -136,8 +163,8 @@ func _manual_step() -> void:
 	if axis != 0.0:
 		set_facing(signf(axis))
 	velocity.x = axis * move_speed
-	if is_on_floor() and guard_cooldown <= 0.0 and Input.is_action_just_pressed(&"knight_debug_guard"):
-		begin_guard()
+	if is_on_floor() and Input.is_action_just_pressed(&"knight_debug_dodge"):
+		begin_dodge(facing if axis != 0.0 else -facing)
 	elif is_on_floor() and Input.is_action_just_pressed(&"knight_debug_attack"):
 		velocity.x = 0.0
 		begin_attack(false)
@@ -146,10 +173,6 @@ func _manual_step() -> void:
 
 
 func _ai_step(delta: float) -> void:
-	if profile.guard_after_hit and hit_target and not ranged:
-		var sword_lowered := state == State.RECOVERY and sprite.frame == sprite.sprite_frames.get_frame_count(&"attack_end") - 1
-		if (sword_lowered or state == State.THINK) and brain.react_to_sword(false):
-			return
 	match state:
 		State.DESCEND:
 			var dx := _descent_landing.x - global_position.x
@@ -157,14 +180,10 @@ func _ai_step(delta: float) -> void:
 				wait_and_watch(0.0)
 			else:
 				velocity.x = clampf(dx / delta, -move_speed, move_speed)
-		State.GUARD:
-			_step_guard()
 		State.WINDUP:
-			if ranged or _riposte:
+			if ranged:
 				return
-			if brain.react_to_sword(false):
-				return
-			if not _checked_cancel and not brain.can_strike():
+			if not _checked_cancel and not brain.is_reacquiring_player() and not brain.can_strike():
 				_checked_cancel = true
 				if randf() < profile.cancel_windup:
 					wait_and_watch(profile.action_interval)
@@ -173,21 +192,12 @@ func _ai_step(delta: float) -> void:
 				var length := minf(profile.lunge_speed * delta, _lunge_left)
 				velocity.x = facing * length / delta
 				_lunge_left -= length
-		State.DODGE:
-			if time_left <= 0.0 or not brain.can_step(direction):
-				if brain.can_counter():
-					set_facing(brain.toward_player())
-					begin_attack(false)
-				else:
-					wait_and_watch(0.0)
-			else:
-				velocity.x = direction * profile.dodge_speed
 		State.STUNNED:
 			if _stun_finished():
-				if _retreat_after_stun:
+				if _retreat_after_stun and not brain.is_reacquiring_player():
 					begin_move(State.RETREAT, -brain.toward_player(), profile.retreat_distance)
 				else:
-					wait_and_watch(profile.action_interval)
+					wait_and_watch(0.0)
 		State.THINK:
 			if time_left <= 0.0:
 				brain.decide()
@@ -223,7 +233,8 @@ func set_facing(value: float) -> void:
 	facing = signf(value)
 	sprite.flip_h = facing < 0.0
 	sprite.position.x = _sprite_offset.x * facing
-	_blade.transform = Transform2D(0.0, Vector2(facing, 1), 0.0, Vector2.ZERO)
+	var mirror := Vector2(facing, 1.0)
+	_blade.transform = Transform2D(0.0, mirror, 0.0, _blade_offset * mirror)
 
 
 func begin_move(action: State, heading: float, distance: float) -> void:
@@ -253,48 +264,67 @@ func begin_descent(landing: Vector2) -> void:
 	time_left = absf(dx) / move_speed + 0.55
 
 
-func begin_guard() -> void:
-	state = State.GUARD
-	_parried = false
-	hit_target = false
-	_lunge_left = 0.0
-	velocity.x = 0.0
-	time_left = profile.guard_duration
-	guard_cooldown = profile.guard_cooldown
-	sprite.play(&"defense")
+func should_dodge_player_attack(attacker_position: Vector2) -> bool:
+	return profile.phase != 1 or (attacker_position.x - global_position.x) * facing >= 0.0
 
 
-func _step_guard() -> void:
-	if time_left > 0.0:
+func dodge_direct_attack(attacker_position: Vector2) -> void:
+	if not brain.ai_enabled or state in [State.DEAD, State.TRANSITION, State.DODGE]:
 		return
-	if _parried and not debug_control_enabled and brain.can_strike() and randf() < profile.parry_counter_chance:
-		begin_attack(false, true)
-	else:
-		wait_and_watch(profile.guard_recovery, not debug_control_enabled)
+	var away := signf(global_position.x - attacker_position.x)
+	begin_dodge(away if away != 0.0 else -facing, true)
 
 
-func begin_dodge(heading: float) -> void:
+func begin_dodge(heading: float, find_lane := false) -> void:
+	_close_blade()
 	state = State.DODGE
 	direction = heading
-	time_left = brain.dodge_distance(heading) / profile.dodge_speed
+	hit_target = false
+	_jump_target_x = INF
+	velocity.x = 0.0
+	_dodge_needs_lane = find_lane
+	_dodge_distance_left = brain.dodge_distance(heading)
+	time_left = profile.dodge_time
 	dodge_cooldown = profile.dodge_cooldown
+	sprite.stop()
 	sprite.play(&"dodge")
+	_flash(DODGE_COLOR)
 
 
-func begin_attack(shoot: bool, riposte := false) -> void:
+func _step_dodge(delta: float) -> void:
+	if time_left <= 0.0:
+		if not debug_control_enabled and brain.can_counter():
+			set_facing(brain.toward_player())
+			begin_attack(false)
+		else:
+			wait_and_watch(0.0)
+		return
+	if _dodge_needs_lane:
+		# A dodge triggered by an overlap picks its movement on the next physics tick.
+		direction = brain.dodge_heading(direction)
+		_dodge_distance_left = brain.dodge_distance(direction)
+		_dodge_needs_lane = false
+	var move_time := minf(delta, time_left)
+	time_left -= move_time
+	if _dodge_distance_left > 0.0 and (debug_control_enabled or brain.can_step(direction)):
+		var distance := minf(profile.dodge_distance * move_time / profile.dodge_time, _dodge_distance_left)
+		velocity.x = direction * distance / delta
+		_dodge_distance_left -= distance
+
+
+func begin_attack(shoot: bool) -> void:
 	state = State.WINDUP
 	ranged = shoot
 	hit_target = false
 	_shot_fired = false
 	_checked_cancel = false
-	_riposte = riposte
 	_active_swing += 1
 	_lunge_left = 0.0
 	if shoot:
 		ranged_cooldown = profile.ranged_cooldown
 	elif not debug_control_enabled and is_instance_valid(brain.player):
 		_lunge_left = clampf(absf(brain.offset().x) - 55.0, 0.0, profile.lunge_distance)
-	sprite.play(&"attack_start", profile.riposte_windup_speed if riposte else profile.windup_speed)
+	sprite.play(&"attack_start", profile.windup_speed)
 
 
 func _on_animation_finished() -> void:
@@ -360,52 +390,51 @@ func _on_blade_area(area: Area2D) -> void:
 
 
 func take_environment_damage(amount: int, source: Node) -> void:
-	receive_hit(amount, source)
+	receive_hit(amount, source, true)
 
 
-func receive_hit(amount: int, attacker: Node) -> void:
-	if amount <= 0 or state in [State.TRANSITION, State.DEAD]:
+func receive_hit(amount: int, attacker: Node, environment_hit := false) -> void:
+	if amount <= 0 or _hurt_invulnerability_left > 0.0 or state in [State.TRANSITION, State.DEAD]:
 		return
-	var direct := attacker is Player or attacker is PlayerStone or (is_instance_valid(attacker) and attacker.is_in_group(&"stone_impact"))
-	if direct and state == State.DODGE:
+	var stone_wave := is_instance_valid(attacker) and attacker.is_in_group(&"stone_impact")
+	var player_attack := attacker is Player or attacker is PlayerStone or stone_wave
+	if profile.phase == 3:
+		if player_attack:
+			dodge_direct_attack(attacker.global_position)
+			return
+		if not is_instance_valid(attacker) or not attacker.is_in_group(&"knight_finisher"):
+			return
+	elif player_attack:
+		if attacker is Player:
+			if brain.try_dodge_sword(attacker):
+				return
+		elif should_dodge_player_attack(attacker.global_position):
+			dodge_direct_attack(attacker.global_position)
+			return
+	elif profile.phase == 1 or not environment_hit:
 		return
-	if attacker is Player and state == State.GUARD and not _parried:
-		if (attacker.global_position.x - global_position.x) * facing > 0.0:
-			_parried = true
-			time_left = profile.parry_hold
-			_flash(GUARD_COLOR)
-			# Area2D can deliver this hit while physics is flushing overlaps.
-			attacker.recoil_from_parry.call_deferred(profile.sword_recoil)
-			return
-	var minimum := 1 if direct and profile.phase == 3 else 0
-	var remaining := maxi(minimum, health - amount)
-	if remaining < health:
-		health = remaining
-		health_changed.emit(health, MAX_HEALTH)
-		_flash(HURT_COLOR)
-		sprite.stop()
-		sprite.play(&"hurt")
-	else:
-		# The last point of armour requires a trap. A sword can still interrupt a cast.
-		_flash(GUARD_COLOR)
-		if state != State.WINDUP or not ranged:
-			return
-		sprite.play(&"idle")
+	_hurt_invulnerability_left = profile.hurt_invulnerability
+	health = maxi(0, health - amount)
+	health_changed.emit(health, MAX_HEALTH)
+	_flash(HURT_COLOR)
+	sprite.stop()
+	sprite.play(&"hurt")
 	_close_blade()
 	hit_target = false
 	_jump_target_x = INF
 	velocity.x = 0.0
 	if health == 0:
 		state = State.DEAD if profile.phase == 3 else State.TRANSITION
+		_launcher.disable()
+		sprite.play(&"squat")
 		defeated.emit()
 		return
-	# Separate sword swings still deal damage during a stun. They do not reset
-	# its timer or turn an environmental punish window into a forced retreat.
-	if state == State.STUNNED and direct:
+	# A landing wave can deal damage during a stun without resetting its timer.
+	if state == State.STUNNED and stone_wave:
 		return
 	state = State.STUNNED
-	_retreat_after_stun = direct
-	time_left = profile.player_stun if direct else profile.trap_stun
+	_retreat_after_stun = stone_wave
+	time_left = profile.player_stun if player_attack else profile.trap_stun
 
 
 func _flash(color: Color) -> void:
@@ -413,7 +442,7 @@ func _flash(color: Color) -> void:
 		_flash_tween.kill()
 	_hit_material.set_shader_parameter(&"flash_color", color)
 	_hit_material.set_shader_parameter(&"flash_amount", 0.9)
-	_flash_tween = create_tween()
+	_flash_tween = sprite.create_tween()
 	_flash_tween.tween_property(_hit_material, ^"shader_parameter/flash_amount", 0.0, 0.16).set_delay(0.05)
 
 

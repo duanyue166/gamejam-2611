@@ -4,6 +4,5 @@
 
 [resource]
 script = ExtResource("1")
-frontal_guard = 0.73
-guard_cooldown = 0.98
-parry_counter_chance = 0.55
+max_safe_drop = 500.0
+ledge_search_distance = 960.0

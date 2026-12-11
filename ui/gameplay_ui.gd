@@ -17,6 +17,7 @@ const ITEM_ICON_SIZE := Vector2(76, 76)
 @onready var _inventory_frame: TextureRect = %InventoryFrame
 @onready var _objective_panel: PanelContainer = %ObjectivePanel
 @onready var _objective_label: Label = %ObjectiveLabel
+@onready var _objective_updated: ColorRect = %ObjectiveUpdated
 @onready var _animation: AnimationPlayer = $AnimationPlayer
 @onready var _health_logo_animation: AnimationPlayer = $HealthLogoAnimationPlayer
 
@@ -88,7 +89,11 @@ func set_inventory(items: Array[InventoryItem]) -> void:
 
 
 func set_objective(text: String) -> void:
+	if _objective_label.text == text:
+		return
 	_objective_label.text = text
+	_objective_updated.visible = not _objective_panel.visible
+	_objective_button.tooltip_text = "任务已更新，点击查看" if _objective_updated.visible else "查看当前任务"
 
 
 func _toggle_inventory() -> void:
@@ -99,3 +104,5 @@ func _toggle_inventory() -> void:
 
 func _toggle_objective() -> void:
 	_objective_panel.visible = not _objective_panel.visible
+	_objective_updated.hide()
+	_objective_button.tooltip_text = "查看当前任务"

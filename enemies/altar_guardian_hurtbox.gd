@@ -4,7 +4,7 @@ extends Enemy
 
 
 func take_damage(amount: int, attacker: Node = null) -> void:
-	if amount <= 0 or health <= 0:
+	if not _guardian.battle_active or amount <= 0 or health <= 0:
 		return
 	if not _guardian.can_take_back_hit(attacker):
 		_guardian.block_front_hit(attacker)

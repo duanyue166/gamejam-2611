@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="InventoryItem" format=3 uid="uid://cew4ewbqqgwtp"]
 
 [ext_resource type="Script" uid="uid://c10kyd3ovm3y" path="res://resources/items/inventory_item.gd" id="1_2lecy"]
-[ext_resource type="Texture2D" uid="uid://cfo4w7l1n7mm" path="res://assets/test/genericItem_color_155.png" id="1_v4klb"]
+[ext_resource type="Texture2D" uid="uid://q42nmuirnx42" path="res://assets/场景物件/红色钥匙.png" id="1_v4klb"]
 
 [resource]
 script = ExtResource("1_2lecy")

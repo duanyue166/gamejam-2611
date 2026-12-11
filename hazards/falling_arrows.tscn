@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bkmq8jer8li1v"]
 
-[ext_resource type="Script" path="res://hazards/falling_arrows.gd" id="1_arrows"]
+[ext_resource type="Script" uid="uid://shgqev3bisct" path="res://hazards/falling_arrows.gd" id="1_arrows"]
 
 [node name="FallingArrows" type="Node2D" unique_id=1075517213]
+scale = Vector2(4.1525426, 4.1525426)
 script = ExtResource("1_arrows")

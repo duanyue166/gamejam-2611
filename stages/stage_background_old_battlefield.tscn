@@ -7,9 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://df1ybb5y7pix8" path="res://assets/地图/旧战场/背景/中景树.png" id="5_v0bxo"]
 [ext_resource type="Texture2D" uid="uid://tbmajrshw6w3" path="res://assets/地图/旧战场/背景/前景废墟2.png" id="6_b84n7"]
 [ext_resource type="Texture2D" uid="uid://7gq5k44l12d1" path="res://assets/地图/旧战场/背景/前景废墟1.png" id="7_e6ro8"]
+[ext_resource type="Script" uid="uid://dg6khic80er54" path="res://camera/parallax_background.gd" id="98_parallax_background"]
 
 [node name="StageBackgroundOldBattlefield" type="CanvasLayer" unique_id=617386194]
 layer = -10
+script = ExtResource("98_parallax_background")
 
 [node name="Static" type="TextureRect" parent="." unique_id=1355581993]
 self_modulate = Color(0.96, 0.93, 1, 1)

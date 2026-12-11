@@ -6,8 +6,18 @@ const AVOID := 1 << 11 # Arena spikes and pressure plates.
 const BODY_RADIUS := 39.0
 const STEP_HEIGHT := 24.0
 
+## Disable to keep the knight idle while retaining physics and damage handling.
+@export var ai_enabled := true:
+	set(value):
+		if ai_enabled == value:
+			return
+		ai_enabled = value
+		if not value and is_instance_valid(knight) and knight.is_node_ready():
+			knight.stop_ai_action()
+
 @onready var knight: Knight = get_parent()
 @onready var p: KnightPhaseProfile = knight.profile
+@onready var _body_collider: CollisionShape2D = knight.get_node("CollisionShape2D")
 @onready var _terrain_exclusions: Array[RID] = [knight.get_rid()]
 
 var player: Player
@@ -18,11 +28,12 @@ var _previous := Vector2.ZERO
 var _previous_distance := 0.0
 var _measured_velocity := Vector2.ZERO
 var _closing := false
-var _saw_sword := false
+var _rear_reacquire_left := 0.0
 var _saw_slam := false
 var _saw_approach := false
-var _read_guard_approach := false
+var _sword_dodged := false
 var _noticed: Dictionary[int, bool] = {}
+var _projectile_path := SegmentShape2D.new()
 
 
 func observe(delta: float) -> void:
@@ -31,25 +42,34 @@ func observe(delta: float) -> void:
 		if player == null:
 			return
 		player.rewound.connect(_on_rewind)
+		player.attack_started.connect(_on_sword_started)
 		_previous = player.global_position
 		_previous_distance = absf(offset().x)
 	_sync_stone_platform(player.get_petrified_platform())
 	if knight.debug_control_enabled:
 		return
 	var position_now := player.global_position
+	_rear_reacquire_left = maxf(0.0, _rear_reacquire_left - delta)
+	var current_x := (position_now.x - knight.global_position.x) * knight.facing
+	if current_x > 0.0:
+		_rear_reacquire_left = 0.0
+	elif current_x < 0.0 and ai_enabled and knight.state in [Knight.State.IDLE, Knight.State.APPROACH, Knight.State.RETREAT, Knight.State.WANDER]:
+		var previous_x := (_previous.x - knight.global_position.x) * knight.facing
+		if previous_x >= 0.0:
+			var crossing_y := lerpf(_previous.y, position_now.y, previous_x / (previous_x - current_x))
+			if absf(crossing_y - knight.global_position.y) <= p.vertical_tolerance:
+				_rear_reacquire_left = 0.0
+				knight.time_left = 0.0
 	_measured_velocity = (position_now - _previous) / delta
 	var distance := absf(offset().x)
 	_closing = distance < _previous_distance
 	_previous_distance = distance
 	_previous = position_now
 	_still = _still + delta if _measured_velocity.length() <= p.still_speed else 0.0
-	if not player.is_attacking():
-		_saw_sword = false
 	if not player.is_petrified() or _measured_velocity.y <= 0:
 		_saw_slam = false
 	if not _is_approaching():
 		_saw_approach = false
-		_read_guard_approach = false
 
 
 func _on_rewind(_from: Vector2) -> void:
@@ -58,12 +78,17 @@ func _on_rewind(_from: Vector2) -> void:
 	_measured_velocity = Vector2.ZERO
 	_still = 0.0
 	_closing = false
-	_saw_sword = false
 	_saw_slam = false
 	_saw_approach = false
-	_read_guard_approach = false
-	if not knight.debug_control_enabled and knight.state in [Knight.State.IDLE, Knight.State.APPROACH, Knight.State.WANDER]:
+	if not ai_enabled or knight.debug_control_enabled:
+		return
+	_rear_reacquire_left = p.rear_reacquire_delay if offset().x * knight.facing < 0.0 else 0.0
+	if knight.state in [Knight.State.IDLE, Knight.State.APPROACH, Knight.State.RETREAT, Knight.State.WANDER]:
 		knight.wait_and_watch(0.0)
+
+
+func is_reacquiring_player() -> bool:
+	return _rear_reacquire_left > 0.0
 
 
 func offset() -> Vector2:
@@ -198,6 +223,7 @@ func _descent_on_side(heading: float) -> Vector2:
 	var chest := feet + Vector2.UP * 75.0
 	var spacing := BODY_RADIUS * 0.5
 	var lip_distance := INF
+	var gravity := knight.get_gravity().y * knight.gravity_scale
 	for i in range(1, 1 + ceili(p.ledge_search_distance / spacing)):
 		var distance := i * spacing
 		var ahead := Vector2(heading * distance, 0)
@@ -205,7 +231,8 @@ func _descent_on_side(heading: float) -> Vector2:
 			break
 		var ground := _ray(feet + ahead + Vector2.UP * 12, feet + ahead + Vector2.DOWN * p.max_safe_drop, SOLIDS)
 		if ground.is_empty():
-			break # An unverified pit is never a walking route.
+			lip_distance = minf(lip_distance, distance)
+			continue
 		var landing: Vector2 = ground.position
 		var drop := landing.y - feet.y
 		if drop < STEP_HEIGHT:
@@ -213,8 +240,9 @@ func _descent_on_side(heading: float) -> Vector2:
 				break
 			continue
 		lip_distance = minf(lip_distance, distance)
-		var air_travel := knight.move_speed * sqrt(2.0 * drop / (knight.get_gravity().y * knight.gravity_scale))
-		if distance - lip_distance > air_travel:
+		var air_travel := knight.move_speed * sqrt(2.0 * drop / gravity)
+		# The lip can be anywhere between the first missing tread and the previous probe.
+		if distance - lip_distance + spacing > air_travel:
 			break
 		# Clear the lip with the whole capsule. Check the landing surface itself,
 		# so a plate beneath the platform does not block walking along its top.
@@ -265,8 +293,10 @@ func _slam_incoming() -> bool:
 
 
 func dodge_distance(heading: float) -> float:
-	var distance := p.dodge_speed * p.dodge_time
-	if heading == toward_player():
+	if heading == 0.0:
+		return 0.0
+	var distance := p.dodge_distance
+	if is_instance_valid(player) and heading == toward_player():
 		distance = minf(distance, absf(offset().x) + BODY_RADIUS * 2.2)
 	return distance
 
@@ -280,6 +310,16 @@ func _dodge_lane(heading: float) -> bool:
 	return true
 
 
+func dodge_heading(preferred: float) -> float:
+	for heading: float in [preferred, -preferred]:
+		if _dodge_lane(heading):
+			return heading
+	for heading: float in [preferred, -preferred]:
+		if can_step(heading):
+			return heading
+	return 0.0
+
+
 func _try_dodge(toward: float) -> bool:
 	if knight.dodge_cooldown > 0.0 or p.dodge_chance <= 0.0 or randf() >= p.dodge_chance:
 		return false
@@ -290,31 +330,32 @@ func _try_dodge(toward: float) -> bool:
 	return false
 
 
-func react_to_sword(allow_dodge: bool) -> bool:
-	if _saw_sword or not _available() or not player.is_attacking():
-		return false
+func _on_sword_started() -> void:
+	_sword_dodged = false
+	if not ai_enabled or knight.debug_control_enabled or is_reacquiring_player() or not _available():
+		return
 	var toward := toward_player()
 	var d := offset()
-	if absf(d.y) > p.vertical_tolerance or player.sprite.flip_h != (toward > 0.0) or not _clear_to_target():
-		return false
-	var can_guard := absf(d.x) <= p.guard_range and toward == knight.facing and knight.guard_cooldown <= 0.0
-	var can_dodge := allow_dodge and p.dodge_chance > 0.0 and absf(d.x) <= p.dodge_range
-	if not can_guard and not can_dodge:
-		return false
-	_saw_sword = true
-	if can_guard and randf() < p.frontal_guard:
-		knight.begin_guard()
+	if absf(d.x) > p.dodge_range or absf(d.y) > p.vertical_tolerance:
+		return
+	if (not is_zero_approx(d.x) and player.sprite.flip_h != (toward > 0.0)) or not _clear_to_target():
+		return
+	try_dodge_sword(player)
+
+
+func try_dodge_sword(attacker: Player) -> bool:
+	if _sword_dodged and attacker == player and attacker.is_attacking():
 		return true
-	return can_dodge and _try_dodge(toward)
+	if not knight.should_dodge_player_attack(attacker.global_position):
+		return false
+	knight.dodge_direct_attack(attacker.global_position)
+	_sword_dodged = attacker == player and attacker.is_attacking()
+	return true
 
 
 func react() -> bool:
-	if not _available():
+	if not ai_enabled or is_reacquiring_player() or not _available():
 		return false
-	if p.phase >= 2 and _avoid_projectile():
-		return true
-	if react_to_sword(true):
-		return true
 	if p.phase == 1:
 		return false
 	var toward := toward_player()
@@ -327,11 +368,6 @@ func react() -> bool:
 			return true
 	if not _is_approaching():
 		return false
-	if not _read_guard_approach and toward == knight.facing and absf(offset().x) <= p.guard_range and knight.guard_cooldown <= 0.0:
-		_read_guard_approach = true
-		if randf() < p.anticipate_guard and _clear_to_target():
-			knight.begin_guard()
-			return true
 	if not _saw_approach and knight.retreat_cooldown == 0:
 		_saw_approach = true
 		if randf() < p.approach_retreat and can_step(-toward):
@@ -340,38 +376,37 @@ func react() -> bool:
 	return false
 
 
-func _avoid_projectile() -> bool:
+func should_evade_projectile() -> bool:
+	if p.notice_projectile <= 0.0:
+		return false
 	for hazard in get_tree().get_nodes_in_group(&"arena_projectile"):
 		var arrow := hazard as ArrowProjectile
-		if arrow == null or not arrow.is_physics_processing():
+		if arrow == null or not arrow.is_physics_processing() or arrow.is_queued_for_deletion():
 			continue
 		var id := arrow.get_instance_id()
 		if _noticed.has(id):
 			continue
-		var flight := arrow.get_flight_velocity()
-		var to_body := knight.global_position + Vector2.UP * 75 - arrow.global_position
-		var arrival := to_body.dot(flight) / maxf(1.0, flight.length_squared())
-		if arrival <= 0 or arrival > p.prediction_time or (to_body - flight * arrival).length() > p.danger_clearance:
+		_projectile_path.b = arrow.get_flight_velocity() * p.prediction_time
+		var path_transform := Transform2D(0.0, arrow.global_position)
+		if not _body_collider.shape.collide(_body_collider.global_transform, _projectile_path, path_transform):
 			continue
 		_noticed[id] = true
 		arrow.tree_exited.connect(func(): _noticed.erase(id), CONNECT_ONE_SHOT)
 		if randf() < p.notice_projectile:
-			# A hop clears the low arrow lane. The rock never enters this group.
-			if knight.is_on_floor():
-				knight.velocity.y = knight.jump_velocity
-				knight.wait_and_watch(p.action_interval)
-				return true
+			return true
 	return false
 
 
 func can_counter() -> bool:
-	if not _available() or knight.attack_cooldown > 0 or randf() >= p.counter_chance:
+	if is_reacquiring_player() or not _available() or knight.attack_cooldown > 0 or randf() >= p.counter_chance:
 		return false
 	var player_faces_knight := player.sprite.flip_h == (toward_player() > 0.0)
 	return not player_faces_knight and absf(offset().x) <= p.melee_reach and absf(offset().y) <= p.vertical_tolerance and _clear_to_target()
 
 
 func decide() -> void:
+	if not ai_enabled or is_reacquiring_player():
+		return
 	if not _available():
 		knight.wait_and_watch(p.action_interval)
 		return

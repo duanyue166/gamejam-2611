@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3 uid="uid://hpxmngnknxka"]
+
+[ext_resource type="Script" uid="uid://bdj7ffqn1w8l3" path="res://resources/dialogue/dialogue_data.gd" id="dialogue"]
+[ext_resource type="Script" uid="uid://dd4w2voxc2tm4" path="res://resources/dialogue/dialogue_line.gd" id="line"]
+[ext_resource type="Resource" uid="uid://bgtq5tnn4v3su" path="res://resources/dialogue/story/characters/骑士.tres" id="speaker"]
+
+[sub_resource type="Resource" id="DialogueLine_1"]
+script = ExtResource("line")
+speaker = ExtResource("speaker")
+text = "好熟悉的招式"
+portrait_id = &"拔剑2"
+portrait_side = 1
+
+[sub_resource type="Resource" id="Resource_agyso"]
+script = ExtResource("line")
+speaker = ExtResource("speaker")
+text = "竟然偷走了我的力量吗？可恶"
+portrait_id = &"拔剑3"
+portrait_side = 1
+metadata/_custom_type_script = "uid://dd4w2voxc2tm4"
+
+[resource]
+script = ExtResource("dialogue")
+id = &"knight_phase_1"
+lines = Array[ExtResource("line")]([SubResource("DialogueLine_1"), SubResource("Resource_agyso")])

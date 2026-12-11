@@ -36,7 +36,37 @@
 [ext_resource type="Texture2D" uid="uid://cbe1034qbks02" path="res://assets/角色局内/魔王/跑步/5.png" id="33_3iwfv"]
 [ext_resource type="Texture2D" uid="uid://bbpdiuib5x6xs" path="res://assets/角色局内/魔王/跑步/6.png" id="34_qwsg1"]
 [ext_resource type="Shader" uid="uid://bflkgw8cfcqvf" path="res://combat/sword_slash.gdshader" id="35_sword_slash"]
+[ext_resource type="FontFile" uid="uid://cfu0kgh6sug0p" path="res://assets/UI相关/其他/字体包/HYPixel11pxU-2.ttf" id="36_pgbbb"]
+[ext_resource type="Shader" uid="uid://d06lsm07rhcm5" path="res://effects/player_glow.gdshader" id="player_glow"]
 [ext_resource type="Script" uid="uid://dq5kvxewchngc" path="res://audio/spatial_sfx.gd" id="player_sfx"]
+
+[sub_resource type="Gradient" id="Gradient_player_light"]
+offsets = PackedFloat32Array(0, 0.4973545, 0.8871252, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0.7, 1, 1, 1, 0.2, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_player_light"]
+gradient = SubResource("Gradient_player_light")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_player_glow"]
+resource_local_to_scene = true
+shader = ExtResource("player_glow")
+shader_parameter/glow_enabled = true
+shader_parameter/glow_color = Color(0.58, 0.83, 1, 1)
+shader_parameter/glow_radius = 7.5
+shader_parameter/glow_intensity = 0.51999998837696
+shader_parameter/rim_width = 0.0
+shader_parameter/rim_intensity = 0.65
+shader_parameter/body_brightness = 0.0
+shader_parameter/eye_glow_enabled = true
+shader_parameter/eye_glow_color = Color(1, 0.44, 0.46, 1)
+shader_parameter/eye_glow_intensity = 0.57999998703584
+shader_parameter/eye_glow_radius = 4.5
+shader_parameter/eye_glow_halo_strength = 0.28999999351792
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g81ma"]
 animations = [{
@@ -202,21 +232,20 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_interaction"]
 radius = 193.02332
 
+[sub_resource type="FontVariation" id="FontVariation_eno3y"]
+base_font = ExtResource("36_pgbbb")
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_interaction_prompt"]
 content_margin_left = 12.0
 content_margin_top = 5.0
 content_margin_right = 12.0
 content_margin_bottom = 5.0
-bg_color = Color(0.06, 0.08, 0.11, 0.94)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
+bg_color = Color(0.066, 0.08669999, 0.12, 0)
 border_color = Color(0.8, 0.71, 0.53, 0.65)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_right = 7
-corner_radius_bottom_left = 7
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sword_slash"]
 shader = ExtResource("35_sword_slash")
@@ -393,8 +422,17 @@ floor_snap_length = 18.0
 script = ExtResource("1_b26j0")
 movement_data = ExtResource("2_n7ghd")
 
+[node name="PlayerLight" type="PointLight2D" parent="." unique_id=1332699232]
+position = Vector2(0, -176)
+color = Color(0.73, 0.85, 1, 1)
+energy = 0.55
+texture = SubResource("GradientTexture2D_player_light")
+texture_scale = 4.0
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1252094324]
+light_mask = 2
 texture_filter = 1
+material = SubResource("ShaderMaterial_player_glow")
 position = Vector2(0, -176)
 scale = Vector2(-1, 1)
 sprite_frames = SubResource("SpriteFrames_g81ma")
@@ -425,10 +463,22 @@ shape = SubResource("CircleShape2D_interaction")
 debug_color = Color(0.6745098, 0.30588236, 1, 0.41960785)
 
 [node name="InteractionPrompt" type="Label" parent="InteractionArea" unique_id=1081841139]
-visible = false
 z_index = 10
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -12.5
+offset_top = -82.0
+offset_right = 12.5
+grow_horizontal = 2
+grow_vertical = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -100)
 theme_override_colors/font_color = Color(0.99, 0.96, 0.88, 1)
-theme_override_font_sizes/font_size = 24
+theme_override_fonts/font = SubResource("FontVariation_eno3y")
+theme_override_font_sizes/font_size = 52
 theme_override_styles/normal = SubResource("StyleBoxFlat_interaction_prompt")
 horizontal_alignment = 1
 
@@ -451,8 +501,8 @@ script = ExtResource("12_attack")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="AttackArea" unique_id=1138492286]
 visible = false
-position = Vector2(8, 0)
-scale = Vector2(0.8188775, 1)
+position = Vector2(-63.999996, 44)
+scale = Vector2(1.6475472, 2.0119581)
 polygon = PackedVector2Array(52, -114, 74, -114, 105, -106, 135, -80, 143, -69, 143, -43, 130, -19, 104, -5, 77, -5, 45, -11, 51, -23, 62, -23, 86, -40, 92, -59, 89, -80, 81, -93, 67, -104, 45, -113)
 disabled = true
 
@@ -460,8 +510,9 @@ disabled = true
 visible = false
 material = SubResource("ShaderMaterial_sword_slash")
 instance_shader_parameters/progress = 0.0
-position = Vector2(14, -79)
-polygon = PackedVector2Array(-260, -260, 260, -260, 260, 260, -260, 260)
+position = Vector2(48.000004, -196)
+scale = Vector2(1.257524, 1.8704777)
+polygon = PackedVector2Array(-260, -260, 260, -260, 260, 260, -1.7920532, 259.99997, -260, 260)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1720414703]
 libraries/ = SubResource("AnimationLibrary_urp6f")
@@ -474,6 +525,13 @@ script = ExtResource("player_sfx")
 event = &"player_hurt"
 
 [node name="WaterEnterSound" type="AudioStreamPlayer2D" parent="." unique_id=2039575722]
+process_mode = 3
+position = Vector2(0, -92)
+bus = &"SFX"
+script = ExtResource("player_sfx")
+event = &"water_enter"
+
+[node name="WaterExitSound" type="AudioStreamPlayer2D" parent="." unique_id=1000811354]
 process_mode = 3
 position = Vector2(0, -92)
 bus = &"SFX"

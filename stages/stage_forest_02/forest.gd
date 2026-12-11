@@ -1,5 +1,21 @@
 extends StageTemplate
 
+@onready var _before_altar: DialogueTrigger = $BeforeAltar
+@onready var _before_altar_collision: CollisionShape2D = $BeforeAltar/StaticBody2D/CollisionShape2D
+
+
+func _ready() -> void:
+	super._ready()
+	CurseQuest.objective_changed.connect(_update_before_altar.unbind(1))
+	_update_before_altar()
+
+
+func _update_before_altar() -> void:
+	var blocked := not CurseQuest.has_all_ingredients()
+	_before_altar.visible = blocked
+	_before_altar.set_trigger_active(blocked)
+	_before_altar_collision.set_deferred(&"disabled", not blocked)
+
 
 func _enter_tree() -> void:
 	var seesaw: Node2D = $LowerForest/Seesaw

@@ -97,15 +97,16 @@ func _on_child_exiting(child: Node) -> void:
 
 
 func _draw_shape(child: Node2D) -> void:
-	update_configuration_warnings()
-	if not _is_filled_shape(child):
-		return
-	var outline := _child_outline(child)
-	if Geometry2D.triangulate_polygon(outline).is_empty():
-		return
-	child.draw_colored_polygon(outline, WATER_COLOR)
-	outline.append(outline[0])
-	child.draw_polyline(outline, EDGE_COLOR, 2.0, true)
+	#update_configuration_warnings()
+	#if not _is_filled_shape(child):
+		#return
+	#var outline := _child_outline(child)
+	#if Geometry2D.triangulate_polygon(outline).is_empty():
+		#return
+	#child.draw_colored_polygon(outline, WATER_COLOR)
+	#outline.append(outline[0])
+	#child.draw_polyline(outline, EDGE_COLOR, 2.0, true)
+	pass
 
 
 static func _is_filled_shape(child: Object) -> bool:

@@ -7,7 +7,7 @@
 [ext_resource type="Script" path="res://stages/stage_altar/boulder.gd" id="rock"]
 
 [sub_resource type="RectangleShape2D" id="Boulder"]
-size = Vector2(600, 216)
+size = Vector2(760, 216)
 
 [sub_resource type="RectangleShape2D" id="Rope"]
 size = Vector2(36, 1008)
@@ -44,26 +44,26 @@ shape = SubResource("CableTop")
 position = Vector2(0, -978)
 shape = SubResource("CableDrop")
 
-[node name="Rock" type="Area2D" parent="."]
+[node name="Rock" type="Area2D" parent="." groups=["knight_finisher"]]
 position = Vector2(0, -750)
 collision_layer = 0
 collision_mask = 0
 monitoring = false
 script = ExtResource("rock")
 fall_speed = 1620.0
-enemy_damage = 3
+enemy_damage = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Rock"]
 shape = SubResource("Boulder")
 
 [node name="Stone" type="Polygon2D" parent="Rock"]
 color = Color(0.49, 0.50, 0.53, 1)
-polygon = PackedVector2Array(-300, -108, 300, -108, 300, 108, -300, 108)
+polygon = PackedVector2Array(-380, -108, 380, -108, 380, 108, -380, 108)
 
 [node name="LandingMark" type="Polygon2D" parent="."]
 visible = false
 color = Color(0.92, 0.45, 0.25, 0.76)
-polygon = PackedVector2Array(-300, -12, 300, -12, 300, 0, -300, 0)
+polygon = PackedVector2Array(-380, -12, 380, -12, 380, 0, -380, 0)
 
 [node name="Timer" type="Timer" parent="."]
 one_shot = true

@@ -130,6 +130,10 @@ func execute(action: EventAction) -> bool:
 			if not is_instance_valid(player):
 				return _fail("Player Input requires a player.")
 			player.set_event_input_locked(self, action.paused)
+		EventAction.Type.BACKGROUND_PAUSE:
+			if not is_instance_valid(camera):
+				return _fail("Background Pause requires a CameraController.")
+			camera.set_background_paused(self, action.paused)
 		EventAction.Type.MOVE:
 			return await _move(action)
 		EventAction.Type.CAMERA:
@@ -144,7 +148,7 @@ func execute(action: EventAction) -> bool:
 					return _fail("Camera Event must reference a CameraEventTrigger.")
 				camera.set_event_override(self, event)
 		EventAction.Type.DIALOGUE:
-			return await _play_dialogue(action.dialogue)
+			return await play_dialogue(action.dialogue)
 		EventAction.Type.CUTSCENE:
 			return await _play_cutscene(action.cutscene)
 		EventAction.Type.CUSTOM:
@@ -248,7 +252,7 @@ func wait_for_movements() -> bool:
 	return false
 
 
-func _play_dialogue(data: DialogueData) -> bool:
+func play_dialogue(data: DialogueData) -> bool:
 	if not is_instance_valid(dialogue_ui) or data == null:
 		return _fail("Dialogue action requires a DialogueUI and DialogueData.")
 	while running and is_instance_valid(dialogue_ui) and dialogue_ui.is_playing():
@@ -377,6 +381,7 @@ func finish() -> void:
 			platform.set_physics_process(state.processing)
 	if is_instance_valid(camera):
 		camera.clear_event_override(self)
+		camera.set_background_paused(self, false)
 	if is_instance_valid(dialogue_ui):
 		if dialogue_ui.dialogue_finished.is_connected(_on_dialogue_finished):
 			dialogue_ui.dialogue_finished.disconnect(_on_dialogue_finished)

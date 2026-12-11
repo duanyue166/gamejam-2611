@@ -1,0 +1,164 @@
+[gd_scene format=3 uid="uid://bjt82p2wv003"]
+
+[ext_resource type="Script" uid="uid://6qvonsal5jyf" path="res://ui/credits.gd" id="1_credits"]
+[ext_resource type="Texture2D" uid="uid://bp5dejwnsggg4" path="res://ui/textures/credits_title.png" id="2_title"]
+[ext_resource type="Texture2D" uid="uid://c0l35jd7gfvt4" path="res://assets/UI相关/谢幕。结束页面/谢幕.png" id="3_artwork"]
+[ext_resource type="FontFile" uid="uid://cfu0kgh6sug0p" path="res://assets/UI相关/其他/字体包/HYPixel11pxU-2.ttf" id="4_font"]
+[ext_resource type="AudioStream" uid="uid://bp2cjqve1rex" path="res://assets/音效素材/系统音/谢幕.mp3" id="5_music"]
+
+[sub_resource type="Theme" id="Theme_credits"]
+default_font = ExtResource("4_font")
+default_font_size = 55
+Label/colors/font_color = Color(1, 0.965, 0.945, 1)
+Label/constants/line_spacing = 0
+RichTextLabel/colors/default_color = Color(1, 0.965, 0.945, 1)
+RichTextLabel/constants/line_separation = 0
+
+[node name="Credits" type="CanvasLayer" unique_id=1909975513]
+process_mode = 3
+layer = 105
+script = ExtResource("1_credits")
+
+[node name="Screen" type="ColorRect" parent="." unique_id=143840422]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Frame" type="ColorRect" parent="Screen" unique_id=434137712]
+clip_contents = true
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+theme = SubResource("Theme_credits")
+color = Color(0.027451, 0.062745, 0.101961, 1)
+
+[node name="Reel" type="Control" parent="Screen/Frame" unique_id=477441318]
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 2500.0
+mouse_filter = 2
+
+[node name="CapeExtension" type="ColorRect" parent="Screen/Frame/Reel" unique_id=99124998]
+layout_mode = 0
+offset_top = 1870.0
+offset_right = 1920.0
+offset_bottom = 3563.0
+mouse_filter = 2
+color = Color(0.756863, 0.309804, 0.329412, 1)
+
+[node name="Title" type="TextureRect" parent="Screen/Frame/Reel" unique_id=699666437]
+layout_mode = 0
+offset_left = 873.0
+offset_top = 66.0
+offset_right = 1859.0
+offset_bottom = 293.0
+mouse_filter = 2
+texture = ExtResource("2_title")
+expand_mode = 1
+
+[node name="Artwork" type="TextureRect" parent="Screen/Frame/Reel" unique_id=126265639]
+layout_mode = 0
+offset_top = -145.0
+offset_right = 1920.0
+offset_bottom = 1876.0
+mouse_filter = 2
+texture = ExtResource("3_artwork")
+expand_mode = 1
+
+[node name="StarringHeading" type="Label" parent="Screen/Frame/Reel" unique_id=640843932]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 627.0
+theme_override_font_sizes/font_size = 66
+text = "领衔主演"
+
+[node name="Starring" type="Label" parent="Screen/Frame/Reel" unique_id=768142401]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 733.0
+text = "魔王 饰 魔王
+骑士 饰 骑士
+手下 饰 手下
+女巫 饰 女巫"
+
+[node name="GuestsHeading" type="Label" parent="Screen/Frame/Reel" unique_id=1565738042]
+layout_mode = 0
+offset_left = 95.0
+offset_top = 1145.0
+theme_override_font_sizes/font_size = 66
+text = "友情出演"
+
+[node name="Guests" type="Label" parent="Screen/Frame/Reel" unique_id=1668296961]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 1251.0
+text = "蝙蝠 饰 蝙蝠
+守卫 饰 守卫
+史莱姆 饰 史莱姆"
+
+[node name="ProductionHeading" type="Label" parent="Screen/Frame/Reel" unique_id=803023664]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 561.0
+theme_override_font_sizes/font_size = 73
+text = "制作名单"
+
+[node name="Production" type="RichTextLabel" parent="Screen/Frame/Reel" unique_id=1357918589]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 710.0
+offset_right = 1900.0
+offset_bottom = 1674.0
+mouse_filter = 2
+bbcode_enabled = true
+text = "策划：漱乙
+程序：断月
+美术：洛北 暖阳
+　　　LOUTS[font_size=33]（龙井包邮）[/font_size]
+场景：洛北 暖阳 LOUTS[font_size=33]（龙井包邮）[/font_size]
+动效：洛北 暖阳
+剧情插画：洛北 暖阳
+角色设计：洛北 暖阳 LOUTS[font_size=33]（龙井包邮）[/font_size]
+UI设计：LOUTS[font_size=33]（龙井包邮）[/font_size]
+物品美术：洛北
+关卡设计：断月
+文案：漱乙
+音效：漱乙 LOUTS[font_size=33]（龙井包邮）[/font_size]"
+scroll_active = false
+autowrap_mode = 0
+
+[node name="Note" type="Label" parent="Screen/Frame/Reel" unique_id=441277906]
+layout_mode = 0
+offset_left = 1020.0
+offset_top = 1690.0
+theme_override_font_sizes/font_size = 33
+text = "排名不分先后，全凭感觉"
+
+[node name="ThankYou" type="Label" parent="Screen/Frame/Reel" unique_id=546879676]
+layout_mode = 0
+offset_top = 2263.0
+offset_right = 1920.0
+offset_bottom = 2503.0
+theme_override_font_sizes/font_size = 154
+text = "感谢游玩！"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Fade" type="ColorRect" parent="Screen" unique_id=1563032890]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1621417300]
+stream = ExtResource("5_music")
+volume_db = 9.635
+bus = &"BGM"
